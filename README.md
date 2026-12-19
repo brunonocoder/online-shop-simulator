@@ -1,0 +1,49 @@
+# Online Shop Simulator
+
+A cozy pixel story game (farm-sim style town, original art) about running a small online shop in a fictional Saigon neighbourhood. Walk around town, enter shops, meet people, make choices, and try to repay your aunt's ₫100M loan before Tết. Vietnamese and English.
+
+**Play:** https://claude.ai/artifact/FyDYMvqttQ5UXwMDuQS3uM
+
+> Learning game. Numbers are simplified. All people, shops, the district and the marketplace are fictional. Not business or financial advice.
+
+## The game
+- **One year, about 40–50 minutes**: 4 chapters × 3 months, starting in May. Year 2 is optional free play.
+- **Each month is one playable day**: a morning plan (price, ads, sales), then 6 time slots to spend around town, then the month result.
+- **Real shop maths underneath**: platform fees, tax, cost of goods, returns, ads and ROAS, stock, bulk prices, payout delay, holidays.
+- **People and drama**: a mentor, a rival seller with her own past, a supplier, a courier, a best friend you can hire, a livestreamer and a first loyal customer. Choices change friendships, the rival track and the ending.
+- **7 endings** and two mini-games (Speed Packing, Rush Delivery).
+- Stock from the wholesale market (instant) or online suppliers on your laptop (brand distributor or international wholesale: cheaper, arrives next month, minimum orders, defects).
+- Works on phone (tap to walk, drag for joystick, 🏃 run ×3) and desktop (WASD/arrows, Shift to run, E to interact). ? opens a bullet-point guide.
+
+## Tech
+One self-contained `index.html` (no server, no dependencies at runtime). Browser storage is used only for the save game and settings.
+
+| File | What it is |
+|---|---|
+| `src.html` | Page shell and UI styles |
+| `art.js` | Procedural pixel art: characters, portraits, tiles, town and interiors |
+| `world.js` | Camera, rendering, doors between maps, movement, input |
+| `text_base.js` | Base UI text in Vietnamese and English |
+| `engine1.js` | Shop economics engine (demand, fees, stock, ads, events) |
+| `game.js` | Game logic: day actions, story beats, month results, endings |
+| `story_text.js` | Story text in Vietnamese and English |
+| `mini.js` | Mini-games |
+| `audio1.js` | Generative music and sound effects (Web Audio) |
+| `fonts.css` | Embedded fonts (VT323, Baloo 2) |
+| `build.py` | Joins everything into `index.html` |
+| `sim1.js` | Headless balance simulator (`node sim1.js`) |
+
+## Build
+```bash
+python3 build.py        # writes index.html
+```
+
+## Deploy (Vercel, free)
+1. Push this folder to a public GitHub repo.
+2. In Vercel: **Add New → Project →** import the repo.
+3. Framework preset: **Other**. No build command, output directory `.` (root).
+4. Deploy. `index.html` is served as the home page.
+
+## Credits
+- Fonts: VT323 (Peter Hull) and Baloo 2 (Ek Type), SIL Open Font License.
+- Built by Phat Nguyen with Claude.
