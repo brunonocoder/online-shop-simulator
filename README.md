@@ -2,7 +2,7 @@
 
 A cozy pixel story game (farm-sim style town, original art) about running a small online shop in a fictional Saigon neighbourhood. Walk around town, enter shops, meet people, make choices, and try to repay your aunt's ₫100M loan before Tết. Vietnamese and English.
 
-**Play:** https://claude.ai/artifact/FyDYMvqttQ5UXwMDuQS3uM
+**Play:** https://online-shop-simulator.vercel.app (mirror: https://claude.ai/artifact/FyDYMvqttQ5UXwMDuQS3uM)
 
 > Learning game. Numbers are simplified. All people, shops, the district and the marketplace are fictional. Not business or financial advice.
 
