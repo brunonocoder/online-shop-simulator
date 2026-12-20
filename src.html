@@ -28,6 +28,7 @@ button small,.ch small{font-size:16px;color:#6b4a2a}
 .tools{position:fixed;left:8px;bottom:14px;z-index:3;display:flex;gap:6px}.tools button{padding:6px 10px;font-size:20px;min-width:46px;text-align:center}.tools button[aria-pressed=true]{background:linear-gradient(#8fd05a,#5c9e34);color:#fff}
 #joy{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:4}
 #joy b{position:absolute;left:31px;top:31px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.75)}
+#helpov{position:fixed;inset:0;z-index:15;background:rgba(20,16,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:6px}#helpov .sheet{max-height:86vh;overflow:auto;width:min(760px,100%)}
 #hint{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);color:#fff;opacity:.7;font-size:15px;pointer-events:none;z-index:2;text-shadow:0 1px 2px #000;white-space:nowrap}
 #toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);padding:8px 14px;font-size:20px;z-index:7;display:none;max-width:84vw;text-align:center}
 /* sheets: dialogue + panels */
@@ -65,13 +66,13 @@ label.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:20px}.c
 .row{display:flex;gap:8px;margin-bottom:8px}.row button{flex:1;text-align:center}.row button[aria-pressed=true]{background:linear-gradient(#8fd05a,#5c9e34);color:#fff}
 .note{font-size:17px;color:#7a5a3a;margin:10px 0 0}
 /* mini-games */
-#mg{position:fixed;inset:0;background:rgba(20,16,28,.82);z-index:20;display:flex;align-items:center;justify-content:center;padding:10px}
+#mg{position:fixed;inset:0;background:rgba(20,16,28,.82);z-index:20;display:flex;align-items:center;justify-content:center;padding:10px;overflow:auto}.mgc{max-height:calc(100vh - 20px);overflow:auto}
 .mgc{padding:12px;max-width:360px;width:100%;text-align:center}.mgt{font-size:30px;font-weight:400;display:block}
-#mgcv{width:min(320px,80vw);height:auto;aspect-ratio:160/200;image-rendering:pixelated;border:3px solid var(--woodD);display:block;margin:6px auto;touch-action:none}
+#mgcv{width:min(320px,80vw,40vh);height:auto;aspect-ratio:160/200;image-rendering:pixelated;border:3px solid var(--woodD);display:block;margin:6px auto;touch-action:none}
 .lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.lanes.two{grid-template-columns:1fr 1fr}.lanes button{text-align:center;padding:16px 0;font-size:24px;touch-action:none}
 .mgres{margin-top:6px}.mgres p{margin:6px 0}#mgGo{width:100%}
 @media(max-width:600px){html,body{font-size:19px}.sheet.dlg{flex-direction:column;gap:6px}.dport{order:-1}.dport{flex:0 0 auto;flex-direction:row;align-self:stretch;justify-content:flex-start;gap:8px;padding:4px}.dport canvas{width:60px;height:60px}
- .sheet p,.sheet .p{font-size:21px}.clock{min-width:118px;padding:4px 8px 6px}.cdate{font-size:19px}.ctime{font-size:16px}.cgold{font-size:19px}.stats span{font-size:16px}#quest{font-size:16px;max-width:52vw}
+ .sheet p,.sheet .p{font-size:21px}.clock{min-width:118px;padding:4px 8px 6px}.cdate{font-size:19px}.ctime{font-size:16px}.cgold{font-size:19px}.stats span{font-size:16px}#quest{font-size:16px;max-width:44vw}#hint{bottom:66px;white-space:normal;width:90vw;text-align:center;font-size:14px}
  #act{right:52px;bottom:18px;font-size:19px}.sheet{max-height:72vh}button{font-size:19px}}
 </style>
 </head>

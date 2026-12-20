@@ -55,47 +55,48 @@ function use(n){if(S.slots<n){toast(T.noTime);return false}S.slots-=n;hud();retu
 function heart(k,n=1){const b=S.hearts[k]||0;S.hearts[k]=Math.max(0,Math.min(5,b+n));if(n>0)sfx('chime');
   if(k==='tung'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.tungPerk),400);if(k==='sau'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.sauPerk),400)}
 const incomingN=()=>G.prods.reduce((a,p)=>a+(p.incoming||[]).reduce((b,o)=>b+o.q,0),0);
-function hud(){if(!S||!G)return;const used=6-S.slots,tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
+function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideHint();const used=6-S.slots,tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
   $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats"><span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span></div>`;
   $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:6},(_,i)=>`<i class="${5-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
 function laptop(){const o=[
-   {t:T.lst,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
-   {t:T.vid,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;sfx('coin');toast(T.filmed)}}},
-   {t:T.live,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;sfx('win');toast(T.lived)}}}];
+   {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
+   {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;sfx('coin');toast(T.filmed)}}},
+   {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
   o.unshift({t:T.onl,fn:onlinePick});
   if(S.flags.fakeHit&&!S.flags.fakeDone)o.unshift({t:'⚠ '+STx.fakeLap,fn:fakeReviews});
   menu(null,T.laptop,o)}
 function onlinePick(){if(G.prods.length===1)return onlineSup(0);menu(null,T.onlWho,G.prods.map((p,i)=>({t:pn(p.key),fn:()=>onlineSup(i)})))}
-function onlineSup(i){const p=G.prods[i];menu(null,T.onlT+' · '+pn(p.key),['factory','china'].map(ch=>{const mq=moqOf(p,ch),uc=unitCost(G,p,ch,Math.max(mq,100));return{t:`${T.onlSup[ch]}<br><small>${T.onlSub[ch](money(uc),mq)}</small>`,fn:()=>onlineQty(i,ch)}}))}
+function onlineSup(i){const p=G.prods[i];menu(null,T.onlT+' · '+pn(p.key),['factory','china'].map(ch=>{const mq=moqOf(p,ch),uc=unitCost(G,p,ch,500);return{t:`${T.onlSup[ch]}<br><small>${T.onlSub[ch](money(uc),mq)}</small>`,fn:()=>onlineQty(i,ch)}}))}
 function onlineQty(i,ch){const p=G.prods[i],mq=moqOf(p,ch),qs=[...new Set([mq,100,200,500].filter(q=>q>=mq))].slice(0,4);
-  say(null,[`${T.onlSup[ch]} · ${pn(p.key)}<br><small>${T.onlNote}</small>`],[...qs.map(q=>{const c=q*unitCost(G,p,ch,q);return{t:T.onlQ(q,money(c)),dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;G.cash-=c;const good=Math.round(q*(1-SUP[ch].defect));p.incoming.push({q:good,uc:Math.round(c/good),at:G.month+SUP[ch].lead});sfx('cash');toast(T.onlDone(q,pn(p.key)));if(S.q==='buy')S.q='list';hud();save()}}}),{t:T.close,fn:()=>{}}])}
+  say(null,[`${T.onlSup[ch]} · ${pn(p.key)}<br><small>${T.onlNote}</small>`],[...qs.map(q=>{const c=q*unitCost(G,p,ch,q);return{t:T.onlQ(q,money(c))+` · ${money(Math.round(c/q))}/${LANG==='vi'?'hộp':'unit'}`,dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;G.cash-=c;const good=Math.round(q*(1-SUP[ch].defect));p.incoming.push({q:good,uc:Math.round(c/good),at:G.month+SUP[ch].lead});sfx('cash');toast(T.onlDone(q,pn(p.key)));if(S.q==='buy')S.q='list';hud();save()}}}),{t:T.close,fn:()=>{}}])}
 function fakeReviews(){say(null,[STx.fakeMenu],[
   {t:STx.fakeCh[0],dis:S.slots<2,fn:()=>{if(!use(2))return;S.flags.fakeDone=1;G.rating=Math.min(100,G.rating+6);sfx('chime');after(STx.fakeA)}},
   {t:STx.fakeCh[1],dis:G.cash-estBuy()<2e6,fn:()=>{S.flags.fakeDone=1;S.flags.fakeRev=1;S.shortcut+=2;G.cash-=2e6;G.rating=Math.min(100,G.rating+8);after(STx.fakeB)}},
   {t:STx.fakeCh[2],fn:()=>{S.flags.fakeDone=1;G.rating=Math.max(0,G.rating-1);after(STx.fakeC)}}]);
-  function after(t){if(S.q==='fake')S.q='free';say(null,[t]);hud()}}
+  function after(t){if(S.q==='fake')S.q=G.month===5&&!S.d.live?'b99':'free';say(null,[t]);hud()}}
 function packBox(){menu(null,T.packT,[{t:T.packA,fn:()=>{if(use(1)){S.d.pack++;sfx('tape');toast(T.packed);if(S.q==='pack')S.q='sleep';hud()}}},
   {t:STx.mgPack,fn:()=>{if(!use(1))return;rhythmGame(sc=>{S.d.pack++;const n=Math.round(sc*120);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}}])}
 function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},{t:T.sleepN,fn:()=>{}}])}
 function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',T.khai1(S.name),null,()=>{if(S.q==='meetKhai')S.q='buy';hud()});return}
+  if(G.month>=10&&S.flags.debt&&!S.flags.truth&&!S.y2){S.flags.truth=1;if(S.rival<5)S.rival++;if(S.q==='truth')S.q='free';say('khai',STx.truth,null,()=>hud());return}
   if(S.hearts.khai>=3&&!S.flags.vx){S.flags.vx=1;D.vx=true;say('khai',STx.vxUnlock);return}
-  if(G.month===10&&S.flags.debt&&!S.flags.truth){S.flags.truth=1;if(S.rival<5)S.rival++;say('khai',STx.truth);return}
   menu('khai',T.khaiMenu,[{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
 function sauOffer(){const k=G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
-  if(G.month===6&&!S.flags.copyAsked){S.flags.copyAsked=1;say('sau',STx.copyOffer,[{t:STx.copyCh[0],fn:()=>{S.flags.copy=G.month;S.shortcut+=2;say('sau',[STx.copyA],null,talkSau)}},{t:STx.copyCh[1],fn:()=>{heart('sau');say('sau',[STx.copyB],null,talkSau)}}]);return}
+  if(G.month===6&&!S.flags.copyAsked){S.flags.copyAsked=1;say('sau',STx.copyOffer,[{t:STx.copyCh[0],fn:()=>{S.flags.copyTake=G.month;say('sau',[STx.copyA],null,talkSau)}},{t:STx.copyCh[1],fn:()=>{heart('sau');say('sau',[STx.copyB],null,talkSau)}}]);return}
   const nk=sauOffer(),opts=[];
   if(G.prods.length>1)G.prods.forEach((p,i)=>opts.push({t:`${pn(p.key)} · ${T.stock} ${p.stock+Math.max(0,D.prods[i].delta)}`,fn:()=>sauBuy(i)}));else return sauBuy(0,nk);
-  if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>addNew(nk)});
+  if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>pitchNew(nk)});
   opts.push({t:T.haggle,dis:S.flags['hag'+G.month],fn:()=>{S.flags['hag'+G.month]=1;heart('sau');say('sau',[T.haggled[S.hearts.sau%2]])}});
   menu('sau',STx.whichP,opts)}
+function pitchNew(nk){say('sau',STx.sauNewP[nk],[{t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>addNew(nk)},{t:T.close,fn:()=>{}}])}
 function addNew(k){const f=newProdFee(G);if(G.cash-estBuy()<f)return toast(T.noCash);if(addProduct(G,k)){syncD();sfx('cash');say('sau',[STx.newPDone(pn(k))]);hud()}else toast(STx.full)}
 function sauBuy(i,nk){const p=G.prods[i],cur=Math.max(0,D.prods[i].delta),opts=[50,100,200].map(q=>{const tot=cur+q,uc=unitCost(G,p,'local',tot),add=tot*uc-(cur>0?cur*unitCost(G,p,'local',cur):0);
-    return{t:T.buy(q,money(add))+` · ${money(uc)}/${LANG==='vi'?'hộp':'unit'}`,fn:()=>{if(G.cash-estBuy()<add)return toast(T.noCash);if(use(1)){D.prods[i].delta=tot;D.prods[i].ch='local';sfx('cash');toast(T.bought(q)+(G.prods.length>1?' · '+pn(p.key):''));if(S.q==='buy')S.q='list';hud()}}}});
-  if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>{say('sau',STx.sauNewP[nk],[{t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>addNew(nk)},{t:T.close,fn:()=>{}}])}});
+    return{t:T.buy(q,money(add))+` · ${money(uc)}/${LANG==='vi'?'hộp':'unit'}`,fn:()=>{if(G.cash-estBuy()<add)return toast(T.noCash);if(use(1)){D.prods[i].delta=tot;D.prods[i].ch='local';sfx('cash');toast(T.bought(q,pn(p.key)));if(S.q==='buy')S.q='list';hud()}}}});
+  if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>pitchNew(nk)});
   if(G.prods.length===1)opts.push({t:T.haggle,dis:S.flags['hag'+G.month],fn:()=>{S.flags['hag'+G.month]=1;heart('sau');say('sau',[T.haggled[S.hearts.sau%2]])}});
   menu('sau',T.sauMenu+(G.prods.length>1?` (${pn(p.key)})`:''),opts)}
 function talkTung(){if(!S.flags.tung1){S.flags.tung1=1;heart('tung');say('tung',T.tung1(),null,()=>{if(S.q==='ship77')S.q='free';hud();talkTung()});return}
@@ -129,7 +130,7 @@ function talkVy(){NPCS.vy.dir=face(NPCS.vy);const m=G.month;
   if(m===2&&!S.flags.vy66){say('vy',T.vy66(),[{t:T.vy66Ch[0],fn:()=>{S.flags.vy66=1;D.join=true;D.disc=.15;S.rival--;S.q='free';say('vy',[T.vy66A]);hud()}},
     {t:T.vy66Ch[1],fn:()=>{S.flags.vy66=1;D.join=false;D.focus.media=1;S.q='free';say('vy',[T.vy66B]);hud()}},{t:T.vy66Ch[2],dis:S.slots<1,fn:()=>{if(!use(1))return;S.flags.vy66=1;S.rival+=2;heart('vy');S.q='free';say('vy',T.vy66C);hud()}}]);return}
   if(m===3&&!S.flags.vy77){S.flags.vy77=1;if(S.rival>=1){heart('vy');say('vy',T.vy77a)}else say('vy',T.vy77b);return}
-  if(m===5&&S.flags.fakeHit&&!S.flags.vyFake){S.flags.vyFake=1;if(S.rival>=1){S.flags.clue=1;heart('vy');say('vy',STx.vyFakeA)}else{S.rival--;say('vy',STx.vyFakeB)}return}
+  if(m===5&&S.flags.fakeHit&&!S.flags.vyFake){say('vy',[STx.vyFakeQ],[{t:STx.vyFakeAsk,fn:()=>{S.flags.vyFake=1;if(S.rival>=1){S.flags.clue=1;heart('vy');say('vy',STx.vyFakeA)}else{S.rival--;say('vy',STx.vyFakeB)}}},{t:T.close,fn:()=>{}}]);return}
   if(m===7&&!S.flags.vy1111){S.flags.vy1111=1;say('vy',STx.vy1111,[{t:STx.vy1111Ch[0],fn:()=>{S.flags.duel=1;S.q='free';say('vy',[STx.vy1111A]);hud()}},{t:STx.vy1111Ch[1],fn:()=>{S.q='free';say('vy',[STx.vy1111B]);hud()}}]);return}
   if(m===11&&S.q==='merge'&&!S.flags.mergeAsked){S.flags.mergeAsked=1;say('vy',STx.merge,[{t:STx.mergeCh[0],fn:()=>{S.flags.merge=1;heart('vy',2);S.q='free';sfx('great');say('vy',[STx.mergeA]);hud()}},{t:STx.mergeCh[1],fn:()=>{heart('vy');S.q='free';say('vy',[STx.mergeB]);hud()}}]);return}
   say('vy',[T.vyIdle])}
@@ -156,7 +157,7 @@ function showMorning(){S.stage='morning';syncD();const c=CAMP[cal()],ev=G.ev[G.m
   $('ap').onclick=()=>{G.prods.forEach((p,i)=>D.prods[i].price=refPrice(G,p));const be=beOf(P0(),D.prods[0].price),lr=last,weak=lr&&lr.spend>0&&lr.roasAct<be;
     D.budget=!isFinite(be)?0:be<4&&!weak?L[2]:be<6?L[1]:0;D.roi=isFinite(be)?Math.min(20,Math.ceil(be*1.3*2)/2):5;
     D.join=!!c&&unit(G,P0(),D.prods[0].price,.15,true,{}).contrib>=.5*unit(G,P0(),D.prods[0].price,0,false,{}).contrib;D.disc=.15;if(S.flags.vx)D.vx=true;sfx('click');showMorning()};
-  $('sd').onclick=()=>{sfx('click');const be2=beOf(P0(),D.prods[0].price);if(isFinite(be2))D.roi=Math.min(20,Math.ceil(be2*1.3*2)/2);closeSheet();S.stage='day';beat()}}
+  $('sd').onclick=()=>{sfx('click');const be2=beOf(P0(),D.prods[0].price);if(isFinite(be2))D.roi=Math.min(20,Math.ceil(be2*1.3*2)/2);S.stage='day';closeSheet();beat()}}
 
 // ---------- story beats (one at a time; each calls beat() again when done) ----------
 function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:(F[k]=1,true);
@@ -168,10 +169,12 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   if(m===5&&once('fakeN')){F.fakeHit=1;G.rating=Math.max(0,G.rating-8);S.q='fake';hud();sfx('lose');say(null,[STx.fakeNote,STx.b99Note],null,beat);return}
   if(m===7&&once('linhN')){S.q='linh';hud();beat();return}
   if(m===8&&minhOn()&&once('poachN')){S.q='minh';hud();say(null,[STx.minhPoachNote],null,beat);return}
+  if(m===9&&!S.y2&&once('tuJan')){say('tu',[STx.tuJan(money(G.cash))],null,beat);return}
   if(m===9&&once('warnN')){if(F.copy||F.fakeRev){G.pen+=4;G.rating=Math.max(0,G.rating-6);sfx('lose');
-      say(null,STx.warnNote,[{t:STx.warnCh[0],fn:()=>{G.pen=Math.max(0,G.pen-3);G.prods.forEach(p=>p.stock=Math.floor(p.stock*.7));S.shortcut=Math.max(0,S.shortcut-1);say(null,[STx.warnA],null,beat);hud()}},{t:STx.warnCh[1],fn:()=>say(null,[STx.warnB],null,beat)}])}
+      say(null,STx.warnNote,[{t:F.copy?STx.warnCh[0]:STx.warnCh2,fn:()=>{G.pen=Math.max(0,G.pen-3);if(F.copy)G.prods.forEach(p=>p.stock=Math.floor(p.stock*.7));S.shortcut=Math.max(0,S.shortcut-1);say(null,[STx.warnA],null,beat);hud()}},{t:STx.warnCh[1],fn:()=>say(null,[STx.warnB],null,beat)}])}
     else{G.mods.push({until:m+1,org:1.2});sfx('great');say(null,[STx.trustNote],null,beat)}return}
   if(c===2&&!S.y2&&once('debt')){const ok=G.cash>=DEBT;say('tu',T.debt(S.name),[{t:T.pay+(ok?'':' ('+money(G.cash)+')'),dis:!ok,fn:()=>{G.cash-=DEBT;F.paid=1;sfx('great');say('tu',[T.paid],null,beat);hud()}},{t:T.delay,fn:()=>{F.delay=1;say('tu',[T.delayed],null,beat)}}]);return}
+  if(m===10&&F.debt&&!F.truth&&once('truthN')){S.q='truth';hud()}
   if(m===11&&F.linh&&once('linhS')){say(null,STx.linhScandal,[{t:STx.linhSCh[0],fn:()=>{F.linhCut=1;G.rating=Math.min(100,G.rating+1);say(null,[STx.linhSA],null,beat);hud()}},{t:STx.linhSCh[1],fn:()=>{G.rating=Math.max(0,G.rating-5);say(null,[STx.linhSB],null,beat);hud()}}]);return}
   if(m===11&&S.rival>=2&&once('mergeN')){S.q='merge';hud()}
   if(m===12&&F.delay&&!F.paid&&once('remind')){say('tu',[STx.remind],null,beat);return}
@@ -179,7 +182,8 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   hud()}
 
 // ---------- month close ----------
-function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const r=play(G,D);
+function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const ev0=G.ev[m],holPay=ev0&&!ev0.policy&&ev0.choice===2&&minhOn()?5e5:0;const r=play(G,D);
+  if(S.flags.copyTake===m&&r.buyCost>0){S.flags.copy=m;S.shortcut+=2}if(holPay)G.cash-=holPay;
   const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
   const sauPct=S.hearts.sau>=4?.1:S.hearts.sau>=2?.05:0,rebate=Math.round(r.buyCost*sauPct),copyR=S.flags.copy===m?Math.round(r.buyCost*.45):0,linhCut=S.flags.linh===m?Math.round(r.netSales*.1):0;
   G.cash+=rebate+copyR-linhCut;
@@ -197,7 +201,7 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
    ${whoLine('khai')}<p>${tip}</p><div class="btns"><button class="go" id="nm">${T.nextMo}</button></div>`);portrait($('pt'),'khai');
   save();$('nm').onclick=()=>{sfx('click');closeSheet();if(G.over)return G.over==='done'&&S.y2?yearTwoEnd():ending();if([3,6,9].includes(m)&&!S.flags['che'+m]){S.flags['che'+m]=1;return chapterEnd(m/3)}nextMonth()}}
 function arrive(){let n=0;G.prods.forEach(p=>{p.incoming=(p.incoming||[]).filter(o=>{if(o.at<=G.month){const tot=p.stock*p.cost+o.q*o.uc;p.stock+=o.q;p.cost=Math.round(tot/Math.max(1,p.stock));n+=o.q;return false}return true})});if(n)setTimeout(()=>toast((LANG==='vi'?'📦 Hàng online đã về: +':'📦 Online stock arrived: +')+n),600)}
-function nextMonth(){arrive();S.slots=6;S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
+function nextMonth(){arrive();S.slots=G.tiredM===G.month&&!S.y2?5:6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
   setMap('room',2,4,0);hud();save();const ch={4:2,7:3,10:4,13:5}[G.month];if(ch&&!S.flags['chi'+ch]){S.flags['chi'+ch]=1;return chapterIntro(ch,showMorning)}showMorning()}
 function card(h){UI=true;$('start').style.display='flex';$('startCard').innerHTML=h}
 const LN=(l,v,c)=>`<div class="ln"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
@@ -237,6 +241,6 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
     FR.me=FR[pick];PORT.me=PORT[pick];setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
-function showHelp(){if(!S||UI&&!$('ui').innerHTML)return;sheet(`<div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div>`,'dlg panel');$('hx').onclick=()=>{sfx('click');closeSheet();if(S.stage==='morning')showMorning()}}
+function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
 function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN);b.title=RUN?T.run:T.walkL}}
 

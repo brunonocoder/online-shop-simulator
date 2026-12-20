@@ -22,14 +22,14 @@ function bfs(){const m=MP(),W=m.W,H=m.H,D=new Int16Array(W*H).fill(-1),prev=new 
   for(let h=0;h<q.length;h++){const c=q[h],x=c%W,y=(c/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,n=ny*W+nx;if(!walk(nx,ny)||D[n]>=0)continue;D[n]=D[c]+1;prev[n]=c;q.push(n)}}return{D,prev,s,W}}
 function route(B,g){const out=[];let c=g;while(c!==B.s&&c>=0){out.unshift([c%B.W,(c/B.W)|0]);c=B.prev[c]}return out}
 function doorTo(k){const m=MP();return CUR==='town'?m.doors.find(d=>d.to===k):m.doors[0]}
-function goTo(it){if(it.map!==CUR){const d=doorTo(it.map);if(!d)return;const B=bfs(),g=d.y*B.W+d.x;if(B.D[g]<0)return;path=route(B,g);pending=null;PEND=it;return}
+function goTo(it){if(it.map!==CUR){const d=doorTo(it.map);if(!d)return;const B=bfs(),g=d.y*B.W+d.x;if(B.D[g]<0)return;path=route(B,g);pending=null;PEND=it;if(!path.length){path=null;enterDoor(d)}return}
   PEND=null;const B=bfs(),m=MP();let best=-1,bd=1e9;for(let i=0;i<m.W*m.H;i++){if(B.D[i]<0)continue;const x=(i%m.W)*TS+8,y=((i/m.W)|0)*TS+8;if(Math.hypot(x-it.cx,y-it.cy)<=it.r&&B.D[i]<bd){bd=B.D[i];best=i}}
   if(best<0)return;path=route(B,best);pending=it;if(!path.length){path=null;pending=null;doInteract(it)}}
 function tap(sx,sy){const wx=sx*DPR/SC+camX,wy=sy*DPR/SC+camY,tx=Math.floor(wx/TS),ty=Math.floor(wy/TS),m=MP();
   for(const it of liveItems()){const n=it.npc&&NPCS[it.npc];const hit=n?(Math.abs(wx-n.x)<=9&&wy>=n.y-32&&wy<=n.y+2):it.tiles.some(t=>t[0]===tx&&t[1]===ty);if(hit){mark={x:it.cx,y:it.cy,t:.5};goTo(it);return}}
   const d=m.doors.find(d=>d.x===tx&&(d.y===ty||d.y===ty+1));PEND=null;
-  if(d){const B=bfs(),g=d.y*B.W+d.x;if(B.D[g]>=0){path=route(B,g);pending=null;mark={x:d.x*TS+8,y:d.y*TS+8,t:.5}}return}
-  if(!walk(tx,ty))return;const B=bfs(),g=ty*B.W+tx;if(B.D[g]<0)return;path=route(B,g);pending=null;mark={x:tx*TS+8,y:ty*TS+8,t:.5}}
+  if(d){const B=bfs(),g=d.y*B.W+d.x;if(B.D[g]>=0){path=route(B,g);if(!path.length)path=null;pending=null;mark={x:d.x*TS+8,y:d.y*TS+8,t:.5}}return}
+  if(!walk(tx,ty))return;const B=bfs(),g=ty*B.W+tx;if(B.D[g]<0)return;path=route(B,g);if(!path.length)path=null;pending=null;mark={x:tx*TS+8,y:ty*TS+8,t:.5}}
 function doInteract(it){if(UI)return;const n=it.npc&&NPCS[it.npc];const dx=it.cx-PL.x,dy=it.cy-(PL.y-8);PL.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1);if(n)n.dir=face(n);it.fn()}
 $('act').onclick=()=>{const it=near();if(it)doInteract(it)};
 function solidAt(px,py){return!walk(Math.floor(px/TS),Math.floor(py/TS))}
@@ -40,7 +40,7 @@ function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI|
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);PL.walking=true;checkDoor()}
-  else if(path){const[tx,ty]=path[0],gx=tx*TS+8,gy=ty*TS+14,dx=gx-PL.x,dy=gy-PL.y,d=Math.hypot(dx,dy),st=SPD*dt;
+  else if(path&&path.length){const[tx,ty]=path[0],gx=tx*TS+8,gy=ty*TS+14,dx=gx-PL.x,dy=gy-PL.y,d=Math.hypot(dx,dy),st=SPD*dt;
     if(d<=st){PL.x=gx;PL.y=gy;path.shift();const door=MP().doors.find(q=>q.x===tx&&q.y===ty);if(door){path=null;enterDoor(door);return}
       if(!path.length){path=null;if(pending){const it=pending;pending=null;doInteract(it)}}}
     else{PL.x+=dx/d*st;PL.y+=dy/d*st;PL.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}PL.walking=true}
@@ -70,4 +70,5 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   if(FADE>0){cx.fillStyle=`rgba(10,8,14,${FADE})`;cx.fillRect(0,0,cv.width,cv.height)}}
 const isRainy=()=>!!(G&&[8,9,10].includes(cal()));
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(FX){FX.t-=dt;if(FX.t<=0)FX=null}update(dt);draw(ts);requestAnimationFrame(loop)}
+function hideHint(){const h=$('hint');if(h)h.style.display='none'}
 function setHint(){$('hint').textContent=matchMedia('(pointer:coarse)').matches?T.hintT:T.hintK}
