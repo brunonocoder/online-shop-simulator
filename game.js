@@ -38,6 +38,7 @@ const allItems=()=>ITEMS;
 const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc)));
 const QTARGET={store:'ut',mall:'desk',meetKhai:'khai',buy:'sau',list:'desk',pack:'box',sleep:'bed',vy66:'vy',ship77:'tung',hang:'hang',fake:'desk',minh:'minh',minhMeet:'minh',linh:'linh',vy1111:'vy',merge:'vy'};
 function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.hypot(it.cx-PL.x,it.cy-(PL.y-8));if(d<=it.r&&d<bd){bd=d;best=it}}
+  if(!best&&CUR==='town')for(const w of [...WALKERS.filter(w=>w.init),...(CAT.init?[Object.assign(CAT,{k:'cat'})]:[])]){const d=Math.hypot(w.x-PL.x,w.y-PL.y);if(d<=22&&d<bd){bd=d;best=lifeItem(w)}}
   if(!best)for(const dr of MP().doors){const cx=dr.x*TS+8,cy=dr.y*TS+(CUR==='town'?14:10),d=Math.hypot(cx-PL.x,cy-PL.y);if(d<=26&&d<bd){bd=d;best={id:'door',lab:T.doorL[dr.to]||dr.to,cx,cy:cy-8,r:26,fn:()=>enterDoor(dr)}}}return best}
 
 // ---------- ui helpers ----------
@@ -45,10 +46,10 @@ function sheet(h,cls){UI=true;path=null;PEND=null;$('ui').innerHTML=`<div class=
 function closeSheet(){UI=false;$('ui').innerHTML='';hud();save()}
 function portrait(c,who){if(!c||!PORT[who])return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,36,36);x.drawImage(PORT[who],0,0)}
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
-function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="36" height="36"></canvas><b>${T.names[who]}</b>${hearts(who)}</div>`}
+function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="36" height="36"></canvas><b>${catText(T.names[who])}</b>${hearts(who)}</div>`}
 function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===lines.length-1;
   const ln=catText(lines[i]),body=`<div class="dtext">${/<ul>/.test(ln)?`<div class="p">${ln}</div>`:`<p>${ln}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${catText(c.t)}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
-  sheet(who?`${body}<div class="dport"><canvas id="pt" width="36" height="36"></canvas><div class="nameplate">${T.names[who]}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
+  sheet(who?`${body}<div class="dport"><canvas id="pt" width="36" height="36"></canvas><div class="nameplate">${catText(T.names[who])}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
   if(who)portrait($('pt'),who);
   if(last&&choices)document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('click');closeSheet();choices[+b.dataset.k].fn()});
   else $('nx').onclick=()=>{sfx('click');if(last){closeSheet();done&&done()}else{i++;show()}}};show()}
@@ -64,9 +65,9 @@ function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideH
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
-function laptop(){const o=[{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
+function laptop(){const o=[{t:STx.repBtn,fn:()=>reportPanel()},{t:STx.shopBtn,fn:shopView},{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
    {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
-   {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;sfx('coin');toast(T.filmed)}}},
+   {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;if(S.d.video>=3)ach('video3');sfx('coin');toast(T.filmed)}}},
    {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
   o.unshift({t:T.onl,fn:onlinePick});
   if(S.flags.fakeHit&&!S.flags.fakeDone)o.unshift({t:'⚠ '+STx.fakeLap,fn:fakeReviews});
@@ -81,7 +82,7 @@ function fakeReviews(){say(null,[STx.fakeMenu],[
   {t:STx.fakeCh[2],fn:()=>{S.flags.fakeDone=1;G.rating=Math.max(0,G.rating-1);after(STx.fakeC)}}]);
   function after(t){if(S.q==='fake')S.q=G.month===5&&!S.d.live?'b99':'free';say(null,[t]);hud()}}
 function packBox(){const est=Math.round(lastSold()*1.1+10),cap=packCap(),enough=cap>=est;menu(null,T.packT+`<br><small>${STx.packInfo(fmtN(est),fmtN(cap))}</small><br><small>${enough?STx.packEnough:STx.packShort(fmtN(est-cap))}</small>`,[{t:T.packA,fn:()=>{if(use(1)){S.d.pack++;if(packCap()>=est&&!S.d.packQ){S.d.packQ=1;G.rating=Math.min(100,G.rating+1);toast(STx.packQ)}else toast(T.packed);sfx('tape');if(S.q==='pack')S.q='sleep';hud()}}},
-  {t:STx.mgStack,fn:()=>{if(!use(1))return;stackGame(sc=>{S.d.pack++;const n=Math.round(sc*130);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}},
+  {t:STx.mgStack,fn:()=>{if(!use(1))return;stackGame(sc=>{if(sc>=1)ach('stack');S.d.pack++;const n=Math.round(sc*130);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}},
   {t:STx.mgPack,fn:()=>{if(!use(1))return;rhythmGame(sc=>{S.d.pack++;const n=Math.round(sc*120);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}}])}
 function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},{t:T.sleepN,fn:()=>{}}])}
 function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',T.khai1(S.name),null,()=>{if(S.q==='meetKhai')S.q='buy';hud()});return}
@@ -225,7 +226,110 @@ function phoneReview(kind,done){const R=STx.phone[kind],shop=STx.catW[catOf()].s
    ${R.more?`<p class="pmore">${R.more}</p>`:''}<div class="btns"><button class="go" id="pok">${R.btn}</button></div></div>`,'panel phonewrap');
   sfx('tick');$('pok').onclick=()=>{sfx('click');closeSheet();done()}}
 
-function arcadeMenu(){const done=S.d.flap;menu(null,STx.arcT+`<br><small>${done?STx.arcDone:STx.arcSub}</small>`,[{t:STx.arcPlay,dis:!!done,fn:()=>{S.d.flap=1;flapGame((sc,c)=>{const cash=Math.min(5e5,c*25000);if(cash>0){G.cash+=cash;toast(STx.arcWin(money(cash)))}if(sc>=.6)heart('khai');hud();save()})}}])}
+function arcadeMenu(){const done=S.d.flap;menu(null,STx.arcT+`<br><small>${done?STx.arcDone:STx.arcSub}</small>`,[{t:STx.arcPlay,dis:!!done,fn:()=>{S.d.flap=1;flapGame((sc,c)=>{if(c>=15)ach('flap');const cash=Math.min(5e5,c*25000);if(cash>0){G.cash+=cash;toast(STx.arcWin(money(cash)))}if(sc>=.6)heart('khai');hud();save()})}}])}
+
+// ---------- business dashboard (laptop) ----------
+const VZ={blue:'#257de0',orange:'#f47230',aqua:'#00b894',yellow:'#f2a600',magenta:'#ee7fac',green:'#008a17',violet:'#6a4ce2',ink:'#2a1c14',ink2:'#7a5a40',grid:'#e7d3ad',surf:'#fffaf0',neg:'#c0392b'};
+const mon=m=>T.monS[((m-1+MO0)%12)];
+function shortM(v){const a=Math.abs(v);return (v<0?'−':'')+(a>=1e9?(a/1e9).toFixed(1)+(LANG==='vi'?' tỷ':'B'):a>=1e6?(a/1e6).toFixed(a>=1e8?0:1)+(LANG==='vi'?'tr':'M'):Math.round(a/1e3)+'k')}
+function reportPanel(tab){tab=tab||'money';const H=G.hist.slice(-12),R=STx.rep;
+  if(!H.length)return say(null,[R.empty]);
+  const sum=k=>H.reduce((a,h)=>a+(h[k]||0),0),rev=sum('netSales'),prof=sum('profit'),ord=sum('sold'),spend=sum('spend'),adRev=H.reduce((a,h)=>a+(h.spend>0?(h.roasAct||0)*h.spend:0),0);
+  const tiles=[[R.rev,shortM(rev)],[R.prof,shortM(prof),prof<0],[R.margin,rev?Math.round(prof/rev*100)+'%':'—'],[R.orders,fmtN(ord)],[R.roas,spend?(adRev/spend).toFixed(1):'—']];
+  sheet(`<div class="dtext rep"><p><b>${R.t}</b> <small>${R.sub(H.length)}</small></p>
+   <div class="tiles">${tiles.map(t=>`<div class="tile"><small>${t[0]}</small><b class="${t[2]?'neg':''}">${t[1]}</b></div>`).join('')}</div>
+   <div class="rtabs">${['money','cost','ads','table'].map(k=>`<button class="mini" data-rt="${k}" aria-pressed="${tab===k}">${R.tabs[k]}</button>`).join('')}</div>
+   <div class="chartbox">${tab==='table'?repTable(H):`<canvas id="repc" width="640" height="300"></canvas><div id="reptip" class="reptip"></div>`}</div>
+   <div class="replegend" id="repleg"></div><p class="small">${R.note[tab]}</p>
+   <div class="btns"><button id="rx">${T.close}</button></div></div>`,'dlg panel wide');
+  document.querySelectorAll('[data-rt]').forEach(b=>b.onclick=()=>{sfx('tick');reportPanel(b.dataset.rt)});$('rx').onclick=()=>{sfx('click');closeSheet()};
+  if(tab!=='table')drawRep(tab,H)}
+function repTable(H){const R=STx.rep;return `<table class="cmp rt"><tr><th>${R.month}</th><th>${R.orders}</th><th>${R.rev}</th><th>${R.prof}</th><th>${R.ads}</th></tr>${H.map(h=>`<tr><td>${mon(h.m)}</td><td>${fmtN(h.sold)}</td><td>${shortM(h.netSales)}</td><td class="${h.profit<0?'neg':''}">${shortM(h.profit)}</td><td>${h.spend?shortM(h.spend)+' · '+(h.roasAct||0).toFixed(1):'—'}</td></tr>`).join('')}</table>`}
+function drawRep(tab,H){const c=$('repc'),cw=Math.max(300,c.clientWidth||640),W=cw,Hh=Math.max(220,Math.round(cw*.46));c.width=W*2;c.height=Hh*2;const x=c.getContext('2d');x.scale(2,2);const L=58,Rr=12,Tp=16,B=34,pw=W-L-Rr,ph=Hh-Tp-B,R=STx.rep,tip=$('reptip'),leg=$('repleg');
+  x.fillStyle=VZ.surf;x.fillRect(0,0,W,Hh);x.font='13px system-ui';const n=H.length,bw=pw/n;let hits=[];
+  const axis=(lo,hi,fmt)=>{const span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/4))),st=[1,2,5,10].map(k=>k*step).find(k=>span/k<=5)||step*10,ys=v=>Tp+ph-(v-lo)/(hi-lo)*ph;
+    x.strokeStyle=VZ.grid;x.lineWidth=1;x.fillStyle=VZ.ink2;x.textAlign='right';x.textBaseline='middle';for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){const y=Math.round(ys(v))+.5;x.beginPath();x.moveTo(L,y);x.lineTo(W-Rr,y);x.stroke();x.fillText(fmt(v),L-6,y)}
+    x.textAlign='center';x.textBaseline='top';H.forEach((h,i)=>x.fillText(mon(h.m),L+bw*i+bw/2,Tp+ph+8));return ys};
+  const rbar=(bx,y0,y1,w,col)=>{const top=Math.min(y0,y1),hgt=Math.max(1,Math.abs(y1-y0)),r=Math.min(4,w/2,hgt);x.fillStyle=col;x.beginPath();if(y1<y0){x.moveTo(bx,y0);x.lineTo(bx,top+r);x.quadraticCurveTo(bx,top,bx+r,top);x.lineTo(bx+w-r,top);x.quadraticCurveTo(bx+w,top,bx+w,top+r);x.lineTo(bx+w,y0)}else{x.moveTo(bx,y0);x.lineTo(bx,top+hgt-r);x.quadraticCurveTo(bx,top+hgt,bx+r,top+hgt);x.lineTo(bx+w-r,top+hgt);x.quadraticCurveTo(bx+w,top+hgt,bx+w,top+hgt-r);x.lineTo(bx+w,y0)}x.closePath();x.fill()};
+  if(tab==='money'){const hi=Math.max(1,...H.map(h=>h.netSales)),lo=Math.min(0,...H.map(h=>h.profit)),ys=axis(lo,hi*1.1,shortM),y0=ys(0);
+    H.forEach((h,i)=>{const bx=L+bw*i+bw*.2,w=bw*.6;rbar(bx,y0,ys(h.netSales),w,VZ.blue);hits.push({x0:L+bw*i,x1:L+bw*(i+1),h})});
+    x.strokeStyle=VZ.green;x.lineWidth=2;x.beginPath();H.forEach((h,i)=>{const px=L+bw*i+bw/2,py=ys(h.profit);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+    H.forEach((h,i)=>{const px=L+bw*i+bw/2,py=ys(h.profit);x.fillStyle=VZ.surf;x.beginPath();x.arc(px,py,6,0,7);x.fill();x.fillStyle=h.profit<0?VZ.neg:VZ.green;x.beginPath();x.arc(px,py,4.5,0,7);x.fill()});
+    const li=n-1,lh=H[li];x.fillStyle=VZ.ink;x.font='bold 12px system-ui';x.textAlign='center';x.textBaseline='bottom';x.fillText(shortM(lh.netSales),L+bw*li+bw/2,ys(lh.netSales)-4);
+    leg.innerHTML=`<span><i style="background:${VZ.blue}"></i>${R.rev}</span><span><i class="dot" style="background:${VZ.green}"></i>${R.prof}</span>`}
+  if(tab==='cost'){const parts=[['cogs',R.c.cogs,VZ.blue],['fee',R.c.fee,VZ.orange],['spend',R.c.ads,VZ.aqua],['retShip',R.c.ret,VZ.yellow],['opex',R.c.fixed,VZ.magenta],['other',R.c.other,VZ.violet]];
+    const val=(h,k)=>k==='fee'?(h.fees||0)+(h.tax||0):k==='other'?(h.extra||0)+(h.hold||0)+(h.freelance||0)+(h.addCost||0):(h[k]||0);
+    const hi=Math.max(1,...H.map(h=>Math.max(h.netSales,parts.reduce((a,p)=>a+val(h,p[0]),0)))),ys=axis(0,hi*1.08,shortM);
+    H.forEach((h,i)=>{const bx=L+bw*i+bw*.2,w=bw*.6;let acc=0;parts.forEach(([k,,col])=>{const v=val(h,k);if(v<=0)return;const a=ys(acc),b=ys(acc+v);x.fillStyle=col;x.fillRect(bx,b,w,Math.max(1,a-b-2));acc+=v});
+      x.strokeStyle=VZ.ink;x.lineWidth=2;const ry=ys(h.netSales);x.beginPath();x.moveTo(bx-3,ry);x.lineTo(bx+w+3,ry);x.stroke();hits.push({x0:L+bw*i,x1:L+bw*(i+1),h})});
+    const tot=parts.map(p=>[p,H.reduce((a,h)=>a+val(h,p[0]),0)]),all=tot.reduce((a,t)=>a+t[1],0)||1;
+    leg.innerHTML=tot.map(([p,v])=>`<span><i style="background:${p[2]}"></i>${p[1]} <b>${Math.round(v/all*100)}%</b></span>`).join('')+`<span><i class="lnk"></i>${R.rev}</span>`}
+  if(tab==='ads'){const be=beOf(P0(),D.prods[0]?D.prods[0].price:refPrice(G,P0())),vals=H.map(h=>h.spend>0?(h.roasAct||0):null),hi=Math.max(isFinite(be)?be:0,...vals.filter(v=>v!=null),1)*1.2,ys=axis(0,hi,v=>v.toFixed(1));
+    H.forEach((h,i)=>{const v=vals[i],bx=L+bw*i+bw*.2,w=bw*.6;if(v!=null){rbar(bx,ys(0),ys(v),w,isFinite(be)&&v<be?VZ.orange:VZ.blue);x.fillStyle=VZ.ink;x.font='bold 12px system-ui';x.textAlign='center';x.textBaseline='bottom';x.fillText(v.toFixed(1),bx+w/2,ys(v)-3)}else{x.fillStyle=VZ.ink2;x.textAlign='center';x.textBaseline='bottom';x.font='12px system-ui';x.fillText('—',bx+w/2,ys(0)-3)}hits.push({x0:L+bw*i,x1:L+bw*(i+1),h})});
+    if(isFinite(be)){const y=ys(be);x.setLineDash([6,4]);x.strokeStyle=VZ.ink;x.lineWidth=1.5;x.beginPath();x.moveTo(L,y);x.lineTo(W-Rr,y);x.stroke();x.setLineDash([]);x.fillStyle=VZ.ink;x.textAlign='left';x.textBaseline='bottom';x.font='12px system-ui';x.fillText(R.beLine(be.toFixed(1)),L+4,y-3)}
+    leg.innerHTML=`<span><i style="background:${VZ.blue}"></i>${R.adOk}</span><span><i style="background:${VZ.orange}"></i>${R.adBad}</span><span><i class="lnk dash"></i>${R.beL}</span>`}
+  const show=e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,hit=hits.find(q=>px>=q.x0&&px<q.x1);if(!hit){tip.style.display='none';return}const h=hit.h;
+    tip.innerHTML=`<b>${mon(h.m)}</b><br>${R.orders}: ${fmtN(h.sold)}<br>${R.rev}: ${shortM(h.netSales)}<br>${R.prof}: ${shortM(h.profit)}${h.spend?`<br>${R.ads}: ${shortM(h.spend)} · ROAS ${(h.roasAct||0).toFixed(1)}`:''}`;
+    tip.style.display='block';const lx=(hit.x0+hit.x1)/2*r.width/W;tip.style.left=Math.min(r.width-150,Math.max(0,lx-70))+'px';tip.style.top='8px'};
+  c.onpointermove=show;c.onpointerdown=show;c.onpointerleave=()=>tip.style.display='none'}
+function shopView(){const R=STx.shopV,sold=k=>G.hist.reduce((a,h)=>a+((h.rows||[]).find(r=>r.key===k)||{sold:0}).sold,0),stars=Math.max(1,Math.min(5,G.rating/20)).toFixed(1);
+  sheet(`<div class="phone"><div class="pbar"><span>9:41</span><span>📶 🔋</span></div><div class="papp"><b>${STx.catW[catOf()].shop(S.name)}${G.mall?' <span class="mallb">Mall</span>':''}</b><small>★ ${stars} · ${R.followers(fmtN(80+Math.round(G.hist.reduce((a,h)=>a+h.sold,0)*.3)))}</small></div>
+   <div class="pgrid">${G.prods.map((p,i)=>{const d=D.prods[i]||{},pm=d.promo||0,pr=(d.price||refPrice(G,p))*(1-pm);return `<div class="pcard"><div class="pimg" style="background:${['#f6c9a8','#c9e0f6','#d8f0c8','#f0d8f0'][i%4]}"><span>${CATI[catOf()]}</span>${pm?`<em>−${pm*100}%</em>`:''}</div><div class="pinf"><p>${pn(p.key)}</p><b>${money(Math.round(pr/1000)*1000)}</b>${pm?` <s>${money(d.price)}</s>`:''}<small>★ ${stars} · ${R.sold(fmtN(sold(p.key)))} · ${R.rev(fmtN(p.reviews||0))}</small>${p.stock<=0?`<small class="neg">${R.out}</small>`:''}</div></div>`}).join('')}</div>
+   <p class="pmore" style="color:#555">${R.tip}</p><div class="btns"><button class="go" id="pok">${T.close}</button></div></div>`,'panel phonewrap');$('pok').onclick=()=>{sfx('click');closeSheet()}}
+
+// ---------- year recap + share card ----------
+function recapData(){const H=G.hist.slice(-12),sum=k=>H.reduce((a,h)=>a+(h[k]||0),0),rev=sum('netSales'),prof=sum('profit'),ord=sum('sold'),fees=sum('fees')+sum('tax'),spend=sum('spend'),ret=sum('retShip');
+  const best=H.reduce((a,h)=>h.profit>a.profit?h:a,H[0]),worst=H.reduce((a,h)=>h.profit<a.profit?h:a,H[0]);
+  const be=beOf(P0(),refPrice(G,P0())),adBad=H.filter(h=>h.spend>0&&isFinite(be)&&(h.roasAct||0)<be).length,adM=H.filter(h=>h.spend>0).length;
+  return{H,rev,prof,ord,fees,spend,ret,best,worst,adBad,adM,margin:rev?prof/rev:0,late:S.lateMonths||0,peak:S.peakR||G.rating,friends:Object.values(S.hearts).filter(v=>v>=3).length,best5:best&&CAMP[((best.m-1+MO0)%12)+1]}}
+function recapLessons(d){const L=STx.rc.L,out=[];
+  if(d.adM&&d.adBad)out.push([d.adBad/d.adM,L.ads(d.adBad,d.adM)]);
+  if(d.rev&&d.fees/d.rev>.2)out.push([d.fees/d.rev,L.fees(Math.round(d.fees/d.rev*100))]);
+  if(d.late)out.push([.3+d.late/12,L.late(d.late)]);
+  if(d.margin<.06)out.push([.6,L.margin(Math.round(d.margin*100))]);
+  if(d.best&&d.best5)out.push([.35,L.sale(mon(d.best.m))]);
+  if(d.rev&&d.ret/d.rev>.02)out.push([.3,L.ret(Math.round(d.ret/d.rev*1000)/10)]);
+  if(!out.length||d.margin>.12)out.push([.2,L.good(Math.round(d.margin*100))]);
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
+function recap(k,title){const d=recapData(),R=STx.rc,ls=recapLessons(d),o=document.createElement('div');o.id='recov';
+  o.innerHTML=`<div class="sheet dlg panel wide"><div class="dtext rep"><p class="sub">${R.sub(S.y2?2:1)}</p><h2 style="margin:2px 0 6px">${R.t(S.name)}</h2>
+   <div class="tiles">${[[R.orders,fmtN(d.ord)],[R.rev,shortM(d.rev)],[R.prof,shortM(d.prof),d.prof<0],[R.margin,Math.round(d.margin*100)+'%'],[R.best,d.best?mon(d.best.m)+' · '+shortM(d.best.profit):'—']].map(t=>`<div class="tile"><small>${t[0]}</small><b class="${t[2]?'neg':''}">${t[1]}</b></div>`).join('')}</div>
+   <p><b>${R.lessonsT}</b></p><ol class="lessons">${ls.map(l=>`<li>${l}</li>`).join('')}</ol>
+   <p class="small">${R.extra(d.peak,d.friends,T.tierS[tierOf()],title)}</p>
+   <canvas id="rcard" width="540" height="675" style="width:min(270px,70%);display:block;margin:6px auto;border:3px solid var(--woodD);border-radius:6px"></canvas>
+   <div class="btns"><button class="go" id="rsave">${R.save}</button><button id="rshare">${R.share}</button><button id="rclose">${T.close}</button></div><p class="small" id="rmsg"></p></div></div>`;
+  document.body.appendChild(o);drawCard($('rcard'),d,title,ls);
+  $('rclose').onclick=()=>{sfx('click');o.remove()};
+  $('rsave').onclick=()=>{const c=$('rcard');try{const a=document.createElement('a');a.download='online-shop-simulator.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();$('rmsg').textContent=R.saved}catch(e){$('rmsg').textContent=R.noSave}};
+  $('rshare').onclick=async()=>{const url='https://online-shop-simulator.vercel.app',text=R.shareText(title,fmtN(d.ord),shortM(d.prof));track('share',{});
+    try{const c=$('rcard'),blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'online-shop-simulator.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+url});return}
+      if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text+' '+url);$('rmsg').textContent=R.copied}catch(e){$('rmsg').textContent=url}}}
+function drawCard(c,d,title,ls){const x=c.getContext('2d'),W=540,H=675;x.imageSmoothingEnabled=false;
+  x.fillStyle='#2a1f17';x.fillRect(0,0,W,H);try{x.drawImage(MAPS.town.gc,8*TS,0,22*TS,26*TS*H/W*22/26,0,0,W,H*0.55)}catch(e){}
+  const g=x.createLinearGradient(0,H*.25,0,H*.6);g.addColorStop(0,'rgba(42,31,23,0)');g.addColorStop(1,'#2a1f17');x.fillStyle=g;x.fillRect(0,0,W,H*.6);
+  x.fillStyle='#fbe4b2';x.fillRect(24,250,W-48,H-274);x.strokeStyle='#7a4a24';x.lineWidth=6;x.strokeRect(24,250,W-48,H-274);
+  try{x.drawImage(PORT.me,0,0,36,36,W/2-54,170,108,108)}catch(e){}x.strokeStyle='#7a4a24';x.lineWidth=5;x.strokeRect(W/2-54,170,108,108);
+  x.fillStyle='#2a1c14';x.textAlign='center';x.font='bold 30px Pixel, monospace';x.fillText(title,W/2,318);x.font='20px Pixel, monospace';x.fillStyle='#7a5a40';x.fillText(STx.rc.cardSub(S.name,T.catN[catOf()]),W/2,346);
+  const st=[[fmtN(d.ord),STx.rc.orders],[shortM(d.rev),STx.rc.rev],[shortM(d.prof),STx.rc.prof]];st.forEach((s,i)=>{const cx=W/6+i*W/3-8*(i-1);x.fillStyle=i===2&&d.prof<0?'#c0392b':'#2a1c14';x.font='bold 30px Pixel, monospace';x.fillText(s[0],cx,402);x.fillStyle='#7a5a40';x.font='17px Pixel, monospace';x.fillText(s[1],cx,426)});
+  x.textAlign='left';x.fillStyle='#2a1c14';x.font='bold 19px Pixel, monospace';x.fillText(STx.rc.lessonsT,46,466);x.font='17px Pixel, monospace';let y=492;
+  ls.forEach((l,i)=>{const words=(i+1+'. '+l.replace(/<[^>]+>/g,'')).split(' ');let line='';for(const w of words){if(x.measureText(line+w).width>W-100){x.fillText(line,46,y);y+=21;line='   '}line+=w+' '}x.fillText(line,46,y);y+=27});
+  x.fillStyle='#7a4a24';x.fillRect(24,H-56,W-48,32);x.fillStyle='#fbe4b2';x.textAlign='center';x.font='bold 17px Pixel, monospace';x.fillText('online-shop-simulator.vercel.app',W/2,H-34)}
+
+function lifeItem(w){const tx=Math.floor(w.x/TS),ty=Math.floor(w.y/TS);return{id:'life',lab:w.k==='cat'?STx.catL:T.names[w.k],map:'town',tiles:[[tx,ty]],cx:w.x,cy:w.y-8,r:24,fn:()=>{w.wait=Math.max(w.wait,4);w.path=[];
+  if(w.k==='cat'){CAT.nap=0;sfx('tick');toast(STx.catMeow[Math.floor(Math.random()*STx.catMeow.length)]);S.flags.catPets=(S.flags.catPets||0)+1;if(S.flags.catPets===5)ach('cat');return}
+  const L=STx.walkerL[w.k],i=((S.flags['w_'+w.k]||0)+G.month)%L.length;S.flags['w_'+w.k]=(S.flags['w_'+w.k]||0)+1;w.dir=face(w);say(w.k,[catText(L[i])])}}}
+
+// ---------- achievements (kept across runs) ----------
+const ACH=['first100','k1000','profit1','debt','r90','roas4','video3','stack','flap','friend5','friends','tier1','mall','skill3','cat','sale20','honest','endings'];
+function achGet(){try{return JSON.parse(localStorage.getItem('oss1-ach')||'[]')}catch(e){return[]}}
+function ach(k){const a=achGet();if(a.includes(k))return;a.push(k);try{localStorage.setItem('oss1-ach',JSON.stringify(a))}catch(e){}track('ach',{k});sfx('ach');setTimeout(()=>toast(`🏆 ${STx.achT[k][0]}`),400)}
+function checkAch(){if(!G||!S)return;const H=G.hist,ord=H.reduce((a,h)=>a+h.sold,0),last=H[H.length-1];
+  if(ord>=100)ach('first100');if(ord>=1000)ach('k1000');if(last&&last.profit>0)ach('profit1');if(G.rating>=90)ach('r90');
+  if(last&&last.spend>0&&(last.roasAct||0)>=4)ach('roas4');if(Object.values(S.hearts).some(v=>v>=5))ach('friend5');if(Object.values(S.hearts).filter(v=>v>=3).length>=5)ach('friends');
+  if(tierOf()>=1)ach('tier1');if(G.mall)ach('mall');if(SKO.some(k=>skl(G,k)>=3))ach('skill3');if(last&&last.camp&&last.profit>=2e7)ach('sale20');if(S.flags.paid)ach('debt')}
+function achPanel(){const a=achGet();sheet(`<div class="dtext"><p><b>${STx.achH}</b> · ${a.length}/${ACH.length}</p><div class="achs">${ACH.map(k=>{const on=a.includes(k);return `<div class="achc ${on?'on':''}"><span>${on?'🏆':'🔒'}</span><div><b>${STx.achT[k][0]}</b><small>${STx.achT[k][1]}</small></div></div>`}).join('')}</div><div class="btns"><button id="ax">${T.close}</button></div></div>`,'dlg panel wide');$('ax').onclick=()=>{sfx('click');closeSheet()}}
 // ---------- seller tiers: small seller -> small business -> brand / Mall ----------
 const TIER=[{setup:'home',opex:3e6,cost:0,slots:3,pack:0},{setup:'shop',opex:20e6,cost:30e6,slots:6,pack:1500},{setup:'brand',opex:50e6,cost:80e6,slots:10,pack:5000}];
 const tierOf=()=>G?(G.setup==='brand'?2:G.setup==='shop'?1:0):0;
@@ -258,10 +362,10 @@ function mallApply(){if(G.mall)return say(null,[STx.mallInfo]);const F=S.flags,c
 // ---------- month close ----------
 function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const sp0=G.sp||0,ev0=G.ev[m],holPay=ev0&&!ev0.policy&&ev0.choice===2&&minhOn()?5e5:0;const r=play(G,D);
   if(S.flags.copyTake===m&&r.buyCost>0){S.flags.copy=m;S.shortcut+=2}if(holPay)G.cash-=holPay;
-  const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
+  const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)S.lateMonths=(S.lateMonths||0)+1;S.peakR=Math.max(S.peakR||0,G.rating);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
   const sauPct=S.hearts.sau>=4?.1:S.hearts.sau>=2?.05:0,rebate=Math.round(r.buyCost*sauPct),copyR=S.flags.copy===m?Math.round(r.buyCost*.45):0,linhCut=S.flags.linh===m?Math.round(r.netSales*.1):0;
   G.cash+=rebate+copyR-linhCut;
-  const notes=[];{const x=G.xp||(G.xp={}),pr=k=>{x[k]=(x[k]||0)+1;if(x[k]%4===0)G.sp=(G.sp||0)+1};if(S.d.onl)pr('fin');if(S.d.pack>0&&!D.prods.some(o=>o&&o.delta>=100))pr('ops')}if((G.sp||0)>sp0)notes.push(STx.spGain((G.sp||0)-sp0));if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
+  setTimeout(checkAch,1200);const notes=[];{const x=G.xp||(G.xp={}),pr=k=>{x[k]=(x[k]||0)+1;if(x[k]%4===0)G.sp=(G.sp||0)+1};if(S.d.onl)pr('fin');if(S.d.pack>0&&!D.prods.some(o=>o&&o.delta>=100))pr('ops')}if((G.sp||0)>sp0)notes.push(STx.spGain((G.sp||0)-sp0));if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
   if(G.mall&&late>100){S.flags.mallStrike=(S.flags.mallStrike||0)+1;if(S.flags.mallStrike>=2){G.mall=false;S.flags.mallStrike=0;notes.push(STx.mallLost)}else notes.push(STx.mallWarn)}
   const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
@@ -289,13 +393,14 @@ function chapterEnd(n){const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.r
   $('cg').onclick=()=>{$('start').style.display='none';UI=false;nextMonth()}}
 function endKey(){if(G.over==='bankrupt')return'bankrupt';const F=S.flags;if(!F.paid&&G.cash>=DEBT){G.cash-=DEBT;F.paid=2}
   if(F.merge&&F.paid)return'merge';if(F.paid===1&&S.shortcut>=2)return'sale';if(F.paid===1)return S.rival>=1?'kind':'solo';if(F.paid===2)return'late';return'restart'}
-function ending(){const k=endKey();track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=T.endD[k]||STx.endD2[k];S.ending=k;
+function ending(){const k=endKey();if(!S.flags.copy&&!S.flags.fakeRev)ach('honest');try{if(JSON.parse(localStorage.getItem('oss1-ends')||'[]').length>=6)ach('endings')}catch(e){};track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=T.endD[k]||STx.endD2[k];S.ending=k;
   sfx(k==='bankrupt'||k==='restart'?'lose':'great');
   card(`<p class="sub">${T.yearEnd}</p><h1>${t}</h1><p>${dsc}</p><p class="note">${STx.tierEnd[tierOf()]}${G.mall?' '+STx.tierEndMall:''}</p>${LN(T.ordersTot,ord)}${LN(T.yearP,money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.debtLeft2,S.flags.paid?T.paidY:T.paidN)}${LN(T.rivalT,T.rivalV(S.rival))}
    ${heartGrid()}<p class="note">${endList(k)}</p>
-   ${k!=='bankrupt'?`<button class="go" id="y2" style="width:100%;margin-bottom:8px">${STx.y2}</button>`:''}<button id="again" style="width:100%;text-align:center">${T.again}</button>`);
+   ${k!=='bankrupt'?`<button class="go" id="rcp" style="width:100%;margin-bottom:8px;background:#e8a54b">${STx.rc.btn}</button><button class="go" id="y2" style="width:100%;margin-bottom:8px">${STx.y2}</button>`:''}<button id="again" style="width:100%;text-align:center">${T.again}</button>`);
   try{const seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]');if(!seen.includes(k))seen.push(k);localStorage.setItem('oss1-ends',JSON.stringify(seen))}catch(e){}
   if($('y2'))$('y2').onclick=()=>{G.over=null;G.months=24;S.y2=1;begin(G);$('start').style.display='none';UI=false;nextMonth()};
+  if($('rcp'))$('rcp').onclick=()=>{sfx('click');recap(k,t)};
   $('again').onclick=()=>{try{localStorage.removeItem('oss1-save')}catch(e){}location.reload()};save()}
 function endList(k){let seen=[];try{seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]')}catch(e){}if(!seen.includes(k))seen.push(k);
   const all=['merge','kind','sale','solo','late','restart','bankrupt'];return(LANG==='vi'?'Kết thúc đã mở: ':'Endings found: ')+seen.length+'/'+all.length}
@@ -323,6 +428,6 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
 function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
 function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN>0);b.title=RUN?T.run:T.walkL;const x=$('runx');if(x)x.textContent=RUN?'×'+(RUN+1):''}}
-function showMenu(){if($('helpov')||$('mg'))return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${STx.menuT}</b></p><div class="btns col"><button class="go" id="m1">${STx.menuResume}</button><button id="m2">${T.help}</button><button id="m3">${STx.menuTitle}</button></div><p class="small">${STx.menuNote}</p></div></div>`;document.body.appendChild(o);
-  $('m1').onclick=()=>{sfx('click');o.remove()};$('m2').onclick=()=>{o.remove();showHelp()};$('m3').onclick=()=>{try{save()}catch(e){}sfx('click');location.reload()}}
+function showMenu(){if($('helpov')||$('mg'))return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${STx.menuT}</b></p><div class="btns col"><button class="go" id="m1">${STx.menuResume}</button><button id="m2">${T.help}</button><button id="m4">🏆 ${STx.achH} (${achGet().length}/${ACH.length})</button><button id="m3">${STx.menuTitle}</button></div><p class="small">${STx.menuNote}</p></div></div>`;document.body.appendChild(o);
+  $('m1').onclick=()=>{sfx('click');o.remove()};$('m2').onclick=()=>{o.remove();showHelp()};$('m4').onclick=()=>{o.remove();achPanel()};$('m3').onclick=()=>{try{save()}catch(e){}sfx('click');location.reload()}}
 

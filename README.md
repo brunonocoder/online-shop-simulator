@@ -65,3 +65,9 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Skills you level up by practice or online courses; price quick-picks and per-product promotions; open new products from the laptop
 - Pause menu, walk/×2/×3 running, door prompts, clearer packing, limited Khải plans, friend cards, joint bulk buying with Vy
 - More detailed home, shops and town; new mini-games: Box Stack and Coin Flap (café arcade)
+
+## v1.5
+- Business report on the laptop (revenue & profit, where money went, ads vs break-even, table) and a customer view of your shop
+- Year recap with 3 lessons from your own numbers and a shareable image card
+- Living town: townsfolk with real shopper habits, a cat, birds, rain, Mid-Autumn, Christmas and Tết decorations
+- 18 achievements (☰ menu), footstep sounds; fixed spots where the character could get stuck

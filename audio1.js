@@ -35,6 +35,8 @@ function sfx(k){if(TOUCH&&SND.on.sfx&&VIB[k]&&navigator.vibrate){try{navigator.v
   const seq=(ns,step,type,vol,len)=>ns.forEach((n,i)=>tone(d,mf(n),t+i*step,len||step*.9,type,vol,.005,.15));
   switch(k){
    case'click':tone(d,1400,t,.03,'square',.06,.002,.03);break;
+   case'step':tone(d,180+Math.random()*60,t,.03,'triangle',.035,.002,.03);break;
+   case'ach':seq([72,76,79,84],.08,'square',.09);break;
    case'tick':tone(d,1900,t,.02,'square',.04,.002,.02);break;
    case'coin':seq([83,88],.07,'square',.09);break;
    case'tape':noiseHit(d,t,.22,.25,2400,.7);noiseHit(d,t+.1,.15,.15,3200,.7);break;
