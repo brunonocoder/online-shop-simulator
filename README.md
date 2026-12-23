@@ -47,3 +47,7 @@ python3 build.py        # writes index.html
 ## Credits
 - Fonts: VT323 (Peter Hull) and Baloo 2 (Ek Type), SIL Open Font License.
 - Built by Phat Nguyen with Claude.
+
+## Install and stats
+- **Install as an app:** open the live link on a phone and choose "Add to Home Screen". It runs full screen and works offline (`manifest.webmanifest`, `sw.js`, icons).
+- **Play stats:** Vercel Web Analytics (cookieless). The game also sends anonymous events: start, month reached, mini-games, ending.

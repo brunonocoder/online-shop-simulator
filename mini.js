@@ -3,7 +3,7 @@ function mgShell(title,hint,build){UI=true;const o=document.createElement('div')
   document.body.appendChild(o);const cvm=$('mgcv'),x=cvm.getContext('2d');x.imageSmoothingEnabled=false;$('mgGo').onclick=()=>{$('mgGo').style.display='none';sfx('click');build(cvm,x,o)};return o}
 function mgEnd(o,html,done){const c=o.querySelector('.mgc'),k=o.querySelector('#mgctl');if(k)k.innerHTML='';c.insertAdjacentHTML('beforeend',`<div class="mgres">${html}<button class="go" id="mgOk">${STx.mgDone}</button></div>`);
   $('mgOk').onclick=()=>{o.remove();UI=false;done()}}
-function rhythmGame(done){const o=mgShell(STx.mgPackT,STx.mgPackH,(cvm,x)=>{
+function rhythmGame(done){track('mini',{g:'pack'});const o=mgShell(STx.mgPackT,STx.mgPackH,(cvm,x)=>{
   const LANES=4,KEYS=['d','f','j','k'],COL=['#d7a56b','#7fd6c9','#ffd35c','#ff8fa3'],win=TOUCH?1.35:1,HIT=172,speed=95,N=26;
   const notes=[];let t0=performance.now(),tt=1.4;for(let i=0;i<N;i++){tt+=.42+Math.random()*.38;notes.push({t:tt,l:Math.floor(Math.random()*LANES),s:0})}
   const end=tt+1.4;let per=0,goo=0,mis=0,combo=0,fb=null,run=true;
@@ -23,7 +23,7 @@ function rhythmGame(done){const o=mgShell(STx.mgPackT,STx.mgPackH,(cvm,x)=>{
     if(now>end){run=false;removeEventListener('keydown',kd);const sc=Math.max(0,Math.min(1,(per+goo*.6)/N));sfx(sc>=.7?'win':sc>=.4?'good':'lose');
       mgEnd(o,`<p><b>${STx.mgScore(Math.round(sc*100))}</b> · ${STx.perfect} ${per} · ${STx.good} ${goo} · ${STx.miss} ${mis}</p>`,()=>done(sc));return}
     requestAnimationFrame(frame)};requestAnimationFrame(frame)})}
-function runGame(done){const o=mgShell(STx.mgRunT,STx.mgRunH,(cvm,x)=>{
+function runGame(done){track('mini',{g:'run'});const o=mgShell(STx.mgRunT,STx.mgRunH,(cvm,x)=>{
   let lane=1,t0=performance.now(),last=t0,run=true,dl=0,cr=0,inv=0,spawnT=.6;const objs=[],DUR=22,LX=[30,80,130];
   $('mgctl').innerHTML=`<div class="lanes two"><button data-d="-1">◀</button><button data-d="1">▶</button></div>`;
   const mv=d=>{lane=Math.max(0,Math.min(2,lane+d));sfx('tick')};

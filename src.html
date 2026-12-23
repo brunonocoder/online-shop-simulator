@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Online Shop Simulator</title>
+<meta name="description" content="A cozy pixel life-sim about running an online shop for a year. Free, in Vietnamese and English.">
+<meta name="theme-color" content="#e8a54b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shop Sim">
+<meta property="og:title" content="Online Shop Simulator">
+<meta property="og:description" content="Borrow ₫100M, open an online shop, pay your aunt back by Tết. A free pixel life-sim, VI/EN.">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
 /*FONTS*/
 :root{--ink:#3a2212;--parch:#fbe4b2;--parch2:#f6d79c;--wood:#c97a3a;--woodL:#eaa55e;--woodD:#5b3418;--gold:#ffd35c}
@@ -109,6 +120,9 @@ $('helpb').onclick=()=>{sfx('click');showHelp()};
 sndBtn();runBtn();
 try{$('start').style.setProperty('--bg',`url(${MAPS.town.gc.toDataURL()})`)}catch(e){}
 setHint();startScreen();requestAnimationFrame(previewLoop);requestAnimationFrame(loop);
+// anonymous play stats (Vercel Web Analytics, no cookies) + offline install
+function track(n,d){try{if(location.protocol==='https:'&&window.va)va('event',{name:n,data:d||{}})}catch(e){}}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}catch(e){}
 window.__T={get S(){return S},get G(){return G},get D(){return D},get CUR(){return CUR},PL,ITEMS,goTo,NPCS,MAPS};
 </script>
 </body>
