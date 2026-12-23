@@ -51,3 +51,11 @@ python3 build.py        # writes index.html
 ## Install and stats
 - **Install as an app:** open the live link on a phone and choose "Add to Home Screen". It runs full screen and works offline (`manifest.webmanifest`, `sw.js`, icons).
 - **Play stats:** Vercel Web Analytics (cookieless). The game also sends anonymous events: start, month reached, mini-games, ending.
+
+## Growing the shop (v1.3)
+Three seller tiers from the earlier planning game, now inside the story:
+- **Small seller** (start): pack yourself, fixed costs ₫3M/month, up to 3 products
+- **Small business**: rent the storeroom lot, Út packs ~1,500 orders/month, fixed ₫20M/month, ×2.2 reach, up to 6 products
+- **Brand**: start a company (₫80M), ops team packs ~5,000/month, fixed ₫50M/month; apply for the **Mall** on the laptop (rating ≥ 75, ≤ 2 penalty points, 4 products, no goods of unclear origin in 6 months): ×1.5 visibility, +2% fees, 50% return shipping, lose the badge after two months of many late orders
+- Khải shows a before/after card with the break-even orders. Before Tết the cash bar includes the ₫100M loan
+- `sim2.js` compares staying small vs upgrading at different months

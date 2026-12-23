@@ -227,7 +227,7 @@ function actionParts(s,d){const a=d.acts||{},P={restock:0,grow:0,acts:0,ads:0},o
   const ch=s.lastBudget>0&&(Math.abs(d.budget-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if((ch||(d.budget>0&&!s.lastBudget))&&skl(s,'ads')<1)P.ads+=DAYS.adsChange;
   P.ev=s.addDays||0;return P}
 function actionDays(s,d){const P=actionParts(s,d);return P.restock+P.grow+P.acts+P.ads+P.ev}
-function canMall(s){return s.setup==='brand'&&!s.mall&&s.rating>=75&&s.pen<=2&&s.prods.length>=5}
+function canMall(s){return s.setup==='brand'&&!s.mall&&s.rating>=75&&s.pen<=2&&s.prods.length>=(s.mode==='story'?4:5)}
 function wrongOrders(s,r){const base={home:[5,40],shop:[60,800],brand:[400,6000]}[s.setup];return Math.round(base[0]+(base[1]-base[0])*r()*r())}
 function play(s,d){
   const m=s.month,mo=moy(m),camp=CAMP[mo],join=!!(camp&&d.join&&s.pen<6),ev=s.ev[m],r=rng(s.seed^Math.imul(m,40503)^7),a=d.acts||{};

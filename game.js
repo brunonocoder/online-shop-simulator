@@ -3,7 +3,8 @@ const NPCS={
  khai:{map:'cafe',tx:8,ty:4,dir:0},vy:{map:'cafe',tx:2,ty:5,dir:2},sau:{map:'market',tx:6,ty:2,dir:0},tung:{map:'town',tx:17,ty:14,dir:0},
  minh:{map:'room',tx:6,ty:5,dir:0,when:()=>!!(S&&G&&((S.flags.minhHired&&!S.flags.minhLeft)||(G.month===4&&!S.flags.minhLeft)))},
  linh:{map:'cafe',tx:6,ty:3,dir:0,when:()=>!!(G&&G.month>=7&&G.month<=11&&!S.flags.linhCut)},
- hang:{map:'town',tx:12,ty:15,dir:2,when:()=>!!(G&&(G.month===4||(S.flags.hangFan&&G.month===10)))}};
+ hang:{map:'town',tx:12,ty:15,dir:2,when:()=>!!(G&&(G.month===4||(S.flags.hangFan&&G.month===10)))},
+ ut:{map:'store',tx:4,ty:4,dir:0,when:()=>!!(G&&tierOf()>=1)}};
 for(const k in NPCS){const n=NPCS[k];n.x=n.tx*TS+8;n.y=n.ty*TS+14}
 const here=k=>{const n=NPCS[k];return!n.when||n.when()};
 const npcAt=(tx,ty)=>Object.keys(NPCS).some(k=>NPCS[k].map===CUR&&NPCS[k].tx===tx&&NPCS[k].ty===ty&&here(k));
@@ -22,7 +23,7 @@ function syncD(){G.prods.forEach((q,i)=>{if(!D.prods[i]||D.prods[i].key!==q.key)
 function estBuy(){return G.prods.reduce((a,p,i)=>{const q=(D.prods[i]||{}).delta||0;return a+(q>0?q*unitCost(G,p,'local',q):0)},0)}
 const stockNow=()=>G.prods.reduce((a,p,i)=>a+p.stock+Math.max(0,(D.prods[i]||{}).delta||0),0);
 const minhOn=()=>!!(S.flags.minhHired&&!S.flags.minhLeft);
-const packCap=()=>40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus;
+const packCap=()=>[0,1500,5000][tierOf()]+40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus;
 function save(){try{localStorage.setItem('oss1-save',JSON.stringify({S,G,D}))}catch(e){}}
 function loadSave(){try{const o=JSON.parse(localStorage.getItem('oss1-save'));return o&&o.G&&o.S&&!o.G.over?o:null}catch(e){return null}}
 
@@ -30,11 +31,12 @@ function loadSave(){try{const o=JSON.parse(localStorage.getItem('oss1-save'));re
 const ITEMS=[
  {id:'desk',map:'room',tiles:[[4,2],[5,2]],r:24,fn:laptop},{id:'bed',map:'room',tiles:[[1,2],[2,2],[1,3],[2,3]],r:26,fn:bed},{id:'box',map:'room',tiles:[[7,5],[8,5]],r:24,fn:packBox},
  {id:'sau',npc:'sau',r:34,fn:talkSau},{id:'khai',npc:'khai',r:26,fn:talkKhai},{id:'vy',npc:'vy',r:26,fn:talkVy},{id:'tung',npc:'tung',r:26,fn:talkTung},
- {id:'minh',npc:'minh',r:26,fn:talkMinh},{id:'linh',npc:'linh',r:26,fn:talkLinh},{id:'hang',npc:'hang',r:26,fn:talkHang}];
+ {id:'minh',npc:'minh',r:26,fn:talkMinh},{id:'linh',npc:'linh',r:26,fn:talkLinh},{id:'hang',npc:'hang',r:26,fn:talkHang},
+ {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard}];
 for(const it of ITEMS){if(it.npc){const n=NPCS[it.npc];it.map=n.map;it.cx=n.x;it.cy=n.y-12}else{it.cx=it.tiles.reduce((a,t)=>a+t[0]*TS+8,0)/it.tiles.length;it.cy=it.tiles.reduce((a,t)=>a+t[1]*TS+8,0)/it.tiles.length}}
 const allItems=()=>ITEMS;
 const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc)));
-const QTARGET={meetKhai:'khai',buy:'sau',list:'desk',pack:'box',sleep:'bed',vy66:'vy',ship77:'tung',hang:'hang',fake:'desk',minh:'minh',minhMeet:'minh',linh:'linh',vy1111:'vy',merge:'vy'};
+const QTARGET={store:'ut',mall:'desk',meetKhai:'khai',buy:'sau',list:'desk',pack:'box',sleep:'bed',vy66:'vy',ship77:'tung',hang:'hang',fake:'desk',minh:'minh',minhMeet:'minh',linh:'linh',vy1111:'vy',merge:'vy'};
 function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.hypot(it.cx-PL.x,it.cy-(PL.y-8));if(d<=it.r&&d<bd){bd=d;best=it}}return best}
 
 // ---------- ui helpers ----------
@@ -56,12 +58,12 @@ function heart(k,n=1){const b=S.hearts[k]||0;S.hearts[k]=Math.max(0,Math.min(5,b
   if(k==='tung'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.tungPerk),400);if(k==='sau'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.sauPerk),400)}
 const incomingN=()=>G.prods.reduce((a,p)=>a+(p.incoming||[]).reduce((b,o)=>b+o.q,0),0);
 function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideHint();const used=6-S.slots,tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
-  $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats"><span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span></div>`;
+  $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats"><span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span><span class="tier">${['🏠','🏬','🏢'][tierOf()]} ${T.tierS[tierOf()]}${G.mall?' · Mall':''}</span></div>`;
   $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:6},(_,i)=>`<i class="${5-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
-function laptop(){const o=[
+function laptop(){const o=[...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
    {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
    {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;sfx('coin');toast(T.filmed)}}},
    {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
@@ -83,8 +85,9 @@ function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},{t:T.sleepN,fn:()=
 function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',T.khai1(S.name),null,()=>{if(S.q==='meetKhai')S.q='buy';hud()});return}
   if(G.month>=10&&S.flags.debt&&!S.flags.truth&&!S.y2){S.flags.truth=1;if(S.rival<5)S.rival++;if(S.q==='truth')S.q='free';say('khai',STx.truth,null,()=>hud());return}
   if(S.hearts.khai>=3&&!S.flags.vx){S.flags.vx=1;D.vx=true;say('khai',STx.vxUnlock);return}
-  menu('khai',T.khaiMenu,[{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
-function sauOffer(){const k=G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
+  const nt=tierOf()+1;if(nt<=2&&tierOK(nt)&&!S.flags['tierOff'+nt]){S.flags['tierOff'+nt]=1;say('khai',STx.tierPitch[nt],null,()=>tierSheet(nt));return}
+  menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
+function sauOffer(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'serum':G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
   if(G.month===6&&!S.flags.copyAsked){S.flags.copyAsked=1;say('sau',STx.copyOffer,[{t:STx.copyCh[0],fn:()=>{S.flags.copyTake=G.month;say('sau',[STx.copyA],null,talkSau)}},{t:STx.copyCh[1],fn:()=>{heart('sau');say('sau',[STx.copyB],null,talkSau)}}]);return}
   const nk=sauOffer(),opts=[];
@@ -181,13 +184,45 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   if(S.y2&&!['sleep'].includes(S.q))S.q='y2';
   hud()}
 
+
+// ---------- seller tiers: small seller -> small business -> brand / Mall ----------
+const TIER=[{setup:'home',opex:3e6,cost:0,slots:3,pack:0},{setup:'shop',opex:20e6,cost:30e6,slots:6,pack:1500},{setup:'brand',opex:50e6,cost:80e6,slots:10,pack:5000}];
+const tierOf=()=>G?(G.setup==='brand'?2:G.setup==='shop'?1:0):0;
+const fmtN=n=>Math.round(n).toLocaleString(LANG==='vi'?'vi-VN':'en-US');
+const lastSold=()=>{const h=G.hist[G.hist.length-1];return h?h.sold:0};
+function tierNeeds(t){const T1=TIER[t],F=S.flags,owe=!F.paid&&!S.y2?DEBT:0,need=T1.cost+2*T1.opex+owe;
+  return t===1?[[STx.req.month,G.month>=5],[STx.req.orders(250),lastSold()>=250],[STx.req.rating(75),G.rating>=75],[owe?STx.req.cashD(money(need)):STx.req.cash(money(need)),G.cash-estBuy()>=need]]
+             :[[STx.req.shopM,F.tierM1&&G.month-F.tierM1>=3],[STx.req.rating(80),G.rating>=80],[owe?STx.req.cashD(money(need)):STx.req.cash(money(need)),G.cash-estBuy()>=need]]}
+const tierOK=t=>tierOf()===t-1&&tierNeeds(t).every(r=>r[1]);
+function tierSheet(t){const cur=TIER[t-1],nx=TIER[t],p=G.prods[0],u=unit(G,p,refPrice(G,p),0,false,{}),per=Math.max(1,u.contrib),be=Math.ceil((nx.opex-cur.opex)/per);
+  const reach=t===1?'×2.2':'×2.1',rows=[[STx.cmp.fixed,money(G.opex),money(nx.opex)],[STx.cmp.setup,'—',money(nx.cost)],[STx.cmp.pack,'—',`+${fmtN(nx.pack)} ${STx.cmp.orders}`],
+    [STx.cmp.reach,'×1',reach],[STx.cmp.slots,cur.slots,nx.slots],[STx.cmp.tax,STx.cmp.taxV[t-1],STx.cmp.taxV[t]]];if(t===2)rows.push([STx.cmp.mall,'—',STx.cmp.mallV]);
+  const reqs=tierNeeds(t),ok=tierOK(t),debt=!S.flags.debt&&!S.y2;
+  sheet(`<div class="dtext"><p><b>${STx.tierT[t]}</b></p><p class="p">${STx.tierWhat[t]}</p>
+   <table class="cmp"><tr><th></th><th>${STx.cmp.now}</th><th>${STx.tierS2[t]}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table>
+   <p class="p">${STx.cmp.be(be,money(Math.round(per)))}</p>${debt?`<p class="p warn">${STx.cmp.debt}</p>`:''}
+   <ul class="reqs">${reqs.map(r=>`<li class="${r[1]?'ok':'no'}">${r[1]?'✓':'✗'} ${r[0]}</li>`).join('')}</ul>
+   <div class="btns"><button class="go" id="tgo" ${ok?'':'disabled'}>${STx.tierGo[t](money(nx.cost))}</button><button id="tno">${STx.later}</button></div></div>`,'dlg panel tier');
+  $('tno').onclick=()=>{sfx('click');closeSheet()};$('tgo').onclick=()=>{if(!tierOK(t))return;sfx('cash');doTier(t)}}
+function doTier(t){const nx=TIER[t];G.cash-=nx.cost;G.setup=nx.setup;G.opex=nx.opex;G.slots=nx.slots;S.flags['tierM'+t]=G.month;rebuildTown(t);track('tier',{t,m:G.month});
+  S.q=t===2?'mall':'store';closeSheet();say('khai',STx.tierDone[t],null,()=>hud())}
+function talkUt(){const t=tierOf();if(!S.flags['ut'+t]){S.flags['ut'+t]=1;heart('ut');say('ut',STx.ut1[t],null,()=>{if(S.q==='store')S.q='free';hud()});return}
+  menu('ut',STx.utMenu,[{t:STx.utChat,fn:()=>{if(use(1)){heart('ut');S.d.packBonus+=150;say('ut',[STx.utTalk[(S.hearts.ut+G.month)%STx.utTalk.length]])}}},{t:STx.utTip,fn:()=>say('ut',[STx.utTips[t][G.month%STx.utTips[t].length]])}])}
+function stockBoard(){const cap=packCap();say(null,[STx.board(G.prods.map((p,i)=>`${pn(p.key)}: ${p.stock+Math.max(0,(D.prods[i]||{}).delta||0)}`).join(' · '),fmtN(cap),fmtN(lastSold()))])}
+function mallApply(){if(G.mall)return say(null,[STx.mallInfo]);const F=S.flags,copyRecent=F.copy&&G.month-F.copy<6;
+  const reqs=[[STx.req.rating(75),G.rating>=75],[STx.req.pen,G.pen<=2],[STx.req.prods(4),G.prods.length>=4],[STx.req.clean,!copyRecent]];
+  if(reqs.every(r=>r[1])){G.mall=true;S.flags.mallM=G.month;track('mall',{m:G.month});sfx('great');if(S.q==='mall')S.q='free';say(null,[STx.mallYes],null,()=>hud());return}
+  sfx('click');say(null,[STx.mallNo(reqs.map(r=>`${r[1]?'✓':'✗'} ${r[0]}`).join('<br>'))])}
+
 // ---------- month close ----------
 function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const ev0=G.ev[m],holPay=ev0&&!ev0.policy&&ev0.choice===2&&minhOn()?5e5:0;const r=play(G,D);
   if(S.flags.copyTake===m&&r.buyCost>0){S.flags.copy=m;S.shortcut+=2}if(holPay)G.cash-=holPay;
   const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
   const sauPct=S.hearts.sau>=4?.1:S.hearts.sau>=2?.05:0,rebate=Math.round(r.buyCost*sauPct),copyR=S.flags.copy===m?Math.round(r.buyCost*.45):0,linhCut=S.flags.linh===m?Math.round(r.netSales*.1):0;
   G.cash+=rebate+copyR-linhCut;
-  const notes=[];const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
+  const notes=[];if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
+  if(G.mall&&late>100){S.flags.mallStrike=(S.flags.mallStrike||0)+1;if(S.flags.mallStrike>=2){G.mall=false;S.flags.mallStrike=0;notes.push(STx.mallLost)}else notes.push(STx.mallWarn)}
+  const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
   if(m===7){const v=Math.round(Math.max(250,avg(last3)*2.1));if(r.sold>=v){S.rival++;sfx('great');notes.push(STx.s1111Win(r.sold,v))}else notes.push(STx.s1111Lose(r.sold,v))}
   const profit=r.profit+rebate+copyR-linhCut;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
@@ -215,7 +250,7 @@ function endKey(){if(G.over==='bankrupt')return'bankrupt';const F=S.flags;if(!F.
   if(F.merge&&F.paid)return'merge';if(F.paid===1&&S.shortcut>=2)return'sale';if(F.paid===1)return S.rival>=1?'kind':'solo';if(F.paid===2)return'late';return'restart'}
 function ending(){const k=endKey();track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=T.endD[k]||STx.endD2[k];S.ending=k;
   sfx(k==='bankrupt'||k==='restart'?'lose':'great');
-  card(`<p class="sub">${T.yearEnd}</p><h1>${t}</h1><p>${dsc}</p>${LN(T.ordersTot,ord)}${LN(T.yearP,money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.debtLeft2,S.flags.paid?T.paidY:T.paidN)}${LN(T.rivalT,T.rivalV(S.rival))}
+  card(`<p class="sub">${T.yearEnd}</p><h1>${t}</h1><p>${dsc}</p><p class="note">${STx.tierEnd[tierOf()]}${G.mall?' '+STx.tierEndMall:''}</p>${LN(T.ordersTot,ord)}${LN(T.yearP,money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.debtLeft2,S.flags.paid?T.paidY:T.paidN)}${LN(T.rivalT,T.rivalV(S.rival))}
    ${LN(T.hearts2,Object.entries(S.hearts).filter(([k,v])=>v>0).map(([k,v])=>T.lab[k]+' '+'♥'.repeat(v)).join(', ')||'—')}<p class="note">${endList(k)}</p>
    ${k!=='bankrupt'?`<button class="go" id="y2" style="width:100%;margin-bottom:8px">${STx.y2}</button>`:''}<button id="again" style="width:100%;text-align:center">${T.again}</button>`);
   try{const seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]');if(!seen.includes(k))seen.push(k);localStorage.setItem('oss1-ends',JSON.stringify(seen))}catch(e){}
@@ -237,9 +272,9 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   <label for="nm">${T.yourName}</label><input id="nm" maxlength="14" placeholder="${pick==='m'?T.defM:T.defF}"><button class="${sv?'':'go'}" id="go" style="width:100%;margin-top:12px;text-align:center">${T.start}</button><p class="note">${T.fic}</p>`;
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
-  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
+  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
-    FR.me=FR[pick];PORT.me=PORT[pick];setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
+    FR.me=FR[pick];PORT.me=PORT[pick];rebuildTown(0);setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
 function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
 function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN);b.title=RUN?T.run:T.walkL}}

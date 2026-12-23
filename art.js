@@ -17,7 +17,8 @@ const LOOKS={
  minh:{skin:'#eebf93',hair:'#2a1e18',style:'short',top:'#5fae6b',bot:'#3a3f55',shoe:'#2a2522'},
  linh:{skin:'#f6d3b2',hair:'#c96b3c',style:'long',top:'#ff7eb6',bot:'#f4f1ea',shoe:'#ff7eb6',blush:1,skirt:1},
  hang:{skin:'#efc49c',hair:'#3b2a22',style:'bun',top:'#f2c14e',bot:'#5a6b8a',shoe:'#3a2a2a',glasses:1},
- tu:{skin:'#e8b68c',hair:'#5d4c46',style:'bun',top:'#a2507f',bot:'#3a2c38',shoe:'#2a2522'}};
+ tu:{skin:'#e8b68c',hair:'#5d4c46',style:'bun',top:'#a2507f',bot:'#3a2c38',shoe:'#2a2522'},
+ ut:{skin:'#e6b087',hair:'#2a1c16',style:'bun',top:'#3f8f9a',bot:'#4a3a32',shoe:'#2a2522',blush:1}};
 function drawChar(x,L,d,f){
   if(d===3){x.save();x.translate(16,0);x.scale(-1,1);drawChar(x,L,2,f);x.restore();return}
   const P=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
@@ -152,24 +153,27 @@ function mat(x,tx,ty){R(x,'#8a4a3a',tx*TS+2,ty*TS+3,12,10);R(x,'#a85a4a',tx*TS+3
 function mkMap(W,H,fill){return{W,H,g:Array.from({length:H},()=>Array(W).fill(fill)),solid:Array.from({length:H},()=>Array(W).fill(false)),doors:[],paint:[],front:[],lamps:[],signs:[]}}
 const fillT=(m,a,b,c,d,t)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)m.g[y][x]=t};
 const solidR=(m,a,b,c,d)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)if(m.solid[y])m.solid[y][x]=true};
-function buildTown(){const m=mkMap(32,24,'g');m.outdoor=true;
+function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.tier=tier;
   fillT(m,0,10,31,11,'c');fillT(m,11,12,19,17,'c');fillT(m,4,8,4,9,'d');fillT(m,14,8,14,9,'d');fillT(m,25,8,25,9,'d');fillT(m,13,8,15,8,'d');fillT(m,24,8,26,8,'d');
   fillT(m,1,14,6,17,'w');fillT(m,15,18,15,22,'d');fillT(m,8,20,22,20,'d');
-  [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[23,17],[0,12],[31,13],[27,13],[28,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
+  [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
+  fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
   solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,1,14,6,17);solidR(m,13,13,16,14);
   m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;
   m.doors.push({x:4,y:7,to:'room',tx:4,ty:6,dir:1},{x:14,y:7,to:'market',tx:6,ty:6,dir:1},{x:25,y:7,to:'cafe',tx:5,ty:6,dir:1});
+  if(tier){solidR(m,23,13,29,18);m.solid[18][26]=false;m.doors.push({x:26,y:18,to:'store',tx:6,ty:6,dir:1})}else{solidR(m,23,13,29,18)}
   m.paint.push(x=>{for(let i=0;i<32;i++){disc(x,i*TS+8,10,12,'#2f6e36');disc(x,i*TS+6,6,9,'#3f8a42');R(x,'#58a64c',i*TS+3,2,3,3)}
     building(x,{x:1,y:2,w:7,roof:'#b5523b',wall:'plank',win:[1,5],door:4,chim:5,flowers:1});
     building(x,{x:10,y:2,w:10,roof:'#4f8a5c',wall:'brick',win:[1,2,6,8],door:14,awn:'#3f9a5a'});
     building(x,{x:22,y:2,w:8,roof:'#3f6fae',wall:'plaster',win:[1,6],door:25,awn:'#d9443a'});
     kiosk(x,{x:13,y:13,w:4});fence(x,0,9,4);fence(x,5,9,4);crate(x,10,8);crate(x,19,8);sack(x,11,8);barrel(x,18,8);table(x,28,9,1);chair(x,27,9);chair(x,29,9);
-    bench(x,6,12);bench(x,23,14);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
-  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[23,14],[24,14],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
+    if(tier)building(x,{x:23,y:13,w:7,roof:tier>1?'#c9952a':'#8a6a3a',wall:tier>1?'plaster':'plank',win:[1,5],door:26,awn:tier>1?'#2f6fb5':null});else{fence(x,23,13,3);fence(x,27,13,3);fence(x,23,18,3);fence(x,27,18,3);crate(x,24,15);crate(x,28,16);sack(x,25,17)}
+    bench(x,6,12);bench(x,20,16);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
+  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
   m.trees=trees;trees.forEach(([a,b])=>m.solid[b][a]=true);
   [[9,10],[21,10],[9,12],[21,12],[30,10]].forEach(([a,b])=>{m.lamps.push([a,b]);m.solid[b][a]=true});m.paint.push(x=>m.lamps.forEach(([a,b])=>lamp(x,a,b)));
-  m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3]];return m}
+  m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
 function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][x]='W';m.g[1][x]='W';m.g[H-1][x]='V'}for(let y=0;y<H;y++){m.g[y][0]='V';m.g[y][W-1]='V'}m.wallTop=0;
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}
@@ -182,6 +186,11 @@ function buildMarket(){const m=interior(12,8,6);for(let x=0;x<12;x++)m.g[2][x]=m
 function buildCafe(){const m=interior(11,8,5);for(let y=2;y<7;y++)for(let x=1;x<10;x++)m.g[y][x]='K';m.doors.push({x:5,y:7,to:'town',tx:25,ty:8,dir:0});
   m.paint.push(x=>{chalk(x,6,0);wallWindow(x,1,0);counter(x,1,2,4,'cafe');table(x,8,3);chair(x,9,3);table(x,3,5);chair(x,4,5);table(x,7,6);chair(x,8,6);pot(x,9,2);pot(x,1,6);lantern(x,3,0);lantern(x,8,0)});
   solidR(m,1,2,4,2);m.solid[3][8]=m.solid[3][9]=m.solid[5][3]=m.solid[5][4]=m.solid[6][7]=m.solid[6][8]=m.solid[2][9]=m.solid[6][1]=true;return m}
-const MAPS={town:buildTown(),room:buildRoom(),market:buildMarket(),cafe:buildCafe()};
-for(const k in MAPS){const m=MAPS[k],w=m.W*TS,h=m.H*TS;m.gc=document.createElement('canvas');m.gc.width=w;m.gc.height=h;const g=m.gc.getContext('2d');g.putImageData(paintGround(m),0,0);
+function buildStore(){const m=interior(12,8,6);m.doors.push({x:6,y:7,to:'town',tx:26,ty:19,dir:0});
+  m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');wallWindow(x,5,0);counter(x,6,3,4,'market');boxes(x,1,5);boxes(x,9,5);crate(x,1,4);crate(x,10,4);sack(x,2,6);barrel(x,10,6);lantern(x,4,0);lantern(x,8,0)});
+  solidR(m,1,1,3,1);solidR(m,8,1,10,1);solidR(m,6,3,9,3);solidR(m,1,5,2,5);solidR(m,9,5,10,5);m.solid[4][1]=m.solid[4][10]=m.solid[6][2]=m.solid[6][10]=true;return m}
+const MAPS={town:buildTown(0),room:buildRoom(),market:buildMarket(),cafe:buildCafe(),store:buildStore()};
+function bake(m){const w=m.W*TS,h=m.H*TS;m.gc=document.createElement('canvas');m.gc.width=w;m.gc.height=h;const g=m.gc.getContext('2d');g.putImageData(paintGround(m),0,0);
   m.fc=document.createElement('canvas');m.fc.width=w;m.fc.height=h;const f=m.fc.getContext('2d');for(const p of m.paint)p(g);if(m.trees)m.trees.forEach(([a,b,v])=>tree(g,f,a,b,v))}
+for(const k in MAPS)bake(MAPS[k]);
+function rebuildTown(t){if(MAPS.town.tier===t)return;MAPS.town=buildTown(t);bake(MAPS.town)}
