@@ -300,7 +300,7 @@ function recap(k,title){const d=recapData(),R=STx.rc,ls=recapLessons(d),o=docume
    <div class="btns"><button class="go" id="rsave">${R.save}</button><button id="rshare">${R.share}</button><button id="rclose">${T.close}</button></div><p class="small" id="rmsg"></p></div></div>`;
   document.body.appendChild(o);drawCard($('rcard'),d,title,ls);
   $('rclose').onclick=()=>{sfx('click');o.remove()};
-  $('rsave').onclick=()=>{const c=$('rcard');try{const a=document.createElement('a');a.download='online-shop-simulator.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();$('rmsg').textContent=R.saved}catch(e){$('rmsg').textContent=R.noSave}};
+  $('rsave').onclick=()=>{const c=$('rcard');let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}if(framed||/claude|claudeusercontent/.test(location.hostname)){$('rmsg').innerHTML=R.inViewer;return}try{const a=document.createElement('a');a.download='online-shop-simulator.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();$('rmsg').textContent=R.saved}catch(e){$('rmsg').textContent=R.noSave}};
   $('rshare').onclick=async()=>{const url='https://online-shop-simulator.vercel.app',text=R.shareText(title,fmtN(d.ord),shortM(d.prof));track('share',{});
     try{const c=$('rcard'),blob=await new Promise(r=>c.toBlob(r,'image/png')),file=new File([blob],'online-shop-simulator.png',{type:'image/png'});
       if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:text+' '+url});return}
