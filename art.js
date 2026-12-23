@@ -184,6 +184,23 @@ function bin(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+3,Y+13,10,3);R(x,'
 function manhole(x,tx,ty){const cx=tx*TS+8,cy=ty*TS+8;disc(x,cx,cy,5,'#5e5e66');disc(x,cx,cy,4,'#7a7a84');R(x,'#5e5e66',cx-3,cy,7,1);R(x,'#5e5e66',cx,cy-3,1,7)}
 function lights(f,ax,ay,bx,by){const N=Math.round((bx-ax)/6);for(let i=0;i<=N;i++){const t=i/N,px=ax+(bx-ax)*t,py=ay+(by-ay)*t+Math.sin(t*Math.PI)*10;R(f,'#3a3a3a',px,py,2,1);if(i%1===0&&i>0&&i<N)R(f,['#ffd35c','#ff8fa3','#7fd6c9','#9fe08a'][i%4],px,py+1,2,2)}}
 function arcade(x,tx,ty){const X=tx*TS,Y=ty*TS-14;R(x,'#00000035',X,Y+29,16,3);R(x,'#2a1c40',X+1,Y,14,30);R(x,'#4a3a7a',X+2,Y+1,12,28);R(x,'#ff8fa3',X+2,Y+1,12,3);R(x,'#14111a',X+3,Y+6,10,8);R(x,'#7fe0f0',X+4,Y+7,8,6);R(x,'#ffd35c',X+6,Y+9,3,2);R(x,'#c9935a',X+3,Y+16,10,4);R(x,'#e8443a',X+5,Y+17,2,2);R(x,'#2f6fb5',X+9,Y+17,2,2);R(x,'#14111a',X+5,Y+22,6,1)}
+
+// ---------- v1.6 props: mailbox, shop upgrades ----------
+var ROOMUP={};
+function mailboxArt(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+3,Y+13,11,3);R(x,'#4a2a16',X+7,Y+2,3,12);R(x,'#6b3f22',X+8,Y+2,1,12);
+  R(x,'#2a1c14',X+1,Y-6,15,9);R(x,'#3f6fae',X+2,Y-5,13,7);R(x,'#6a98d8',X+2,Y-5,13,1);R(x,'#2a4f86',X+2,Y+1,13,1);R(x,'#1c3560',X+5,Y-3,7,1);R(x,'#ffd35c',X+12,Y-1,2,1);
+  R(x,'#5e3a22',X+15,Y-11,1,8);R(x,'#e8443a',X+15,Y-11,4,3);R(x,'#b8302a',X+15,Y-9,4,1)}
+function ringLight(x,tx,ty){const X=tx*TS,Y=ty*TS,c0=X+8,cy=Y-11;R(x,'#00000030',X+3,Y+13,10,3);R(x,'#3a3a44',c0,cy+6,1,20);R(x,'#3a3a44',c0-4,Y+13,9,2);R(x,'#55555f',c0-1,Y+12,3,1);
+  disc(x,c0,cy,11,'#fff6c810');for(let j=-8;j<=8;j++)for(let i=-8;i<=8;i++){const d=Math.hypot(i,j);if(d>4.6&&d<=6.4)R(x,j<0?'#fffbe8':'#f3ecd0',c0+i,cy+j,1,1);else if(d>6.4&&d<=7.4)R(x,'#3a3a44',c0+i,cy+j,1,1)}
+  R(x,'#2a2a34',c0-1,cy-2,3,5);R(x,'#5fc7d8',c0,cy-1,1,3)}
+function packTable(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000035',X+1,Y+13,30,3);R(x,'#4a2a16',X,Y+1,32,10);R(x,'#b07a44',X+1,Y+2,30,7);R(x,'#d09a5e',X+1,Y+2,30,1);R(x,'#6b3f22',X+1,Y+9,30,2);
+  R(x,'#5e3a22',X+2,Y+11,3,4);R(x,'#5e3a22',X+27,Y+11,3,4);R(x,'#3a2a1e',X+3,Y+5,26,1);
+  for(const[a,b,w,h]of[[3,-6,11,9],[5,-12,8,6]]){R(x,'#c9935a',X+a,Y+b,w,h);R(x,'#a8743f',X+a,Y+b,w,1);R(x,'#efc98f',X+a+Math.floor(w/2)-1,Y+b,2,h)}
+  disc(x,X+21,Y+1,3,'#9aa0aa');disc(x,X+21,Y+1,1,'#4a4e58');R(x,'#fffaf0',X+25,Y-1,5,3);R(x,'#c0392b',X+26,Y,3,1)}
+function shelfRack(x,tx,ty){const X=tx*TS,Y=ty*TS-6;R(x,'#00000030',X+1,Y+35,15,3);R(x,'#6a6e78',X+1,Y,2,37);R(x,'#6a6e78',X+13,Y,2,37);
+  const C=['#e86a5a','#5aa0e8','#f2c94c','#7fd6c9','#ee7fac','#9a7ae2'];[2,13,24].forEach((b,k)=>{R(x,'#8a8e98',X+1,Y+b+8,14,2);R(x,'#b8bcc6',X+1,Y+b+8,14,1);for(let i=0;i<3;i++){const c=C[(k*3+i)%6];R(x,c,X+3+i*4,Y+b+2,3,6);R(x,'#ffffff55',X+3+i*4,Y+b+2,3,1)}})}
+function labelPrinter(x,tx,ty){const X=tx*TS+5,Y=ty*TS-4;R(x,'#00000030',X,Y+6,12,2);R(x,'#55555f',X,Y,12,7);R(x,'#e8e8ee',X+1,Y+1,10,5);R(x,'#3a3a44',X+2,Y+1,8,1);R(x,'#fffaf0',X+3,Y-3,6,4);R(x,'#3a3a44',X+4,Y-2,4,1);R(x,'#7cf08a',X+9,Y+4,1,1)}
+
 function interiorFX(m,g){const W=m.W*TS,H=m.H*TS;
   for(let k=0;k<7;k++){g.fillStyle=`rgba(40,20,10,${.26-k*.035})`;g.fillRect(TS,2*TS+k,W-2*TS,1)}
   for(let k=0;k<4;k++){g.fillStyle=`rgba(40,20,10,${.16-k*.04})`;g.fillRect(TS+k,2*TS,1,H-3*TS);g.fillRect(W-TS-1-k,2*TS,1,H-3*TS)}
@@ -202,7 +219,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
   [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
   fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
   solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,1,14,6,17);solidR(m,13,13,16,14);
-  m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;
+  m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;m.solid[8][2]=true;
   m.doors.push({x:4,y:7,to:'room',tx:4,ty:6,dir:1},{x:14,y:7,to:'market',tx:6,ty:6,dir:1},{x:25,y:7,to:'cafe',tx:5,ty:6,dir:1});
   if(tier){solidR(m,23,13,29,18);m.solid[18][26]=false;m.doors.push({x:26,y:18,to:'store',tx:6,ty:6,dir:1})}else{solidR(m,23,13,29,18)}
   m.paint.push(x=>{for(let i=0;i<32;i++){disc(x,i*TS+8,10,12,'#2f6e36');disc(x,i*TS+6,6,9,'#3f8a42');R(x,'#58a64c',i*TS+3,2,3,3)}
@@ -211,7 +228,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
     building(x,{x:22,y:2,w:8,roof:'#3f6fae',wall:'plaster',win:[1,6],door:25,awn:'#d9443a'});
     kiosk(x,{x:13,y:13,w:4});fence(x,0,9,4);fence(x,5,9,4);crate(x,10,8);crate(x,19,8);sack(x,11,8);barrel(x,18,8);table(x,28,9,1);chair(x,27,9);chair(x,29,9);
     if(tier)building(x,{x:23,y:13,w:7,roof:tier>1?'#c9952a':'#8a6a3a',wall:tier>1?'plaster':'plank',win:[1,5],door:26,awn:tier>1?'#2f6fb5':null});else{fence(x,23,13,3);fence(x,27,13,3);fence(x,23,18,3);fence(x,27,18,3);crate(x,24,15);crate(x,28,16);sack(x,25,17)}
-    bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
+    mailboxArt(x,2,8);bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
     R(x,'#a8a39a',0,10*TS-2,32*TS,2);R(x,'#d0ccc2',0,10*TS-2,32*TS,1);R(x,'#a8a39a',0,12*TS,11*TS,2);R(x,'#a8a39a',20*TS,12*TS,12*TS,2);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
   [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[18,16],[11,17],[19,13],[26,12],[27,12],[20,8],[12,8],[16,8],[23,8],[27,8],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
@@ -222,8 +239,8 @@ function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}
 function buildRoom(){const m=interior(10,8,4);m.doors.push({x:4,y:7,to:'town',tx:4,ty:8,dir:0});
-  m.wins=[[6,2]];m.paint.push(x=>{wallWindow(x,6,0);frame(x,1,0);clock(x,4,0);rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);boxes(x,7,5);plant(x,8,6,1);plant(x,1,6);lantern(x,3,0)});
-  solidR(m,1,2,2,3);solidR(m,3,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;return m}
+  m.wins=[[6,2]];m.paint.push(x=>{wallWindow(x,6,0);frame(x,1,0);clock(x,4,0);rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);if(ROOMUP.table)packTable(x,7,5);else boxes(x,7,5);plant(x,8,6,1);plant(x,1,6);lantern(x,3,0);if(ROOMUP.printer)labelPrinter(x,5,2);if(ROOMUP.ring)ringLight(x,6,2);if(ROOMUP.shelf)shelfRack(x,1,4)});
+  solidR(m,1,2,2,3);solidR(m,3,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;if(ROOMUP.ring)m.solid[2][6]=true;if(ROOMUP.shelf)solidR(m,1,4,1,5);return m}
 function buildMarket(){const m=interior(12,8,6);for(let x=0;x<12;x++)m.g[2][x]=m.g[2][x]==='F'?'M':m.g[2][x];for(let y=2;y<7;y++)for(let x=1;x<11;x++)m.g[y][x]='M';m.doors.push({x:6,y:7,to:'town',tx:14,ty:8,dir:0});
   m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');plant(x,4,1);plant(x,7,1,1);counter(x,2,3,8,'market');crate(x,1,6);crate(x,2,6);sack(x,9,6);sack(x,10,6);barrel(x,10,4);lantern(x,5,0);lantern(x,7,0)});
   solidR(m,2,3,9,3);solidR(m,1,1,3,1);solidR(m,8,1,10,1);m.solid[6][1]=m.solid[6][2]=m.solid[6][9]=m.solid[6][10]=m.solid[4][10]=true;return m}

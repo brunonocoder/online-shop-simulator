@@ -29,6 +29,9 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `story_text.js` | Story text in Vietnamese and English |
 | `mini.js` | Mini-games |
 | `audio1.js` | Generative music and sound effects (Web Audio) |
+| `juice.js` | Game feel: coin bursts, cash ticker, shake, emote bubbles, dust, month-end tally |
+| `rush.js` | Rush Hour mini-game (live buyers, price reactions, chat, haggling, COD checks) |
+| `extra.js` | Mailbox letters and shop upgrades |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
 | `sim1.js` | Headless balance simulator (`node sim1.js`) |
@@ -71,3 +74,12 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Year recap with 3 lessons from your own numbers and a shareable image card
 - Living town: townsfolk with real shopper habits, a cat, birds, rain, Mid-Autumn, Christmas and Tết decorations
 - 18 achievements (☰ menu), footstep sounds; fixed spots where the character could get stuck
+
+## v1.6 "Feel & Life"
+- **Rush Hour** (laptop): a live evening where buyers react to your price (😍 🙂 😐 😠), ask questions, haggle, or place suspicious cash-on-delivery orders. Ends with a price-reaction summary that teaches price sensitivity
+- **Animated month-end tally** with count-up, profit stamp, coins or shake, and "new record" badges
+- **Game feel**: coins fly to the wallet, cash ticker, emote bubbles (♥ when friendship grows), running dust, pop-in panels, drifting title screen
+- **Mailbox** outside your home: letters from Mom, friends, Aunt Tư and the marketplace, some with small gifts
+- **Shop upgrades**: ring light, packing table, stock shelf and label printer appear in your room and give small effects
+- 3 new achievements (21 in total)
+- Design references and gap analysis: see the project doc `oss-reference-games.md`

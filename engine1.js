@@ -61,7 +61,7 @@ const life=p=>(p.age||0)<=K.LIFE0?1:Math.max(K.LIFEMIN,1-((p.age||0)-K.LIFE0)*K.
 function drift(s){const f=MODE[s.mode||'normal'].drift;return s.month<=K.DRIFT0?1:Math.max(K.DRIFTMIN,Math.pow(1-K.DRIFT*f,s.month-K.DRIFT0))}
 const refPrice=(s,p)=>Math.round(PROD[p.key].ref*drift(s)/1000)*1000;
 const comOf=(s,p)=>(PROD[p.key].com??CATINFO[PROD[p.key].cat].com)+s.comAdd+(s.mall?.02:0);
-const convMult=(s,p)=>(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
+const convMult=(s,p)=>(1+(s.rushC||0))*(s.up&&s.up.ring?1.03:1)*(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
 const imprMult=p=>1+.2*(p.seo||0);
 function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*(1-.03*skl(s,'fin'))*SUP[ch].mult*tierMult(s.coop?Math.max(q*2,300):q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
 function moqOf(p,ch){return ch==='factory'&&PROD[p.key].moq&&STORYD===1?PROD[p.key].moq:SUP[ch].moq}
@@ -205,7 +205,7 @@ function miniFor(s){
   if(r()<.6){const b=MINIS[s.setup],id=b[Math.floor(r()*b.length)];return{id,kind:MKIND(id)}}
   return null;}
 function unit(s,p,price,disc,join,pg){pg=pg||{};
-  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'));
+  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'))*(s.up&&s.up.shelf?.95:1);
   const fix=K.FIX+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
   const keep=eff*(1-feeRate-K.TAX)-vxFee-p.cost,retCost=(pg.ri?0:s.retship*(s.mall?.5:1))+K.WO*p.cost+keep;
   const ret=rr*retCost,contrib=keep-ret-fix;

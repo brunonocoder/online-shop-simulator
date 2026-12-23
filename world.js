@@ -38,7 +38,7 @@ function unstick(){const m=MP(),tx0=Math.floor(PL.x/TS),ty0=Math.floor(PL.y/TS);
 function free(x,y){return!solidAt(x-4,y-5)&&!solidAt(x+4,y-5)&&!solidAt(x-4,y-1)&&!solidAt(x+4,y-1)}
 let last=0;
 function checkDoor(){const[tx,ty]=ptile(),d=MP().doors.find(d=>d.x===tx&&d.y===ty);if(d)enterDoor(d)}
-function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
+function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);juiceUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);PL.walking=true;checkDoor()}
@@ -55,7 +55,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   camX=mw<=VW?(mw-VW)/2:Math.max(0,Math.min(mw-VW,PL.x-VW/2));camY=mh<=VH?(mh-VH)/2-(m.outdoor?0:12):Math.max(0,Math.min(mh-VH,PL.y-14-VH/2));
   cx.drawImage(m.gc,R2(-camX),R2(-camY),R2(mw),R2(mh));
   if(mark){cx.strokeStyle='#fff';cx.lineWidth=SC/2;cx.globalAlpha=mark.t*2;cx.strokeRect(R2(mark.x-6-camX),R2(mark.y-6-camY),R2(12),R2(12));cx.globalAlpha=1}
-  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);
+  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);
   for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}const fr=FR[e.k];if(!fr)continue;cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
     const bob=e.k!=='me'&&Math.sin(ts/600+e.x)>.92?1:0;cx.drawImage(fr[e.dir][e.f],R2(e.x-8-camX),R2(e.y-32-camY+bob),R2(16),R2(33))}
   cx.drawImage(m.fc,R2(-camX),R2(-camY),R2(mw),R2(mh));drawSeasonFront(ts);drawBirds(ts);
@@ -64,6 +64,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   if(S&&!UI){const qt=QTARGET[S.slots===0?'sleep':S.q],it=qt&&allItems().find(i=>i.id===qt&&(!i.npc||here(i.npc)));
     if(it){let bx,by;if(it.map===CUR){bx=it.npc?NPCS[it.npc].x:it.cx;by=it.npc?NPCS[it.npc].y-36:it.cy-14}else{const d=doorTo(it.map);if(d){bx=d.x*TS+8;by=d.y*TS-14}}
       if(bx!=null){by+=Math.sin(ts/200)*1.5;cx.fillStyle='#ffd35c';cx.strokeStyle='#3a2a1e';cx.lineWidth=SC/2;cx.fillRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.strokeRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.fillStyle='#3a2a1e';cx.fillRect(R2(bx-.75-camX),R2(by-8.5-camY),R2(1.5),R2(4));cx.fillRect(R2(bx-.75-camX),R2(by-3.5-camY),R2(1.5),R2(1.2))}}}
+  drawEmotes(ts);
   if(S&&G){const used=6-S.slots,k=m.outdoor?1:.45;
     if(used>=4){const lamps=m.outdoor?m.lamps.map(([a,b])=>[a*TS+8,b*TS-13]):[[m.W*TS/2,30]];for(const[lx,ly]of lamps){const g=cx.createRadialGradient(R2(lx-camX),R2(ly-camY),0,R2(lx-camX),R2(ly-camY),R2(m.outdoor?40:90));g.addColorStop(0,'rgba(255,214,120,.35)');g.addColorStop(1,'rgba(255,214,120,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height)}}
     cx.fillStyle=used<=3?`rgba(255,150,70,${used*.045*k})`:`rgba(30,40,120,${(.14+(used-3)*.08)*k})`;cx.fillRect(0,0,cv.width,cv.height);
@@ -75,7 +76,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(FX){FX.t-=
 function hideHint(){const h=$('hint');if(h)h.style.display='none'}
 function setHint(){$('hint').textContent=matchMedia('(pointer:coarse)').matches?T.hintT:T.hintK}
 // ---------- town life: walkers, cat, birds, seasons ----------
-const WALK_WP=[[2,10],[30,11],[15,16],[13,8],[24,8],[6,11],[20,11],[10,18],[22,20],[17,12],[28,15],[3,13],[19,19]];
+const WALK_WP=[[2,10],[30,11],[15,16],[13,8],[24,8],[6,11],[20,11],[10,18],[22,20],[17,12],[24,20],[3,13],[19,19]];
 const WALKERS=['p1','p2','p3','p4'].map((k,i)=>({k,x:0,y:0,path:[],wait:1+i*2,dir:0,t:0,init:false,walking:false}));
 const CAT={x:0,y:0,home:[20,15],path:[],wait:2,dir:2,t:0,nap:0,init:false};let BIRDS=[],birdT=4;
 function townOK(tx,ty){const m=MAPS.town;return tx>=0&&ty>=0&&tx<m.W&&ty<m.H&&!m.solid[ty][tx]&&m.g[ty][tx]!=='w'&&!m.doors.some(d=>d.x===tx&&d.y===ty)}

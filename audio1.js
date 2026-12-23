@@ -49,4 +49,6 @@ function sfx(k){if(TOUCH&&SND.on.sfx&&VIB[k]&&navigator.vibrate){try{navigator.v
    case'perfect':seq([84,91],.05,'square',.08);break;
    case'good':tone(d,mf(79),t,.08,'square',.07,.005,.08);break;
    case'miss':tone(d,110,t,.18,'square',.08,.005,.1);break;
+   case'ting':seq([93,100],.07,'sine',.13,.35);break;
+   case'mail':noiseHit(d,t,.12,.12,3800,.9);seq([88],.1,'sine',.07,.2);break;
    case'thud':tone(d,90,t,.12,'sine',.25,.002,.1);break;}}

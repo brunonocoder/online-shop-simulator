@@ -104,6 +104,41 @@ label.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:20px}.c
 @media(max-width:600px){html,body{font-size:19px}.sheet.dlg{flex-direction:column;gap:6px}.dport{order:-1}.dport{flex:0 0 auto;flex-direction:row;align-self:stretch;justify-content:flex-start;gap:8px;padding:4px}.dport canvas{width:60px;height:60px}
  .sheet p,.sheet .p{font-size:21px}.clock{min-width:118px;padding:4px 8px 6px}.cdate{font-size:19px}.ctime{font-size:16px}.cgold{font-size:19px}.stats span{font-size:16px}#quest{font-size:16px;max-width:44vw}#hint{bottom:66px;white-space:normal;width:90vw;text-align:center;font-size:14px}
  #act{right:52px;bottom:18px;font-size:19px}.sheet{max-height:72vh}button{font-size:19px}}
+
+/* v1.6 feel & life */
+#fxl{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.fxcoin{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;background:#ffd35c;border:2px solid #9a5a14;border-radius:50%;box-shadow:inset -2px -2px 0 #e8a33a,inset 2px 2px 0 #fff2a8}
+.fxnum{position:fixed;left:0;top:0;font-size:22px;white-space:nowrap;text-shadow:2px 2px 0 #2a1c14;font-weight:400}.fxnum.pos{color:#8cf59a}.fxnum.neg{color:#ff9a8f}
+.sheet.pop{animation:popin .17s ease-out}@keyframes popin{from{transform:scale(.95) translateY(8px);opacity:.25}}
+.ln.tl0{opacity:0;transform:translateX(-10px)}.ln.tl1{transition:opacity .16s,transform .16s}
+.stamp{display:inline-block;animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{transform:scale(2) rotate(-8deg);opacity:0}}
+.rec{background:#3a2212;color:var(--gold);border:2px solid #8a5a2e;border-radius:6px;padding:4px 10px;text-align:center;font-size:22px!important;animation:stamp .4s cubic-bezier(.2,1.6,.4,1)}
+.newtag{background:#e8443a;color:#fff;border-radius:4px;padding:0 5px;font-size:15px;font-weight:400}
+.mailn{color:#c0392b}
+.rlog{display:block;color:#6b4a2a;margin-top:2px}
+.rushc{max-width:440px!important;text-align:left}.rushc .mgt{text-align:center}.rintro ul{margin:4px 0;padding-left:20px}.rintro li{margin:2px 0}.rushc #mgGo{width:100%}
+.rtop{display:flex;gap:8px;align-items:center;font-size:20px}.rtt{flex:1;font-weight:400;font-size:24px}#rwal{background:#3a2212;color:var(--gold);padding:0 6px;border-radius:4px;border:2px solid #8a5a2e}
+.rbar{height:9px;background:#3a2212;border:2px solid var(--woodD);border-radius:4px;overflow:hidden;margin:4px 0 6px}.rbar i{display:block;height:100%;background:linear-gradient(90deg,#ffd35c,#f47230);width:100%}
+#rfeed{height:min(58vh,440px);overflow:hidden;display:flex;flex-direction:column;gap:6px;background:#e9d7ae;border:3px solid var(--woodD);border-radius:6px;padding:6px}
+.rcard{display:flex;gap:7px;background:#fffaf0;border:2px solid #c9a06a;border-radius:6px;padding:5px 6px 7px;position:relative;animation:rin .25s ease-out;flex:none;transition:opacity .4s,max-height .4s}
+.rcard.ok{border-color:#2f8a4a;background:#effbea}.rcard.no{opacity:.6;filter:grayscale(.7)}.rcard.saved{border-color:#2f6fb5;background:#eaf2ff}.rcard.warn{border-color:#c0392b;background:#fff0ec}.rcard.t-x:not(.done){border-color:#c0392b}.rcard.gone{opacity:.6}.rcard.no.gone{opacity:.4}
+.rav{width:38px;height:38px;image-rendering:pixelated;border:2px solid #3a2a1e;border-radius:4px;flex:none}
+.rbody{flex:1;min-width:0}.rname{font-size:18px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rname small{color:#6b4a2a;font-size:16px}.rmsg{font-size:20px;line-height:1.15;margin:2px 0 3px}.remo{font-size:20px}
+.rbtns{display:flex;gap:4px;flex-wrap:wrap}.rbtns button{font-size:17px;padding:2px 8px;min-height:34px}
+.rlife{position:absolute;left:0;bottom:0;height:4px;background:#f47230;width:100%;animation:rlife linear forwards;border-radius:0 0 0 4px}
+@keyframes rlife{to{width:0}}@keyframes rin{from{transform:translateY(-14px);opacity:0}}
+#rcmb{text-align:center;font-size:24px;color:#c0392b;min-height:28px}#rcmb.cpop{animation:stamp .35s cubic-bezier(.2,1.6,.4,1)}
+.rsum p{margin:4px 0;font-size:20px}.rreact{display:flex;height:24px;border:2px solid var(--woodD);border-radius:4px;overflow:hidden;margin:3px 0}.rreact span{display:flex;align-items:center;justify-content:center;font-size:14px;color:#2a1c14;white-space:nowrap;overflow:hidden}
+.mlist{display:flex;flex-direction:column;gap:6px;margin:6px 0}.mrow{display:flex;gap:8px;align-items:center;text-align:left;width:100%}.mrow .menv{font-size:24px}.mrow .mtx{display:flex;flex-direction:column;flex:1;min-width:0}.mrow small{color:#6b4a2a;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrow.unread{border-color:#c0392b}.mnew{font-style:normal;background:#e8443a;color:#fff;border-radius:3px;padding:0 4px;font-size:14px}
+.letter{background:#fffaf0 repeating-linear-gradient(transparent 0 27px,#e8dcc4 27px 28px);border:2px solid #c9a06a;border-radius:4px;padding:10px 14px;position:relative;margin-bottom:8px}.letter p{margin:3px 0 8px}.lfrom{color:#6b4a2a;font-size:18px!important}.lhi{font-weight:700}.lsig{text-align:right;font-style:italic}.lgift{background:#fff2c8;border:2px dashed #c9952a;border-radius:4px;padding:4px 8px}
+.lstamp{position:absolute;right:8px;top:6px;border:2px solid #c0392b;color:#c0392b;transform:rotate(8deg);padding:0 5px;font-size:20px;border-radius:3px}
+.upg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:6px 0}.upc{display:flex;flex-direction:column;gap:3px;background:#fffaf0;border:2px solid #c9a06a;border-radius:6px;padding:8px}.upc.own{border-color:#2f8a4a;background:#effbea}.upi{font-size:28px}.upc small{font-size:16px;color:#5a4030;flex:1}
+@media (prefers-reduced-motion:reduce){.sheet.pop,.stamp,.rec,.rcard,#rcmb.cpop{animation:none}.ln.tl1{transition:none}}
+
+.screen::before{content:'';position:fixed;inset:-12%;background:var(--bg) center/cover;image-rendering:pixelated;z-index:-1;animation:drift 70s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate(-6%,-3%) scale(1.02)}to{transform:translate(6%,3%) scale(1.06)}}
+.card h1.title{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.screen::before,.card h1.title{animation:none}}
 </style>
 </head>
 <body>
@@ -383,6 +418,23 @@ function bin(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+3,Y+13,10,3);R(x,'
 function manhole(x,tx,ty){const cx=tx*TS+8,cy=ty*TS+8;disc(x,cx,cy,5,'#5e5e66');disc(x,cx,cy,4,'#7a7a84');R(x,'#5e5e66',cx-3,cy,7,1);R(x,'#5e5e66',cx,cy-3,1,7)}
 function lights(f,ax,ay,bx,by){const N=Math.round((bx-ax)/6);for(let i=0;i<=N;i++){const t=i/N,px=ax+(bx-ax)*t,py=ay+(by-ay)*t+Math.sin(t*Math.PI)*10;R(f,'#3a3a3a',px,py,2,1);if(i%1===0&&i>0&&i<N)R(f,['#ffd35c','#ff8fa3','#7fd6c9','#9fe08a'][i%4],px,py+1,2,2)}}
 function arcade(x,tx,ty){const X=tx*TS,Y=ty*TS-14;R(x,'#00000035',X,Y+29,16,3);R(x,'#2a1c40',X+1,Y,14,30);R(x,'#4a3a7a',X+2,Y+1,12,28);R(x,'#ff8fa3',X+2,Y+1,12,3);R(x,'#14111a',X+3,Y+6,10,8);R(x,'#7fe0f0',X+4,Y+7,8,6);R(x,'#ffd35c',X+6,Y+9,3,2);R(x,'#c9935a',X+3,Y+16,10,4);R(x,'#e8443a',X+5,Y+17,2,2);R(x,'#2f6fb5',X+9,Y+17,2,2);R(x,'#14111a',X+5,Y+22,6,1)}
+
+// ---------- v1.6 props: mailbox, shop upgrades ----------
+var ROOMUP={};
+function mailboxArt(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+3,Y+13,11,3);R(x,'#4a2a16',X+7,Y+2,3,12);R(x,'#6b3f22',X+8,Y+2,1,12);
+  R(x,'#2a1c14',X+1,Y-6,15,9);R(x,'#3f6fae',X+2,Y-5,13,7);R(x,'#6a98d8',X+2,Y-5,13,1);R(x,'#2a4f86',X+2,Y+1,13,1);R(x,'#1c3560',X+5,Y-3,7,1);R(x,'#ffd35c',X+12,Y-1,2,1);
+  R(x,'#5e3a22',X+15,Y-11,1,8);R(x,'#e8443a',X+15,Y-11,4,3);R(x,'#b8302a',X+15,Y-9,4,1)}
+function ringLight(x,tx,ty){const X=tx*TS,Y=ty*TS,c0=X+8,cy=Y-11;R(x,'#00000030',X+3,Y+13,10,3);R(x,'#3a3a44',c0,cy+6,1,20);R(x,'#3a3a44',c0-4,Y+13,9,2);R(x,'#55555f',c0-1,Y+12,3,1);
+  disc(x,c0,cy,11,'#fff6c810');for(let j=-8;j<=8;j++)for(let i=-8;i<=8;i++){const d=Math.hypot(i,j);if(d>4.6&&d<=6.4)R(x,j<0?'#fffbe8':'#f3ecd0',c0+i,cy+j,1,1);else if(d>6.4&&d<=7.4)R(x,'#3a3a44',c0+i,cy+j,1,1)}
+  R(x,'#2a2a34',c0-1,cy-2,3,5);R(x,'#5fc7d8',c0,cy-1,1,3)}
+function packTable(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000035',X+1,Y+13,30,3);R(x,'#4a2a16',X,Y+1,32,10);R(x,'#b07a44',X+1,Y+2,30,7);R(x,'#d09a5e',X+1,Y+2,30,1);R(x,'#6b3f22',X+1,Y+9,30,2);
+  R(x,'#5e3a22',X+2,Y+11,3,4);R(x,'#5e3a22',X+27,Y+11,3,4);R(x,'#3a2a1e',X+3,Y+5,26,1);
+  for(const[a,b,w,h]of[[3,-6,11,9],[5,-12,8,6]]){R(x,'#c9935a',X+a,Y+b,w,h);R(x,'#a8743f',X+a,Y+b,w,1);R(x,'#efc98f',X+a+Math.floor(w/2)-1,Y+b,2,h)}
+  disc(x,X+21,Y+1,3,'#9aa0aa');disc(x,X+21,Y+1,1,'#4a4e58');R(x,'#fffaf0',X+25,Y-1,5,3);R(x,'#c0392b',X+26,Y,3,1)}
+function shelfRack(x,tx,ty){const X=tx*TS,Y=ty*TS-6;R(x,'#00000030',X+1,Y+35,15,3);R(x,'#6a6e78',X+1,Y,2,37);R(x,'#6a6e78',X+13,Y,2,37);
+  const C=['#e86a5a','#5aa0e8','#f2c94c','#7fd6c9','#ee7fac','#9a7ae2'];[2,13,24].forEach((b,k)=>{R(x,'#8a8e98',X+1,Y+b+8,14,2);R(x,'#b8bcc6',X+1,Y+b+8,14,1);for(let i=0;i<3;i++){const c=C[(k*3+i)%6];R(x,c,X+3+i*4,Y+b+2,3,6);R(x,'#ffffff55',X+3+i*4,Y+b+2,3,1)}})}
+function labelPrinter(x,tx,ty){const X=tx*TS+5,Y=ty*TS-4;R(x,'#00000030',X,Y+6,12,2);R(x,'#55555f',X,Y,12,7);R(x,'#e8e8ee',X+1,Y+1,10,5);R(x,'#3a3a44',X+2,Y+1,8,1);R(x,'#fffaf0',X+3,Y-3,6,4);R(x,'#3a3a44',X+4,Y-2,4,1);R(x,'#7cf08a',X+9,Y+4,1,1)}
+
 function interiorFX(m,g){const W=m.W*TS,H=m.H*TS;
   for(let k=0;k<7;k++){g.fillStyle=`rgba(40,20,10,${.26-k*.035})`;g.fillRect(TS,2*TS+k,W-2*TS,1)}
   for(let k=0;k<4;k++){g.fillStyle=`rgba(40,20,10,${.16-k*.04})`;g.fillRect(TS+k,2*TS,1,H-3*TS);g.fillRect(W-TS-1-k,2*TS,1,H-3*TS)}
@@ -401,7 +453,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
   [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
   fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
   solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,1,14,6,17);solidR(m,13,13,16,14);
-  m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;
+  m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;m.solid[8][2]=true;
   m.doors.push({x:4,y:7,to:'room',tx:4,ty:6,dir:1},{x:14,y:7,to:'market',tx:6,ty:6,dir:1},{x:25,y:7,to:'cafe',tx:5,ty:6,dir:1});
   if(tier){solidR(m,23,13,29,18);m.solid[18][26]=false;m.doors.push({x:26,y:18,to:'store',tx:6,ty:6,dir:1})}else{solidR(m,23,13,29,18)}
   m.paint.push(x=>{for(let i=0;i<32;i++){disc(x,i*TS+8,10,12,'#2f6e36');disc(x,i*TS+6,6,9,'#3f8a42');R(x,'#58a64c',i*TS+3,2,3,3)}
@@ -410,7 +462,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
     building(x,{x:22,y:2,w:8,roof:'#3f6fae',wall:'plaster',win:[1,6],door:25,awn:'#d9443a'});
     kiosk(x,{x:13,y:13,w:4});fence(x,0,9,4);fence(x,5,9,4);crate(x,10,8);crate(x,19,8);sack(x,11,8);barrel(x,18,8);table(x,28,9,1);chair(x,27,9);chair(x,29,9);
     if(tier)building(x,{x:23,y:13,w:7,roof:tier>1?'#c9952a':'#8a6a3a',wall:tier>1?'plaster':'plank',win:[1,5],door:26,awn:tier>1?'#2f6fb5':null});else{fence(x,23,13,3);fence(x,27,13,3);fence(x,23,18,3);fence(x,27,18,3);crate(x,24,15);crate(x,28,16);sack(x,25,17)}
-    bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
+    mailboxArt(x,2,8);bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
     R(x,'#a8a39a',0,10*TS-2,32*TS,2);R(x,'#d0ccc2',0,10*TS-2,32*TS,1);R(x,'#a8a39a',0,12*TS,11*TS,2);R(x,'#a8a39a',20*TS,12*TS,12*TS,2);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
   [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[18,16],[11,17],[19,13],[26,12],[27,12],[20,8],[12,8],[16,8],[23,8],[27,8],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
@@ -421,8 +473,8 @@ function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}
 function buildRoom(){const m=interior(10,8,4);m.doors.push({x:4,y:7,to:'town',tx:4,ty:8,dir:0});
-  m.wins=[[6,2]];m.paint.push(x=>{wallWindow(x,6,0);frame(x,1,0);clock(x,4,0);rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);boxes(x,7,5);plant(x,8,6,1);plant(x,1,6);lantern(x,3,0)});
-  solidR(m,1,2,2,3);solidR(m,3,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;return m}
+  m.wins=[[6,2]];m.paint.push(x=>{wallWindow(x,6,0);frame(x,1,0);clock(x,4,0);rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);if(ROOMUP.table)packTable(x,7,5);else boxes(x,7,5);plant(x,8,6,1);plant(x,1,6);lantern(x,3,0);if(ROOMUP.printer)labelPrinter(x,5,2);if(ROOMUP.ring)ringLight(x,6,2);if(ROOMUP.shelf)shelfRack(x,1,4)});
+  solidR(m,1,2,2,3);solidR(m,3,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;if(ROOMUP.ring)m.solid[2][6]=true;if(ROOMUP.shelf)solidR(m,1,4,1,5);return m}
 function buildMarket(){const m=interior(12,8,6);for(let x=0;x<12;x++)m.g[2][x]=m.g[2][x]==='F'?'M':m.g[2][x];for(let y=2;y<7;y++)for(let x=1;x<11;x++)m.g[y][x]='M';m.doors.push({x:6,y:7,to:'town',tx:14,ty:8,dir:0});
   m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');plant(x,4,1);plant(x,7,1,1);counter(x,2,3,8,'market');crate(x,1,6);crate(x,2,6);sack(x,9,6);sack(x,10,6);barrel(x,10,4);lantern(x,5,0);lantern(x,7,0)});
   solidR(m,2,3,9,3);solidR(m,1,1,3,1);solidR(m,8,1,10,1);m.solid[6][1]=m.solid[6][2]=m.solid[6][9]=m.solid[6][10]=m.solid[4][10]=true;return m}
@@ -501,7 +553,7 @@ const life=p=>(p.age||0)<=K.LIFE0?1:Math.max(K.LIFEMIN,1-((p.age||0)-K.LIFE0)*K.
 function drift(s){const f=MODE[s.mode||'normal'].drift;return s.month<=K.DRIFT0?1:Math.max(K.DRIFTMIN,Math.pow(1-K.DRIFT*f,s.month-K.DRIFT0))}
 const refPrice=(s,p)=>Math.round(PROD[p.key].ref*drift(s)/1000)*1000;
 const comOf=(s,p)=>(PROD[p.key].com??CATINFO[PROD[p.key].cat].com)+s.comAdd+(s.mall?.02:0);
-const convMult=(s,p)=>(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
+const convMult=(s,p)=>(1+(s.rushC||0))*(s.up&&s.up.ring?1.03:1)*(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
 const imprMult=p=>1+.2*(p.seo||0);
 function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*(1-.03*skl(s,'fin'))*SUP[ch].mult*tierMult(s.coop?Math.max(q*2,300):q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
 function moqOf(p,ch){return ch==='factory'&&PROD[p.key].moq&&STORYD===1?PROD[p.key].moq:SUP[ch].moq}
@@ -645,7 +697,7 @@ function miniFor(s){
   if(r()<.6){const b=MINIS[s.setup],id=b[Math.floor(r()*b.length)];return{id,kind:MKIND(id)}}
   return null;}
 function unit(s,p,price,disc,join,pg){pg=pg||{};
-  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'));
+  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'))*(s.up&&s.up.shelf?.95:1);
   const fix=K.FIX+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
   const keep=eff*(1-feeRate-K.TAX)-vxFee-p.cost,retCost=(pg.ri?0:s.retship*(s.mall?.5:1))+K.WO*p.cost+keep;
   const ret=rr*retCost,contrib=keep-ret-fix;
@@ -861,6 +913,8 @@ function sfx(k){if(TOUCH&&SND.on.sfx&&VIB[k]&&navigator.vibrate){try{navigator.v
    case'perfect':seq([84,91],.05,'square',.08);break;
    case'good':tone(d,mf(79),t,.08,'square',.07,.005,.08);break;
    case'miss':tone(d,110,t,.18,'square',.08,.005,.1);break;
+   case'ting':seq([93,100],.07,'sine',.13,.35);break;
+   case'mail':noiseHit(d,t,.12,.12,3800,.9);seq([88],.1,'sine',.07,.2);break;
    case'thud':tone(d,90,t,.12,'sine',.25,.002,.1);break;}}
 
 function sndBtn(){const b=$('snd');if(b){b.textContent=SND.on.music?'♪':'🔇';b.setAttribute('aria-pressed',SND.on.music)}}
@@ -888,7 +942,7 @@ vi:{
  fakeNote:'Sau một đêm, shop bất ngờ hứng 30 đánh giá 1★. Điểm shop tụt mất 8 điểm!',fakeMenu:'30 đánh giá 1★ ập tới rất bất thường. Bạn xử lý sao?',
  fakeLap:'Xử lý 30 đánh giá 1★',fakeCh:['Báo cáo sàn & trả lời từng đánh giá · 2 ô','Mua 50 đánh giá ảo kéo điểm lại (₫2tr)','Kệ nó'],
  fakeA:'Sàn đã gỡ phần lớn đánh giá bẩn. Khách mới đọc phản hồi của bạn cũng yên tâm hơn.',fakeB:'Điểm shop lên lại nhanh… nhưng giờ shop bạn cũng có đánh giá ảo.',fakeC:'Bạn bỏ qua. Vài khách mới ngần ngại.',
- vyFakeAsk:'Hỏi Vy về đống đánh giá 1★',growBtn:'Bàn chuyện mở rộng shop',achH:'Thành tựu',achT:{first100:['100 đơn đầu tiên','Bán tổng cộng 100 đơn'],k1000:['Nghìn đơn','Bán tổng cộng 1.000 đơn'],profit1:['Tháng đầu có lời','Kết thúc một tháng có lợi nhuận'],debt:['Giữ chữ tín','Trả đủ ₫100 triệu cho Cô Tư'],r90:['Shop 5 sao','Đạt điểm shop 90'],roas4:['Quảng cáo đỉnh','ROAS từ 4 trở lên trong một tháng'],video3:['Nhà sáng tạo','Quay 3 video trong một tháng'],stack:['Xếp thùng hoàn hảo','100 điểm Xếp thùng'],flap:['Vua hái xu','Nhặt 15 xu trong Bay hái xu'],friend5:['Tri kỷ','Một người bạn đạt 5 tim'],friends:['Cả xóm thương','5 người bạn đạt 3 tim'],tier1:['Có kho riêng','Lên hộ kinh doanh'],mall:['Chính hãng','Có huy hiệu Mall'],skill3:['Lành nghề','Một kỹ năng đạt cấp 3'],cat:['Sen của Mèo Cam','Vuốt Mèo Cam 5 lần'],sale20:['Thắng mùa sale','Lời ₫20 triệu trong một tháng sale'],honest:['Làm ăn tử tế','Hết năm không dùng hàng nhái hay đánh giá ảo'],endings:['Nhà sưu tầm','Mở khóa 6 kết thúc']},
+ vyFakeAsk:'Hỏi Vy về đống đánh giá 1★',growBtn:'Bàn chuyện mở rộng shop',achH:'Thành tựu',achT:{rush:['Chốt đơn thần tốc','Đạt combo x8 trong Giờ cao điểm'],nobomb:['Không dính bom','Chặn tổng cộng 3 đơn bom hàng'],decor:['Góc làm việc xịn','Mua đủ 4 món đồ cho shop'],first100:['100 đơn đầu tiên','Bán tổng cộng 100 đơn'],k1000:['Nghìn đơn','Bán tổng cộng 1.000 đơn'],profit1:['Tháng đầu có lời','Kết thúc một tháng có lợi nhuận'],debt:['Giữ chữ tín','Trả đủ ₫100 triệu cho Cô Tư'],r90:['Shop 5 sao','Đạt điểm shop 90'],roas4:['Quảng cáo đỉnh','ROAS từ 4 trở lên trong một tháng'],video3:['Nhà sáng tạo','Quay 3 video trong một tháng'],stack:['Xếp thùng hoàn hảo','100 điểm Xếp thùng'],flap:['Vua hái xu','Nhặt 15 xu trong Bay hái xu'],friend5:['Tri kỷ','Một người bạn đạt 5 tim'],friends:['Cả xóm thương','5 người bạn đạt 3 tim'],tier1:['Có kho riêng','Lên hộ kinh doanh'],mall:['Chính hãng','Có huy hiệu Mall'],skill3:['Lành nghề','Một kỹ năng đạt cấp 3'],cat:['Sen của Mèo Cam','Vuốt Mèo Cam 5 lần'],sale20:['Thắng mùa sale','Lời ₫20 triệu trong một tháng sale'],honest:['Làm ăn tử tế','Hết năm không dùng hàng nhái hay đánh giá ảo'],endings:['Nhà sưu tầm','Mở khóa 6 kết thúc']},
 walkerL:{p1:['Cô mua online toàn coi đánh giá có hình. Không có hình là cô không tin.','Cô đợi ngày sale mới mua, giỏ hàng để sẵn cả tuần rồi.','Giao trễ một lần là cô thôi, qua shop khác mua.'],p2:['Anh hay lướt điện thoại lúc 9 giờ tối, thấy video hay là chốt liền.','Miễn phí ship là anh bấm mua, khỏi suy nghĩ.','Shop trả lời tin nhắn chậm là anh qua shop khác.'],p3:['Em mua theo idol live đó. Live vui là em mua.','Em so giá 3 shop rồi mới mua, rẻ hơn 10 nghìn cũng đổi.','Hộp gói xinh là em quay video khoe luôn!'],p4:['Chú không rành mạng, con chú đặt giùm. Nó coi số đã bán trước tiên.','Hàng ghi chính hãng mà giá rẻ quá là chú nghi.','Mùa mưa ship lâu, chú đặt sớm cho chắc.']},
 catL:'Mèo Cam',catMeow:['Meo~ 🐾','Mèo Cam cọ vào chân bạn.','Mèo Cam nằm ngửa đòi gãi bụng.'],tetBanner:'CHÚC MỪNG NĂM MỚI',
 rc:{btn:'📒 Xem lại năm của bạn',sub:y=>`Tổng kết năm ${y}`,t:n=>`Năm bán online của ${n}`,orders:'Đơn',rev:'Doanh thu',prof:'Lợi nhuận',margin:'Biên lời',best:'Tháng lời nhất',lessonsT:'3 bài học từ chính số liệu của bạn',
@@ -986,7 +1040,7 @@ en:{
  fakeNote:'Overnight your shop got 30 one-star reviews. Shop score down 8!',fakeMenu:'30 strange 1★ reviews. What will you do?',
  fakeLap:'Deal with the 30 one-star reviews',fakeCh:['Report them and reply to each · 2 slots','Buy 50 fake reviews to bounce back (₫2M)','Ignore it'],
  fakeA:'The platform removes most fake reviews. Customers see your kind replies.',fakeB:'Your score bounces back fast… but now your shop has fake reviews too.',fakeC:'You ignore it. Some new customers hesitate.',
- vyFakeAsk:'Ask Vy about the 1★ reviews',growBtn:'Talk about growing the shop',achH:'Achievements',achT:{first100:['First 100','Sell 100 orders in total'],k1000:['A thousand orders','Sell 1,000 orders in total'],profit1:['First profit','End a month with a profit'],debt:['A promise kept','Repay Aunt Tư\'s ₫100M'],r90:['Five-star shop','Reach a shop rating of 90'],roas4:['Ad wizard','ROAS of 4 or more in a month'],video3:['Creator','Film 3 videos in one month'],stack:['Perfect stack','Score 100 in Box Stack'],flap:['Coin king','Grab 15 coins in Coin Flap'],friend5:['Best friends','Reach 5 hearts with someone'],friends:['Loved by the street','5 friends with 3 hearts'],tier1:['A storeroom of my own','Become a small business'],mall:['Official','Get the Mall badge'],skill3:['Master','Get a skill to level 3'],cat:['Ginger\'s human','Pet Ginger 5 times'],sale20:['Sale champion','Make ₫20M profit in a sale month'],honest:['Honest business','Finish a year with no copy stock or fake reviews'],endings:['Collector','Unlock 6 endings']},
+ vyFakeAsk:'Ask Vy about the 1★ reviews',growBtn:'Talk about growing the shop',achH:'Achievements',achT:{rush:['Lightning closer','Hit an x8 combo in Rush Hour'],nobomb:['Bomb squad','Stop 3 fake cash-on-delivery orders in total'],decor:['Dream workspace','Buy all 4 shop upgrades'],first100:['First 100','Sell 100 orders in total'],k1000:['A thousand orders','Sell 1,000 orders in total'],profit1:['First profit','End a month with a profit'],debt:['A promise kept','Repay Aunt Tư\'s ₫100M'],r90:['Five-star shop','Reach a shop rating of 90'],roas4:['Ad wizard','ROAS of 4 or more in a month'],video3:['Creator','Film 3 videos in one month'],stack:['Perfect stack','Score 100 in Box Stack'],flap:['Coin king','Grab 15 coins in Coin Flap'],friend5:['Best friends','Reach 5 hearts with someone'],friends:['Loved by the street','5 friends with 3 hearts'],tier1:['A storeroom of my own','Become a small business'],mall:['Official','Get the Mall badge'],skill3:['Master','Get a skill to level 3'],cat:['Ginger\'s human','Pet Ginger 5 times'],sale20:['Sale champion','Make ₫20M profit in a sale month'],honest:['Honest business','Finish a year with no copy stock or fake reviews'],endings:['Collector','Unlock 6 endings']},
 walkerL:{p1:['I only trust reviews with photos. No photos, no sale.','I wait for sale days. My cart has been ready all week.','One late delivery and I buy from someone else.'],p2:['I scroll at 9 PM. A good video and I buy right away.','Free shipping and I tap Buy without thinking.','If a shop replies slowly, I move on.'],p3:['I buy what my favourite livestreamer shows. A fun live sells me.','I compare 3 shops first. 10k cheaper and I switch.','Cute packaging and I film an unboxing!'],p4:['I\'m not good with phones, my son orders for me. He looks at units sold first.','"Official" but way too cheap? I get suspicious.','Rainy season is slow to ship, so I order early.']},
 catL:'Ginger the cat',catMeow:['Meow~ 🐾','Ginger rubs against your legs.','Ginger rolls over for a belly rub.'],tetBanner:'HAPPY NEW YEAR',
 rc:{btn:'📒 Look back at your year',sub:y=>`Year ${y} recap`,t:n=>`${n}'s year of selling online`,orders:'Orders',rev:'Revenue',prof:'Profit',margin:'Margin',best:'Best month',lessonsT:'3 lessons from your own numbers',
@@ -1089,7 +1143,7 @@ function syncD(){G.prods.forEach((q,i)=>{if(!D.prods[i]||D.prods[i].key!==q.key)
 function estBuy(){return G.prods.reduce((a,p,i)=>{const q=(D.prods[i]||{}).delta||0;return a+(q>0?q*unitCost(G,p,'local',q):0)},0)}
 const stockNow=()=>G.prods.reduce((a,p,i)=>a+p.stock+Math.max(0,(D.prods[i]||{}).delta||0),0);
 const minhOn=()=>!!(S.flags.minhHired&&!S.flags.minhLeft);
-const packCap=()=>Math.round(([0,1500,5000][tierOf()]+40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus)*(1+.15*skl(G,'ops')));
+const packCap=()=>Math.round(([0,1500,5000][tierOf()]+40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus+(G.up&&G.up.table?80:0))*(1+.15*skl(G,'ops'))*(G.up&&G.up.printer?1.1:1));
 function save(){try{localStorage.setItem('oss1-save',JSON.stringify({S,G,D}))}catch(e){}}
 function loadSave(){try{const o=JSON.parse(localStorage.getItem('oss1-save'));return o&&o.G&&o.S&&!o.G.over?o:null}catch(e){return null}}
 
@@ -1098,7 +1152,7 @@ const ITEMS=[
  {id:'desk',map:'room',tiles:[[4,2],[5,2]],r:24,fn:laptop},{id:'bed',map:'room',tiles:[[1,2],[2,2],[1,3],[2,3]],r:26,fn:bed},{id:'box',map:'room',tiles:[[7,5],[8,5]],r:24,fn:packBox},
  {id:'sau',npc:'sau',r:34,fn:talkSau},{id:'khai',npc:'khai',r:26,fn:talkKhai},{id:'vy',npc:'vy',r:26,fn:talkVy},{id:'tung',npc:'tung',r:26,fn:talkTung},
  {id:'minh',npc:'minh',r:26,fn:talkMinh},{id:'linh',npc:'linh',r:26,fn:talkLinh},{id:'hang',npc:'hang',r:26,fn:talkHang},
- {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'arcade',map:'cafe',tiles:[[9,2]],r:24,fn:arcadeMenu},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard}];
+ {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'arcade',map:'cafe',tiles:[[9,2]],r:24,fn:arcadeMenu},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard},{id:'mail',map:'town',tiles:[[2,8]],r:20,fn:mailbox,get lab(){return '✉ '+mx().box}}];
 for(const it of ITEMS){if(it.npc){const n=NPCS[it.npc];it.map=n.map;it.cx=n.x;it.cy=n.y-12}else{it.cx=it.tiles.reduce((a,t)=>a+t[0]*TS+8,0)/it.tiles.length;it.cy=it.tiles.reduce((a,t)=>a+t[1]*TS+8,0)/it.tiles.length}}
 const allItems=()=>ITEMS;
 const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc)));
@@ -1108,7 +1162,7 @@ function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.h
   if(!best)for(const dr of MP().doors){const cx=dr.x*TS+8,cy=dr.y*TS+(CUR==='town'?14:10),d=Math.hypot(cx-PL.x,cy-PL.y);if(d<=26&&d<bd){bd=d;best={id:'door',lab:T.doorL[dr.to]||dr.to,cx,cy:cy-8,r:26,fn:()=>enterDoor(dr)}}}return best}
 
 // ---------- ui helpers ----------
-function sheet(h,cls){UI=true;path=null;PEND=null;$('ui').innerHTML=`<div class="sheet ${cls||'panel'}">${h}</div>`;$('act').style.display='none';const sh=$('ui').firstChild;if(sh)sh.scrollTop=0}
+function sheet(h,cls){const fresh=!UI||!$('ui').firstChild;UI=true;path=null;PEND=null;$('ui').innerHTML=`<div class="sheet ${cls||'panel'}${fresh?' pop':''}">${h}</div>`;$('act').style.display='none';const sh=$('ui').firstChild;if(sh)sh.scrollTop=0}
 function closeSheet(){UI=false;$('ui').innerHTML='';hud();save()}
 function portrait(c,who){if(!c||!PORT[who])return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,36,36);x.drawImage(PORT[who],0,0)}
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
@@ -1122,16 +1176,16 @@ function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===line
 function menu(who,text,opts){say(who,[text],[...opts,{t:T.close,fn:()=>{}}])}
 let toastT=0;function toast(s){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',3200)}
 function use(n){if(S.slots<n){toast(T.noTime);return false}S.slots-=n;hud();return true}
-function heart(k,n=1){const b=S.hearts[k]||0;S.hearts[k]=Math.max(0,Math.min(5,b+n));if(n>0)sfx('chime');
+function heart(k,n=1){const b=S.hearts[k]||0;S.hearts[k]=Math.max(0,Math.min(5,b+n));if(n>0){sfx('chime');if(NPCS[k])emote('heart',NPCS[k],2)}
   if(k==='tung'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.tungPerk),400);if(k==='sau'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.sauPerk),400)}
 const incomingN=()=>G.prods.reduce((a,p)=>a+(p.incoming||[]).reduce((b,o)=>b+o.q,0),0);
 function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideHint();const used=6-S.slots,tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
-  $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats"><span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span><span class="tier">${['🏠','🏬','🏢'][tierOf()]} ${T.tierS[tierOf()]}${G.mall?' · Mall':''}</span></div>`;
-  $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:6},(_,i)=>`<i class="${5-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';
+  $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats">${mailUnread()?`<span class="mailn">✉ ${mailUnread()}</span>`:''}<span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span><span class="tier">${['🏠','🏬','🏢'][tierOf()]} ${T.tierS[tierOf()]}${G.mall?' · Mall':''}</span></div>`;
+  $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:6},(_,i)=>`<i class="${5-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';cashTick(G.cash-estBuy());
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
-function laptop(){const o=[{t:STx.repBtn,fn:()=>reportPanel()},{t:STx.shopBtn,fn:shopView},{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
+function laptop(){const o=[{t:rx().lap+(S.flags.rushSeen?'':` <b class="newtag">${rx().lapNew}</b>`)+(S.d.rush?' ✓':''),dis:!!S.d.rush,fn:()=>{if(S.d.rush)return toast(rx().used);if(stockNow()<=0)return toast(T.needStock);if(!use(1))return;S.flags.rushSeen=1;rushGame(()=>hud())}},{t:STx.repBtn,fn:()=>reportPanel()},{t:STx.shopBtn,fn:shopView},{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},{t:mx().up,fn:upgradePanel},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
    {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
    {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;if(S.d.video>=3)ach('video3');sfx('coin');toast(T.filmed)}}},
    {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
@@ -1210,13 +1264,13 @@ function talkVy(){NPCS.vy.dir=face(NPCS.vy);const m=G.month;
 function face(n){const dx=PL.x-n.x,dy=PL.y-n.y;return Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}
 
 // ---------- morning card ----------
-function showMorning(){S.stage='morning';syncD();const c=CAMP[cal()],ev=G.ev[G.month],join=!!(c&&D.join),L=adsLv(),last=G.hist[G.hist.length-1];
+function showMorning(){S.stage='morning';syncD();if(S.mailM!==G.month){S.mailM=G.month;mailCheck()}const c=CAMP[cal()],ev=G.ev[G.month],join=!!(c&&D.join),L=adsLv(),last=G.hist[G.hist.length-1];
   const rows=G.prods.map((p,i)=>{const d=D.prods[i],pm=d.promo||0,u=unit(G,p,d.price*(1-pm),join?D.disc:0,join,{vx:!!D.vx}),soon=p.live>G.month,ref=refPrice(G,p),gap=Math.round((d.price/ref-1)*100);
     return`<div class="prow"><div class="ln"><span><b>${pn(p.key)}</b>${soon?` <small>(${LANG==='vi'?'lên kệ tháng sau':'on sale next month'})</small>`:''}<br><small>${T.stock}: ${p.stock}${last?` · ${LANG==='vi'?'bán':'sold'} ${(last.rows.find(r=>r.key===p.key)||{sold:0}).sold}`:''} · ${T.mkt} ${money(refPrice(G,p))}</small></span>
      <b class="pr"><button class="mini" data-pm="${i}">−</button> ${money(d.price)} <button class="mini" data-pp="${i}">+</button></b></div>
      <div class="chips">${[-.1,-.05,0,.05,.1].map(f=>`<button class="mini" data-pq="${i}" data-f="${f}" aria-pressed="${Math.abs(d.price-Math.round(ref*(1+f)/1000)*1000)<600}">${f?(f>0?'+':'−')+Math.abs(f*100)+'%':STx.mktP}</button>`).join('')}<small class="${gap<0?'pos':gap>0?'neg':''}">${gap?STx.vsMkt(gap):STx.atMkt}</small></div>
      <div class="chips"><small>${STx.promoL}</small>${[0,.05,.1,.15].map(f=>`<button class="mini" data-pr="${i}" data-f="${f}" aria-pressed="${pm===f}">${f?'−'+f*100+'%':STx.promoNo}</button>`).join('')}</div>
-     <div class="ln"><span>${T.perOrder}</span><b class="${u.contrib>0?'pos':'neg'}">${money(u.contrib)}</b></div></div>`}).join('');
+     <div class="ln"><span>${T.perOrder}</span><b class="${u.contrib>0?'pos':'neg'}">${money(u.contrib)}</b></div>${S.rlog&&S.rlog[p.key]?`<small class="rlog">${rx().rlog(money(S.rlog[p.key].p),S.rlog[p.key].d)}</small>`:''}</div>`}).join('');
   const be=beOf(P0(),D.prods[0].price);
   sheet(`${S.flags.khai1?whoLine('khai'):''}<p><b>${T.plan(cal())}</b>${S.y2?' · '+STx.y2Goal(money(y2Rev())):''}</p>${ev&&ev.policy&&T.ev[ev.id]?`<p class="news">📣 ${T.ev[ev.id]}</p>`:''}${rows}
    <div class="lbl2">${T.ads}</div><div class="seg4">${T.adsLv.map((l,k)=>`<button data-a="${k}" aria-pressed="${D.budget===L[k]}">${l}<small>${k?money(L[k]):'—'}</small></button>`).join('')}</div>
@@ -1384,11 +1438,11 @@ function drawCard(c,d,title,ls){const x=c.getContext('2d'),W=540,H=675;x.imageSm
   x.fillStyle='#7a4a24';x.fillRect(24,H-56,W-48,32);x.fillStyle='#fbe4b2';x.textAlign='center';x.font='bold 17px Pixel, monospace';x.fillText('online-shop-simulator.vercel.app',W/2,H-34)}
 
 function lifeItem(w){const tx=Math.floor(w.x/TS),ty=Math.floor(w.y/TS);return{id:'life',lab:w.k==='cat'?STx.catL:T.names[w.k],map:'town',tiles:[[tx,ty]],cx:w.x,cy:w.y-8,r:24,fn:()=>{w.wait=Math.max(w.wait,4);w.path=[];
-  if(w.k==='cat'){CAT.nap=0;sfx('tick');toast(STx.catMeow[Math.floor(Math.random()*STx.catMeow.length)]);S.flags.catPets=(S.flags.catPets||0)+1;if(S.flags.catPets===5)ach('cat');return}
+  if(w.k==='cat'){CAT.nap=0;sfx('tick');emote('heart',CAT,1.6);toast(STx.catMeow[Math.floor(Math.random()*STx.catMeow.length)]);S.flags.catPets=(S.flags.catPets||0)+1;if(S.flags.catPets===5)ach('cat');return}
   const L=STx.walkerL[w.k],i=((S.flags['w_'+w.k]||0)+G.month)%L.length;S.flags['w_'+w.k]=(S.flags['w_'+w.k]||0)+1;w.dir=face(w);say(w.k,[catText(L[i])])}}}
 
 // ---------- achievements (kept across runs) ----------
-const ACH=['first100','k1000','profit1','debt','r90','roas4','video3','stack','flap','friend5','friends','tier1','mall','skill3','cat','sale20','honest','endings'];
+const ACH=['first100','k1000','profit1','debt','r90','roas4','video3','stack','flap','friend5','friends','tier1','mall','skill3','cat','sale20','honest','endings','rush','nobomb','decor'];
 function achGet(){try{return JSON.parse(localStorage.getItem('oss1-ach')||'[]')}catch(e){return[]}}
 function ach(k){const a=achGet();if(a.includes(k))return;a.push(k);try{localStorage.setItem('oss1-ach',JSON.stringify(a))}catch(e){}track('ach',{k});sfx('ach');setTimeout(()=>toast(`🏆 ${STx.achT[k][0]}`),400)}
 function checkAch(){if(!G||!S)return;const H=G.hist,ord=H.reduce((a,h)=>a+h.sold,0),last=H[H.length-1];
@@ -1430,21 +1484,21 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
   if(S.flags.copyTake===m&&r.buyCost>0){S.flags.copy=m;S.shortcut+=2}if(holPay)G.cash-=holPay;
   const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)S.lateMonths=(S.lateMonths||0)+1;S.peakR=Math.max(S.peakR||0,G.rating);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
   const sauPct=S.hearts.sau>=4?.1:S.hearts.sau>=2?.05:0,rebate=Math.round(r.buyCost*sauPct),copyR=S.flags.copy===m?Math.round(r.buyCost*.45):0,linhCut=S.flags.linh===m?Math.round(r.netSales*.1):0;
-  G.cash+=rebate+copyR-linhCut;
+  const bombC=(S.d.bombN||0)*(S.d.bombC||30000);G.cash+=rebate+copyR-linhCut-bombC;G.rushC=0;
   setTimeout(checkAch,1200);const notes=[];{const x=G.xp||(G.xp={}),pr=k=>{x[k]=(x[k]||0)+1;if(x[k]%4===0)G.sp=(G.sp||0)+1};if(S.d.onl)pr('fin');if(S.d.pack>0&&!D.prods.some(o=>o&&o.delta>=100))pr('ops')}if((G.sp||0)>sp0)notes.push(STx.spGain((G.sp||0)-sp0));if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
   if(G.mall&&late>100){S.flags.mallStrike=(S.flags.mallStrike||0)+1;if(S.flags.mallStrike>=2){G.mall=false;S.flags.mallStrike=0;notes.push(STx.mallLost)}else notes.push(STx.mallWarn)}
   const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
   if(m===7){const v=Math.round(Math.max(250,avg(last3)*2.1));if(r.sold>=v){S.rival++;sfx('great');notes.push(STx.s1111Win(r.sold,v))}else notes.push(STx.s1111Lose(r.sold,v))}
-  const profit=r.profit+rebate+copyR-linhCut;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
+  const profit=r.profit+rebate+copyR-linhCut-bombC;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
   const be=r.rows[0]?r.rows[0].be:Infinity,tip=r.lost>0?T.kLost:late>0?(minhOn()?T.kLate:T.kPack):r.spend>0&&r.roasAct<be?T.kAds:m>=2&&!d.video?T.kVid:profit<0?(m<=3?T.kLoss:T.kLoss2):T.kGood;
   const other=r.extra+r.freelance+r.liqLoss+r.addCost+r.earlyFee+r.wpLoss-r.taxRefund,ln=(l,v,cl)=>`<div class="ln ${cl||''}"><span>${l}</span><b>${v}</b></div>`;
   const per=r.rows.length>1?`<p class="small">${r.rows.map(x=>`${pn(x.key)} ${x.sold}`).join(' · ')}</p>`:'';
   sheet(`<p><b>${T.res(c)}</b></p>${notes.map(n=>`<p class="news">${n}</p>`).join('')}${ln(T.rOrders2(Math.round(r.sold-r.adOrders),Math.round(r.adOrders)),r.sold)}${per}${r.lost?`<div class="ln neg"><span>${T.rLost(r.lost)}</span></div>`:''}${late?`<div class="ln neg"><span>${T.rLate(late)}</span></div>`:''}
    ${ln(T.rRev,money(r.netSales))}${ln(T.rFee,'−'+money(r.fees+r.tax))}${ln(T.rCogs,'−'+money(r.cogs))}${r.retShip?ln(T.rRet,'−'+money(r.retShip)):''}${r.spend?ln(T.rAds+` (ROAS ${r.roasAct.toFixed(1)})`,'−'+money(r.spend)):''}${ln(T.rFix,'−'+money(r.opex+r.hold))}${Math.abs(other)>=5e4?ln(T.rOther,(other>0?'−':'+')+money(Math.abs(other))):''}
-   ${rebate?ln(T.rRebate,'+'+money(rebate),'pos'):''}${copyR?ln(STx.copyCh[0].split(' (')[0],'+'+money(copyR),'pos'):''}${linhCut?ln('Linh 10%','−'+money(linhCut),'neg'):''}
+   ${rebate?ln(T.rRebate,'+'+money(rebate),'pos'):''}${copyR?ln(STx.copyCh[0].split(' (')[0],'+'+money(copyR),'pos'):''}${linhCut?ln('Linh 10%','−'+money(linhCut),'neg'):''}${bombC?ln(rx().bombLine+` ×${S.d.bombN}`,'−'+money(bombC),'neg'):''}
    <div class="ln tot"><span>${T.rProfit}</span><b class="${profit>=0?'pos':'neg'}">${money(profit)}</b></div>${ln(T.rCash,money(G.cash))}
-   ${whoLine('khai')}<p>${tip}</p><div class="btns"><button class="go" id="nm">${T.nextMo}</button></div>`);portrait($('pt'),'khai');
+   ${whoLine('khai')}<p>${tip}</p><div class="btns"><button class="go" id="nm">${T.nextMo}</button></div>`);portrait($('pt'),'khai');tallyFX(profit,r.sold);
   save();$('nm').onclick=()=>{sfx('click');closeSheet();if(G.over)return G.over==='done'&&S.y2?yearTwoEnd():ending();if([3,6,9].includes(m)&&!S.flags['che'+m]){S.flags['che'+m]=1;return chapterEnd(m/3)}nextMonth()}}
 function arrive(){let n=0;G.prods.forEach(p=>{p.incoming=(p.incoming||[]).filter(o=>{if(o.at<=G.month){const tot=p.stock*p.cost+o.q*o.uc;p.stock+=o.q;p.cost=Math.round(tot/Math.max(1,p.stock));n+=o.q;return false}return true})});if(n)setTimeout(()=>toast((LANG==='vi'?'📦 Hàng online đã về: +':'📦 Online stock arrived: +')+n),600)}
 function nextMonth(){arrive();track('month',{m:G.month,cash:Math.round(G.cash/1e6)});S.slots=G.tiredM===G.month&&!S.y2?5:6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
@@ -1488,9 +1542,9 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
   c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pickCat=b.dataset.c;const v=$('nm').value;startScreen();$('nm').value=v});
-  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
+  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());roomSync();FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);S.cat=pickCat;G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:CATP[pickCat][0],first0:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
-    FR.me=FR[pick];PORT.me=PORT[pick];rebuildTown(0);setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
+    FR.me=FR[pick];PORT.me=PORT[pick];rebuildTown(0);roomSync();setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
 function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
 function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN>0);b.title=RUN?T.run:T.walkL;const x=$('runx');if(x)x.textContent=RUN?'×'+(RUN+1):''}}
@@ -1633,7 +1687,7 @@ function unstick(){const m=MP(),tx0=Math.floor(PL.x/TS),ty0=Math.floor(PL.y/TS);
 function free(x,y){return!solidAt(x-4,y-5)&&!solidAt(x+4,y-5)&&!solidAt(x-4,y-1)&&!solidAt(x+4,y-1)}
 let last=0;
 function checkDoor(){const[tx,ty]=ptile(),d=MP().doors.find(d=>d.x===tx&&d.y===ty);if(d)enterDoor(d)}
-function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
+function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);juiceUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);PL.walking=true;checkDoor()}
@@ -1650,7 +1704,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   camX=mw<=VW?(mw-VW)/2:Math.max(0,Math.min(mw-VW,PL.x-VW/2));camY=mh<=VH?(mh-VH)/2-(m.outdoor?0:12):Math.max(0,Math.min(mh-VH,PL.y-14-VH/2));
   cx.drawImage(m.gc,R2(-camX),R2(-camY),R2(mw),R2(mh));
   if(mark){cx.strokeStyle='#fff';cx.lineWidth=SC/2;cx.globalAlpha=mark.t*2;cx.strokeRect(R2(mark.x-6-camX),R2(mark.y-6-camY),R2(12),R2(12));cx.globalAlpha=1}
-  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);
+  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);
   for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}const fr=FR[e.k];if(!fr)continue;cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
     const bob=e.k!=='me'&&Math.sin(ts/600+e.x)>.92?1:0;cx.drawImage(fr[e.dir][e.f],R2(e.x-8-camX),R2(e.y-32-camY+bob),R2(16),R2(33))}
   cx.drawImage(m.fc,R2(-camX),R2(-camY),R2(mw),R2(mh));drawSeasonFront(ts);drawBirds(ts);
@@ -1659,6 +1713,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   if(S&&!UI){const qt=QTARGET[S.slots===0?'sleep':S.q],it=qt&&allItems().find(i=>i.id===qt&&(!i.npc||here(i.npc)));
     if(it){let bx,by;if(it.map===CUR){bx=it.npc?NPCS[it.npc].x:it.cx;by=it.npc?NPCS[it.npc].y-36:it.cy-14}else{const d=doorTo(it.map);if(d){bx=d.x*TS+8;by=d.y*TS-14}}
       if(bx!=null){by+=Math.sin(ts/200)*1.5;cx.fillStyle='#ffd35c';cx.strokeStyle='#3a2a1e';cx.lineWidth=SC/2;cx.fillRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.strokeRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.fillStyle='#3a2a1e';cx.fillRect(R2(bx-.75-camX),R2(by-8.5-camY),R2(1.5),R2(4));cx.fillRect(R2(bx-.75-camX),R2(by-3.5-camY),R2(1.5),R2(1.2))}}}
+  drawEmotes(ts);
   if(S&&G){const used=6-S.slots,k=m.outdoor?1:.45;
     if(used>=4){const lamps=m.outdoor?m.lamps.map(([a,b])=>[a*TS+8,b*TS-13]):[[m.W*TS/2,30]];for(const[lx,ly]of lamps){const g=cx.createRadialGradient(R2(lx-camX),R2(ly-camY),0,R2(lx-camX),R2(ly-camY),R2(m.outdoor?40:90));g.addColorStop(0,'rgba(255,214,120,.35)');g.addColorStop(1,'rgba(255,214,120,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height)}}
     cx.fillStyle=used<=3?`rgba(255,150,70,${used*.045*k})`:`rgba(30,40,120,${(.14+(used-3)*.08)*k})`;cx.fillRect(0,0,cv.width,cv.height);
@@ -1670,7 +1725,7 @@ function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(FX){FX.t-=
 function hideHint(){const h=$('hint');if(h)h.style.display='none'}
 function setHint(){$('hint').textContent=matchMedia('(pointer:coarse)').matches?T.hintT:T.hintK}
 // ---------- town life: walkers, cat, birds, seasons ----------
-const WALK_WP=[[2,10],[30,11],[15,16],[13,8],[24,8],[6,11],[20,11],[10,18],[22,20],[17,12],[28,15],[3,13],[19,19]];
+const WALK_WP=[[2,10],[30,11],[15,16],[13,8],[24,8],[6,11],[20,11],[10,18],[22,20],[17,12],[24,20],[3,13],[19,19]];
 const WALKERS=['p1','p2','p3','p4'].map((k,i)=>({k,x:0,y:0,path:[],wait:1+i*2,dir:0,t:0,init:false,walking:false}));
 const CAT={x:0,y:0,home:[20,15],path:[],wait:2,dir:2,t:0,nap:0,init:false};let BIRDS=[],birdT=4;
 function townOK(tx,ty){const m=MAPS.town;return tx>=0&&ty>=0&&tx<m.W&&ty<m.H&&!m.solid[ty][tx]&&m.g[ty][tx]!=='w'&&!m.doors.some(d=>d.x===tx&&d.y===ty)}
@@ -1709,6 +1764,222 @@ function drawSeasonFront(ts){if(CUR!=='town'||!G)return;const R2=v=>Math.round(v
   if(c===9){for(let i=0;i<10;i++){const t=(i+.5)/10,X=9*TS+9+(12*TS)*t-camX,Y=9*TS-10+Math.sin(t*Math.PI)*10-camY;lant(X,Y+2,['#ffd35c','#e8443a','#7fd6c9','#ff8fa3'][i%4],'star')}}
   if(c===1||c===2){for(let i=0;i<8;i++){const t=(i+.5)/8,X=9*TS+9+(12*TS)*t-camX,Y=9*TS-10+Math.sin(t*Math.PI)*10-camY;lant(X,Y+2,'#d6262d','box')}[[4,6],[14,6],[25,6]].forEach(([a,b])=>{lant(a*TS+8-14-camX,b*TS-camY,'#d6262d','box');lant(a*TS+8+14-camX,b*TS-camY,'#d6262d','box')});
     const X=15*TS-camX,Y=17.6*TS-camY;cx.fillStyle="#c0262d";cx.fillRect(R2(X-38),R2(Y-6),R2(76),R2(10));cx.fillStyle='#f2c21c';cx.font=`bold ${R2(6)}px Pixel,monospace`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(STx.tetBanner,R2(X),R2(Y-1))}}
+
+// ---------- game feel: coin bursts, floating numbers, cash ticker, shake, emote bubbles, running dust ----------
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}})();
+function fxLayer(){let l=$('fxl');if(!l){l=document.createElement('div');l.id='fxl';document.body.appendChild(l)}return l}
+function ptOf(el){if(!el)return{x:innerWidth/2,y:innerHeight/2};if(el.getBoundingClientRect){const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}}return el}
+// coins pop out of `from` and fly to the wallet (or `to`)
+function coinBurst(from,n,to){if(RM||!document.body.animate)return;const L=fxLayer(),a=ptOf(from),b=ptOf(to||document.querySelector('.cgold'));n=Math.max(1,Math.min(16,n||8));
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='fxcoin';L.appendChild(c);const ang=Math.random()*Math.PI*2,r=18+Math.random()*34,mx=a.x+Math.cos(ang)*r,my=a.y+Math.sin(ang)*r-14;
+    const an=c.animate([{transform:`translate(${a.x}px,${a.y}px) scale(.5)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15)`,opacity:1,offset:.32},{transform:`translate(${b.x}px,${b.y}px) scale(.55)`,opacity:.85}],{duration:620+i*45,easing:'cubic-bezier(.35,.6,.45,1)'});
+    an.onfinish=()=>{c.remove();if(i%4===0)sfx('tick')}}}
+// a number that floats up and fades
+function floatNum(txt,at,cls){if(!document.body.animate)return;const L=fxLayer(),p=ptOf(at),e=document.createElement('b');e.className='fxnum '+(cls||'');e.textContent=txt;L.appendChild(e);
+  const dy=RM?0:-34;e.animate([{transform:`translate(${p.x}px,${p.y}px) translate(-50%,-50%) scale(.8)`,opacity:0},{transform:`translate(${p.x}px,${p.y-8}px) translate(-50%,-50%) scale(1.08)`,opacity:1,offset:.18},{transform:`translate(${p.x}px,${p.y+dy}px) translate(-50%,-50%)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>e.remove()}
+// wallet: float +/− on every change and roll the number
+let LC=null,LCS=null,LCa=0;
+function cashTick(v){const el=document.querySelector('.cgold');if(LCS!==S){LCS=S;LC=v;return}const d=v-LC,from=LC;LC=v;if(!el||Math.abs(d)<1000)return;
+  floatNum((d>0?'+':'−')+money(Math.abs(d)),{x:ptOf(el).x-10,y:ptOf(el).y+26},d>0?'pos':'neg');if(RM)return;
+  const t0=performance.now(),id=++LCa,run=t=>{if(id!==LCa)return;const k=Math.min(1,(t-t0)/450),e=document.querySelector('.cgold');if(!e)return;e.textContent=money(Math.round(from+(v-from)*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(run)};requestAnimationFrame(run)}
+// short shake (screen or an element)
+function shake(el,px,ms){el=el||$('cv');if(RM||!el||!el.animate)return;px=px||5;const f=[];for(let i=0;i<7;i++){const k=1-i/7;f.push({transform:`translate(${(Math.random()*2-1)*px*k}px,${(Math.random()*2-1)*px*k}px)`})}f.push({transform:'translate(0,0)'});el.animate(f,{duration:ms||280,easing:'linear'})}
+// ---------- world emote bubbles (drawn on the game canvas) ----------
+const EMOB={heart:['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],note:['..XXX','..X.X','..X..','.XX..','XXX..','.X...'],dots:['X.X.X'],
+  mail:['XXXXXXX','XX...XX','X.X.X.X','X..X..X','XXXXXXX'],excl:['XX','XX','XX','XX','..','XX'],coin:['.XXX.','XXOXX','XXOXX','XXOXX','.XXX.'],sweat:['..X..','.XXX.','XXXXX','XXXXX','.XXX.']};
+const EMOC={heart:'#e8443a',note:'#3a2a1e',dots:'#3a2a1e',mail:'#c0392b',excl:'#e8443a',coin:'#e8a33a',sweat:'#5aa0e8'};
+let EMO=[],DUST=[],dustT=0,emoT=4,lastJ=0;
+function emote(icon,ref,dur){if(!ref)return;EMO=EMO.filter(e=>e.ref!==ref);EMO.push({icon,ref,t:dur||1.7,d:dur||1.7})}
+function iconAt(icon,wx,wy,sc,col){const b=EMOB[icon],R2=v=>Math.round(v*SC),w=b[0].length,h=b.length,bw=w+4,bh=h+4,x0=wx-bw/2,y0=wy-bh;
+  cx.save();cx.translate(R2(wx-camX),R2(wy-camY));cx.scale(sc,sc);cx.translate(-R2(wx-camX),-R2(wy-camY));
+  cx.fillStyle='#3a2a1e';cx.fillRect(R2(x0-1-camX),R2(y0-1-camY),R2(bw+2),R2(bh+2));cx.fillStyle='#fffaf0';cx.fillRect(R2(x0-camX),R2(y0-camY),R2(bw),R2(bh));
+  cx.fillStyle='#3a2a1e';cx.fillRect(R2(wx-1-camX),R2(y0+bh-camY),R2(2),R2(2));cx.fillStyle='#fffaf0';cx.fillRect(R2(wx-1-camX),R2(y0+bh-camY),R2(2),R2(1));
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=b[j][i];if(ch==='.')continue;cx.fillStyle=ch==='O'?'#fff2a8':col||EMOC[icon];cx.fillRect(R2(x0+2+i-camX),R2(y0+2+j-camY),R2(1),R2(1))}cx.restore()}
+function drawEmotes(ts){const dt=Math.min(.05,(ts-lastJ)/1000||0);lastJ=ts;
+  for(const e of EMO){e.t-=dt;const r=e.ref,mp=r.map||(WALKERS.includes(r)||r===CAT?'town':null);if(mp&&mp!==CUR)continue;if(r.when&&!r.when())continue;const age=e.d-e.t,sc=RM?1:age<.15?.4+age/.15*.6:e.t<.25?Math.max(.2,e.t/.25):1;iconAt(e.icon,r.x,r.y-34-(RM?0:Math.min(age,.3)*6),sc)}
+  EMO=EMO.filter(e=>e.t>0);
+  if(CUR==='town'&&S&&typeof mailUnread==='function'&&mailUnread()>0&&!UI)iconAt('mail',2*TS+8,8*TS-6+(RM?0:Math.sin(ts/260)*1.5),1)}
+function drawDust(ts){const dt=Math.min(.05,(ts-(drawDust.l||ts))/1000);drawDust.l=ts;
+  if(!RM&&S&&!UI&&PL.walking&&(RUN>0||KEYS.shift)){dustT-=dt;if(dustT<=0){dustT=.07;DUST.push({x:PL.x+(Math.random()-.5)*5,y:PL.y-1,t:.42,v:(Math.random()-.5)*6})}}
+  const R2=v=>Math.round(v*SC),m=MP();for(const p of DUST){p.t-=dt;p.x+=p.v*dt;p.y-=4*dt;const a=Math.max(0,p.t/.42),s=1.5+(1-a)*2;cx.fillStyle=m.outdoor?`rgba(236,224,200,${a*.7})`:`rgba(214,184,140,${a*.6})`;cx.fillRect(R2(p.x-s/2-camX),R2(p.y-s/2-camY),R2(s),R2(s))}
+  DUST=DUST.filter(p=>p.t>0)}
+// townsfolk sometimes hum or think
+function juiceUpdate(dt){if(!S||UI||CUR!=='town')return;emoT-=dt;if(emoT>0)return;emoT=3+Math.random()*4;
+  const vis=WALKERS.filter(w=>w.init&&Math.abs(w.x-PL.x)<VW/2&&Math.abs(w.y-PL.y)<VH/2);if(!vis.length)return;const w=vis[Math.floor(Math.random()*vis.length)];emote(['note','dots','note','heart'][Math.floor(Math.random()*4)],w,1.5)}
+// ---------- month-end tally: lines count in one by one, profit stamp, coins or shake, records ----------
+function tallyFX(profit,sold){const sh=$('ui').firstChild;if(!sh)return;const best=S.best||(S.best={p:null,o:0}),recP=G.hist.length>1&&profit>0&&(best.p==null||profit>best.p),recO=G.hist.length>1&&sold>best.o;
+  best.p=best.p==null?profit:Math.max(best.p,profit);best.o=Math.max(best.o,sold);
+  const lns=[...sh.querySelectorAll('.ln')],tot=sh.querySelector('.ln.tot');let i=0,tm=0,fin=false;
+  const badge=()=>{if(!(recP||recO))return;const p=document.createElement('p');p.className='rec';p.textContent='🏆 '+(LANG==='vi'?(recP?'Kỷ lục lãi mới!':'Kỷ lục đơn mới!'):(recP?'New profit record!':'New orders record!'));sh.insertBefore(p,sh.firstChild);sfx('great')};
+  const end=()=>{if(fin)return;fin=true;clearTimeout(tm);lns.forEach(l=>l.classList.remove('tl0'));if(tot){const b=tot.querySelector('b');b.textContent=money(profit);b.classList.add('stamp');sfx('thud');
+      if(profit>0)coinBurst(b,Math.min(14,4+Math.round(profit/1e6)));else if(profit<0)shake(sh,6,320)}setTimeout(badge,350)};
+  if(RM||!lns.length)return end();lns.forEach(l=>l.classList.add('tl0'));
+  const step=()=>{if(fin)return;if(i>=lns.length)return end();const l=lns[i++];l.classList.remove('tl0');l.classList.add('tl1');
+    if(l===tot){const b=l.querySelector('b'),t0=performance.now(),run=t=>{if(fin)return;const k=Math.min(1,(t-t0)/650);b.textContent=money(Math.round(profit*(1-Math.pow(1-k,3))));if(k<1){if(Math.random()<.35)sfx('tick');requestAnimationFrame(run)}else{tm=setTimeout(step,120);if(i>=lns.length)end()}};requestAnimationFrame(run);return}
+    sfx('tick');tm=setTimeout(step,150)};
+  sh.addEventListener('pointerdown',end,{once:true});tm=setTimeout(step,250)}
+
+// ---------- Sales Rush: one live evening of orders (buyers react to your price, chat, haggle, COD bombs) ----------
+const RX={
+vi:{title:'⚡ Giờ cao điểm',lap:'⚡ Giờ cao điểm (trực shop buổi tối)',lapNew:'MỚI',
+ intro:`Tối nay 8–9 giờ là lúc khách vào shop đông nhất. Xem khách phản ứng với giá của em và chốt đơn:<ul><li>😍 hời quá · 🙂 vừa giá → khách tự đặt</li><li>😐 phân vân → tặng mã 5% để chốt</li><li>💬 tin nhắn → bấm <b>Trả lời</b> trước khi khách đi</li><li>🙏 xin bớt giá → em tự quyết</li><li>🚩 đơn COD đáng ngờ → gọi xác nhận trước</li></ul><small>Đây là mô phỏng một buổi tối để em đọc phản ứng của khách. Doanh số thật vẫn tính cuối tháng. Trả lời nhanh giúp tăng tỉ lệ chốt đơn cả tháng.</small>`,
+ start:'Mở shop ▸',end:'Kết thúc sớm',love:'Hời quá, đặt liền!',ok:'Chốt đơn.',meh:'Phân vân quá…',meh2:'Thôi để mai tính.',mad:'Đắt quá, thôi.',vou:'🎟 Tặng mã 5%',vouUsed:'Có mã giảm, chốt luôn!',
+ reply:'Trả lời',chats:['Shop ơi còn hàng không ạ?','Ship về Đà Nẵng mấy ngày shop?','Hàng có giống hình không shop?','Có màu khác không ạ?','Hàng chính hãng không shop?','Hôm nay đặt mai có giao không?','Có hướng dẫn dùng không shop?'],
+ replied:'Cảm ơn shop, đặt luôn!',lookMore:'Cảm ơn shop, để mình xem thêm.',slow:'Shop rep chậm quá…',
+ hag:n=>`Bớt ${n} nha shop 🥺`,yes:'Đồng ý',gift:'Tặng quà nhỏ',no:'Giữ giá',agreed:'Chốt! Cảm ơn shop.',gifted:'Ôi có quà, chốt luôn!',heldYes:'Thôi được, chốt giá này.',heldNo:'Vậy mình qua shop khác nha.',
+ bomb:q=>`🚩 Đơn COD ${q} hộp · tài khoản mới tạo · chưa có đánh giá · địa chỉ "gần chợ"`,bOk:'Xác nhận đơn',bCall:'📞 Gọi xác nhận',bCaught:'Gọi không ai nghe → huỷ đơn. Thoát một đơn bom!',bLegit:'Khách nghe máy, xác nhận. Giao bình thường.',bIn:'Đã xác nhận đơn…',
+ combo:n=>`Combo x${n}!`,sumT:'Hết giờ cao điểm',sOrd:(n,v)=>`🛒 <b>${n}/${v}</b> khách ghé đã đặt hàng (tỉ lệ chốt <b>${v?Math.round(n/v*100):0}%</b>)`,sChat:(a,b)=>`💬 Trả lời <b>${a}/${b}</b> tin nhắn`,
+ sHag:(n,t,p)=>`🙏 Bớt giá cho ${n} khách, tổng ${t}. Mỗi lần bớt như vậy mất khoảng <b>${p}%</b> tiền lời của đơn đó.`,sGift:n=>`🎁 Tặng quà nhỏ cho ${n} khách (khách vui, dễ đánh giá tốt)`,
+ sCaught:n=>`🚩 Chặn được <b>${n}</b> đơn bom`,sIn:(n,c)=>`⚠ Nhận ${n} đơn COD đáng ngờ. Nếu khách bom, em mất phí ship hai chiều khoảng ${c} mỗi đơn.`,
+ rHead:(k,p)=>`Khách phản ứng với giá <b>${k}</b> ở ${p}:`,tHigh:r=>`Nhiều khách thấy đắt. Giá thị trường khoảng ${r}: thử giảm giá hoặc thêm khuyến mãi.`,tLow:'Nhiều khách thấy quá hời. Em có thể tăng giá một chút mà vẫn bán được.',tOk:'Giá đang vừa với đa số khách.',
+ eff:(c,r)=>`Tháng này: tỉ lệ chốt đơn <b>+${c}%</b>${r?` · điểm shop <b>+${r}</b>`:''}`,best:n=>`Combo cao nhất: x${n}`,done:'Xong',
+ rlog:(p,a)=>`⚡ Lần trực shop trước ở ${p}: 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Đơn COD bị bom',used:'Tháng này em đã trực shop rồi.',
+ names:['meomun_98','chi.ha92','tuananh.nt','ngocnhi_','be.bong','hoang.long','thao.my','kimchi.ng','duy_khang','an.nhien','minh.chau','bao.ngoc','quoc.huy','lan.anh_','tien.dat','phuong.vy','gau.truc','nhu.y']},
+en:{title:'⚡ Rush Hour',lap:'⚡ Rush Hour (watch the shop tonight)',lapNew:'NEW',
+ intro:`8–9 PM is when most buyers visit. Watch how they react to your price and close the sales:<ul><li>😍 great deal · 🙂 fair price → they order by themselves</li><li>😐 unsure → give a 5% voucher to close</li><li>💬 messages → tap <b>Reply</b> before they leave</li><li>🙏 asking for a discount → your call</li><li>🚩 suspicious cash-on-delivery order → call to confirm first</li></ul><small>This is a simulated evening so you can read buyers' reactions. Real sales are still counted at month end. Fast replies raise your conversion for the whole month.</small>`,
+ start:'Open shop ▸',end:'End early',love:'What a deal, ordering!',ok:'Ordered.',meh:'Hmm, not sure…',meh2:'Maybe tomorrow.',mad:'Too pricey, no thanks.',vou:'🎟 Give 5% off',vouUsed:'Got a voucher, ordering!',
+ reply:'Reply',chats:['Is this still in stock?','How many days to ship to Da Nang?','Does it look like the photos?','Any other colours?','Is it authentic?','If I order today, does it arrive tomorrow?','Does it come with instructions?'],
+ replied:'Thanks, ordering now!',lookMore:'Thanks, I\'ll look around.',slow:'So slow to reply…',
+ hag:n=>`${n} off please? 🥺`,yes:'Agree',gift:'Add a small gift',no:'Hold the price',agreed:'Deal! Thank you.',gifted:'A gift? Ordering!',heldYes:'Fine, I\'ll take it.',heldNo:'I\'ll check another shop then.',
+ bomb:q=>`🚩 Cash-on-delivery order, ${q} units · brand-new account · no reviews · address "near the market"`,bOk:'Confirm order',bCall:'📞 Call to confirm',bCaught:'Nobody answers → order cancelled. Bomb avoided!',bLegit:'The buyer answers and confirms. Ship as usual.',bIn:'Order confirmed…',
+ combo:n=>`Combo x${n}!`,sumT:'Rush hour is over',sOrd:(n,v)=>`🛒 <b>${n}/${v}</b> visitors ordered (conversion <b>${v?Math.round(n/v*100):0}%</b>)`,sChat:(a,b)=>`💬 Replied to <b>${a}/${b}</b> messages`,
+ sHag:(n,t,p)=>`🙏 Gave ${n} buyers a discount, ${t} in total. Each one cost about <b>${p}%</b> of that order's profit.`,sGift:n=>`🎁 Small gifts for ${n} buyers (happy buyers leave better reviews)`,
+ sCaught:n=>`🚩 Stopped <b>${n}</b> fake orders`,sIn:(n,c)=>`⚠ You accepted ${n} suspicious cash-on-delivery orders. If they refuse delivery, you pay two-way shipping, about ${c} each.`,
+ rHead:(k,p)=>`How buyers reacted to <b>${k}</b> at ${p}:`,tHigh:r=>`Many buyers found it pricey. The market price is about ${r}: try a lower price or a promotion.`,tLow:'Many buyers thought it was a steal. You could raise the price a little and still sell.',tOk:'Your price suits most buyers.',
+ eff:(c,r)=>`This month: conversion <b>+${c}%</b>${r?` · shop score <b>+${r}</b>`:''}`,best:n=>`Best combo: x${n}`,done:'Done',
+ rlog:(p,a)=>`⚡ Last rush at ${p}: 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Refused COD orders',used:'You already watched the shop this month.',
+ names:['meomun_98','chi.ha92','tuananh.nt','ngocnhi_','be.bong','hoang.long','thao.my','kimchi.ng','duy_khang','an.nhien','minh.chau','bao.ngoc','quoc.huy','lan.anh_','tien.dat','phuong.vy','gau.truc','nhu.y']}};
+const rx=()=>RX[LANG];
+let FACES=null;
+function buyerFaces(){if(FACES)return FACES;FACES=[];const sk=['#f2c9a0','#e8b48a','#d39a6e','#f5d6b8'],hr=['#2a1c14','#4a2e1a','#6b3f22','#1c1c28','#8a5a2e','#3a2a3e'],sh=['#d9443a','#3f6fae','#3f9a5a','#e8b04a','#ee7fac','#6a4ce2'];
+  for(let i=0;i<12;i++){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d'),f=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},s=sk[i%4],h=hr[(i*5)%6],t=sh[(i*7)%6];
+    f('#bfe3f0',0,0,16,16);f(t,2,13,12,3);f(t,1,14,14,2);f(s,6,11,4,2);f(s,4,4,8,8);f(s,3,6,1,3);f(s,12,6,1,3);
+    f(h,3,2,10,3);f(h,3,4,2,3);f(h,11,4,2,3);if(i%3===0){f(h,2,5,2,8);f(h,12,5,2,8)}if(i%4===1){f(h,5,1,6,2)}if(i%4===3){f(h,4,4,4,1)}
+    f('#2a1c14',6,8,1,2);f('#2a1c14',9,8,1,2);f('#ffffff',6,8,1,1);f('#ffffff',9,8,1,1);if(i%5===2){f('#3a2a1e',5,7,3,1);f('#3a2a1e',8,7,3,1)}
+    f('#e89a8a',5,10,1,1);f('#e89a8a',10,10,1,1);f(i%2?'#c96a5a':'#a8503f',7,11,2,1);FACES.push(c.toDataURL())}return FACES}
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=G.prods.map((p,i)=>({p,i})).filter(o=>o.p.stock>0&&o.p.live<=G.month);if(!list.length)return toast(T.needStock);
+  UI=true;const o=document.createElement('div');o.id='mg';o.innerHTML=`<div class="mgc rushc"><b class="mgt">${R.title}</b><div class="p small rintro">${R.intro}</div><button class="go" id="mgGo">${R.start}</button></div>`;document.body.appendChild(o);
+  const info=list.map(({p,i})=>{const d=D.prods[i]||{},eff=Math.round((d.price||refPrice(G,p))*(1-(d.promo||0))),P=PROD[p.key],u=unit(G,p,eff,0,false,{vx:!!D.vx});return{p,key:p.key,eff,ref:P.ref*drift(G),sig:clamp(.3/CATINFO[P.cat].el,.1,.22),contrib:u.contrib,d:[0,0,0,0]}});
+  const react=(f,b)=>{const w=f.ref*(.92+.16*G.rating/100)*Math.exp(gauss()*f.sig)*(b||1),r=f.eff/w;return r<.85?0:r<1?1:r<1.15?2:3};
+  const st={sold:0,wal:0,vis:0,chats:0,rep:0,hag:0,hagAmt:0,hagLoss:0,gifts:0,bombIn:0,caught:0,combo:0,best:0,vou:0};let feed,run=true,t0=0,spawned=0,live=0,raf=0;
+  const TY='bchbxbcbhcbxbcbhbcbxcbhb'.split(''),N=TY.length,DUR=N*1.75+3,at=TY.map((_,k)=>.8+k*1.75+Math.random()*.5),F=buyerFaces();
+  $('mgGo').onclick=()=>{sfx('click');begin()};
+  function begin(){o.querySelector('.mgc').innerHTML=`<div class="rtop"><b class="rtt">${R.title}</b><span id="rvis">👀 0</span><span id="rwal">🛒 0</span><button class="mini" id="rx">✕</button></div><div class="rbar"><i id="rtm"></i></div><div id="rfeed"></div><div id="rcmb"></div>`;
+    feed=$('rfeed');$('rx').onclick=()=>{sfx('click');finish()};t0=performance.now();raf=requestAnimationFrame(tick)}
+  function tick(now){if(!run)return;const t=(now-t0)/1000;$('rtm').style.width=Math.max(0,100-t/DUR*100)+'%';
+    while(spawned<N&&t>=at[spawned])spawn(TY[spawned++]);if(t>=DUR&&live===0)return finish();if(t>=DUR+6)return finish();raf=requestAnimationFrame(tick)}
+  function top(){$('rvis').textContent='👀 '+st.vis;$('rwal').textContent='🛒 '+st.sold}
+  function card(type,f,msg,emo){const c=document.createElement('div');c.className='rcard t-'+type;const nm=R.names[Math.floor(Math.random()*R.names.length)];
+    c.innerHTML=`<img class="rav" alt="" src="${F[Math.floor(Math.random()*F.length)]}"><div class="rbody"><div class="rname">${nm} <small>· ${pn(f.key)} · ${money(f.eff)}</small></div><div class="rmsg"><span class="remo">${emo}</span> <span class="rtx">${msg}</span></div><div class="rbtns"></div></div>`;
+    feed.prepend(c);while(feed.children.length>6)feed.lastChild.remove();sfx('ting');live++;st.vis++;top();c.done=false;return c}
+  function life(c,sec,onTime){const b=document.createElement('i');b.className='rlife';b.style.animationDuration=sec+'s';c.appendChild(b);c.tm=setTimeout(()=>{if(!c.done)onTime()},sec*1000)}
+  function btns(c,arr){const w=c.querySelector('.rbtns');w.innerHTML='';arr.forEach(([lab,fn,cls])=>{const b=document.createElement('button');b.className='mini '+(cls||'');b.innerHTML=lab;b.onclick=e=>{e.stopPropagation();if(c.done)return;clearTimeout(c.tm);sfx('click');fn()};w.appendChild(b)})}
+  function say(c,emo,txt){c.querySelector('.remo').textContent=emo;c.querySelector('.rtx').textContent=txt}
+  function close(c,cls){if(c.done)return;c.done=true;live--;clearTimeout(c.tm);c.querySelector('.rbtns').innerHTML='';const l=c.querySelector('.rlife');if(l)l.remove();c.classList.add(cls);setTimeout(()=>{c.classList.add('gone')},1800)}
+  function buy(c,f,emo,txt,act){say(c,emo,txt);close(c,'ok');st.sold++;st.wal+=f.eff;top();coinBurst(c.querySelector('.rav'),4,$('rwal'));sfx('coin');
+    if(act){st.combo++;st.best=Math.max(st.best,st.combo);if(st.combo>=3){const k=$('rcmb');k.textContent=R.combo(st.combo);k.classList.remove('cpop');void k.offsetWidth;k.classList.add('cpop')}}}
+  function lose(c,emo,txt,cls){say(c,emo,txt);close(c,cls||'no');if(cls!=='saved')st.combo=0}
+  function spawn(type){const f=info[Math.floor(Math.random()*info.length)];
+    if(type==='b'){const r=react(f);f.d[r]++;const c=card('b',f,[R.love,R.ok,R.meh,R.mad][r],['😍','🙂','😐','😠'][r]);
+      if(r<2)setTimeout(()=>buy(c,f,r?'🙂':'😍',r?R.ok:R.love),r?900:500);
+      else if(r===2){btns(c,[[R.vou,()=>{st.vou++;buy(c,f,'🙂',R.vouUsed,1)},'go']]);life(c,3.5,()=>lose(c,'😐',R.meh2))}
+      else setTimeout(()=>lose(c,'😠',R.mad),1200)}
+    else if(type==='c'){st.chats++;const c=card('c',f,R.chats[Math.floor(Math.random()*R.chats.length)],'💬'),t1=performance.now();
+      btns(c,[[R.reply,()=>{st.rep++;const fast=performance.now()-t1<1600,r=react(f,1.05);f.d[r]++;if(r<3)buy(c,f,'🙂',R.replied,fast||1);else lose(c,'🤔',R.lookMore)},'go']]);life(c,4.2,()=>lose(c,'😤',R.slow))}
+    else if(type==='h'){const amt=Math.max(2000,Math.round(f.eff*.07/1000)*1000),c=card('h',f,R.hag(money(amt)),'🙏');
+      btns(c,[[R.yes,()=>{st.hag++;st.hagAmt+=amt;st.hagLoss+=f.contrib>0?amt/f.contrib:1;buy(c,f,'🥰',R.agreed,1)}],[R.gift,()=>{st.gifts++;buy(c,f,'🥰',R.gifted,1)}],[R.no,()=>{if(Math.random()<.45)buy(c,f,'🙂',R.heldYes);else lose(c,'😕',R.heldNo)}]]);
+      life(c,5,()=>lose(c,'😕',R.heldNo))}
+    else{const q=3+Math.floor(Math.random()*4),legit=Math.random()<.25,c=card('x',f,R.bomb(q),'📦');
+      const ok=()=>{if(legit)buy(c,f,'🙂',R.bLegit);else{st.bombIn++;say(c,'📦',R.bIn);close(c,'warn');st.sold++;top()}};
+      btns(c,[[R.bOk,ok],[R.bCall,()=>{if(legit)buy(c,f,'🙂',R.bLegit,1);else{st.caught++;lose(c,'🛡',R.bCaught,'saved');sfx('chime')}},'go']]);life(c,5,ok)}}
+  function finish(){if(!run)return;run=false;cancelAnimationFrame(raf);feed&&feed.querySelectorAll('.rcard').forEach(c=>clearTimeout(c.tm));
+    const a=st.chats?st.rep/st.chats:1,conv=Math.round((.01+.04*a)*100),rb=Math.min(2,(a>=.7?1:0)+(st.gifts>=2?1:0)),bc=Math.max(30000,(G.retship||15000)*2);
+    G.rushC=conv/100;S.d.rBonus+=rb;S.d.bombN=(S.d.bombN||0)+st.bombIn;S.d.bombC=bc;S.d.rush=1;S.flags.bombCaught=(S.flags.bombCaught||0)+st.caught;S.rlog=S.rlog||{};
+    if(st.best>=8)ach('rush');if(S.flags.bombCaught>=3)ach('nobomb');
+    const rows=info.filter(f=>f.d.some(v=>v)).map(f=>{const n=f.d.reduce((x,y)=>x+y,0),pc=f.d.map(v=>Math.round(v/n*100));S.rlog[f.key]={p:f.eff,d:f.d.slice()};
+      const tip=(f.d[2]+f.d[3])/n>.5?R.tHigh(money(refPrice(G,f.p))):f.d[0]/n>.45?R.tLow:R.tOk;
+      return`<p class="small">${R.rHead(pn(f.key),money(f.eff))}</p><div class="rreact">${['#2f8a4a','#7fd6c9','#f2c94c','#e86a5a'].map((col,k)=>pc[k]?`<span style="width:${pc[k]}%;background:${col}">${['😍','🙂','😐','😠'][k]} ${f.d[k]}</span>`:'').join('')}</div><p class="small">${tip}</p>`}).join('');
+    const avgLoss=st.hag?Math.round(st.hagLoss/st.hag*100):0;
+    o.querySelector('.mgc').innerHTML=`<b class="mgt">${R.sumT}</b><div class="rsum"><p>${R.sOrd(st.sold,st.vis)}</p><p>${R.sChat(st.rep,st.chats)}</p>${st.hag?`<p>${R.sHag(st.hag,money(st.hagAmt),avgLoss)}</p>`:''}${st.gifts?`<p>${R.sGift(st.gifts)}</p>`:''}${st.caught?`<p>${R.sCaught(st.caught)}</p>`:''}${st.bombIn?`<p class="neg">${R.sIn(st.bombIn,money(bc))}</p>`:''}${st.best>=3?`<p class="small">${R.best(st.best)}</p>`:''}
+      ${rows}<p class="news">${R.eff(conv,rb)}</p></div><button class="go" id="mgOk">${R.done}</button>`;
+    sfx(a>=.7?'win':'good');$('mgOk').onclick=()=>{sfx('click');o.remove();UI=false;hud();save();done&&done()}}}
+
+// ---------- mailbox (letters from friends, family, the marketplace) + shop upgrades ----------
+const MX={
+vi:{box:'Hộp thư',empty:'Hộp thư trống. Đầu tháng sau ghé xem nhé.',claim:'Nhận quà 🎁',back:'◂ Hộp thư',got:'Đã nhận',new:'MỚI',
+ from:{mom:'Mẹ',plat:'Ban quản lý sàn',ward:'Tổ dân phố',buyer:'Một khách quen'},
+ gift:{cash:v=>`${money(v)} tiền mặt`,sp:v=>`${v} điểm kỹ năng`,pack:v=>`+${v} đơn đóng gói tháng này`,rating:v=>`+${v} điểm shop`},
+ L:{
+  mom1:'Con thương,\nMẹ nghe con mở shop online, mẹ mừng lắm mà cũng lo. Nhớ ăn uống đầy đủ, đừng thức khuya quá. Mẹ gửi ít tiền đi chợ, con cầm lấy mà xoay xở.\nMẹ',
+  chat2:n=>`Chào chủ shop ${n},\nMẹo tuần này: khách nhắn hỏi mà shop trả lời chậm thì khách đi mất. Buổi tối là giờ đông khách nhất. Thử mở <b>Giờ cao điểm</b> trên laptop để trực chat.\nBan quản lý sàn`,
+  plat3:n=>`Chào chủ shop ${n},\nKhách tin <b>đánh giá có hình</b> hơn lời quảng cáo. Gói hàng kỹ, kèm một lời cảm ơn nhỏ, khách sẽ dễ để lại đánh giá đẹp.\nBan quản lý sàn`,
+  tu1:n=>`Cháu ${n},\nCô ghé ngang hỏi thăm thôi. Nhớ là trước Tết cháu trả cô 100 triệu nha. Làm ăn cứ từ từ, đừng liều. Cô tin cháu.\nCô Tư`,
+  s99:'Thông báo: tháng này có Sale 9.9!\nĐơn thường tăng mạnh trong ngày sale. Nhớ chuẩn bị đủ hàng, đủ sức đóng gói, và tính kỹ giá sau giảm còn lời không trước khi đăng ký.\nBan quản lý sàn',
+  moon:'Kính mời bà con,\nĐêm rằm tháng Tám, tổ dân phố tổ chức rước đèn cho các cháu ở quảng trường. Nhà nào có đèn ông sao thì treo trước cửa cho vui nhé!\nTổ dân phố',
+  s1111:'11.11 là ngày sale lớn nhất năm.\nĐơn có thể gấp mấy lần ngày thường. Kiểm tra tồn kho, người đóng gói, và giá sau giảm. Chúc shop bội thu!\nBan quản lý sàn',
+  xmas:n=>`Giáng sinh vui vẻ nha ${n}!\nNăm nay hai đứa mình cùng cày sale mệt xỉu. Gửi bạn tấm thiệp này, mong năm sau đơn về ầm ầm. Nhớ nghỉ ngơi đó!\nVy`,
+  tu2:n=>`Cháu ${n},\nTháng sau là Tết rồi. Sáng mùng một cô ghé nha. Cháu tính trước tiền nong, có gì khó cứ nói thật với cô.\nCô Tư`,
+  tet:'Con ơi,\nTết này con có về nhà không? Mẹ gói bánh chưng rồi. Mẹ gửi con bao lì xì đầu năm, chúc con buôn may bán đắt.\nMẹ',
+  khai3:n=>`${n} ơi,\nAnh thấy em tiến bộ nhanh lắm. Anh có một suất học thử khoá online, tặng em luôn. Học xong nhớ áp dụng nha.\nKhải`,
+  sau2:n=>`Con ${n},\nBà dư mấy chồng thùng carton với cuộn băng keo, con lấy mà dùng cho đỡ tốn. Bán đắt nhớ ghé bà lấy hàng nghen.\nBà Sáu`,
+  tung2:n=>`Gửi shop ${n},\nCảm ơn em lúc nào cũng gói hàng gọn gàng, anh giao đỡ cực. Anh xin được voucher ship của công ty, tặng em.\nTùng`,
+  vy2:n=>`Ê ${n},\nHôm bữa nói chuyện vui ghê. Mình bán khác ngành nhưng cực như nhau, có gì cần cứ hú mình nha.\nVy`,
+  fan:'Gửi shop,\nMình nhận hàng rồi, gói kỹ lắm, còn có lời cảm ơn viết tay nữa. Mình đã đánh giá 5 sao và giới thiệu cho bạn bè. Cảm ơn shop nhiều!\nMột khách quen',
+  late:'Nhắc nhở từ sàn,\nShop có đơn giao trễ gần đây. Giao trễ nhiều sẽ làm tụt điểm shop và ít được đề xuất. Hãy tăng sức đóng gói hoặc thuê người phụ.\nBan quản lý sàn'},
+ up:'🛋 Sắm đồ cho shop',upT:'Sắm đồ cho shop',upNote:'Giao trong ngày, không tốn ô thời gian. Hiệu quả là giả định của game, không phải số liệu thật.',own:'Đã có ✓',buy:p=>`Mua · ${p}`,bought:n=>`Đã lắp ${n}!`,
+ U:{ring:['Đèn ring light','Ảnh và video sáng đẹp hơn: tỉ lệ chốt đơn +3%'],table:['Bàn đóng gói','Có chỗ gói hàng gọn: +80 đơn đóng gói mỗi tháng'],shelf:['Kệ để hàng','Hàng xếp theo mã, ít lấy nhầm: tỉ lệ hoàn trả −5%'],printer:['Máy in nhãn','In vận đơn một chạm: sức đóng gói +10%']}},
+en:{box:'Mailbox',empty:'No letters. Check again early next month.',claim:'Take the gift 🎁',back:'◂ Mailbox',got:'Received',new:'NEW',
+ from:{mom:'Mom',plat:'Marketplace team',ward:'Neighbourhood committee',buyer:'A regular customer'},
+ gift:{cash:v=>`${money(v)} in cash`,sp:v=>`${v} skill point`,pack:v=>`+${v} packing capacity this month`,rating:v=>`+${v} shop score`},
+ L:{
+  mom1:'My dear,\nI heard you opened an online shop. I\'m proud, and a little worried. Eat properly and don\'t stay up too late. Here is a little money for groceries.\nMom',
+  chat2:n=>`Hello ${n},\nTip of the week: when buyers ask a question and the shop replies slowly, they leave. Evenings are the busiest time. Try <b>Rush Hour</b> on your laptop to answer chats live.\nMarketplace team`,
+  plat3:n=>`Hello ${n},\nBuyers trust <b>reviews with photos</b> more than ads. Pack carefully and add a small thank-you note, and buyers are more likely to leave a good review.\nMarketplace team`,
+  tu1:n=>`Dear ${n},\nJust checking in. Remember to pay back the ₫100M before Tết. Take it step by step and don't gamble. I believe in you.\nAunt Tư`,
+  s99:'Notice: 9.9 Sale is this month!\nOrders jump on sale day. Prepare enough stock and packing capacity, and check that the discounted price still makes a profit before you join.\nMarketplace team',
+  moon:'Dear neighbours,\nOn the full-moon night of the eighth lunar month we will hold a lantern parade for the kids in the square. Hang a star lantern by your door if you have one!\nNeighbourhood committee',
+  s1111:'11.11 is the biggest sale of the year.\nOrders can be several times a normal day. Check your stock, your packers and your discounted prices. Good luck!\nMarketplace team',
+  xmas:n=>`Merry Christmas, ${n}!\nWe both worked ourselves silly through sale season this year. Here's a card: may next year bring orders by the truckload. Get some rest!\nVy`,
+  tu2:n=>`Dear ${n},\nTết is next month. I'll drop by on the first morning. Plan your money ahead, and if things are hard, just tell me honestly.\nAunt Tư`,
+  tet:'My dear,\nWill you come home for Tết? I\'ve wrapped the bánh chưng. Here is your lucky money for the new year: may your shop prosper.\nMom',
+  khai3:n=>`${n},\nYou're learning fast. I have a free seat in an online course: it's yours. Put it to use!\nKhải`,
+  sau2:n=>`${n} dear,\nI have spare cartons and tape. Take them and save a bit. Come buy from me when sales are good!\nMrs Sáu`,
+  tung2:n=>`To ${n}'s shop,\nThanks for always packing so neatly, it makes my job easier. I got a shipping voucher from the company, it's for you.\nTùng`,
+  vy2:n=>`Hey ${n},\nThat chat the other day was fun. We sell different things but the grind is the same. Shout if you need anything.\nVy`,
+  fan:'Dear shop,\nMy order arrived, packed so carefully, with a handwritten thank-you too. I left 5 stars and told my friends. Thank you!\nA regular customer',
+  late:'A reminder from the marketplace,\nYour shop had late deliveries recently. Many late orders lower your shop score and your visibility. Add packing capacity or hire help.\nMarketplace team'},
+ up:'🛋 Upgrade your shop',upT:'Upgrade your shop',upNote:'Same-day delivery, no time slot used. Effects are game assumptions, not real data.',own:'Owned ✓',buy:p=>`Buy · ${p}`,bought:n=>`${n} installed!`,
+ U:{ring:['Ring light','Brighter photos and videos: conversion +3%'],table:['Packing table','A proper place to pack: +80 packing capacity a month'],shelf:['Stock shelf','Items sorted by code, fewer wrong picks: returns −5%'],printer:['Label printer','One-tap shipping labels: packing capacity +10%']}}};
+const mx=()=>MX[LANG];
+// letters: when (checked at the start of each month), sender, optional gift
+const MAILS=[
+ {id:'mom1',f:'mom',w:()=>G.month===1,g:{cash:3e5}},{id:'chat2',f:'plat',w:()=>G.month===2},{id:'plat3',f:'plat',w:()=>G.month===3},{id:'tu1',f:'tu',w:()=>G.month===3&&!S.y2},
+ {id:'s99',f:'plat',w:()=>G.month===5},{id:'moon',f:'ward',w:()=>cal()===9},{id:'s1111',f:'plat',w:()=>G.month===7},{id:'xmas',f:'vy',w:()=>cal()===12},
+ {id:'tu2',f:'tu',w:()=>G.month===9&&!S.y2},{id:'tet',f:'mom',w:()=>cal()===1,g:{cash:5e5}},
+ {id:'khai3',f:'khai',w:()=>S.hearts.khai>=3,g:{sp:1}},{id:'sau2',f:'sau',w:()=>S.hearts.sau>=2,g:{pack:80}},{id:'tung2',f:'tung',w:()=>S.hearts.tung>=2,g:{cash:3e5}},{id:'vy2',f:'vy',w:()=>S.hearts.vy>=2},
+ {id:'fan',f:'buyer',w:()=>G.rating>=85,g:{rating:1}},{id:'late',f:'plat',w:()=>(S.lateMonths||0)>=1}];
+const mailUnread=()=>S&&S.mail?S.mail.filter(m=>!m.r).length:0;
+function mailCheck(){S.mail=S.mail||[];S.mailSent=S.mailSent||{};let n=0;for(const L of MAILS){if(n>=2)break;if(S.mailSent[L.id])continue;let ok=false;try{ok=L.w()}catch(e){}if(ok){S.mailSent[L.id]=1;S.mail.unshift({id:L.id,r:0,got:0});n++}}
+  if(n){setTimeout(()=>{toast(LANG==='vi'?'✉ Có thư mới ở hộp thư trước nhà':'✉ New mail in the box outside your home');sfx('mail')},1400)}}
+function mailFrom(L){return mx().from[L.f]||catText(T.names[L.f])||L.f}
+function mailBody(id){const b=mx().L[id];return typeof b==='function'?b(S.name):b}
+function mailbox(){const M=mx(),list=(S.mail||[]);sfx('mail');if(!list.length)return say(null,[M.empty]);
+  sheet(`<p><b>✉ ${M.box}</b></p><div class="mlist">${list.map((m,k)=>{const L=MAILS.find(x=>x.id===m.id);if(!L)return'';const first=mailBody(m.id).split('\n')[1]||'';return`<button class="mrow ${m.r?'':'unread'}" data-m="${k}"><span class="menv">${m.r?'📭':'✉'}</span><span class="mtx"><b>${mailFrom(L)}</b>${m.r?'':` <i class="mnew">${M.new}</i>`}${L.g?(m.got?' 🎁✓':' 🎁'):''}<small>${first.replace(/<[^>]+>/g,'').slice(0,64)}…</small></span></button>`}).join('')}</div><div class="btns"><button class="go" id="mx0">${T.close}</button></div>`);
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sfx('click');letter(+b.dataset.m)});$('mx0').onclick=()=>{sfx('click');closeSheet()}}
+function letter(k){const M=mx(),m=S.mail[k],L=MAILS.find(x=>x.id===m.id),ls=mailBody(m.id).split('\n');m.r=1;sfx('mail');
+  const g=L.g?Object.keys(L.g)[0]:null,gt=g?M.gift[g](L.g[g]):'';
+  sheet(`<div class="letter"><div class="lstamp">✉</div><p class="lfrom">${LANG==='vi'?'Từ':'From'}: ${mailFrom(L)}</p>${ls.slice(0,-1).map((t,i)=>`<p class="${i?'':'lhi'}">${t}</p>`).join('')}<p class="lsig">${ls[ls.length-1]}</p>${g?`<p class="lgift">🎁 ${gt}${m.got?` · ${M.got}`:''}</p>`:''}</div>
+   <div class="btns">${g&&!m.got?`<button class="go" id="lg">${M.claim}</button>`:''}<button id="lb">${M.back}</button></div>`,'panel lettersh');
+  if($('lg'))$('lg').onclick=()=>{m.got=1;const v=L.g[g];if(g==='cash'){G.cash+=v;coinBurst($('lg'),8)}else if(g==='sp')G.sp=(G.sp||0)+v;else if(g==='pack')S.d.packBonus+=v;else if(g==='rating')G.rating=Math.min(100,G.rating+v);sfx('cash');hud();save();toast('🎁 '+gt);letter(k)};
+  $('lb').onclick=()=>{sfx('click');mailbox()};hud();save()}
+// ---------- shop upgrades: show in your room, small explained effects ----------
+const UPG={ring:{c:12e5,i:'💡'},table:{c:15e5,i:'🧰'},shelf:{c:9e5,i:'🗄'},printer:{c:2e6,i:'🖨'}};
+function roomSync(){ROOMUP=(G&&G.up)||{};MAPS.room=buildRoom();bake(MAPS.room)}
+function upgradePanel(){const M=mx();G.up=G.up||{};const free=G.cash-estBuy();
+  sheet(`<p><b>${M.upT}</b></p><p class="small">${M.upNote}</p><div class="upg">${Object.keys(UPG).map(k=>{const u=UPG[k],own=!!G.up[k];return`<div class="upc ${own?'own':''}"><span class="upi">${u.i}</span><b>${M.U[k][0]}</b><small>${M.U[k][1]}</small><button class="mini ${own?'':'go'}" data-u="${k}" ${own||free<u.c?'disabled':''}>${own?M.own:M.buy(money(u.c))}</button></div>`}).join('')}</div><div class="btns"><button class="go" id="ux">${T.close}</button></div>`,'panel wide');
+  document.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const k=b.dataset.u,u=UPG[k];if(G.up[k]||G.cash-estBuy()<u.c)return;G.cash-=u.c;G.up[k]=1;roomSync();sfx('cash');toast('🛋 '+M.bought(M.U[k][0]));if(Object.keys(UPG).every(x=>G.up[x]))ach('decor');hud();save();upgradePanel()});
+  $('ux').onclick=()=>{sfx('click');closeSheet()}}
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
