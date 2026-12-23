@@ -44,6 +44,12 @@ button small,.ch small{font-size:16px;color:#6b4a2a}
 #joy{position:fixed;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);display:none;pointer-events:none;z-index:4}
 #joy b{position:absolute;left:31px;top:31px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.75)}
 #ui .sheet.tier .btns{position:sticky;bottom:-16px;background:var(--parch2);padding:6px 0 10px;margin-bottom:-12px;z-index:2}@media(max-width:600px){#ui .sheet.tier .p{font-size:15px;line-height:1.3}#ui .sheet.tier table.cmp{font-size:12px}#ui .sheet.tier ul.reqs{font-size:13px}}
+#runb small{font-size:11px;margin-left:1px}.hlbl{font-size:15px;margin:8px 0 4px;color:#7a5230}.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:10px}.hcard{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.35);border:2px solid var(--wood);border-radius:5px;padding:4px}.hcard img{width:40px;height:40px;image-rendering:pixelated;border:2px solid var(--woodD);border-radius:3px;background:#f1d7a4}.hcard b{font-size:15px}.hup{color:#2f7a35;font-size:13px}.hrow{display:flex;gap:2px;margin-top:2px}.hrow i{width:13px;height:12px;display:inline-block;background:#e2c9a0;clip-path:polygon(50% 100%,0 40%,0 15%,15% 0,35% 0,50% 15%,65% 0,85% 0,100% 15%,100% 40%)}.hrow i.on{background:#d6334a}
+.lblc{margin:8px 0 4px;font-size:16px}.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.cats button{display:flex;flex-direction:column;align-items:flex-start;padding:6px 8px;text-align:left;font-size:15px}.cats button span{font-size:20px}.cats button small{font-size:12px;opacity:.8}.cats button[aria-pressed=true]{outline:3px solid #2f7a35}
+.chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}.chips .mini{padding:2px 7px;font-size:14px}.chips .mini[aria-pressed=true]{background:#7dbf5a;color:#fff}.chips small{margin-right:2px}
+.sklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:6px 0}.sk{background:rgba(255,255,255,.35);border:2px solid var(--wood);border-radius:5px;padding:5px 7px}.skh{display:flex;justify-content:space-between;align-items:center}.pips{display:flex;gap:3px}.pips i{width:12px;height:12px;background:#e2c9a0;border:2px solid var(--woodD);display:inline-block}.pips i.on{background:#e8a54b}.skf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:3px}.skf .mini{font-size:13px;padding:2px 6px}
+#ui .sheet.phonewrap{max-width:360px;padding:10px;background:#2a2433}.phone{background:#f7f3ea;border-radius:16px;border:4px solid #14111a;padding:0 0 10px;overflow:hidden;font-family:system-ui,sans-serif}.pbar{display:flex;justify-content:space-between;font-size:12px;padding:5px 12px;background:#14111a;color:#fff}.papp{background:#e85b3a;color:#fff;padding:8px 12px;display:flex;flex-direction:column}.papp small{opacity:.9}.ptab{display:flex;border-bottom:1px solid #ddd;font-size:13px}.ptab span{flex:1;text-align:center;padding:6px}.ptab .on{border-bottom:3px solid #e85b3a;font-weight:700}
+.rv{padding:8px 12px;border-bottom:1px solid #eee;font-size:14px;color:#222}.rvh{display:flex;gap:8px;align-items:center}.rvh small{margin-left:auto;color:#888}.av{width:28px;height:28px;border-radius:50%;background:#c9b8f0;display:flex;align-items:center;justify-content:center;font-weight:700}.st{color:#f5a623;font-size:13px}.st span{color:#ccc}.rv p{margin:4px 0 0}.rvimg{display:flex;gap:6px;margin-top:6px}.rvimg i{width:54px;height:54px;background:linear-gradient(135deg,#c8955a 0 45%,#a8763f 45% 55%,#c8955a 55%);border-radius:4px;transform:skew(-4deg)}.pmore{font-size:13px;color:#a33b2a;padding:6px 12px;margin:0}.phone .btns{padding:0 12px}
 table.cmp{width:100%;border-collapse:collapse;margin:6px 0;font-size:15px}table.cmp td,table.cmp th{border-bottom:1px solid #c9a46e;padding:3px 4px;text-align:left}table.cmp th{font-size:13px;color:#7a5230}ul.reqs{list-style:none;padding:0;margin:6px 0;font-size:15px}ul.reqs li.ok{color:#2f7a35}ul.reqs li.no{color:#a33b2a}.p.warn{color:#a33b2a}.stats .tier{white-space:nowrap}
 #helpov{position:fixed;inset:0;z-index:15;background:rgba(20,16,28,.55);display:flex;align-items:flex-end;justify-content:center;padding:6px}#helpov .sheet{max-height:86vh;overflow:auto;width:min(760px,100%)}
 #hint{position:fixed;left:50%;bottom:4px;transform:translateX(-50%);color:#fff;opacity:.7;font-size:15px;pointer-events:none;z-index:2;text-shadow:0 1px 2px #000;white-space:nowrap}
@@ -99,7 +105,7 @@ label.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:20px}.c
 <div id="quest"><span id="qt"></span></div>
 <div id="energy"></div>
 <button id="act"></button>
-<div class="tools"><button id="snd" aria-label="Sound">♪</button><button id="runb" aria-label="Run">🏃</button><button id="helpb" aria-label="Help">?</button></div>
+<div class="tools"><button id="menub" aria-label="Menu">☰</button><button id="snd" aria-label="Sound">♪</button><button id="runb" aria-label="Run">🏃<small id="runx"></small></button><button id="helpb" aria-label="Help">?</button></div>
 <div id="joy"><b></b></div>
 <div id="hint"></div>
 <div id="toast"></div>
@@ -126,7 +132,7 @@ vi:{
  q2:{ship77:'Ghé điểm giao hàng làm quen anh Tùng',free:'Bán hàng, để dành tiền trả Cô Tư trước Tết'},yearP:'Lãi/lỗ cả năm',cont:(n,m)=>`Tiếp tục: ${n} · ${m}`,newG:'Chơi mới',yearEnd:'Hết năm 1',debtLeft2:'Nợ Cô Tư',paidY:'Đã trả',paidN:'Chưa trả',sub:'Một năm làm chủ shop online · 40–50 phút',male:'Nam',female:'Nữ',yourName:'Tên của bạn',defM:'Minh Khang',defF:'Thu An',start:'Bắt đầu',fic:'Mọi nhân vật, cửa hàng, sàn và địa điểm trong game đều là hư cấu.',
  next:'Tiếp',ok:'OK',close:'Thôi',noTime:'Hết giờ làm hôm nay rồi. Về giường ngủ để chốt tháng nha.',cash:'Tiền',stock:'Hàng',rate:'Điểm shop',
  hintT:'Chạm để đi · kéo để dùng cần điều khiển · 🏃 để chạy',hintK:'WASD / mũi tên để đi · Shift để chạy · E để tương tác',help:'Cách chơi',helpBody:`<ul><li><b>Đi lại</b>: chạm vào nơi muốn đến, hoặc kéo cần điều khiển (máy tính: WASD / mũi tên). Bấm 🏃 hoặc giữ Shift để <b>chạy x3</b>.</li><li><b>Tương tác</b>: chạm vào người, đồ vật, hoặc nút ▶ (máy tính: E).</li><li><b>Thời gian</b>: mỗi tháng có 6 ô. Đi lại và trò chuyện không tốn ô, làm việc tốn ô.</li><li><b>Nhập hàng</b>:<ul><li>Bà Sáu (chợ sỉ): có hàng ngay, mua nhiều được bớt</li><li>Laptop → Nhập hàng online: nhà phân phối chính hãng (rẻ hơn ~12%) hoặc sàn sỉ quốc tế (rẻ hơn ~20%, ~5% hàng lỗi). Trả tiền ngay, <b>tháng sau hàng về</b></li></ul></li><li><b>Bán hàng</b>: mở laptop để đăng sản phẩm, quay video (tối đa 3), livestream (1 lần/tháng). Đầu ngày chỉnh giá và quảng cáo.</li><li><b>Đóng gói</b>: thùng hàng ở nhà, anh Tùng, hoặc thuê Minh. Đơn vượt sức đóng gói sẽ giao trễ, làm tụt điểm shop.</li><li><b>Mở rộng</b>: khi đơn vượt sức đóng gói, hỏi anh Khải chuyện lên <b>hộ kinh doanh</b> (thuê kho, có chị Út đóng gói), rồi <b>thương hiệu</b> và <b>Mall</b>. Bán nhiều hơn, nhưng chi phí cố định cũng cao hơn.</li><li><b>Mục tiêu</b>: có đủ 100 triệu khi Cô Tư ghé vào ngày Tết (sáng đầu tháng 2).</li></ul>`,run:'Chạy',walkL:'Đi bộ',tod:['Sáng sớm','Sáng','Trưa','Chiều','Chiều tối','Tối','Đêm'],weather:{sun:'Nắng',rain:'Mưa',cool:'Mát'},incoming:n=>`+${n} đang về`,onl:'🛒 Nhập hàng online · 1 ô',onlT:'Nhập hàng online — chọn nhà cung cấp',onlWho:'Chọn mặt hàng',onlSup:{factory:'🏷️ Nhà phân phối chính hãng',china:'🌏 Sàn sỉ quốc tế'},onlSub:{factory:(u,m)=>`${u}/hộp · rẻ hơn ~12% · tối thiểu ${m} · về tháng sau · có hóa đơn`,china:(u,m)=>`${u}/hộp · rẻ hơn ~20% · tối thiểu ${m} · về tháng sau · ~5% hàng lỗi`},onlQ:(q,c)=>`Đặt ${q} hộp · trả ${c}`,onlDone:(q,n)=>`Đã đặt ${q} hộp ${n}. Đầu tháng sau hàng về.`,onlNote:'Thanh toán ngay hôm nay. Tháng sau hàng mới về kho để bán.',
- lab:{desk:'Laptop',bed:'Giường',box:'Thùng hàng',sau:'Bà Sáu',khai:'Anh Khải',vy:'Vy',tung:'Anh Tùng',minh:'Minh',linh:'Linh',hang:'Chị Hằng',ut:'Chị Út',packS:'Bàn đóng gói',stockS:'Bảng kho'},
+ lab:{desk:'Laptop',bed:'Giường',box:'Thùng hàng',sau:'Bà Sáu',khai:'Anh Khải',vy:'Vy',tung:'Anh Tùng',minh:'Minh',linh:'Linh',hang:'Chị Hằng',ut:'Chị Út',arcade:'Máy game',packS:'Bàn đóng gói',stockS:'Bảng kho'},
  names:{tu:'Cô Tư',khai:'Anh Khải',sau:'Bà Sáu',vy:'Vy · VyVy Store',tung:'Anh Tùng',minh:'Minh',linh:'Linh (KOL)',hang:'Chị Hằng',ut:'Chị Út'},places:['NHÀ','CHỢ SỈ BÀ SÁU','CÀ PHÊ GÓC PHỐ','GIAO HÀNG','CHO THUÊ','KHO HÀNG','VĂN PHÒNG & KHO'],tierS:['Bán nhỏ','Hộ KD','Thương hiệu'],
  q:{meetKhai:'Gặp anh Khải ở Cà Phê Góc Phố',buy:'Nhập hàng ở chợ sỉ bà Sáu',list:'Về nhà, mở laptop đăng bán sản phẩm',pack:'Đóng gói đơn ở thùng hàng, rồi đi ngủ',sleep:'Về giường đi ngủ để chốt tháng',vy66:'Ra quán cà phê: Vy đang giảm giá 6.6'},
  intro:n=>[`Alo, ${n} hả? Cô Tư đây.`,'Cô chuyển 100 triệu vô tài khoản rồi đó. Mở shop online thì làm ăn cho đàng hoàng nghen con.','Trước Tết trả cô nha. Cô cũng đang cần tiền.'],
@@ -141,7 +147,7 @@ vi:{
  vy66:()=>['Em thấy rồi đúng không? Chị giảm 30% dịp 6.6.','Shop nhỏ đu theo giá này là lỗ chắc. Em tính sao?'],vy66Ch:['Giảm giá theo 15% (bán nhiều hơn, lời ít hơn)','Giữ giá, tập trung làm video','Hỏi chị vì sao làm vậy · 1 ô'],
  vy66A:'Bạn giảm giá 15% tháng này. Vy nhún vai: "Chiến thì chiến."',vy66B:'Bạn giữ giá. Vy: "Em gan đó. Để xem."',vy66C:['Vy im lặng một lúc.','"Hồi trước shop nhà chị bị bơm đánh giá bẩn. Sập chỉ trong 2 tuần."','"Từ đó chị không để ai vượt mặt nữa. Không phải chị ghét em đâu."'],
  laptop:'Laptop của bạn',lst:'Đăng & tối ưu sản phẩm · 1 ô',vid:'Quay video ngắn · 1 ô',live:'Livestream · 2 ô',listed:'Trang sản phẩm bắt mắt hơn, khách dễ tìm thấy shop hơn.',filmed:'Đã lên video mới. Chờ đơn nổ nha!',lived:'Livestream xong, mệt nhưng vui.',needStock:'Kho đang trống trơn. Ghé bà Sáu lấy hàng hoặc đặt online trước nha.',
- packT:'Thùng hàng',packA:'Đóng gói đơn · 1 ô (đủ ~120 đơn)',packed:'Đã đóng hộp, dán băng keo, in sẵn mã vận đơn.',bedT:'Đi ngủ và chốt tháng?',sleepY:'Ngủ thôi',sleepN:'Chưa',
+ catPick:'Bạn muốn bán ngành gì?',catN:{beauty:'Làm đẹp',fashion:'Thời trang',pet:'Thú cưng',life:'Nhà cửa'},doorL:{room:'Vào nhà',market:'Vào chợ sỉ',cafe:'Vào quán cà phê',store:'Vào kho',town:'Ra phố'},packT:'Thùng hàng',packA:'Đóng gói đơn · 1 ô (đủ ~120 đơn)',packed:'Đã đóng hộp, dán băng keo, in sẵn mã vận đơn.',bedT:'Đi ngủ và chốt tháng?',sleepY:'Ngủ thôi',sleepN:'Chưa',
  rOrders:'Đơn bán được',rLost:n=>`Hết hàng: mất ${n} đơn`,rLate:n=>`${n} đơn giao trễ → điểm shop giảm`,rRev:'Doanh thu',rFee:'Phí sàn & thuế',rCogs:'Giá vốn hàng đã bán',rFix:'Chi phí cố định',rProfit:'Lãi/lỗ tháng',nextM:'Sang tháng 6 ▸',
  kLost:'Cháy hàng sớm quá. Tháng sau em nhớ nhập thêm nha, bên bà Sáu hoặc đặt online sớm.',kLate:'Giao trễ làm tụt điểm shop đó em. Nhớ chừa ô để đóng hàng nha.',kLoss:'Tháng đầu lỗ là bình thường. Quan trọng là biết tiền đi đâu.',kGood:'Tốt đó! Giữ nhịp này nha.',kLoss2:'Tháng này âm rồi. Em coi khoản chi nào nặng nhất thì cắt giảm trước.',kVid:'Thử quay video ngắn đi em: đơn tự nhiên tăng rõ hơn chỉ sửa trang sản phẩm.',kPack:'Đơn nhiều rồi, cân nhắc thuê người đóng gói hoặc nhờ anh Tùng lấy hàng sớm.',
  m6:'Sáng tháng 6. Điện thoại báo: "VyVy Store giảm 30% dịp 6.6!"',end:'Hết bản thử',endP:'Cảm ơn bạn đã chơi! Bản đầy đủ: 12 tháng, thêm nhân vật, câu chuyện và 5 kết thúc.',endQ:'Góp ý giúp mình: đi lại trên điện thoại có dễ không? Bạn có muốn chơi tiếp tháng 7 không?',again:'Chơi lại',total:'Tổng lãi 2 tháng',debtLeft:'Còn nợ Cô Tư'},
@@ -161,7 +167,7 @@ en:{
  q2:{ship77:'Visit the courier point and meet Tùng',free:'Sell, and save to repay Aunt Tư before Tết'},yearP:'Profit for the year',cont:(n,m)=>`Continue: ${n} · ${m}`,newG:'New game',yearEnd:'End of Year 1',debtLeft2:'Debt to Aunt Tư',paidY:'Paid',paidN:'Not paid',sub:'One year running an online shop · 40–50 min',male:'Male',female:'Female',yourName:'Your name',defM:'Minh Khang',defF:'Thu An',start:'Start',fic:'All characters, shops, platforms and places in the game are fictional.',
  next:'Next',ok:'OK',close:'Leave',noTime:'No time left today. Go to bed to close the month.',cash:'Cash',stock:'Stock',rate:'Score',
  hintT:'Tap to walk · drag for joystick · 🏃 to run',hintK:'WASD / arrows to walk · Shift to run · E to interact',help:'How to play',helpBody:`<ul><li><b>Move</b>: tap where you want to go, or drag for a joystick (desktop: WASD / arrows). Tap 🏃 or hold Shift to <b>run 3×</b>.</li><li><b>Interact</b>: tap a person or object, or the ▶ button (desktop: E).</li><li><b>Time</b>: 6 slots per month. Walking and talking are free, work costs slots.</li><li><b>Buying stock</b>:<ul><li>Mrs Sáu (wholesale): in stock today, cheaper in bulk</li><li>Laptop → Order online: brand distributor (~12% cheaper) or international wholesale site (~20% cheaper, ~5% defects). Pay now, <b>stock arrives next month</b></li></ul></li><li><b>Selling</b>: laptop to list, film videos (up to 3), go live (once a month). Each morning set price and ads.</li><li><b>Packing</b>: boxes in your room, Tùng, or hire Minh. Orders beyond your packing capacity ship late and hurt your score.</li><li><b>Growing</b>: when orders outgrow your packing, ask Khải about becoming a <b>small business</b> (storeroom, Út packs for you), then a <b>brand</b> on the <b>Mall</b>. More sales, but higher fixed costs.</li><li><b>Goal</b>: have 100 million ready when Aunt Tư visits on Tết (start of February).</li></ul>`,run:'Run',walkL:'Walk',tod:['Early morning','Morning','Noon','Afternoon','Late afternoon','Evening','Night'],weather:{sun:'Sunny',rain:'Rain',cool:'Cool'},incoming:n=>`+${n} arriving`,onl:'🛒 Order stock online · 1 slot',onlT:'Order online — choose a supplier',onlWho:'Choose a product',onlSup:{factory:'🏷️ Brand distributor',china:'🌏 International wholesale site'},onlSub:{factory:(u,m)=>`${u}/unit · ~12% cheaper · min ${m} · arrives next month · invoiced`,china:(u,m)=>`${u}/unit · ~20% cheaper · min ${m} · arrives next month · ~5% defects`},onlQ:(q,c)=>`Order ${q} units · pay ${c}`,onlDone:(q,n)=>`Ordered ${q} ${n}. Arrives at the start of next month.`,onlNote:'You pay today. This stock can\'t sell this month.',
- lab:{desk:'Laptop',bed:'Bed',box:'Boxes',sau:'Mrs Sáu',khai:'Khải',vy:'Vy',tung:'Tùng',minh:'Minh',linh:'Linh',hang:'Ms Hằng',ut:'Út',packS:'Packing table',stockS:'Stock board'},
+ lab:{desk:'Laptop',bed:'Bed',box:'Boxes',sau:'Mrs Sáu',khai:'Khải',vy:'Vy',tung:'Tùng',minh:'Minh',linh:'Linh',hang:'Ms Hằng',ut:'Út',arcade:'Arcade',packS:'Packing table',stockS:'Stock board'},
  names:{tu:'Aunt Tư',khai:'Khải',sau:'Mrs Sáu',vy:'Vy · VyVy Store',tung:'Tùng',minh:'Minh',linh:'Linh (KOL)',hang:'Ms Hằng',ut:'Út'},places:['HOME','SÁU WHOLESALE','CORNER CAFÉ','COURIER','FOR RENT','STOREROOM','BRAND HQ'],tierS:['Small seller','Small biz','Brand'],
  q:{meetKhai:'Meet Khải at the Corner Café',buy:'Buy stock at Mrs Sáu\'s wholesale stall',list:'Go home and list your product on the laptop',pack:'Pack orders at the boxes, then sleep',sleep:'Go to bed to close the month',vy66:'Go to the café: Vy is cutting prices for 6.6'},
  intro:n=>[`Hello, ${n}? It's Aunt Tư.`,'I sent you 100 million. If you open an online shop, do it properly.','Pay me back before Tết, okay? I need the money too.'],
@@ -176,7 +182,7 @@ en:{
  vy66:()=>['You saw it, right? 30% off for 6.6.','A small shop that follows this price will lose money. What will you do?'],vy66Ch:['Cut your price 15% (more orders, less profit)','Keep your price, focus on videos','Ask her why she does this · 1 slot'],
  vy66A:'You cut 15% this month. Vy shrugs: "A price war, then."',vy66B:'You keep your price. Vy: "Brave. We\'ll see."',vy66C:['Vy is quiet for a moment.','"My family\'s shop was hit by fake reviews. It died in two weeks."','"Since then I never let anyone get ahead of me. It\'s not that I hate you."'],
  laptop:'Your laptop',lst:'List & improve product · 1 slot',vid:'Film a short video · 1 slot',live:'Livestream · 2 slots',listed:'Your product page looks better. More people can find it.',filmed:'Video posted. Let\'s see the views!',lived:'Livestream done. Tired but happy.',needStock:'No stock yet. Visit Mrs Sáu or order online first.',
- packT:'Boxes',packA:'Pack orders · 1 slot (~120 orders)',packed:'Boxes, tape and shipping labels ready.',bedT:'Sleep and close the month?',sleepY:'Sleep',sleepN:'Not yet',
+ catPick:'What do you want to sell?',catN:{beauty:'Beauty',fashion:'Fashion',pet:'Pet',life:'Home living'},doorL:{room:'Go home',market:'Enter the wholesale shop',cafe:'Enter the café',store:'Enter the storeroom',town:'Go outside'},packT:'Boxes',packA:'Pack orders · 1 slot (~120 orders)',packed:'Boxes, tape and shipping labels ready.',bedT:'Sleep and close the month?',sleepY:'Sleep',sleepN:'Not yet',
  rOrders:'Orders sold',rLost:n=>`Out of stock: ${n} orders lost`,rLate:n=>`${n} late parcels → shop score down`,rRev:'Revenue',rFee:'Platform fees & tax',rCogs:'Cost of goods sold',rFix:'Fixed costs',rProfit:'Month profit',nextM:'On to June ▸',
  kLost:'You ran out early. Buy more next month, from Mrs Sáu or order online early.',kLate:'Late parcels hurt your score. Keep a slot for packing.',kLoss:'Losing money in month one is normal. What matters is knowing where it went.',kGood:'Nice! Keep this rhythm.',kLoss2:'A loss this month. Look at the biggest cost line and cut that first.',kVid:'Try a short video: it brings more organic orders than just fixing the product page.',kPack:'Orders are growing. Think about packing help, or ask Tùng for early pickups.',
  m6:'June morning. Your phone buzzes: "VyVy Store: 30% off for 6.6!"',end:'End of the test',endP:'Thanks for playing! The full game: 12 months, more characters, story and 5 endings.',endQ:'Tell me: was walking easy on your phone? Do you want to play July?',again:'Play again',total:'Profit over 2 months',debtLeft:'Still owed to Aunt Tư'}};
@@ -336,6 +342,48 @@ function lantern(x,tx,ty){const cx=tx*TS+8,Y=ty*TS;R(x,'#5e3a22',cx,Y,1,6);R(x,'
 function mat(x,tx,ty){R(x,'#8a4a3a',tx*TS+2,ty*TS+3,12,10);R(x,'#a85a4a',tx*TS+3,ty*TS+4,10,8)}
 
 // ---------- maps ----------
+
+// ---------- v1.4 detail painters ----------
+function paintBed2(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000038',X+1,Y+29,31,4);
+  R(x,'#4a2a16',X,Y-9,32,13);R(x,'#7a4b2e',X+1,Y-8,30,11);R(x,'#9a6438',X+2,Y-7,28,2);for(let i=4;i<30;i+=6)R(x,'#5e3a22',X+i,Y-4,2,6);R(x,'#b07a44',X+1,Y-9,30,1);
+  R(x,'#4a2a16',X,Y+2,32,29);R(x,'#7a4b2e',X+1,Y+3,30,27);
+  R(x,'#efe9dc',X+3,Y+3,12,7);R(x,'#efe9dc',X+17,Y+3,12,7);R(x,'#d3ccbd',X+3,Y+8,12,2);R(x,'#d3ccbd',X+17,Y+8,12,2);R(x,'#ffffff',X+4,Y+4,5,2);R(x,'#ffffff',X+18,Y+4,5,2);
+  R(x,'#3f5f99',X+2,Y+11,28,18);for(let j=0;j<16;j+=4)for(let i=0;i<28;i+=4)if(((i+j)/4)%2)R(x,'#5a82c4',X+2+i,Y+12+j,4,4);
+  R(x,'#f2e6c8',X+2,Y+11,28,3);R(x,'#d9c9a2',X+2,Y+13,28,1);R(x,'#2f4a7a',X+2,Y+27,28,2);R(x,'#ffffff30',X+3,Y+15,1,12);
+  R(x,'#4a2a16',X,Y+29,32,3);R(x,'#9a6438',X+1,Y+29,30,1)}
+function nightstand(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+1,Y+13,14,3);R(x,'#4a2a16',X+1,Y+1,14,13);R(x,'#9a6438',X+2,Y+2,12,11);R(x,'#b07a44',X+2,Y+2,12,2);R(x,'#7a4b2e',X+3,Y+6,10,1);R(x,'#ffd35c',X+7,Y+8,2,1);
+  R(x,'#3a3a3a',X+7,Y-5,2,7);R(x,'#ffe7a0',X+3,Y-11,10,7);R(x,'#f5c15a',X+3,Y-5,10,1);disc(x,X+8,Y-8,9,'#ffe9a018')}
+function desk2(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000035',X,Y+14,32,3);R(x,'#4a2a16',X,Y+1,32,14);R(x,'#9a6438',X+1,Y+2,30,12);R(x,'#c48a52',X+1,Y+2,30,2);
+  R(x,'#7a4b2e',X+20,Y+5,10,8);R(x,'#7a4b2e',X+20,Y+8,10,1);R(x,'#ffd35c',X+24,Y+6,2,1);R(x,'#ffd35c',X+24,Y+10,2,1);R(x,'#5e3a22',X+2,Y+14,3,2);R(x,'#5e3a22',X+27,Y+14,3,2);
+  R(x,'#2a2d36',X+4,Y-9,15,11);R(x,'#5fc7d8',X+5,Y-8,13,8);R(x,'#c9f2ec',X+6,Y-7,6,1);R(x,'#ffd35c',X+6,Y-5,8,1);R(x,'#ff8fa3',X+6,Y-3,4,1);R(x,'#b8bcc8',X+3,Y+1,17,2);R(x,'#8a8e9a',X+3,Y+2,17,1);disc(x,X+11,Y-4,10,'#7fe0f010');
+  R(x,'#f4f1ea',X+23,Y-3,5,5);R(x,'#c0392b',X+24,Y-2,3,1);R(x,'#3a3a3a',X+28,Y-1,1,3);
+  R(x,'#5e3a22',X+8,Y+17,14,5);R(x,'#7a4b2e',X+8,Y+16,14,2)}
+function bookcase(x,tx,ty){const X=tx*TS,Y=ty*TS-18;R(x,'#00000030',X,Y+33,16,3);R(x,'#4a2a16',X,Y,16,34);R(x,'#7a4b2e',X+1,Y+1,14,32);
+  const cols=['#c0392b','#2e86de','#27ae60','#f39c12','#8e44ad','#16a085','#e8c070'];for(let r=0;r<3;r++){R(x,'#4a2a16',X+1,Y+11+r*10,14,2);for(let i=2;i<14;i+=2){const h=6+Math.floor(hash(i,r,tx)*3);R(x,cols[Math.floor(hash(tx+i,r)*cols.length)],X+i,Y+11+r*10-h,2,h)}}
+  disc(x,X+8,Y-3,4,'#3f8a42');disc(x,X+6,Y-5,3,'#58a64c');R(x,'#b85a32',X+5,Y-1,6,2)}
+function plant(x,tx,ty,big){const cx=tx*TS+8,by=ty*TS+15;disc(x,cx,by-1,6,'#00000028');R(x,'#8a3f22',cx-5,by-9,10,9);R(x,'#b85a32',cx-4,by-9,8,8);R(x,'#d9774a',cx-4,by-9,8,2);
+  const L=big?[[-7,-20],[6,-21],[-4,-26],[3,-27],[0,-17],[-9,-14],[8,-15]]:[[-5,-14],[4,-15],[0,-18],[-2,-12]];for(const[a,b]of L){disc(x,cx+a,by+b,big?4:3,'#2f6e36');disc(x,cx+a,by+b-1,big?3:2,'#4f9a4a')}R(x,'#2f6e36',cx-1,by-14,2,6)}
+function frame(x,tx,ty){const X=tx*TS+2,Y=ty*TS+5;R(x,'#5e3a22',X-1,Y-1,14,12);R(x,'#9fd3e8',X,Y,12,10);R(x,'#6aab40',X,Y+6,12,4);disc(x,X+8,Y+3,2,'#ffd35c')}
+function clock(x,tx,ty){const cx=tx*TS+8,cy=ty*TS+10;disc(x,cx,cy,6,'#4a2a16');disc(x,cx,cy,5,'#f4f1ea');R(x,'#3a3a3a',cx,cy-4,1,4);R(x,'#3a3a3a',cx,cy,3,1)}
+function rug2(x,tx,ty,w,h){const X=tx*TS,Y=ty*TS,W=w*TS,H=h*TS;R(x,'#00000020',X+3,Y+3,W-4,H-4);R(x,'#8a3a36',X+2,Y+2,W-4,H-4);R(x,'#c05a4a',X+3,Y+3,W-6,H-6);R(x,'#e8c070',X+6,Y+6,W-12,H-12);R(x,'#c05a4a',X+8,Y+8,W-16,H-16);
+  for(let i=12;i<W-12;i+=8){R(x,'#e8c070',X+i,Y+H/2-2,4,4);R(x,'#8a3a36',X+i+1,Y+H/2-1,2,2)}for(let i=4;i<W-4;i+=3){R(x,'#e8d8b0',X+i,Y,1,2);R(x,'#e8d8b0',X+i,Y+H-2,1,2)}}
+function moto(x,tx,ty,c){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X,Y+13,18,3);disc(x,X+3,Y+11,3,'#222');disc(x,X+15,Y+11,3,'#222');disc(x,X+3,Y+11,1,'#999');disc(x,X+15,Y+11,1,'#999');
+  R(x,c,X+3,Y+5,12,5);R(x,shade(c,.7),X+3,Y+9,12,1);R(x,'#2a2a2a',X+5,Y+3,7,2);R(x,'#c0c0c8',X+14,Y+2,2,6);R(x,'#ffe7a0',X+15,Y+5,2,2)}
+function cart(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X,Y+14,30,3);disc(x,X+6,Y+13,3,'#333');disc(x,X+24,Y+13,3,'#333');R(x,'#2f6fb5',X+1,Y+3,28,9);R(x,'#4f8fd5',X+1,Y+3,28,2);
+  R(x,'#cfe8f5',X+3,Y-5,24,8);R(x,'#ffffff66',X+4,Y-4,6,2);R(x,'#e8b04a',X+6,Y-2,8,3);R(x,'#d98a3a',X+16,Y-2,8,3);R(x,'#d9443a',X,Y-12,30,5);for(let i=0;i<30;i+=6)R(x,'#fff',X+i,Y-12,3,5);R(x,'#7a4b2e',X+1,Y-7,2,4);R(x,'#7a4b2e',X+27,Y-7,2,4)}
+function bin(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+3,Y+13,10,3);R(x,'#2f7a4a',X+4,Y+3,8,11);R(x,'#3f9a5a',X+3,Y+2,10,2);R(x,'#ffffff55',X+5,Y+5,1,7)}
+function manhole(x,tx,ty){const cx=tx*TS+8,cy=ty*TS+8;disc(x,cx,cy,5,'#5e5e66');disc(x,cx,cy,4,'#7a7a84');R(x,'#5e5e66',cx-3,cy,7,1);R(x,'#5e5e66',cx,cy-3,1,7)}
+function lights(f,ax,ay,bx,by){const N=Math.round((bx-ax)/6);for(let i=0;i<=N;i++){const t=i/N,px=ax+(bx-ax)*t,py=ay+(by-ay)*t+Math.sin(t*Math.PI)*10;R(f,'#3a3a3a',px,py,2,1);if(i%1===0&&i>0&&i<N)R(f,['#ffd35c','#ff8fa3','#7fd6c9','#9fe08a'][i%4],px,py+1,2,2)}}
+function arcade(x,tx,ty){const X=tx*TS,Y=ty*TS-14;R(x,'#00000035',X,Y+29,16,3);R(x,'#2a1c40',X+1,Y,14,30);R(x,'#4a3a7a',X+2,Y+1,12,28);R(x,'#ff8fa3',X+2,Y+1,12,3);R(x,'#14111a',X+3,Y+6,10,8);R(x,'#7fe0f0',X+4,Y+7,8,6);R(x,'#ffd35c',X+6,Y+9,3,2);R(x,'#c9935a',X+3,Y+16,10,4);R(x,'#e8443a',X+5,Y+17,2,2);R(x,'#2f6fb5',X+9,Y+17,2,2);R(x,'#14111a',X+5,Y+22,6,1)}
+function interiorFX(m,g){const W=m.W*TS,H=m.H*TS;
+  for(let k=0;k<7;k++){g.fillStyle=`rgba(40,20,10,${.26-k*.035})`;g.fillRect(TS,2*TS+k,W-2*TS,1)}
+  for(let k=0;k<4;k++){g.fillStyle=`rgba(40,20,10,${.16-k*.04})`;g.fillRect(TS+k,2*TS,1,H-3*TS);g.fillRect(W-TS-1-k,2*TS,1,H-3*TS)}
+  for(const[wx,ww]of(m.wins||[])){const x0=wx*TS,x1=x0+ww*TS;g.fillStyle='rgba(255,236,180,.13)';g.beginPath();g.moveTo(x0,2*TS);g.lineTo(x1,2*TS);g.lineTo(x1+18,5.2*TS);g.lineTo(x0+18,5.2*TS);g.closePath();g.fill()}
+  g.fillStyle='#c8732e';for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++){if(m.g[ty][tx]!=='V')continue;const T=(a,b)=>a>=0&&b>=0&&a<m.W&&b<m.H?m.g[b][a]:'V',X=tx*TS,Y=ty*TS;
+    if(T(tx+1,ty)!=='V')g.fillRect(X+TS-3,Y,3,TS);if(T(tx-1,ty)!=='V')g.fillRect(X,Y,3,TS);if(T(tx,ty-1)!=='V')g.fillRect(X,Y,TS,3);if(T(tx,ty+1)!=='V')g.fillRect(X,Y+TS-3,TS,3)}
+  g.fillStyle='#8a4a1e';for(let ty=0;ty<m.H;ty++)for(let tx=0;tx<m.W;tx++){if(m.g[ty][tx]!=='V')continue;const T=(a,b)=>a>=0&&b>=0&&a<m.W&&b<m.H?m.g[b][a]:'V',X=tx*TS,Y=ty*TS;
+    if(T(tx+1,ty)!=='V')g.fillRect(X+TS-4,Y,1,TS);if(T(tx-1,ty)!=='V')g.fillRect(X+3,Y,1,TS);if(T(tx,ty-1)!=='V')g.fillRect(X,Y+3,TS,1);if(T(tx,ty+1)!=='V')g.fillRect(X,Y+TS-4,TS,1)}}
+
 function mkMap(W,H,fill){return{W,H,g:Array.from({length:H},()=>Array(W).fill(fill)),solid:Array.from({length:H},()=>Array(W).fill(false)),doors:[],paint:[],front:[],lamps:[],signs:[]}}
 const fillT=(m,a,b,c,d,t)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)m.g[y][x]=t};
 const solidR=(m,a,b,c,d)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)if(m.solid[y])m.solid[y][x]=true};
@@ -354,30 +402,31 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
     building(x,{x:22,y:2,w:8,roof:'#3f6fae',wall:'plaster',win:[1,6],door:25,awn:'#d9443a'});
     kiosk(x,{x:13,y:13,w:4});fence(x,0,9,4);fence(x,5,9,4);crate(x,10,8);crate(x,19,8);sack(x,11,8);barrel(x,18,8);table(x,28,9,1);chair(x,27,9);chair(x,29,9);
     if(tier)building(x,{x:23,y:13,w:7,roof:tier>1?'#c9952a':'#8a6a3a',wall:tier>1?'plaster':'plank',win:[1,5],door:26,awn:tier>1?'#2f6fb5':null});else{fence(x,23,13,3);fence(x,27,13,3);fence(x,23,18,3);fence(x,27,18,3);crate(x,24,15);crate(x,28,16);sack(x,25,17)}
-    bench(x,6,12);bench(x,20,16);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
-  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
+    bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,5,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
+    R(x,'#a8a39a',0,10*TS-2,32*TS,2);R(x,'#d0ccc2',0,10*TS-2,32*TS,1);R(x,'#a8a39a',0,12*TS,11*TS,2);R(x,'#a8a39a',20*TS,12*TS,12*TS,2);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
+  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[18,16],[11,17],[19,13],[26,12],[27,12],[20,8],[5,8],[12,8],[16,8],[23,8],[27,8],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
   m.trees=trees;trees.forEach(([a,b])=>m.solid[b][a]=true);
-  [[9,10],[21,10],[9,12],[21,12],[30,10]].forEach(([a,b])=>{m.lamps.push([a,b]);m.solid[b][a]=true});m.paint.push(x=>m.lamps.forEach(([a,b])=>lamp(x,a,b)));
+  [[9,10],[21,10],[9,12],[21,12],[30,10]].forEach(([a,b])=>{m.lamps.push([a,b]);m.solid[b][a]=true});m.paint.push(x=>m.lamps.forEach(([a,b])=>lamp(x,a,b)));m.front=[f=>{lights(f,9*TS+9,10*TS-10,21*TS+9,10*TS-10);lights(f,21*TS+9,10*TS-10,30*TS+9,10*TS-10)}];
   m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
 function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][x]='W';m.g[1][x]='W';m.g[H-1][x]='V'}for(let y=0;y<H;y++){m.g[y][0]='V';m.g[y][W-1]='V'}m.wallTop=0;
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}
 function buildRoom(){const m=interior(10,8,4);m.doors.push({x:4,y:7,to:'town',tx:4,ty:8,dir:0});
-  m.paint.push(x=>{wallWindow(x,6,0);rug(x,3,4,4,2);paintBed(x,1,2);desk(x,4,2);shelf(x,8,2,1,'book');boxes(x,7,5);pot(x,8,6);pot(x,1,6,'#4f9a4a');lantern(x,3,0)});
-  solidR(m,1,2,2,3);solidR(m,4,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;return m}
+  m.wins=[[6,2]];m.paint.push(x=>{wallWindow(x,6,0);frame(x,1,0);clock(x,4,0);rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);boxes(x,7,5);plant(x,8,6,1);plant(x,1,6);lantern(x,3,0)});
+  solidR(m,1,2,2,3);solidR(m,3,2,5,2);solidR(m,8,2,8,2);solidR(m,7,5,8,5);m.solid[6][8]=true;m.solid[6][1]=true;return m}
 function buildMarket(){const m=interior(12,8,6);for(let x=0;x<12;x++)m.g[2][x]=m.g[2][x]==='F'?'M':m.g[2][x];for(let y=2;y<7;y++)for(let x=1;x<11;x++)m.g[y][x]='M';m.doors.push({x:6,y:7,to:'town',tx:14,ty:8,dir:0});
-  m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');counter(x,2,3,8,'market');crate(x,1,6);crate(x,2,6);sack(x,9,6);sack(x,10,6);barrel(x,10,4);lantern(x,5,0);lantern(x,7,0)});
+  m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');plant(x,4,1);plant(x,7,1,1);counter(x,2,3,8,'market');crate(x,1,6);crate(x,2,6);sack(x,9,6);sack(x,10,6);barrel(x,10,4);lantern(x,5,0);lantern(x,7,0)});
   solidR(m,2,3,9,3);solidR(m,1,1,3,1);solidR(m,8,1,10,1);m.solid[6][1]=m.solid[6][2]=m.solid[6][9]=m.solid[6][10]=m.solid[4][10]=true;return m}
 function buildCafe(){const m=interior(11,8,5);for(let y=2;y<7;y++)for(let x=1;x<10;x++)m.g[y][x]='K';m.doors.push({x:5,y:7,to:'town',tx:25,ty:8,dir:0});
-  m.paint.push(x=>{chalk(x,6,0);wallWindow(x,1,0);counter(x,1,2,4,'cafe');table(x,8,3);chair(x,9,3);table(x,3,5);chair(x,4,5);table(x,7,6);chair(x,8,6);pot(x,9,2);pot(x,1,6);lantern(x,3,0);lantern(x,8,0)});
+  m.wins=[[1,2]];m.paint.push(x=>{chalk(x,6,0);wallWindow(x,1,0);frame(x,9,0);counter(x,1,2,4,'cafe');plant(x,9,6,1);table(x,8,3);chair(x,9,3);table(x,3,5);chair(x,4,5);table(x,7,6);chair(x,8,6);arcade(x,9,2);pot(x,1,6);lantern(x,3,0);lantern(x,8,0)});
   solidR(m,1,2,4,2);m.solid[3][8]=m.solid[3][9]=m.solid[5][3]=m.solid[5][4]=m.solid[6][7]=m.solid[6][8]=m.solid[2][9]=m.solid[6][1]=true;return m}
 function buildStore(){const m=interior(12,8,6);m.doors.push({x:6,y:7,to:'town',tx:26,ty:19,dir:0});
-  m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');wallWindow(x,5,0);counter(x,6,3,4,'market');boxes(x,1,5);boxes(x,9,5);crate(x,1,4);crate(x,10,4);sack(x,2,6);barrel(x,10,6);lantern(x,4,0);lantern(x,8,0)});
+  m.wins=[[5,2]];m.paint.push(x=>{shelf(x,1,1,3,'jar');shelf(x,8,1,3,'jar');wallWindow(x,5,0);clock(x,4,0);counter(x,6,3,4,'market');boxes(x,1,5);boxes(x,9,5);crate(x,1,4);crate(x,10,4);sack(x,2,6);barrel(x,10,6);lantern(x,4,0);lantern(x,8,0)});
   solidR(m,1,1,3,1);solidR(m,8,1,10,1);solidR(m,6,3,9,3);solidR(m,1,5,2,5);solidR(m,9,5,10,5);m.solid[4][1]=m.solid[4][10]=m.solid[6][2]=m.solid[6][10]=true;return m}
 const MAPS={town:buildTown(0),room:buildRoom(),market:buildMarket(),cafe:buildCafe(),store:buildStore()};
 function bake(m){const w=m.W*TS,h=m.H*TS;m.gc=document.createElement('canvas');m.gc.width=w;m.gc.height=h;const g=m.gc.getContext('2d');g.putImageData(paintGround(m),0,0);
-  m.fc=document.createElement('canvas');m.fc.width=w;m.fc.height=h;const f=m.fc.getContext('2d');for(const p of m.paint)p(g);if(m.trees)m.trees.forEach(([a,b,v])=>tree(g,f,a,b,v))}
+  m.fc=document.createElement('canvas');m.fc.width=w;m.fc.height=h;const f=m.fc.getContext('2d');if(!m.outdoor)interiorFX(m,g);for(const p of m.paint)p(g);if(m.trees)m.trees.forEach(([a,b,v])=>tree(g,f,a,b,v));(m.front||[]).forEach(p=>p(f))}
 for(const k in MAPS)bake(MAPS[k]);
 function rebuildTown(t){if(MAPS.town.tier===t)return;MAPS.town=buildTown(t);bake(MAPS.town)}
 
@@ -444,9 +493,9 @@ const life=p=>(p.age||0)<=K.LIFE0?1:Math.max(K.LIFEMIN,1-((p.age||0)-K.LIFE0)*K.
 function drift(s){const f=MODE[s.mode||'normal'].drift;return s.month<=K.DRIFT0?1:Math.max(K.DRIFTMIN,Math.pow(1-K.DRIFT*f,s.month-K.DRIFT0))}
 const refPrice=(s,p)=>Math.round(PROD[p.key].ref*drift(s)/1000)*1000;
 const comOf=(s,p)=>(PROD[p.key].com??CATINFO[PROD[p.key].cat].com)+s.comAdd+(s.mall?.02:0);
-const convMult=(s,p)=>(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
+const convMult=(s,p)=>(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
 const imprMult=p=>1+.2*(p.seo||0);
-function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*SUP[ch].mult*tierMult(q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
+function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*(1-.03*skl(s,'fin'))*SUP[ch].mult*tierMult(s.coop?Math.max(q*2,300):q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
 function moqOf(p,ch){return ch==='factory'&&PROD[p.key].moq&&STORYD===1?PROD[p.key].moq:SUP[ch].moq}
 
 // ---------- events (m: models it can hit; ch: choice handlers on month context c) ----------
@@ -588,7 +637,7 @@ function miniFor(s){
   if(r()<.6){const b=MINIS[s.setup],id=b[Math.floor(r()*b.length)];return{id,kind:MKIND(id)}}
   return null;}
 function unit(s,p,price,disc,join,pg){pg=pg||{};
-  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(skl(s,'care')>=3?.85:1);
+  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'));
   const fix=K.FIX+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
   const keep=eff*(1-feeRate-K.TAX)-vxFee-p.cost,retCost=(pg.ri?0:s.retship*(s.mall?.5:1))+K.WO*p.cost+keep;
   const ret=rr*retCost,contrib=keep-ret-fix;
@@ -634,7 +683,7 @@ function play(s,d){
     else if(mg.id==='route'){c.rating+=Math.round(sc*4-1);c.rr*=1.05-.1*sc}
     else if(mg.id==='spot_listing'){if(sc>=.5)c.rating+=2;else c.pen+=1}}
   // organic actions taken this month
-  const fo=d.focus||{};if(fo.media)c.org*=1.15;if(skl(s,'content')>=3)c.org*=1.1;if(fo.care){c.rating+=3;c.rr*=.9}
+  const fo=d.focus||{};if(fo.media)c.org*=1.15;c.org*=1+.05*skl(s,'content');if(fo.care){c.rating+=3;c.rr*=.9}
   if(a.live)c.org*=1.25;if(a.care){c.rating+=3;c.rr*=.9}
   // ad learning reset when settings change a lot
   const adsChanged=s.lastBudget>0&&(Math.abs(d.budget-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if(adsChanged)c.roas*=.85;
@@ -668,12 +717,12 @@ function play(s,d){
     else{const keep=Math.round(wpOrders*.5),n=Math.min(keep,p.stock);p.stock-=n;wpLoss=n*lossPer;wpCash=n*(lossPer-p.cost);c.pen+=1}}
   else if(c.wp==='caught')c.res='good';
   s.prods.forEach((p,i)=>{
-    const P=PROD[p.key],dp=d.prods[i]||{},price=dp.price||P.ref,u=unit(s,p,price*c.priceMult,d.disc,join,pg),feeRate=u.feeRate+c.feeAdd,ref=P.ref*dr;
+    const P=PROD[p.key],dp=d.prods[i]||{},pm=dp.promo||0,price=(dp.price||P.ref)*(1-pm),u=unit(s,p,price*c.priceMult,d.disc,join,pg),feeRate=u.feeRate+c.feeAdd,ref=P.ref*dr;
     const tagB=P.tags.reduce((x,t)=>x*(c.tag[t]||1),1);
     const v=vis(p,s),lf=life(p),on=livep(p)?1:0;
-    const organic=(s.mode==='story'?STORYD:1)*on*P.base*season*P.season[mo-1]*mult*Math.pow(ref/u.eff,CATINFO[P.cat].el)*rmult(s)*v*noise*c.org*mix(s,p)*lf*convMult(s,p)*imprMult(p)*tagB*(pg.vx?K.VXB:1);
+    const organic=(s.mode==='story'?STORYD:1)*on*P.base*season*P.season[mo-1]*mult*Math.pow(ref/u.eff,CATINFO[P.cat].el)*rmult(s)*v*noise*c.org*mix(s,p)*lf*convMult(s,p)*imprMult(p)*tagB*(pg.vx?K.VXB:1)*(1+pm*1.2);
     const sp=p.stock>0&&wsum&&on?spend*P.base*(.3+v)*share(i)/wsum:0;
-    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),roas=d.roi*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(skl(s,'ads')>=3?1.15:skl(s,'ads')>=2?1.08:1)*Math.sqrt(convMult(s,p));
+    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),roas=d.roi*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(1+.05*skl(s,'ads'))*Math.sqrt(convMult(s,p));
     const adCap=(s.mode==='story'?STORYD:1)*P.base*season*mult*1.5*rmult(s)*tagB,adOrders=sp>0?Math.min(sp*roas/u.eff,adCap):0;
     const demand=Math.round(organic+adOrders),sold=Math.min(demand,p.stock),lost=demand-sold,fill=demand?sold/demand:1;
     let bulk=0;if(c.bulk&&!tot.bulk&&p.stock-sold>=c.bulk){bulk=c.bulk;tot.bulk=bulk}
@@ -705,7 +754,7 @@ function play(s,d){
   s.pending=deferred+frozen;s.cash+=cashIn-tot.spend-tot.hold-opex-c.extra-freelance+taxRefund-wpCash;
   // wrong-price honored orders: product sold at 10% of price (cash in through payout already excluded; cost recognised here)
   const fill=tot.demand?tot.sold/tot.demand:1;
-  s.rating=clamp(Math.round(s.rating+(tot.demand===0?-2:fill<.5?-3:fill<.8?-1:2)+c.rating+(skl(s,'care')>=2?1:0)),0,100);
+  s.rating=clamp(Math.round(s.rating+(tot.demand===0?-2:fill<.5?-3:fill<.8?-1:2)+c.rating+(skl(s,'care')>=1?1:0)),0,100);
   s.pen=Math.max(0,s.pen+c.pen);
   // apply delayed effects of this month's actions (they show next month)
   s.prods.forEach(p=>{p.seo=Math.max(p.seoNext||0,(p.seo||0)*(skl(s,'list')>=3?.97:.9));p.seoNext=0;if(p.photoNext){p.photo=p.photoNext;p.photoNext=0}p.vid=Math.min(1.5,(p.vid||0)*.6+(p.vidAdd||0));p.vidAdd=0});
@@ -812,7 +861,7 @@ vi:{
  chSub:['','Tháng 5–7: ra mắt shop, gặp gỡ khu phố.','Tháng 8–10: mưa, đơn trễ, và một cơn bão đánh giá.','Tháng 11–1: bão sale 11.11, thuê KOL, và chuyện Minh bị lôi kéo.','Tháng 2–4: Cô Tư ghé đòi nợ ngay sáng Tết, rồi tới sự thật.','Không có cốt truyện mới. Mục tiêu: doanh thu cả năm ₫500 triệu.'],
  chEndP:['','Bạn đã sống sót 3 tháng đầu.','Mùa mưa qua rồi. Shop của bạn đã cứng cáp hơn.','Mùa sale khốc liệt đã qua. Tết đang tới gần.'],
  goOn:'Sang chương tiếp ▸',chStart:'Bắt đầu ▸',
- pn:{sunscreen:'Kem chống nắng',micellar:'Nước tẩy trang',liptint:'Son tint',serum:'Serum'},
+ pn:{sunscreen:'Kem chống nắng',micellar:'Nước tẩy trang',liptint:'Son tint',serum:'Serum',uvhoodie:'Áo khoác chống nắng',tee:'Áo thun basic',trousers:'Quần ống rộng',windbreaker:'Áo gió',litter:'Cát vệ sinh mèo',kibble:'Hạt cho mèo',shampoo:'Sữa tắm thú cưng',fountain:'Máy lọc nước cho mèo',fan:'Quạt mini cầm tay',tumbler:'Ly giữ nhiệt',candle:'Nến thơm',storagebox:'Hộp đựng đồ'},
  sauNewP:{serum:['Có kho rồi thì lấy thêm serum đi con, khách mỹ phẩm hay mua kèm lắm.','Lô này bà để giá tốt. Con lấy không?'],micellar:['Bà mới về mối nước tẩy trang, hàng đi nhanh lắm.','Bán cặp với kem chống nắng là hợp. Con lấy thêm không?'],liptint:['Gần Tết rồi, son tint bán đắt như tôm tươi.','Con lấy thêm món này làm quà Tết cho khách nha?']},
  newP:(n,f)=>`Mở bán thêm ${n} (chi phí ${f})`,newPDone:n=>`${n} sẽ lên kệ từ tháng sau.`,whichP:'"Nay con lấy món nào?"',full:'Shop đã đủ 3 mặt hàng.',
  minh1:n=>[`Ê ${n}! Minh nè. Nghe đồn mới mở shop online hả?`,'Tui đang rảnh, qua phụ part-time cho. Gói hàng, chạy đơn, tui cân hết.','Lấy 1 triệu rưỡi một tháng thôi. Tui trực chat khách phụ luôn!'],
@@ -830,6 +879,26 @@ vi:{
  fakeLap:'Xử lý 30 đánh giá 1★',fakeCh:['Báo cáo sàn & trả lời từng đánh giá · 2 ô','Mua 50 đánh giá ảo kéo điểm lại (₫2tr)','Kệ nó'],
  fakeA:'Sàn đã gỡ phần lớn đánh giá bẩn. Khách mới đọc phản hồi của bạn cũng yên tâm hơn.',fakeB:'Điểm shop lên lại nhanh… nhưng giờ shop bạn cũng có đánh giá ảo.',fakeC:'Bạn bỏ qua. Vài khách mới ngần ngại.',
  vyFakeAsk:'Hỏi Vy về đống đánh giá 1★',growBtn:'Bàn chuyện mở rộng shop',
+catW:{beauty:{word:'mỹ phẩm',big:'Siêu Thị Mỹ Phẩm Giá Sốc',vy:'VyVy Beauty',shop:n=>`${n} Beauty`},fashion:{word:'thời trang',big:'Kho Thời Trang Giá Sốc',vy:'VyVy Closet',shop:n=>`${n} Closet`},pet:{word:'đồ thú cưng',big:'Siêu Thị Thú Cưng Giá Sốc',vy:'VyVy Pet House',shop:n=>`${n} Pet`},life:{word:'đồ gia dụng',big:'Kho Gia Dụng Giá Sốc',vy:'Nhà Xinh VyVy',shop:n=>`${n} Home`}},
+bigBeauty:'Siêu Thị Giá Sốc',vyBeauty:'VyVy Store',
+catSwap:(n1,W)=>[['Kem chống nắng',n1],['kem chống nắng',n1.toLowerCase()],['live mỹ phẩm','live '+W.word],['mỹ phẩm',W.word]],
+sauNewPG:(n,f)=>[`Bà mới về mối ${n}, hàng đi nhanh lắm.`,`Bán chung với ${f} là hợp. Con lấy thêm không?`],
+skBtn:'📚 Kỹ năng & học',newBtn:'➕ Mở bán sản phẩm mới',skT:'Kỹ năng',skPts:n=>`Điểm kỹ năng: <b>${n}</b>`,
+skHow:'Làm một việc đủ 4 tháng là được 1 điểm. Học khóa online cũng được điểm. Dùng điểm để nâng kỹ năng (tối đa cấp 3).',
+skN:{ads:'Quảng cáo',content:'Nội dung (video, live)',list:'Trang sản phẩm',care:'Chăm sóc khách',ops:'Vận hành & đóng gói',fin:'Tài chính & nhập hàng'},
+skE:{ads:l=>l?`Quảng cáo hiệu quả +${5*l}%`:'Chưa học',content:l=>l?`Khách tự tìm tới +${5*l}%`:'Chưa học',list:l=>l?`Tỉ lệ chốt đơn +${4*l}%`:'Chưa học',care:l=>l?`+1 điểm shop/tháng, hàng hoàn −${7*l}%`:'Chưa học',ops:l=>l?`Sức đóng gói +${15*l}%`:'Chưa học',fin:l=>l?`Giá nhập −${3*l}%`:'Chưa học'},
+skHowK:{ads:'chạy quảng cáo',content:'quay video hoặc livestream',list:'đăng & tối ưu sản phẩm',care:'có Minh trực chat',ops:'đóng gói hoặc nhập ≥ 100 hộp',fin:'nhập hàng online'},
+skPrac:(h,p)=>`Luyện: ${h} · ${p}/4 tháng`,skUp:'Nâng (1 điểm)',course:'Học khóa online · 1 ô · ₫1tr → +1 điểm',courseDone:'Học xong! +1 điểm kỹ năng.',
+spGain:n=>`Bạn tiến bộ: +${n} điểm kỹ năng. Mở laptop → Kỹ năng để nâng cấp.`,
+newT:(n,c,f)=>`Đang bán ${n}/${c} sản phẩm. Phí mở bán mỗi món: ${f} (đăng ký, chụp ảnh, hàng mẫu).`,newFull:'Đã đủ số sản phẩm cho cấp shop hiện tại. Lên hộ kinh doanh để bán thêm.',
+newSub:(c,r,s)=>`Giá nhập ~${c} · giá thị trường ${r} · ${s}`,seasonW:P=>{const i=P.season.indexOf(Math.max(...P.season));return `bán chạy nhất tháng ${i+1}`},newNone:'Bạn đã bán đủ các món trong ngành này rồi.',
+mktP:'Giá TT',vsMkt:g=>`${g>0?'cao':'rẻ'} hơn thị trường ${Math.abs(g)}%`,atMkt:'bằng giá thị trường',promoL:'Khuyến mãi:',promoNo:'Không',
+appName:'Kênh Người Bán',ptabs:['Đơn hàng','Đánh giá','Tin nhắn'],
+phone:{hang:{items:[{n:'Chị Hằng',s:1,t:'2 giờ trước',x:'Hàng tới trễ 5 ngày, hộp móp méo hết. Không mua nữa.',img:1}],more:'Đánh giá 1★ nằm ngay đầu trang sản phẩm. Khách mới vào là thấy liền.',btn:'Đi gặp chị Hằng'},
+ fake:{items:[{n:'user8812',s:1,t:'3:02 sáng',x:'Hàng giả!!! Đừng mua.'},{n:'baby_ngoc99',s:1,t:'3:04 sáng',x:'Tệ. Lừa đảo.'},{n:'hoang.k',s:1,t:'3:05 sáng',x:'Không dùng được, shop không trả lời.'}],more:'+27 đánh giá 1★ khác chỉ trong một đêm, toàn tài khoản mới tạo.',btn:'Chuyện gì đang xảy ra vậy?'}},
+packInfo:(e,c)=>`Tháng này dự kiến ~${e} đơn · bạn đang gói được ~${c} đơn`,packEnough:'Đủ sức gói rồi. Gói thêm thì hộp kỹ hơn: +1 điểm shop (1 lần/tháng).',packShort:n=>`Thiếu sức gói ~${n} đơn: đơn sẽ giao trễ, điểm shop tụt. Gói thêm hoặc nhờ anh Tùng, Minh.`,packQ:'Hộp gói kỹ, khách khen: +1 điểm shop.',
+planLeft:n=>`còn ${n} lần`,planSafe:'Anh Khải lên kế hoạch an toàn: giá thị trường, quảng cáo nhỏ. Hàng, khuyến mãi và việc trong ngày em tự lo nha.',
+menuT:'Tạm dừng',menuResume:'Chơi tiếp',menuTitle:'Lưu và về màn hình chính',menuNote:'Game tự lưu. Ở màn hình chính bấm "Chơi tiếp" để quay lại.',
 tierPitch:[null,['Dạo này đơn về nhiều ha. Em đóng gói hết nổi rồi đúng không?','Tới lúc tính chuyện thuê kho, có người phụ đóng gói, đăng ký hộ kinh doanh. Anh vẽ ra cho em coi nè.'],['Shop em giờ ra dáng doanh nghiệp rồi đó.','Bước tiếp theo là lập công ty, làm thương hiệu riêng rồi lên Mall. Lời hơn, nhưng chi phí cũng nặng hơn nhiều. Coi kỹ nha.']],
 tierT:[null,'Lên hộ kinh doanh: thuê kho','Lên thương hiệu: lập công ty và vào Mall'],
 tierWhat:[null,'Thuê kho ở bãi đất trống phía nam, thuê chị Út đóng gói, đăng ký hộ kinh doanh. Sàn đẩy shop nhiều hơn, bán được nhiều món hơn.','Lập công ty, công bố sản phẩm, thuê đội vận hành. Đủ điều kiện thì đăng ký Mall trên laptop: có huy hiệu chính hãng, khách tin hơn.'],
@@ -860,13 +929,15 @@ vyFakeQ:'Vy đang bấm điện thoại, mặt căng thẳng.',warnCh2:'Nhận l
  warnNote:['Thông báo từ sàn: shop bạn bị nghi bán hàng không rõ nguồn gốc hoặc có đánh giá ảo.','Shop nhận 4 điểm phạt và bị bóp hiển thị.'],warnCh:['Nhận lỗi, tiêu hủy hàng nghi giả (mất 30% hàng)','Im lặng, chờ qua'],warnA:'Sàn giảm điểm phạt. Bạn mất ít hàng nhưng giữ được uy tín.',warnB:'Điểm phạt vẫn còn đó. Khách thấy shop bạn ít hơn.',
  trustNote:'Thông báo từ sàn: shop bạn được chọn vào chương trình "Shop Uy Tín" 2 tháng! Hiển thị tăng.',
  truth:['Em ơi, anh tra ra rồi.','Vụ 30 đánh giá 1★ hồi tháng 9 là do Siêu Thị Giá Sốc thuê đội bơm review bẩn đánh phá.','Họ đánh cả em lẫn Vy. Vy không làm gì em hết.'],
- merge:['Em… chị có chuyện muốn nói.','Một mình chị không chọi lại mấy siêu thị lớn. Mình bắt tay, gộp hai shop nha?'],mergeCh:['Bắt tay! Cùng làm lớn','Cảm ơn chị, em muốn tự đi tiếp'],mergeA:'"Vậy là đồng đội rồi." Vy chìa tay ra.',mergeB:'"Chị hiểu. Vẫn là bạn nha."',
+ merge:['Em… chị có chuyện muốn nói.','Siêu thị lớn nhập hàng rẻ hơn tụi mình vì họ lấy lô cực lớn. Hay mình gom đơn nhập chung để lấy giá sỉ lô lớn? Shop ai nấy giữ, chỉ chung phần nhập hàng thôi.'],mergeCh:['Gom đơn nhập chung với chị','Cảm ơn chị, em tự nhập'],mergeA:'"Vậy là đồng minh rồi." Vy bắt tay bạn. Từ giờ hàng bạn nhập được tính giá lô lớn.',mergeB:'"Chị hiểu. Vẫn là bạn nha."',
  remind:'Cô Tư nhắn: "Cuối tháng 4 cô lấy 100 triệu nghen con. Nhớ chừa đủ tiền mặt."',
  vxUnlock:['Em làm tốt lắm. Anh chỉ em một chiêu.','Đăng ký gói Voucher Xtra đi: sàn tung thêm mã giảm giá cho khách, phí sàn nhỉnh hơn chút nhưng đơn ra đều lắm.','Anh bật sẵn trong kế hoạch buổi sáng cho em.'],vxLine:'Voucher Xtra (phí cao hơn, đơn tăng)',
  tungPerk:'Anh Tùng giờ ghé lấy hàng sớm mỗi ngày: +60 đơn đóng gói kịp mỗi tháng.',sauPerk:'Bà Sáu quý bạn: giờ bà bớt giá cho bạn.',
- endT2:{merge:'Bắt tay',sale:'Vua sale'},endD2:{merge:'Bạn và Vy gộp hai shop làm một. Năm sau, liên minh của cả hai khiến các siêu thị lớn cũng phải dè chừng.',sale:'Bạn trả nợ đúng hẹn và kiếm bộn. Nhưng những đường tắt vẫn nằm đó, chờ ngày bị lật lại.'},
+ endT2:{merge:'Đồng minh nhập hàng',sale:'Vua sale'},endD2:{merge:'Bạn và Vy vẫn là hai shop riêng, nhưng gom đơn nhập chung để lấy giá sỉ lô lớn. Năm sau, cả hai đủ sức đọ giá với các siêu thị lớn.',sale:'Bạn trả nợ đúng hẹn và kiếm bộn. Nhưng những đường tắt vẫn nằm đó, chờ ngày bị lật lại.'},
  y2:'Chơi tiếp năm 2 (tự do)',y2End:'Hết năm 2',y2Goal:r=>`Doanh thu năm 2: ${r} / ₫500tr`,y2Win:'Bạn đạt ₫500 triệu doanh thu năm 2!',y2Miss:'Chưa tới ₫500 triệu, nhưng shop vẫn sống khỏe.',
- mgPack:'Đóng gói nhanh (mini-game) · 1 ô',mgRun:'Tự đi giao gấp (mini-game) · 1 ô',mgPackT:'Đóng gói nhanh!',mgPackH:'Chạm đúng cột khi món đồ tới vạch trắng (máy tính: phím D F J K).',mgRunT:'Giao hàng gấp!',mgRunH:'Né ổ gà, nhặt đơn hàng. Chạm trái/phải hoặc ← → để đổi làn.',
+ mgStack:'Xếp thùng siêu tốc (mini-game) · 1 ô',mgStackT:'Xếp thùng!',mgStackH:'Chạm (hoặc Space) để thả thùng đang trượt. Thả lệch là bị cắt bớt. Xếp đủ 14 thùng!',stackN:n=>`Xếp được ${n} thùng`,dropBtn:'Thả thùng',
+mgFlapT:'Bay hái xu!',mgFlapH:'Chạm (hoặc Space) để bay lên. Né các chồng thùng, nhặt xu.',flapBtn:'Bay lên',tapStart:'Chạm để bắt đầu',flapRes:(c,p)=>`Nhặt ${c} xu · vượt ${p} chồng thùng`,
+arcT:'Máy game: Bay hái xu',arcSub:'Chơi miễn phí, 1 lần mỗi tháng. Mỗi xu đổi ₫25k (tối đa ₫500k).',arcDone:'Tháng này bạn chơi rồi. Tháng sau quay lại nha!',arcPlay:'Chơi',arcWin:m=>`Đổi xu được ${m}!`,mgPack:'Đóng gói theo nhịp (mini-game) · 1 ô',mgRun:'Tự đi giao gấp (mini-game) · 1 ô',mgPackT:'Đóng gói nhanh!',mgPackH:'Chạm đúng cột khi món đồ tới vạch trắng (máy tính: phím D F J K).',mgRunT:'Giao hàng gấp!',mgRunH:'Né ổ gà, nhặt đơn hàng. Chạm trái/phải hoặc ← → để đổi làn.',
  mgGo:'Bắt đầu',perfect:'Hoàn hảo',good:'Tốt',miss:'Trượt',mgScore:s=>`Điểm: ${s}%`,packRes:n=>`Đóng gói kịp thêm ~${n} đơn tháng này.`,runRes:(d,c,n)=>`Giao ${d} đơn, va ${c} lần. Thêm ~${n} đơn giao kịp.`,mgDone:'Xong ▸',
  q:{hang:'Ra điểm giao hàng gặp Chị Hằng',fake:'Về nhà mở laptop xử lý bão 1★',b99:'Livestream trên laptop để đọ 9.9 với Vy',store:'Ghé kho mới gặp chị Út',mall:'Mở laptop đăng ký Mall',truth:'Anh Khải có chuyện muốn kể ở quán cà phê',minh:'Về nhà nói chuyện với Minh',linh:'Ra quán cà phê gặp KOL Linh',vy1111:'Ra quán cà phê: Vy thách đấu 11.11',merge:'Vy muốn gặp bạn ở quán cà phê',minhMeet:'Minh đang đợi ở nhà bạn',y2:'Năm 2: bán hàng tự do'}
 },
@@ -875,7 +946,7 @@ en:{
  chSub:['','May–July: open the shop, meet the neighbourhood.','Aug–Oct: rain, late parcels, and a storm of reviews.','Nov–Jan: 11.11, a KOL, and a friend who gets poached.','Feb–Apr: Aunt Tư comes for the loan on Tết morning, then the truth.','No new story. Goal: ₫500 million revenue in the year.'],
  chEndP:['','You survived your first 3 months.','The rainy season is over. Your shop is tougher now.','The brutal sale season is over. Tết is coming.'],
  goOn:'Next chapter ▸',chStart:'Start ▸',
- pn:{sunscreen:'Sunscreen',micellar:'Micellar water',liptint:'Lip tint',serum:'Serum'},
+ pn:{sunscreen:'Sunscreen',micellar:'Micellar water',liptint:'Lip tint',serum:'Serum',uvhoodie:'UV hoodie',tee:'Basic tee',trousers:'Wide-leg trousers',windbreaker:'Windbreaker',litter:'Cat litter',kibble:'Cat kibble',shampoo:'Pet shampoo',fountain:'Pet water fountain',fan:'Handheld mini fan',tumbler:'Insulated tumbler',candle:'Scented candle',storagebox:'Storage box set'},
  sauNewP:{serum:['Now that you have a storeroom, add a serum. Beauty shoppers buy it together.','I\'ll give you a good price on this batch. Want it?'],micellar:['I just got micellar water in. It sells fast.','It pairs well with sunscreen. Want some?'],liptint:['Tết is coming, lip tint sells like crazy.','Want to add it as a Tết gift for your customers?']},
  newP:(n,f)=>`Add ${n} to your shop (launch fee ${f})`,newPDone:n=>`${n} will be on sale from next month.`,whichP:'"Which one today?"',full:'Your shop already has 3 products.',
  minh1:n=>[`${n}! It's Minh. I heard you opened a shop?`,'I\'m free, I can work part-time. Packing, shipping, I got it.','Part-time, just 1.5 million a month. I\'ll answer customer messages too.'],
@@ -893,6 +964,26 @@ en:{
  fakeLap:'Deal with the 30 one-star reviews',fakeCh:['Report them and reply to each · 2 slots','Buy 50 fake reviews to bounce back (₫2M)','Ignore it'],
  fakeA:'The platform removes most fake reviews. Customers see your kind replies.',fakeB:'Your score bounces back fast… but now your shop has fake reviews too.',fakeC:'You ignore it. Some new customers hesitate.',
  vyFakeAsk:'Ask Vy about the 1★ reviews',growBtn:'Talk about growing the shop',
+catW:{beauty:{word:'beauty',big:'Giá Sốc Beauty Mega Store',vy:'VyVy Beauty',shop:n=>`${n} Beauty`},fashion:{word:'fashion',big:'Giá Sốc Fashion Warehouse',vy:'VyVy Closet',shop:n=>`${n} Closet`},pet:{word:'pet',big:'Giá Sốc Pet Mega Store',vy:'VyVy Pet House',shop:n=>`${n} Pet`},life:{word:'home',big:'Giá Sốc Home Warehouse',vy:'VyVy Home',shop:n=>`${n} Home`}},
+bigBeauty:'Giá Sốc Mega Store',vyBeauty:'VyVy Store',
+catSwap:(n1,W)=>[['Sunscreen',n1],['sunscreen',n1.toLowerCase()],['beauty livestreamer',W.word+' livestreamer'],['Beauty shoppers','Shoppers']],
+sauNewPG:(n,f)=>[`I just got ${n} in. It sells fast.`,`It goes well with your ${f}. Want some?`],
+skBtn:'📚 Skills & study',newBtn:'➕ Open a new product',skT:'Skills',skPts:n=>`Skill points: <b>${n}</b>`,
+skHow:'Do something for 4 months and you earn 1 point. Online courses give points too. Spend points to level up a skill (max level 3).',
+skN:{ads:'Ads',content:'Content (video, live)',list:'Product page',care:'Customer care',ops:'Operations & packing',fin:'Finance & buying'},
+skE:{ads:l=>l?`Ads work +${5*l}% better`:'Not learned',content:l=>l?`+${5*l}% shoppers find you`:'Not learned',list:l=>l?`+${4*l}% conversion`:'Not learned',care:l=>l?`+1 rating a month, −${7*l}% returns`:'Not learned',ops:l=>l?`+${15*l}% packing capacity`:'Not learned',fin:l=>l?`−${3*l}% stock cost`:'Not learned'},
+skHowK:{ads:'run ads',content:'film videos or go live',list:'list & improve products',care:'have Minh answer chats',ops:'pack, or buy ≥ 100 units',fin:'order stock online'},
+skPrac:(h,p)=>`Practice: ${h} · ${p}/4 months`,skUp:'Level up (1 pt)',course:'Online course · 1 slot · ₫1M → +1 point',courseDone:'Course done! +1 skill point.',
+spGain:n=>`You are getting better: +${n} skill point${n>1?'s':''}. Laptop → Skills to level up.`,
+newT:(n,c,f)=>`Selling ${n}/${c} products. Fee to open each one: ${f} (registration, photos, samples).`,newFull:'You have the most products this shop level allows. Become a small business to sell more.',
+newSub:(c,r,s)=>`Cost ~${c} · market price ${r} · ${s}`,seasonW:P=>{const i=P.season.indexOf(Math.max(...P.season));return `sells best in ${['January','February','March','April','May','June','July','August','September','October','November','December'][i]}`},newNone:'You already sell everything in this category.',
+mktP:'Market',vsMkt:g=>`${Math.abs(g)}% ${g>0?'above':'below'} market`,atMkt:'at market price',promoL:'Promo:',promoNo:'None',
+appName:'Seller Center',ptabs:['Orders','Reviews','Chat'],
+phone:{hang:{items:[{n:'Ms Hằng',s:1,t:'2 hours ago',x:'Arrived 5 days late, the box was crushed. Never again.',img:1}],more:'A 1★ review sits at the top of your product page. Every new shopper sees it.',btn:'Go find Ms Hằng'},
+ fake:{items:[{n:'user8812',s:1,t:'3:02 AM',x:'FAKE!!! Don\'t buy.'},{n:'baby_ngoc99',s:1,t:'3:04 AM',x:'Terrible. Scam.'},{n:'hoang.k',s:1,t:'3:05 AM',x:'Doesn\'t work, shop never replies.'}],more:'+27 more 1★ reviews in one night, all from brand-new accounts.',btn:'What is going on?'}},
+packInfo:(e,c)=>`Expected this month: ~${e} orders · you can pack ~${c}`,packEnough:'You can pack them all. Extra packing makes boxes neater: +1 shop rating (once a month).',packShort:n=>`About ${n} orders short: they will ship late and your rating drops. Pack more, or get help from Tùng or Minh.`,packQ:'Neatly packed, customers notice: +1 shop rating.',
+planLeft:n=>`${n} left`,planSafe:'Khải made a safe plan: market prices, small ads. Stock, promotions and your day are up to you.',
+menuT:'Paused',menuResume:'Resume',menuTitle:'Save and back to title',menuNote:'The game saves itself. On the title screen, tap "Continue" to come back.',
 tierPitch:[null,['Orders are piling up lately. You can\'t pack them all anymore, right?','Time to think about renting a storeroom, hiring a packer and registering as a household business. Let me lay it out for you.'],['Your shop looks like a real business now.','Next step: set up a company, build your own brand and get onto the Mall. More profit, but much heavier costs. Look carefully.']],
 tierT:[null,'Become a small business: rent a storeroom','Become a brand: start a company and join the Mall'],
 tierWhat:[null,'Rent the empty lot down south as a storeroom, hire Út to pack, register as a household business. The platform shows your shop more and you can sell more products.','Set up a company, register your products, hire an ops team. When you qualify, apply for the Mall on your laptop: an official badge customers trust.'],
@@ -923,13 +1014,15 @@ vyFakeQ:'Vy is tapping on her phone, looking tense.',warnCh2:'Admit it, remove t
  warnNote:['Platform notice: your shop is suspected of selling unverified goods or having fake reviews.','You get 4 penalty points and lower visibility.'],warnCh:['Admit it and destroy suspicious stock (lose 30% of stock)','Stay quiet and wait'],warnA:'The platform cuts your penalty. You lose some stock but keep your name.',warnB:'The penalty stays. Fewer customers see your shop.',
  trustNote:'Platform notice: your shop was picked for "Trusted Shop" for 2 months! More visibility.',
  truth:['I found out.','Those 30 one-star reviews in September came from a review farm hired by Giá Sốc Mega Store.','They hit you and Vy. Vy did nothing to you.'],
- merge:['Hey… I need to tell you something.','Alone I can\'t beat the big stores. Shall we team up and merge our shops?'],mergeCh:['Team up! Let\'s go big','Thanks, but I\'ll keep going alone'],mergeA:'"Partners, then." Vy holds out her hand.',mergeB:'"I get it. Still friends."',
+ merge:['Hey… I need to tell you something.','The big stores pay less because they buy huge batches. What if we pool our orders and buy together at the big-batch price? We keep our own shops, we just buy stock together.'],mergeCh:['Pool our orders with Vy','Thanks, but I\'ll buy on my own'],mergeA:'"Allies, then." Vy shakes your hand. From now on your stock is priced as a big batch.',mergeB:'"I get it. Still friends."',
  remind:'Aunt Tư texts: "End of April I\'ll take the 100 million. Keep enough cash aside."',
  vxUnlock:['You\'re doing well. Let me teach you a trick.','Join Voucher Xtra: the platform gives your buyers vouchers, you pay a slightly higher fee. Orders go up clearly.','I\'ve turned it on in your morning plan.'],vxLine:'Voucher Xtra (higher fee, more orders)',
  tungPerk:'Tùng now picks up early every day: +60 orders packed in time each month.',sauPerk:'Mrs Sáu likes you: she now gives you a discount.',
- endT2:{merge:'Partners',sale:'Sale king'},endD2:{merge:'You and Vy merge your shops. Next year, the big stores will have to watch out.',sale:'You paid on time and made a lot. But the shortcuts are still there, waiting to come back.'},
+ endT2:{merge:'Buying allies',sale:'Sale king'},endD2:{merge:'You and Vy keep your own shops, but pool your orders for big-batch prices. Next year, you can both match the big stores on price.',sale:'You paid on time and made a lot. But the shortcuts are still there, waiting to come back.'},
  y2:'Keep playing Year 2 (free play)',y2End:'End of Year 2',y2Goal:r=>`Year 2 revenue: ${r} / ₫500M`,y2Win:'You reached ₫500 million revenue in Year 2!',y2Miss:'Not ₫500 million yet, but the shop is healthy.',
- mgPack:'Speed packing (mini-game) · 1 slot',mgRun:'Rush delivery yourself (mini-game) · 1 slot',mgPackT:'Speed packing!',mgPackH:'Tap the column when the item reaches the white line (desktop: D F J K).',mgRunT:'Rush delivery!',mgRunH:'Dodge potholes, grab parcels. Tap left/right or ← → to change lanes.',
+ mgStack:'Box stack (mini-game) · 1 slot',mgStackT:'Box stack!',mgStackH:'Tap (or Space) to drop the sliding box. Off-center parts get cut. Stack 14 boxes!',stackN:n=>`${n} boxes stacked`,dropBtn:'Drop box',
+mgFlapT:'Coin flap!',mgFlapH:'Tap (or Space) to flap. Dodge the box towers, grab the coins.',flapBtn:'Flap',tapStart:'Tap to start',flapRes:(c,p)=>`${c} coins · ${p} towers passed`,
+arcT:'Arcade: Coin flap',arcSub:'Free, once a month. Each coin is worth ₫25k (up to ₫500k).',arcDone:'You already played this month. Come back next month!',arcPlay:'Play',arcWin:m=>`Coins cashed in: ${m}!`,mgPack:'Rhythm packing (mini-game) · 1 slot',mgRun:'Rush delivery yourself (mini-game) · 1 slot',mgPackT:'Speed packing!',mgPackH:'Tap the column when the item reaches the white line (desktop: D F J K).',mgRunT:'Rush delivery!',mgRunH:'Dodge potholes, grab parcels. Tap left/right or ← → to change lanes.',
  mgGo:'Start',perfect:'Perfect',good:'Good',miss:'Miss',mgScore:s=>`Score: ${s}%`,packRes:n=>`~${n} more orders packed in time this month.`,runRes:(d,c,n)=>`Delivered ${d}, crashed ${c} times. ~${n} more orders on time.`,mgDone:'Done ▸',
  q:{hang:'Go to the courier point to meet Ms Hằng',fake:'Go to your laptop: deal with the 1★ reviews',b99:'Go live on the laptop for the 9.9 battle with Vy',store:'Visit your new storeroom and meet Út',mall:'Open your laptop and apply for the Mall',truth:'Khải has something to tell you at the café',minh:'Go home and talk to Minh',linh:'Go to the café to meet KOL Linh',vy1111:'Go to the café: Vy challenges you for 11.11',merge:'Vy wants to meet you at the café',minhMeet:'Minh is waiting at your place',y2:'Year 2: free selling'}
 }};
@@ -960,7 +1053,7 @@ function syncD(){G.prods.forEach((q,i)=>{if(!D.prods[i]||D.prods[i].key!==q.key)
 function estBuy(){return G.prods.reduce((a,p,i)=>{const q=(D.prods[i]||{}).delta||0;return a+(q>0?q*unitCost(G,p,'local',q):0)},0)}
 const stockNow=()=>G.prods.reduce((a,p,i)=>a+p.stock+Math.max(0,(D.prods[i]||{}).delta||0),0);
 const minhOn=()=>!!(S.flags.minhHired&&!S.flags.minhLeft);
-const packCap=()=>[0,1500,5000][tierOf()]+40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus;
+const packCap=()=>Math.round(([0,1500,5000][tierOf()]+40+(S.hearts.tung>=2?60:0)+120*S.d.pack+(S.d.ship?150:0)+(minhOn()?250:0)+S.d.packBonus+S.d.runBonus)*(1+.15*skl(G,'ops')));
 function save(){try{localStorage.setItem('oss1-save',JSON.stringify({S,G,D}))}catch(e){}}
 function loadSave(){try{const o=JSON.parse(localStorage.getItem('oss1-save'));return o&&o.G&&o.S&&!o.G.over?o:null}catch(e){return null}}
 
@@ -969,12 +1062,13 @@ const ITEMS=[
  {id:'desk',map:'room',tiles:[[4,2],[5,2]],r:24,fn:laptop},{id:'bed',map:'room',tiles:[[1,2],[2,2],[1,3],[2,3]],r:26,fn:bed},{id:'box',map:'room',tiles:[[7,5],[8,5]],r:24,fn:packBox},
  {id:'sau',npc:'sau',r:34,fn:talkSau},{id:'khai',npc:'khai',r:26,fn:talkKhai},{id:'vy',npc:'vy',r:26,fn:talkVy},{id:'tung',npc:'tung',r:26,fn:talkTung},
  {id:'minh',npc:'minh',r:26,fn:talkMinh},{id:'linh',npc:'linh',r:26,fn:talkLinh},{id:'hang',npc:'hang',r:26,fn:talkHang},
- {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard}];
+ {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'arcade',map:'cafe',tiles:[[9,2]],r:24,fn:arcadeMenu},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard}];
 for(const it of ITEMS){if(it.npc){const n=NPCS[it.npc];it.map=n.map;it.cx=n.x;it.cy=n.y-12}else{it.cx=it.tiles.reduce((a,t)=>a+t[0]*TS+8,0)/it.tiles.length;it.cy=it.tiles.reduce((a,t)=>a+t[1]*TS+8,0)/it.tiles.length}}
 const allItems=()=>ITEMS;
 const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc)));
 const QTARGET={store:'ut',mall:'desk',meetKhai:'khai',buy:'sau',list:'desk',pack:'box',sleep:'bed',vy66:'vy',ship77:'tung',hang:'hang',fake:'desk',minh:'minh',minhMeet:'minh',linh:'linh',vy1111:'vy',merge:'vy'};
-function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.hypot(it.cx-PL.x,it.cy-(PL.y-8));if(d<=it.r&&d<bd){bd=d;best=it}}return best}
+function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.hypot(it.cx-PL.x,it.cy-(PL.y-8));if(d<=it.r&&d<bd){bd=d;best=it}}
+  if(!best)for(const dr of MP().doors){const cx=dr.x*TS+8,cy=dr.y*TS+(CUR==='town'?14:10),d=Math.hypot(cx-PL.x,cy-PL.y);if(d<=26&&d<bd){bd=d;best={id:'door',lab:T.doorL[dr.to]||dr.to,cx,cy:cy-8,r:26,fn:()=>enterDoor(dr)}}}return best}
 
 // ---------- ui helpers ----------
 function sheet(h,cls){UI=true;path=null;PEND=null;$('ui').innerHTML=`<div class="sheet ${cls||'panel'}">${h}</div>`;$('act').style.display='none';const sh=$('ui').firstChild;if(sh)sh.scrollTop=0}
@@ -983,7 +1077,7 @@ function portrait(c,who){if(!c||!PORT[who])return;const x=c.getContext('2d');x.i
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
 function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="36" height="36"></canvas><b>${T.names[who]}</b>${hearts(who)}</div>`}
 function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===lines.length-1;
-  const body=`<div class="dtext">${/<ul>/.test(lines[i])?`<div class="p">${lines[i]}</div>`:`<p>${lines[i]}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${c.t}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
+  const ln=catText(lines[i]),body=`<div class="dtext">${/<ul>/.test(ln)?`<div class="p">${ln}</div>`:`<p>${ln}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${catText(c.t)}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
   sheet(who?`${body}<div class="dport"><canvas id="pt" width="36" height="36"></canvas><div class="nameplate">${T.names[who]}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
   if(who)portrait($('pt'),who);
   if(last&&choices)document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('click');closeSheet();choices[+b.dataset.k].fn()});
@@ -1000,7 +1094,7 @@ function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideH
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
-function laptop(){const o=[...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
+function laptop(){const o=[{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
    {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
    {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;sfx('coin');toast(T.filmed)}}},
    {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
@@ -1010,13 +1104,14 @@ function laptop(){const o=[...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn
 function onlinePick(){if(G.prods.length===1)return onlineSup(0);menu(null,T.onlWho,G.prods.map((p,i)=>({t:pn(p.key),fn:()=>onlineSup(i)})))}
 function onlineSup(i){const p=G.prods[i];menu(null,T.onlT+' · '+pn(p.key),['factory','china'].map(ch=>{const mq=moqOf(p,ch),uc=unitCost(G,p,ch,500);return{t:`${T.onlSup[ch]}<br><small>${T.onlSub[ch](money(uc),mq)}</small>`,fn:()=>onlineQty(i,ch)}}))}
 function onlineQty(i,ch){const p=G.prods[i],mq=moqOf(p,ch),qs=[...new Set([mq,100,200,500].filter(q=>q>=mq))].slice(0,4);
-  say(null,[`${T.onlSup[ch]} · ${pn(p.key)}<br><small>${T.onlNote}</small>`],[...qs.map(q=>{const c=q*unitCost(G,p,ch,q);return{t:T.onlQ(q,money(c))+` · ${money(Math.round(c/q))}/${LANG==='vi'?'hộp':'unit'}`,dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;G.cash-=c;const good=Math.round(q*(1-SUP[ch].defect));p.incoming.push({q:good,uc:Math.round(c/good),at:G.month+SUP[ch].lead});sfx('cash');toast(T.onlDone(q,pn(p.key)));if(S.q==='buy')S.q='list';hud();save()}}}),{t:T.close,fn:()=>{}}])}
+  say(null,[`${T.onlSup[ch]} · ${pn(p.key)}<br><small>${T.onlNote}</small>`],[...qs.map(q=>{const c=q*unitCost(G,p,ch,q);return{t:T.onlQ(q,money(c))+` · ${money(Math.round(c/q))}/${LANG==='vi'?'hộp':'unit'}`,dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;G.cash-=c;S.d.onl=1;const good=Math.round(q*(1-SUP[ch].defect));p.incoming.push({q:good,uc:Math.round(c/good),at:G.month+SUP[ch].lead});sfx('cash');toast(T.onlDone(q,pn(p.key)));if(S.q==='buy')S.q='list';hud();save()}}}),{t:T.close,fn:()=>{}}])}
 function fakeReviews(){say(null,[STx.fakeMenu],[
   {t:STx.fakeCh[0],dis:S.slots<2,fn:()=>{if(!use(2))return;S.flags.fakeDone=1;G.rating=Math.min(100,G.rating+6);sfx('chime');after(STx.fakeA)}},
   {t:STx.fakeCh[1],dis:G.cash-estBuy()<2e6,fn:()=>{S.flags.fakeDone=1;S.flags.fakeRev=1;S.shortcut+=2;G.cash-=2e6;G.rating=Math.min(100,G.rating+8);after(STx.fakeB)}},
   {t:STx.fakeCh[2],fn:()=>{S.flags.fakeDone=1;G.rating=Math.max(0,G.rating-1);after(STx.fakeC)}}]);
   function after(t){if(S.q==='fake')S.q=G.month===5&&!S.d.live?'b99':'free';say(null,[t]);hud()}}
-function packBox(){menu(null,T.packT,[{t:T.packA,fn:()=>{if(use(1)){S.d.pack++;sfx('tape');toast(T.packed);if(S.q==='pack')S.q='sleep';hud()}}},
+function packBox(){const est=Math.round(lastSold()*1.1+10),cap=packCap(),enough=cap>=est;menu(null,T.packT+`<br><small>${STx.packInfo(fmtN(est),fmtN(cap))}</small><br><small>${enough?STx.packEnough:STx.packShort(fmtN(est-cap))}</small>`,[{t:T.packA,fn:()=>{if(use(1)){S.d.pack++;if(packCap()>=est&&!S.d.packQ){S.d.packQ=1;G.rating=Math.min(100,G.rating+1);toast(STx.packQ)}else toast(T.packed);sfx('tape');if(S.q==='pack')S.q='sleep';hud()}}},
+  {t:STx.mgStack,fn:()=>{if(!use(1))return;stackGame(sc=>{S.d.pack++;const n=Math.round(sc*130);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}},
   {t:STx.mgPack,fn:()=>{if(!use(1))return;rhythmGame(sc=>{S.d.pack++;const n=Math.round(sc*120);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}}])}
 function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},{t:T.sleepN,fn:()=>{}}])}
 function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',T.khai1(S.name),null,()=>{if(S.q==='meetKhai')S.q='buy';hud()});return}
@@ -1024,7 +1119,8 @@ function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',
   if(S.hearts.khai>=3&&!S.flags.vx){S.flags.vx=1;D.vx=true;say('khai',STx.vxUnlock);return}
   const nt=tierOf()+1;if(nt<=2&&tierOK(nt)&&!S.flags['tierOff'+nt]){S.flags['tierOff'+nt]=1;say('khai',STx.tierPitch[nt],null,()=>tierSheet(nt));return}
   menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
-function sauOffer(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'serum':G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
+function sauOffer(){const L=CATP[catOf()],has=k=>G.prods.some(p=>p.key===k);const k=tierOf()>=1&&!has(L[3])?L[3]:G.month>=7&&!has(L[2])?L[2]:G.month>=4&&!has(L[1])?L[1]:null;return k}
+function sauOfferOld(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'serum':G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
   if(G.month===6&&!S.flags.copyAsked){S.flags.copyAsked=1;say('sau',STx.copyOffer,[{t:STx.copyCh[0],fn:()=>{S.flags.copyTake=G.month;say('sau',[STx.copyA],null,talkSau)}},{t:STx.copyCh[1],fn:()=>{heart('sau');say('sau',[STx.copyB],null,talkSau)}}]);return}
   const nk=sauOffer(),opts=[];
@@ -1032,7 +1128,7 @@ function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau
   if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>pitchNew(nk)});
   opts.push({t:T.haggle,dis:S.flags['hag'+G.month],fn:()=>{S.flags['hag'+G.month]=1;heart('sau');say('sau',[T.haggled[S.hearts.sau%2]])}});
   menu('sau',STx.whichP,opts)}
-function pitchNew(nk){say('sau',STx.sauNewP[nk],[{t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>addNew(nk)},{t:T.close,fn:()=>{}}])}
+function pitchNew(nk){say('sau',sauPitch(nk),[{t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>addNew(nk)},{t:T.close,fn:()=>{}}])}
 function addNew(k){const f=newProdFee(G);if(G.cash-estBuy()<f)return toast(T.noCash);if(addProduct(G,k)){syncD();sfx('cash');say('sau',[STx.newPDone(pn(k))]);hud()}else toast(STx.full)}
 function sauBuy(i,nk){const p=G.prods[i],cur=Math.max(0,D.prods[i].delta),opts=[50,100,200].map(q=>{const tot=cur+q,uc=unitCost(G,p,'local',tot),add=tot*uc-(cur>0?cur*unitCost(G,p,'local',cur):0);
     return{t:T.buy(q,money(add))+` · ${money(uc)}/${LANG==='vi'?'hộp':'unit'}`,fn:()=>{if(G.cash-estBuy()<add)return toast(T.noCash);if(use(1)){D.prods[i].delta=tot;D.prods[i].ch='local';sfx('cash');toast(T.bought(q,pn(p.key)));if(S.q==='buy')S.q='list';hud()}}}});
@@ -1072,15 +1168,17 @@ function talkVy(){NPCS.vy.dir=face(NPCS.vy);const m=G.month;
   if(m===3&&!S.flags.vy77){S.flags.vy77=1;if(S.rival>=1){heart('vy');say('vy',T.vy77a)}else say('vy',T.vy77b);return}
   if(m===5&&S.flags.fakeHit&&!S.flags.vyFake){say('vy',[STx.vyFakeQ],[{t:STx.vyFakeAsk,fn:()=>{S.flags.vyFake=1;if(S.rival>=1){S.flags.clue=1;heart('vy');say('vy',STx.vyFakeA)}else{S.rival--;say('vy',STx.vyFakeB)}}},{t:T.close,fn:()=>{}}]);return}
   if(m===7&&!S.flags.vy1111){S.flags.vy1111=1;say('vy',STx.vy1111,[{t:STx.vy1111Ch[0],fn:()=>{S.flags.duel=1;S.q='free';say('vy',[STx.vy1111A]);hud()}},{t:STx.vy1111Ch[1],fn:()=>{S.q='free';say('vy',[STx.vy1111B]);hud()}}]);return}
-  if(m===11&&S.q==='merge'&&!S.flags.mergeAsked){S.flags.mergeAsked=1;say('vy',STx.merge,[{t:STx.mergeCh[0],fn:()=>{S.flags.merge=1;heart('vy',2);S.q='free';sfx('great');say('vy',[STx.mergeA]);hud()}},{t:STx.mergeCh[1],fn:()=>{heart('vy');S.q='free';say('vy',[STx.mergeB]);hud()}}]);return}
+  if(m===11&&S.q==='merge'&&!S.flags.mergeAsked){S.flags.mergeAsked=1;say('vy',STx.merge,[{t:STx.mergeCh[0],fn:()=>{S.flags.merge=1;G.coop=true;heart('vy',2);S.q='free';sfx('great');say('vy',[STx.mergeA]);hud()}},{t:STx.mergeCh[1],fn:()=>{heart('vy');S.q='free';say('vy',[STx.mergeB]);hud()}}]);return}
   say('vy',[T.vyIdle])}
 function face(n){const dx=PL.x-n.x,dy=PL.y-n.y;return Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}
 
 // ---------- morning card ----------
 function showMorning(){S.stage='morning';syncD();const c=CAMP[cal()],ev=G.ev[G.month],join=!!(c&&D.join),L=adsLv(),last=G.hist[G.hist.length-1];
-  const rows=G.prods.map((p,i)=>{const d=D.prods[i],u=unit(G,p,d.price,join?D.disc:0,join,{vx:!!D.vx}),soon=p.live>G.month;
+  const rows=G.prods.map((p,i)=>{const d=D.prods[i],pm=d.promo||0,u=unit(G,p,d.price*(1-pm),join?D.disc:0,join,{vx:!!D.vx}),soon=p.live>G.month,ref=refPrice(G,p),gap=Math.round((d.price/ref-1)*100);
     return`<div class="prow"><div class="ln"><span><b>${pn(p.key)}</b>${soon?` <small>(${LANG==='vi'?'lên kệ tháng sau':'on sale next month'})</small>`:''}<br><small>${T.stock}: ${p.stock}${last?` · ${LANG==='vi'?'bán':'sold'} ${(last.rows.find(r=>r.key===p.key)||{sold:0}).sold}`:''} · ${T.mkt} ${money(refPrice(G,p))}</small></span>
      <b class="pr"><button class="mini" data-pm="${i}">−</button> ${money(d.price)} <button class="mini" data-pp="${i}">+</button></b></div>
+     <div class="chips">${[-.1,-.05,0,.05,.1].map(f=>`<button class="mini" data-pq="${i}" data-f="${f}" aria-pressed="${Math.abs(d.price-Math.round(ref*(1+f)/1000)*1000)<600}">${f?(f>0?'+':'−')+Math.abs(f*100)+'%':STx.mktP}</button>`).join('')}<small class="${gap<0?'pos':gap>0?'neg':''}">${gap?STx.vsMkt(gap):STx.atMkt}</small></div>
+     <div class="chips"><small>${STx.promoL}</small>${[0,.05,.1,.15].map(f=>`<button class="mini" data-pr="${i}" data-f="${f}" aria-pressed="${pm===f}">${f?'−'+f*100+'%':STx.promoNo}</button>`).join('')}</div>
      <div class="ln"><span>${T.perOrder}</span><b class="${u.contrib>0?'pos':'neg'}">${money(u.contrib)}</b></div></div>`}).join('');
   const be=beOf(P0(),D.prods[0].price);
   sheet(`${S.flags.khai1?whoLine('khai'):''}<p><b>${T.plan(cal())}</b>${S.y2?' · '+STx.y2Goal(money(y2Rev())):''}</p>${ev&&ev.policy&&T.ev[ev.id]?`<p class="news">📣 ${T.ev[ev.id]}</p>`:''}${rows}
@@ -1088,15 +1186,17 @@ function showMorning(){S.stage='morning';syncD();const c=CAMP[cal()],ev=G.ev[G.m
    ${isFinite(be)?`<p class="small">${T.be(be.toFixed(1).replace('.0',''))}</p>`:''}
    ${c?`<label class="chk"><input type="checkbox" id="jn" ${D.join?'checked':''}> ${T.join(c[0],Math.round(D.disc*100))}</label>`:''}
    ${S.flags.vx?`<label class="chk"><input type="checkbox" id="vx" ${D.vx?'checked':''}> ${STx.vxLine}</label>`:''}
-   <div class="btns"><button id="ap">${T.autoPlan}</button><button class="go" id="sd">${T.startDay}</button></div>`);
+   <div class="btns"><button id="ap" ${planLeft()>0?'':'disabled'}>${T.autoPlan} <small>(${STx.planLeft(planLeft())})</small></button><button class="go" id="sd">${T.startDay}</button></div>`);
   portrait($('pt'),'khai');
   document.querySelectorAll('[data-pm],[data-pp]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.pm??b.dataset.pp),p=G.prods[i],d=D.prods[i],lo=Math.round(p.cost*1.05/1000)*1000,hi=Math.round(PROD[p.key].ref*1.6/1000)*1000;
     d.price=b.dataset.pm!=null?Math.max(lo,d.price-5000):Math.min(hi,d.price+5000);sfx('tick');showMorning()});
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{D.budget=L[+b.dataset.a];sfx('tick');showMorning()});
+  document.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pq,p=G.prods[i];D.prods[i].price=Math.max(Math.round(p.cost*1.05/1000)*1000,Math.round(refPrice(G,p)*(1+ +b.dataset.f)/1000)*1000);sfx('tick');showMorning()});
+  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{D.prods[+b.dataset.pr].promo=+b.dataset.f;sfx('tick');showMorning()});
   if($('jn'))$('jn').onchange=e=>{D.join=e.target.checked;showMorning()};if($('vx'))$('vx').onchange=e=>{D.vx=e.target.checked;showMorning()};
-  $('ap').onclick=()=>{G.prods.forEach((p,i)=>D.prods[i].price=refPrice(G,p));const be=beOf(P0(),D.prods[0].price),lr=last,weak=lr&&lr.spend>0&&lr.roasAct<be;
-    D.budget=!isFinite(be)?0:be<4&&!weak?L[2]:be<6?L[1]:0;D.roi=isFinite(be)?Math.min(20,Math.ceil(be*1.3*2)/2):5;
-    D.join=!!c&&unit(G,P0(),D.prods[0].price,.15,true,{}).contrib>=.5*unit(G,P0(),D.prods[0].price,0,false,{}).contrib;D.disc=.15;if(S.flags.vx)D.vx=true;sfx('click');showMorning()};
+  $('ap').onclick=()=>{if(planLeft()<=0)return;S.flags.plans=(S.flags.plans||0)+1;G.prods.forEach((p,i)=>D.prods[i].price=refPrice(G,p));const be=beOf(P0(),D.prods[0].price),lr=last,weak=lr&&lr.spend>0&&lr.roasAct<be;
+    D.budget=!isFinite(be)||weak?0:be<6?L[1]:0;D.roi=isFinite(be)?Math.min(20,Math.ceil(be*1.3*2)/2):5;
+    D.join=!!c&&unit(G,P0(),D.prods[0].price,.15,true,{}).contrib>=.5*unit(G,P0(),D.prods[0].price,0,false,{}).contrib;D.disc=.15;sfx('click');toast(STx.planSafe);showMorning()};
   $('sd').onclick=()=>{sfx('click');const be2=beOf(P0(),D.prods[0].price);if(isFinite(be2))D.roi=Math.min(20,Math.ceil(be2*1.3*2)/2);S.stage='day';closeSheet();beat()}}
 
 // ---------- story beats (one at a time; each calls beat() again when done) ----------
@@ -1105,8 +1205,8 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   if(m===1&&once('intro')){say('tu',T.intro(S.name),T.introCh.map(t=>({t,fn:()=>say(null,[T.introEnd],null,beat)})));return}
   if(m===2&&once('m6')){S.q='vy66';hud();say(null,[T.m6],null,beat);return}
   if(m===3&&once('m7')){S.q=F.tung1?'free':'ship77';hud();say(null,[T.m7],null,beat);return}
-  if(m===4&&once('hangN')){S.q='hang';hud();say(null,[STx.hangNote],null,beat);return}
-  if(m===5&&once('fakeN')){F.fakeHit=1;G.rating=Math.max(0,G.rating-8);S.q='fake';hud();sfx('lose');say(null,[STx.fakeNote,STx.b99Note],null,beat);return}
+  if(m===4&&once('hangN')){S.q='hang';hud();phoneReview('hang',()=>say(null,[STx.hangNote],null,beat));return}
+  if(m===5&&once('fakeN')){F.fakeHit=1;G.rating=Math.max(0,G.rating-8);S.q='fake';hud();sfx('lose');phoneReview('fake',()=>say(null,[STx.fakeNote,STx.b99Note],null,beat));return}
   if(m===7&&once('linhN')){S.q='linh';hud();beat();return}
   if(m===8&&minhOn()&&once('poachN')){S.q='minh';hud();say(null,[STx.minhPoachNote],null,beat);return}
   if(m===9&&!S.y2&&once('tuJan')){say('tu',[STx.tuJan(money(G.cash))],null,beat);return}
@@ -1122,6 +1222,40 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   hud()}
 
 
+
+const planLeft=()=>Math.max(0,4-(S.flags.plans||0)+(S.y2?4*Math.floor((G.month-1)/12):0));
+const PURL={};function purl(k){if(!PURL[k]&&PORT[k])PURL[k]=PORT[k].toDataURL();return PURL[k]||''}
+function heartGrid(){const prev=S.hPrev||{},ks=Object.keys(S.hearts).filter(k=>S.hearts[k]>0||prev[k]>0);if(!ks.length)return'';
+  return `<div class="hlbl">${T.hearts2}</div><div class="hgrid">${ks.map(k=>{const v=S.hearts[k]||0,d=v-(prev[k]||0);
+    return `<div class="hcard"><img src="${purl(k)}" alt=""><div><b>${T.lab[k]}</b>${d>0?` <span class="hup">+${d}</span>`:''}<div class="hrow">${[0,1,2,3,4].map(i=>`<i class="${i<v?'on':''}"></i>`).join('')}</div></div></div>`}).join('')}</div>`}
+
+// ---------- categories: wording follows what you sell ----------
+function catText(t){if(typeof t!=='string'||!S)return t;const c=catOf(),L=CATP[c],W=STx.catW[c],n1=pn(L[0]);
+  let r=t.split(STx.bigBeauty).join(W.big).split(STx.vyBeauty).join(W.vy);if(c==='beauty')return r;
+  for(const [a,b] of STx.catSwap(n1,W))r=r.split(a).join(b);return r}
+function sauPitch(k){return STx.sauNewP[k]&&catOf()==='beauty'?STx.sauNewP[k]:STx.sauNewPG(pn(k).toLowerCase(),pn(CATP[catOf()][0]).toLowerCase())}
+// ---------- skills: practice + study ----------
+const SKO=['ads','content','list','care','ops','fin'];
+function skillsPanel(){const x=G.xp||{},sp=G.sp||0,courseOK=!S.d.course&&S.slots>=1&&G.cash>=1e6;
+  sheet(`<div class="dtext"><p><b>${STx.skT}</b> · ${STx.skPts(sp)}</p><p class="small">${STx.skHow}</p>
+   <div class="sklist">${SKO.map(k=>{const lv=skl(G,k),pr=(x[k]||0)%4;return `<div class="sk"><div class="skh"><b>${STx.skN[k]}</b><span class="pips">${[1,2,3].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span></div>
+     <small>${STx.skE[k](lv)}${lv<3?` → <b>${STx.skE[k](lv+1)}</b>`:''}</small><div class="skf"><small>${STx.skPrac(STx.skHowK[k],pr)}</small>${lv<3?`<button class="mini" data-up="${k}" ${sp>0?'':'disabled'}>${STx.skUp}</button>`:'<small>MAX</small>'}</div></div>`}).join('')}</div>
+   <div class="btns"><button class="go" id="crs" ${courseOK?'':'disabled'}>${STx.course}</button><button id="skx">${T.close}</button></div></div>`,'dlg panel');
+  document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{if(buySkill(G,b.dataset.up)){sfx('great');track('skill',{k:b.dataset.up});skillsPanel();hud()}});
+  $('crs').onclick=()=>{if(!courseOK)return;if(use(1)){S.d.course=1;G.cash-=1e6;G.sp=(G.sp||0)+1;sfx('cash');toast(STx.courseDone);skillsPanel();hud()}};$('skx').onclick=()=>{sfx('click');closeSheet()}}
+// ---------- open a new product line ----------
+function newProdMenu(){const L=CATP[catOf()].filter(k=>!G.prods.some(p=>p.key===k)),cap=TIER[tierOf()].slots,full=G.prods.length>=cap,f=newProdFee(G);
+  if(!L.length)return say(null,[STx.newNone]);
+  say(null,[STx.newT(G.prods.length,cap,money(f))+(full?'<br><small class="neg">'+STx.newFull+'</small>':'')],[...L.map(k=>{const P=PROD[k];return{t:`${pn(k)}<br><small>${STx.newSub(money(unitCost(G,{key:k},'local',100)),money(P.ref),STx.seasonW(P))}</small>`,dis:full,fn:()=>addNew(k)}}),{t:T.close,fn:()=>{}}])}
+// ---------- phone / laptop view of a review ----------
+function phoneReview(kind,done){const R=STx.phone[kind],shop=STx.catW[catOf()].shop(S.name);
+  sheet(`<div class="phone"><div class="pbar"><span>9:41</span><span>📶 🔋</span></div><div class="papp"><b>${STx.appName}</b><small>${shop}</small></div>
+   <div class="ptab">${STx.ptabs.map((t,i)=>`<span class="${i===1?'on':''}">${t}</span>`).join('')}</div>
+   ${R.items.map(it=>`<div class="rv"><div class="rvh"><span class="av">${it.n[0]}</span><div><b>${it.n}</b><div class="st">${'★'.repeat(it.s)}<span>${'★'.repeat(5-it.s)}</span></div></div><small>${it.t}</small></div><p>${catText(it.x)}</p>${it.img?'<div class="rvimg"><i></i><i></i></div>':''}</div>`).join('')}
+   ${R.more?`<p class="pmore">${R.more}</p>`:''}<div class="btns"><button class="go" id="pok">${R.btn}</button></div></div>`,'panel phonewrap');
+  sfx('tick');$('pok').onclick=()=>{sfx('click');closeSheet();done()}}
+
+function arcadeMenu(){const done=S.d.flap;menu(null,STx.arcT+`<br><small>${done?STx.arcDone:STx.arcSub}</small>`,[{t:STx.arcPlay,dis:!!done,fn:()=>{S.d.flap=1;flapGame((sc,c)=>{const cash=Math.min(5e5,c*25000);if(cash>0){G.cash+=cash;toast(STx.arcWin(money(cash)))}if(sc>=.6)heart('khai');hud();save()})}}])}
 // ---------- seller tiers: small seller -> small business -> brand / Mall ----------
 const TIER=[{setup:'home',opex:3e6,cost:0,slots:3,pack:0},{setup:'shop',opex:20e6,cost:30e6,slots:6,pack:1500},{setup:'brand',opex:50e6,cost:80e6,slots:10,pack:5000}];
 const tierOf=()=>G?(G.setup==='brand'?2:G.setup==='shop'?1:0):0;
@@ -1152,12 +1286,12 @@ function mallApply(){if(G.mall)return say(null,[STx.mallInfo]);const F=S.flags,c
   sfx('click');say(null,[STx.mallNo(reqs.map(r=>`${r[1]?'✓':'✗'} ${r[0]}`).join('<br>'))])}
 
 // ---------- month close ----------
-function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const ev0=G.ev[m],holPay=ev0&&!ev0.policy&&ev0.choice===2&&minhOn()?5e5:0;const r=play(G,D);
+function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(minhOn())D.acts.care=1;const sp0=G.sp||0,ev0=G.ev[m],holPay=ev0&&!ev0.policy&&ev0.choice===2&&minhOn()?5e5:0;const r=play(G,D);
   if(S.flags.copyTake===m&&r.buyCost>0){S.flags.copy=m;S.shortcut+=2}if(holPay)G.cash-=holPay;
   const cap=packCap(),late=Math.max(0,r.sold-cap);if(late>0)G.rating=Math.max(0,G.rating-Math.min(8,Math.ceil(late/25)));G.rating=Math.min(100,G.rating+(d.ship?1:0)+d.rBonus);
   const sauPct=S.hearts.sau>=4?.1:S.hearts.sau>=2?.05:0,rebate=Math.round(r.buyCost*sauPct),copyR=S.flags.copy===m?Math.round(r.buyCost*.45):0,linhCut=S.flags.linh===m?Math.round(r.netSales*.1):0;
   G.cash+=rebate+copyR-linhCut;
-  const notes=[];if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
+  const notes=[];{const x=G.xp||(G.xp={}),pr=k=>{x[k]=(x[k]||0)+1;if(x[k]%4===0)G.sp=(G.sp||0)+1};if(S.d.onl)pr('fin');if(S.d.pack>0&&!D.prods.some(o=>o&&o.delta>=100))pr('ops')}if((G.sp||0)>sp0)notes.push(STx.spGain((G.sp||0)-sp0));if(late>0&&tierOf()===0&&m>=5&&!S.flags.tierHint){S.flags.tierHint=1;notes.push(STx.tierHint)}
   if(G.mall&&late>100){S.flags.mallStrike=(S.flags.mallStrike||0)+1;if(S.flags.mallStrike>=2){G.mall=false;S.flags.mallStrike=0;notes.push(STx.mallLost)}else notes.push(STx.mallWarn)}
   const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
@@ -1181,14 +1315,14 @@ function chapterIntro(n,then){card(`<p class="sub">${n<5?(LANG==='vi'?'Chương 
   $('ci').onclick=()=>{sfx('click');$('start').style.display='none';UI=false;then()}}
 function chapterEnd(n){const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0);
   card(`<p class="sub">${STx.chT[n]}</p><h1>${LANG==='vi'?'Hết chương':'Chapter complete'}</h1><p>${STx.chEndP[n]}</p>${LN(T.ordersTot,ord)}${LN(LANG==='vi'?'Tổng lãi/lỗ':'Total profit',money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.rate,G.rating)}
-   ${LN(T.hearts2,Object.entries(S.hearts).filter(([k,v])=>v>0).map(([k,v])=>T.lab[k]+' '+'♥'.repeat(v)).join(', ')||'—')}${LN(T.rivalT,T.rivalV(S.rival))}<button class="go" id="cg" style="width:100%">${STx.goOn}</button>`);
+   ${LN(T.rivalT,T.rivalV(S.rival))}${heartGrid()}<button class="go" id="cg" style="width:100%">${STx.goOn}</button>`);S.hPrev={...S.hearts};
   $('cg').onclick=()=>{$('start').style.display='none';UI=false;nextMonth()}}
 function endKey(){if(G.over==='bankrupt')return'bankrupt';const F=S.flags;if(!F.paid&&G.cash>=DEBT){G.cash-=DEBT;F.paid=2}
   if(F.merge&&F.paid)return'merge';if(F.paid===1&&S.shortcut>=2)return'sale';if(F.paid===1)return S.rival>=1?'kind':'solo';if(F.paid===2)return'late';return'restart'}
 function ending(){const k=endKey();track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=T.endD[k]||STx.endD2[k];S.ending=k;
   sfx(k==='bankrupt'||k==='restart'?'lose':'great');
   card(`<p class="sub">${T.yearEnd}</p><h1>${t}</h1><p>${dsc}</p><p class="note">${STx.tierEnd[tierOf()]}${G.mall?' '+STx.tierEndMall:''}</p>${LN(T.ordersTot,ord)}${LN(T.yearP,money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.debtLeft2,S.flags.paid?T.paidY:T.paidN)}${LN(T.rivalT,T.rivalV(S.rival))}
-   ${LN(T.hearts2,Object.entries(S.hearts).filter(([k,v])=>v>0).map(([k,v])=>T.lab[k]+' '+'♥'.repeat(v)).join(', ')||'—')}<p class="note">${endList(k)}</p>
+   ${heartGrid()}<p class="note">${endList(k)}</p>
    ${k!=='bankrupt'?`<button class="go" id="y2" style="width:100%;margin-bottom:8px">${STx.y2}</button>`:''}<button id="again" style="width:100%;text-align:center">${T.again}</button>`);
   try{const seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]');if(!seen.includes(k))seen.push(k);localStorage.setItem('oss1-ends',JSON.stringify(seen))}catch(e){}
   if($('y2'))$('y2').onclick=()=>{G.over=null;G.months=24;S.y2=1;begin(G);$('start').style.display='none';UI=false;nextMonth()};
@@ -1201,20 +1335,26 @@ function yearTwoEnd(){const rv=y2Rev(),ok=rv>=5e8;try{localStorage.removeItem('o
   $('again').onclick=()=>location.reload()}
 
 // ---------- start screen ----------
-let pick='m';
+let pick='m',pickCat='beauty';
+const CATP={beauty:['sunscreen','micellar','liptint','serum'],fashion:['uvhoodie','tee','trousers','windbreaker'],pet:['litter','kibble','shampoo','fountain'],life:['fan','tumbler','candle','storagebox']},CATI={beauty:'🧴',fashion:'👕',pet:'🐾',life:'🏠'};
+const catOf=()=>(S&&S.cat)||'beauty';
 function startScreen(){const c=$('startCard'),sv=loadSave();
   c.innerHTML=`<h1 class="title">Online Shop<br>Simulator</h1><p class="sub">${T.sub}</p><div class="row"><button data-l="vi" aria-pressed="${LANG==='vi'}">Tiếng Việt</button><button data-l="en" aria-pressed="${LANG==='en'}">English</button></div>
   ${sv?`<button class="go" id="ct" style="width:100%;margin-bottom:12px">${T.cont(sv.S.name,T.month(moy(sv.G.month),Math.ceil(sv.G.month/12)))}</button><p class="note" style="margin:0 0 8px">${T.newG}:</p>`:''}
   <div class="looks"><button data-g="m" aria-pressed="${pick==='m'}"><canvas width="16" height="33"></canvas><b>${T.male}</b></button><button data-g="f" aria-pressed="${pick==='f'}"><canvas width="16" height="33"></canvas><b>${T.female}</b></button></div>
+  <p class="lblc">${T.catPick}</p><div class="cats">${Object.keys(CATP).map(c=>`<button data-c="${c}" aria-pressed="${pickCat===c}"><span>${CATI[c]}</span><b>${T.catN[c]}</b><small>${CATP[c].map(k=>STx.pn[k]).slice(0,2).join(', ')}…</small></button>`).join('')}</div>
   <label for="nm">${T.yourName}</label><input id="nm" maxlength="14" placeholder="${pick==='m'?T.defM:T.defF}"><button class="${sv?'':'go'}" id="go" style="width:100%;margin-top:12px;text-align:center">${T.start}</button><p class="note">${T.fic}</p>`;
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
+  c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pickCat=b.dataset.c;const v=$('nm').value;startScreen();$('nm').value=v});
   if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
-  $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
+  $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);S.cat=pickCat;G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:CATP[pickCat][0],first0:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
     FR.me=FR[pick];PORT.me=PORT[pick];rebuildTown(0);setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
 function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
-function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN);b.title=RUN?T.run:T.walkL}}
+function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN>0);b.title=RUN?T.run:T.walkL;const x=$('runx');if(x)x.textContent=RUN?'×'+(RUN+1):''}}
+function showMenu(){if($('helpov')||$('mg'))return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${STx.menuT}</b></p><div class="btns col"><button class="go" id="m1">${STx.menuResume}</button><button id="m2">${T.help}</button><button id="m3">${STx.menuTitle}</button></div><p class="small">${STx.menuNote}</p></div></div>`;document.body.appendChild(o);
+  $('m1').onclick=()=>{sfx('click');o.remove()};$('m2').onclick=()=>{o.remove();showHelp()};$('m3').onclick=()=>{try{save()}catch(e){}sfx('click');location.reload()}}
 
 
 // ---------- mini-games: Packing Rhythm + Delivery Run (canvas, touch + keyboard) ----------
@@ -1264,9 +1404,56 @@ function runGame(done){track('mini',{g:'run'});const o=mgShell(STx.mgRunT,STx.mg
     if(now>DUR){run=false;removeEventListener('keydown',kd);const sc=Math.max(0,Math.min(1,(dl-cr*1.5)/18));sfx(sc>=.6?'win':'lose');
       mgEnd(o,`<p><b>${STx.mgScore(Math.round(sc*100))}</b> · 📦 ${dl} · ✖ ${cr}</p>`,()=>done(sc,dl,cr));return}
     requestAnimationFrame(frame)};requestAnimationFrame(frame)})}
+// ---------- Box Stack: tap to drop the sliding box onto the stack ----------
+function stackGame(done){track('mini',{g:'stack'});const o=mgShell(STx.mgStackT,STx.mgStackH,(cvm,x)=>{
+  const N=14,BH=12,COLS=['#d7a56b','#c9935a','#e0b47a','#b98446'];let stack=[{x:35,w:90}],cur={x:0,w:90,d:1};window.__stackSt=()=>({cur,top:stack[stack.length-1]});let _u=0,v=70,run=true,perf=0,t0=performance.now(),last=t0,camY=0,falls=[],fb=null;
+  const drop=()=>{if(!run)return;const top=stack[stack.length-1],l=Math.max(cur.x,top.x),r=Math.min(cur.x+cur.w,top.x+top.w),ov=r-l;
+    if(ov<=0){falls.push({x:cur.x,w:cur.w,y:0,vy:0,h:stack.length});run=false;sfx('miss');setTimeout(finish,700);return}
+    if(Math.abs(cur.x-top.x)<3){stack.push({x:top.x,w:top.w});perf++;fb=[STx.perfect,'#2f8a4a',performance.now()];sfx('perfect')}
+    else{const cut=cur.w-ov;falls.push({x:cur.x<top.x?cur.x:r,w:cut,y:0,vy:0,h:stack.length});stack.push({x:l,w:ov});fb=[STx.good,'#2e5e57',performance.now()];sfx('good')}
+    if(stack.length>N){setTimeout(finish,400);run=false;return}cur={x:cur.d>0?160-stack[stack.length-1].w:0,w:stack[stack.length-1].w,d:-cur.d};v+=9};
+  const finish=()=>{if(o.querySelector('#mgOk'))return;run=false;removeEventListener('keydown',kd);const n=stack.length-1,sc=Math.max(0,Math.min(1,(n+perf*.5)/N));sfx(sc>=.7?'win':sc>=.4?'good':'lose');
+    mgEnd(o,`<p><b>${STx.mgScore(Math.round(sc*100))}</b> · ${STx.stackN(n)} · ${STx.perfect} ${perf}</p>`,()=>done(sc))};
+  cvm.addEventListener('pointerdown',e=>{e.preventDefault();drop()});const kd=e=>{if(e.key===' '||e.key==='Enter'||e.key.toLowerCase()==='e'){e.preventDefault();drop()}};addEventListener('keydown',kd);
+  $('mgctl').innerHTML=`<div class="lanes"><button data-drop style="grid-column:1/-1;background:#7dbf5a;color:#fff">${STx.dropBtn}</button></div>`;o.querySelector('[data-drop]').addEventListener('pointerdown',e=>{e.preventDefault();drop()});
+  const frame=ts=>{const dt=Math.min(.05,(ts-last)/1000);last=ts;if(run){cur.x+=cur.d*v*dt;if(cur.x<0){cur.x=0;cur.d=1}if(cur.x+cur.w>160){cur.x=160-cur.w;cur.d=-1}}
+    const want=Math.max(0,(stack.length-9)*BH);camY+=(want-camY)*Math.min(1,dt*6);
+    const g=x.createLinearGradient(0,0,0,200);g.addColorStop(0,'#3a2f4a');g.addColorStop(1,'#5a4a3a');x.fillStyle=g;x.fillRect(0,0,160,200);
+    x.fillStyle='#7a4b2e';x.fillRect(0,190+camY,160,10);
+    const box=(bx,by,bw,i)=>{x.fillStyle='#2a1c14';x.fillRect(bx-1,by-1,bw+2,BH+1);x.fillStyle=COLS[i%4];x.fillRect(bx,by,bw,BH-1);x.fillStyle='#efc98f';x.fillRect(bx+bw/2-1,by,2,BH-1);x.fillStyle='#ffffff40';x.fillRect(bx,by,bw,1)};
+    stack.forEach((b,i)=>box(b.x,190-(i+1)*BH+camY,b.w,i));
+    if(run)box(cur.x,190-(stack.length+1)*BH+camY-14,cur.w,stack.length);
+    for(const f of falls){f.vy+=500*dt;f.y+=f.vy*dt;if(f.y<260)box(f.x,190-(f.h+1)*BH+camY+f.y,f.w,9)}
+    x.fillStyle='#fff';x.font='bold 11px system-ui';x.textAlign='left';x.fillText(`${stack.length-1}/${N}`,4,12);
+    if(fb&&performance.now()-fb[2]<500){x.textAlign='center';x.fillStyle=fb[1];x.fillRect(40,30,80,18);x.fillStyle='#fff';x.fillText(fb[0],80,43)}
+    if(!o.querySelector('#mgOk'))requestAnimationFrame(frame)};requestAnimationFrame(frame)})}
+// ---------- Coin Flap: tap to flap a flying parcel through box towers, grab coins ----------
+function flapGame(done){track('mini',{g:'flap'});const o=mgShell(STx.mgFlapT,STx.mgFlapH,(cvm,x)=>{
+  let y=90,vy=0,run=true,coins=0,passed=0,t=0,last=performance.now(),spawn=.8,go=false;window.__flapSt=()=>({y,vy,pipes,GAP});const pipes=[],cs=[],GAP=66,SP=62,BX=40,DUR=45;
+  const flap=()=>{if(!run)return;go=true;vy=-155;sfx('tick')};cvm.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+  const kd=e=>{if(e.key===' '||e.key==='ArrowUp'||e.key.toLowerCase()==='w'){e.preventDefault();flap()}};addEventListener('keydown',kd);
+  $('mgctl').innerHTML=`<div class="lanes"><button data-flap style="grid-column:1/-1;background:#7dbf5a;color:#fff">${STx.flapBtn}</button></div>`;o.querySelector('[data-flap]').addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+  const end=()=>{if(!run)return;run=false;removeEventListener('keydown',kd);const sc=Math.max(0,Math.min(1,(coins*1+passed*.5)/22));sfx(sc>=.6?'win':sc>=.3?'good':'lose');
+    mgEnd(o,`<p><b>${STx.flapRes(coins,passed)}</b></p>`,()=>done(sc,coins))};
+  const tower=(px,y0,h)=>{for(let yy=y0;yy<y0+h;yy+=12){x.fillStyle='#2a1c14';x.fillRect(px-1,yy,26,12);x.fillStyle=(yy/12|0)%2?'#c9935a':'#d7a56b';x.fillRect(px,yy+1,24,10);x.fillStyle='#efc98f';x.fillRect(px+11,yy+1,2,10)}};
+  const frame=ts=>{const dt=Math.min(.04,(ts-last)/1000);last=ts;if(run&&!go){y=90+Math.sin(ts/250)*4}if(run&&go){t+=dt;vy+=420*dt;y+=vy*dt;spawn-=dt;
+      if(spawn<=0){spawn=1.55;const gy=30+Math.random()*(200-60-GAP);pipes.push({x:170,gy,p:0});cs.push({x:182,y:gy+GAP/2,g:0});if(Math.random()<.6)cs.push({x:225,y:40+Math.random()*120,g:0})}
+      pipes.forEach(p=>p.x-=SP*dt);cs.forEach(c=>c.x-=SP*dt);
+      for(const p of pipes){if(!p.p&&p.x+24<BX){p.p=1;passed++}if(BX+7>p.x&&BX-7<p.x+24&&(y-6<p.gy||y+6>p.gy+GAP))end()}
+      for(const c of cs){if(!c.g&&Math.hypot(c.x-BX,c.y-y)<10){c.g=1;coins++;sfx('cash')}}
+      if(y<6){y=6;vy=Math.max(0,vy)}if(y>192)end();if(t>DUR)end()}
+    const g=x.createLinearGradient(0,0,0,200);g.addColorStop(0,'#8fd0f0');g.addColorStop(1,'#d8f0f8');x.fillStyle=g;x.fillRect(0,0,160,200);
+    x.fillStyle='#ffffffaa';for(let i=0;i<4;i++){const cx=((i*60-t*12)%220+220)%220-30;x.fillRect(cx,20+i*30,26,7);x.fillRect(cx+6,15+i*30,14,6)}
+    x.fillStyle='#6aab40';x.fillRect(0,192,160,8);
+    for(const p of pipes){tower(p.x,0,p.gy);tower(p.x,p.gy+GAP,200-p.gy-GAP)}
+    for(const c of cs)if(!c.g){x.fillStyle='#b8860b';x.beginPath();x.arc(c.x,c.y,5,0,7);x.fill();x.fillStyle='#ffd35c';x.beginPath();x.arc(c.x,c.y,4,0,7);x.fill();x.fillStyle='#fff3b0';x.fillRect(c.x-1,c.y-3,2,3)}
+    const wing=Math.sin(t*24)>0?-3:2;x.fillStyle='#2a1c14';x.fillRect(BX-8,y-6,16,12);x.fillStyle='#d7a56b';x.fillRect(BX-7,y-5,14,10);x.fillStyle='#efc98f';x.fillRect(BX-1,y-5,2,10);
+    x.fillStyle='#fff';x.fillRect(BX-12,y-2+wing,5,4);x.fillRect(BX+7,y-2+wing,5,4);x.fillStyle='#2a1c14';x.fillRect(BX+3,y-3,2,2);
+    x.fillStyle='#2a1c14';x.font='bold 11px system-ui';x.textAlign='left';x.fillText(`🪙 ${coins}`,4,13);x.textAlign='right';x.fillText(`${Math.max(0,Math.ceil(DUR-t))}s`,156,13);if(!go){x.textAlign='center';x.fillStyle='#2a1c14cc';x.fillRect(20,120,120,20);x.fillStyle='#fff';x.fillText(STx.tapStart,80,134)}
+    if(run||!o.querySelector('#mgOk'))requestAnimationFrame(frame)};requestAnimationFrame(frame)})}
 
 // ---------- world: camera, rendering, movement, doors, input ----------
-let CUR='room',PEND=null,FADE=0,RUN=false;try{RUN=localStorage.getItem('oss1-run')==='1'}catch(e){}
+let CUR='room',PEND=null,FADE=0,RUN=0;try{RUN=Math.min(2,Math.max(0,+(localStorage.getItem('oss1-run')||0)))}catch(e){}
 const MP=()=>MAPS[CUR];
 const cv=$('cv'),cx=cv.getContext('2d');let DPR=1,SC=2,VW=0,VH=0,camX=0,camY=0;
 function computeScale(){const m=MP(),w=innerWidth,h=innerHeight;let base;
@@ -1303,7 +1490,7 @@ function solidAt(px,py){return!walk(Math.floor(px/TS),Math.floor(py/TS))}
 function free(x,y){return!solidAt(x-4,y-5)&&!solidAt(x+4,y-5)&&!solidAt(x-4,y-1)&&!solidAt(x+4,y-1)}
 let last=0;
 function checkDoor(){const[tx,ty]=ptile(),d=MP().doors.find(d=>d.x===tx&&d.y===ty);if(d)enterDoor(d)}
-function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI||!S)return;const run=RUN||KEYS.shift,SPD=64*(run?3:1);
+function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI||!S)return;const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);PL.walking=true;checkDoor()}
@@ -1311,8 +1498,8 @@ function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI|
     if(d<=st){PL.x=gx;PL.y=gy;path.shift();const door=MP().doors.find(q=>q.x===tx&&q.y===ty);if(door){path=null;enterDoor(door);return}
       if(!path.length){path=null;if(pending){const it=pending;pending=null;doInteract(it)}}}
     else{PL.x+=dx/d*st;PL.y+=dy/d*st;PL.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}PL.walking=true}
-  if(PL.walking)PL.t+=dt*(run?2:1);else PL.t=0;if(mark){mark.t-=dt;if(mark.t<=0)mark=null}
-  const it=UI?null:near(),a=$('act');if(it){a.textContent='▶ '+T.lab[it.id];a.style.display='block'}else a.style.display='none'}
+  if(PL.walking)PL.t+=dt*[1,1.6,2.2][lv];else PL.t=0;if(mark){mark.t-=dt;if(mark.t<=0)mark=null}
+  const it=UI?null:near(),a=$('act');if(it){a.textContent='▶ '+(it.lab||T.lab[it.id]);a.style.display='block'}else a.style.display='none'}
 function sign(x,y,txt){const R2=v=>Math.round(v*SC);cx.font=`${Math.round(6.5*SC)}px Pixel,system-ui,sans-serif`;const w=cx.measureText(txt).width+R2(8),px=R2(x*TS-camX),py=R2(y*TS-camY),h=R2(9);
   cx.fillStyle='#4a2c18';cx.fillRect(px-w/2-SC,py-h/2-SC,w+2*SC,h+2*SC);cx.fillStyle='#b8834e';cx.fillRect(px-w/2,py-h/2,w,h);cx.fillStyle='#d4a06a';cx.fillRect(px-w/2,py-h/2,w,SC);cx.fillStyle='#3a2212';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(txt,px,py+SC*.5)}
 function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.fillStyle='#16121c';cx.fillRect(0,0,cv.width,cv.height);
@@ -1341,7 +1528,8 @@ function hideHint(){const h=$('hint');if(h)h.style.display='none'}
 function setHint(){$('hint').textContent=matchMedia('(pointer:coarse)').matches?T.hintT:T.hintK}
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
-$('runb').onclick=()=>{RUN=!RUN;try{localStorage.setItem('oss1-run',RUN?'1':'0')}catch(e){}runBtn();sfx('tick');toast(RUN?'🏃 ×3':T.walkL)};
+$('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
+$('menub').onclick=()=>{if(S)showMenu()};
 $('helpb').onclick=()=>{sfx('click');showHelp()};
 sndBtn();runBtn();
 try{$('start').style.setProperty('--bg',`url(${MAPS.town.gc.toDataURL()})`)}catch(e){}

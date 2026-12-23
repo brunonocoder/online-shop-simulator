@@ -61,9 +61,9 @@ const life=p=>(p.age||0)<=K.LIFE0?1:Math.max(K.LIFEMIN,1-((p.age||0)-K.LIFE0)*K.
 function drift(s){const f=MODE[s.mode||'normal'].drift;return s.month<=K.DRIFT0?1:Math.max(K.DRIFTMIN,Math.pow(1-K.DRIFT*f,s.month-K.DRIFT0))}
 const refPrice=(s,p)=>Math.round(PROD[p.key].ref*drift(s)/1000)*1000;
 const comOf=(s,p)=>(PROD[p.key].com??CATINFO[PROD[p.key].cat].com)+s.comAdd+(s.mall?.02:0);
-const convMult=(s,p)=>(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
+const convMult=(s,p)=>(1+.04*skl(s,'list'))*(1+.12*(p.photo||0))*(1+.2*Math.min(1,p.vid||0)*(skl(s,'content')>=2?1.5:1));
 const imprMult=p=>1+.2*(p.seo||0);
-function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*SUP[ch].mult*tierMult(q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
+function unitCost(s,p,ch,q){const P=PROD[p.key];return Math.round(P.cost*(1-.03*skl(s,'fin'))*SUP[ch].mult*tierMult(s.coop?Math.max(q*2,300):q)*(s.negoUntil>=s.month?(skl(s,'fin')>=2?.92:.95):1))}
 function moqOf(p,ch){return ch==='factory'&&PROD[p.key].moq&&STORYD===1?PROD[p.key].moq:SUP[ch].moq}
 
 // ---------- events (m: models it can hit; ch: choice handlers on month context c) ----------
@@ -205,7 +205,7 @@ function miniFor(s){
   if(r()<.6){const b=MINIS[s.setup],id=b[Math.floor(r()*b.length)];return{id,kind:MKIND(id)}}
   return null;}
 function unit(s,p,price,disc,join,pg){pg=pg||{};
-  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(skl(s,'care')>=3?.85:1);
+  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'));
   const fix=K.FIX+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
   const keep=eff*(1-feeRate-K.TAX)-vxFee-p.cost,retCost=(pg.ri?0:s.retship*(s.mall?.5:1))+K.WO*p.cost+keep;
   const ret=rr*retCost,contrib=keep-ret-fix;
@@ -251,7 +251,7 @@ function play(s,d){
     else if(mg.id==='route'){c.rating+=Math.round(sc*4-1);c.rr*=1.05-.1*sc}
     else if(mg.id==='spot_listing'){if(sc>=.5)c.rating+=2;else c.pen+=1}}
   // organic actions taken this month
-  const fo=d.focus||{};if(fo.media)c.org*=1.15;if(skl(s,'content')>=3)c.org*=1.1;if(fo.care){c.rating+=3;c.rr*=.9}
+  const fo=d.focus||{};if(fo.media)c.org*=1.15;c.org*=1+.05*skl(s,'content');if(fo.care){c.rating+=3;c.rr*=.9}
   if(a.live)c.org*=1.25;if(a.care){c.rating+=3;c.rr*=.9}
   // ad learning reset when settings change a lot
   const adsChanged=s.lastBudget>0&&(Math.abs(d.budget-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if(adsChanged)c.roas*=.85;
@@ -285,12 +285,12 @@ function play(s,d){
     else{const keep=Math.round(wpOrders*.5),n=Math.min(keep,p.stock);p.stock-=n;wpLoss=n*lossPer;wpCash=n*(lossPer-p.cost);c.pen+=1}}
   else if(c.wp==='caught')c.res='good';
   s.prods.forEach((p,i)=>{
-    const P=PROD[p.key],dp=d.prods[i]||{},price=dp.price||P.ref,u=unit(s,p,price*c.priceMult,d.disc,join,pg),feeRate=u.feeRate+c.feeAdd,ref=P.ref*dr;
+    const P=PROD[p.key],dp=d.prods[i]||{},pm=dp.promo||0,price=(dp.price||P.ref)*(1-pm),u=unit(s,p,price*c.priceMult,d.disc,join,pg),feeRate=u.feeRate+c.feeAdd,ref=P.ref*dr;
     const tagB=P.tags.reduce((x,t)=>x*(c.tag[t]||1),1);
     const v=vis(p,s),lf=life(p),on=livep(p)?1:0;
-    const organic=(s.mode==='story'?STORYD:1)*on*P.base*season*P.season[mo-1]*mult*Math.pow(ref/u.eff,CATINFO[P.cat].el)*rmult(s)*v*noise*c.org*mix(s,p)*lf*convMult(s,p)*imprMult(p)*tagB*(pg.vx?K.VXB:1);
+    const organic=(s.mode==='story'?STORYD:1)*on*P.base*season*P.season[mo-1]*mult*Math.pow(ref/u.eff,CATINFO[P.cat].el)*rmult(s)*v*noise*c.org*mix(s,p)*lf*convMult(s,p)*imprMult(p)*tagB*(pg.vx?K.VXB:1)*(1+pm*1.2);
     const sp=p.stock>0&&wsum&&on?spend*P.base*(.3+v)*share(i)/wsum:0;
-    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),roas=d.roi*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(skl(s,'ads')>=3?1.15:skl(s,'ads')>=2?1.08:1)*Math.sqrt(convMult(s,p));
+    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),roas=d.roi*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(1+.05*skl(s,'ads'))*Math.sqrt(convMult(s,p));
     const adCap=(s.mode==='story'?STORYD:1)*P.base*season*mult*1.5*rmult(s)*tagB,adOrders=sp>0?Math.min(sp*roas/u.eff,adCap):0;
     const demand=Math.round(organic+adOrders),sold=Math.min(demand,p.stock),lost=demand-sold,fill=demand?sold/demand:1;
     let bulk=0;if(c.bulk&&!tot.bulk&&p.stock-sold>=c.bulk){bulk=c.bulk;tot.bulk=bulk}
@@ -322,7 +322,7 @@ function play(s,d){
   s.pending=deferred+frozen;s.cash+=cashIn-tot.spend-tot.hold-opex-c.extra-freelance+taxRefund-wpCash;
   // wrong-price honored orders: product sold at 10% of price (cash in through payout already excluded; cost recognised here)
   const fill=tot.demand?tot.sold/tot.demand:1;
-  s.rating=clamp(Math.round(s.rating+(tot.demand===0?-2:fill<.5?-3:fill<.8?-1:2)+c.rating+(skl(s,'care')>=2?1:0)),0,100);
+  s.rating=clamp(Math.round(s.rating+(tot.demand===0?-2:fill<.5?-3:fill<.8?-1:2)+c.rating+(skl(s,'care')>=1?1:0)),0,100);
   s.pen=Math.max(0,s.pen+c.pen);
   // apply delayed effects of this month's actions (they show next month)
   s.prods.forEach(p=>{p.seo=Math.max(p.seoNext||0,(p.seo||0)*(skl(s,'list')>=3?.97:.9));p.seoNext=0;if(p.photoNext){p.photo=p.photoNext;p.photoNext=0}p.vid=Math.min(1.5,(p.vid||0)*.6+(p.vidAdd||0));p.vidAdd=0});

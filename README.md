@@ -59,3 +59,9 @@ Three seller tiers from the earlier planning game, now inside the story:
 - **Brand**: start a company (₫80M), ops team packs ~5,000/month, fixed ₫50M/month; apply for the **Mall** on the laptop (rating ≥ 75, ≤ 2 penalty points, 4 products, no goods of unclear origin in 6 months): ×1.5 visibility, +2% fees, 50% return shipping, lose the badge after two months of many late orders
 - Khải shows a before/after card with the break-even orders. Before Tết the cash bar includes the ₫100M loan
 - `sim2.js` compares staying small vs upgrading at different months
+
+## v1.4 (playtest round 1)
+- Pick your category at the start: Beauty, Fashion, Pet or Home living
+- Skills you level up by practice or online courses; price quick-picks and per-product promotions; open new products from the laptop
+- Pause menu, walk/×2/×3 running, door prompts, clearer packing, limited Khải plans, friend cards, joint bulk buying with Vy
+- More detailed home, shops and town; new mini-games: Box Stack and Coin Flap (café arcade)

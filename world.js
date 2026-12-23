@@ -1,5 +1,5 @@
 // ---------- world: camera, rendering, movement, doors, input ----------
-let CUR='room',PEND=null,FADE=0,RUN=false;try{RUN=localStorage.getItem('oss1-run')==='1'}catch(e){}
+let CUR='room',PEND=null,FADE=0,RUN=0;try{RUN=Math.min(2,Math.max(0,+(localStorage.getItem('oss1-run')||0)))}catch(e){}
 const MP=()=>MAPS[CUR];
 const cv=$('cv'),cx=cv.getContext('2d');let DPR=1,SC=2,VW=0,VH=0,camX=0,camY=0;
 function computeScale(){const m=MP(),w=innerWidth,h=innerHeight;let base;
@@ -36,7 +36,7 @@ function solidAt(px,py){return!walk(Math.floor(px/TS),Math.floor(py/TS))}
 function free(x,y){return!solidAt(x-4,y-5)&&!solidAt(x+4,y-5)&&!solidAt(x-4,y-1)&&!solidAt(x+4,y-1)}
 let last=0;
 function checkDoor(){const[tx,ty]=ptile(),d=MP().doors.find(d=>d.x===tx&&d.y===ty);if(d)enterDoor(d)}
-function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI||!S)return;const run=RUN||KEYS.shift,SPD=64*(run?3:1);
+function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI||!S)return;const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=64*[1,2,3][lv];
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);PL.walking=true;checkDoor()}
@@ -44,8 +44,8 @@ function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);if(UI|
     if(d<=st){PL.x=gx;PL.y=gy;path.shift();const door=MP().doors.find(q=>q.x===tx&&q.y===ty);if(door){path=null;enterDoor(door);return}
       if(!path.length){path=null;if(pending){const it=pending;pending=null;doInteract(it)}}}
     else{PL.x+=dx/d*st;PL.y+=dy/d*st;PL.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}PL.walking=true}
-  if(PL.walking)PL.t+=dt*(run?2:1);else PL.t=0;if(mark){mark.t-=dt;if(mark.t<=0)mark=null}
-  const it=UI?null:near(),a=$('act');if(it){a.textContent='▶ '+T.lab[it.id];a.style.display='block'}else a.style.display='none'}
+  if(PL.walking)PL.t+=dt*[1,1.6,2.2][lv];else PL.t=0;if(mark){mark.t-=dt;if(mark.t<=0)mark=null}
+  const it=UI?null:near(),a=$('act');if(it){a.textContent='▶ '+(it.lab||T.lab[it.id]);a.style.display='block'}else a.style.display='none'}
 function sign(x,y,txt){const R2=v=>Math.round(v*SC);cx.font=`${Math.round(6.5*SC)}px Pixel,system-ui,sans-serif`;const w=cx.measureText(txt).width+R2(8),px=R2(x*TS-camX),py=R2(y*TS-camY),h=R2(9);
   cx.fillStyle='#4a2c18';cx.fillRect(px-w/2-SC,py-h/2-SC,w+2*SC,h+2*SC);cx.fillStyle='#b8834e';cx.fillRect(px-w/2,py-h/2,w,h);cx.fillStyle='#d4a06a';cx.fillRect(px-w/2,py-h/2,w,SC);cx.fillStyle='#3a2212';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(txt,px,py+SC*.5)}
 function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.fillStyle='#16121c';cx.fillRect(0,0,cv.width,cv.height);
