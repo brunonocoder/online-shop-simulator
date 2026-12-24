@@ -57,8 +57,8 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   if(mark){cx.strokeStyle='#fff';cx.lineWidth=SC/2;cx.globalAlpha=mark.t*2;cx.strokeRect(R2(mark.x-6-camX),R2(mark.y-6-camY),R2(12),R2(12));cx.globalAlpha=1}
   const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts(),...extraEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);drawRipples();
   for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}if(e.k==='veh'){drawVeh(e.v,R2);continue}if(e.k==='pbike'){drawParked(e.b,R2);continue}if(e.k==='me'&&PL.ride){drawMeRide(e,R2);continue}const fr=FR[e.k];if(!fr)continue;if(e.k==='me'&&PL.swim){drawMeSwim(e,fr,R2,ts);continue}cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
-    const bob=e.k!=='me'&&!e.mv&&Math.sin(ts/600+e.k.length*1.7)>.92?1:0;cx.drawImage(fr[e.dir][e.f],R2(e.x-8-camX),R2(e.y-32-camY+bob),R2(16),R2(33))}
-  cx.drawImage(m.fc,R2(-camX),R2(-camY),R2(mw),R2(mh));drawSeasonFront(ts);drawBirds(ts);
+    const bob=e.k!=='me'&&!e.mv&&Math.sin(ts/600+e.k.length*1.7)>.92?1:0;cx.drawImage(fr[e.dir][e.f],R2(e.x-8-camX),R2(e.y-32-camY+bob),R2(16),R2(33));blink18(e,R2,bob,ts)}
+  cx.drawImage(m.fc,R2(-camX),R2(-camY),R2(mw),R2(mh));drawSeasonFront(ts);drawFX18(ts);drawBirds(ts);
   if(m.outdoor&&S)m.signs.forEach(([x,y,i])=>sign(x,y,T.places[i]));
   // quest marker (on the target, or on the door that leads to it)
   if(S&&!UI){const qt=QTARGET[S.slots===0?'sleep':S.q],it=qt&&allItems().find(i=>i.id===qt&&(!i.npc||here(i.npc)));
@@ -66,7 +66,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
       if(bx!=null){by+=Math.sin(ts/200)*1.5;cx.fillStyle='#ffd35c';cx.strokeStyle='#3a2a1e';cx.lineWidth=SC/2;cx.fillRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.strokeRect(R2(bx-3.5-camX),R2(by-10-camY),R2(7),R2(9));cx.fillStyle='#3a2a1e';cx.fillRect(R2(bx-.75-camX),R2(by-8.5-camY),R2(1.5),R2(4));cx.fillRect(R2(bx-.75-camX),R2(by-3.5-camY),R2(1.5),R2(1.2))}}}
   drawEmotes(ts);
   if(S&&G){const used=dayUsed(),k=m.outdoor?1:.45;
-    if(used>=4){const lamps=m.outdoor?m.lamps.map(([a,b])=>[a*TS+8,b*TS-13]):[[m.W*TS/2,30]];for(const[lx,ly]of lamps){const g=cx.createRadialGradient(R2(lx-camX),R2(ly-camY),0,R2(lx-camX),R2(ly-camY),R2(m.outdoor?40:90));g.addColorStop(0,'rgba(255,214,120,.35)');g.addColorStop(1,'rgba(255,214,120,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height)}}
+    if(used>=4){const lamps=m.outdoor?m.lamps.map(([a,b])=>[a*TS+8,b*TS-13]):[[m.W*TS/2,30]];for(const[lx,ly]of lamps){const g=cx.createRadialGradient(R2(lx-camX),R2(ly-camY),0,R2(lx-camX),R2(ly-camY),R2(m.outdoor?40:90));g.addColorStop(0,`rgba(255,214,120,${(.35*lampF(lx,ts)).toFixed(3)})`);g.addColorStop(1,'rgba(255,214,120,0)');cx.fillStyle=g;cx.fillRect(0,0,cv.width,cv.height)}}
     cx.fillStyle=used<=3?`rgba(255,150,70,${used*.045*k})`:`rgba(30,40,120,${(.14+(used-3)*.08)*k})`;cx.fillRect(0,0,cv.width,cv.height);
     if(m.outdoor&&isRainy()){cx.fillStyle='rgba(40,60,110,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(190,215,255,.55)';for(let i=0;i<90;i++){const X=((i*131)%997)/997*cv.width,Y=((ts/1000*cv.height*1.4)+i*97)%cv.height;cx.fillRect(X-((Y/cv.height)*SC*3),Y,SC/2,SC*4)}}}
   if(FX){cx.globalAlpha=Math.min(1,FX.t);for(let i=0;i<46;i++){const X=(i*97%101)/101*cv.width,sp=FX.good?.25:.7,Y=((ts/1000*sp*cv.height*(1+(i%3)*.3))+i*73)%cv.height;if(FX.good){cx.fillStyle=i%4?'#ffd35c':'#fff2a8';cx.fillRect(X,Y,3*SC/2,3*SC/2)}else{cx.fillStyle='#8fb3e8';cx.fillRect(X,Y,SC/2,4*SC)}}cx.globalAlpha=1}

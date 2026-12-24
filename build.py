@@ -1,5 +1,5 @@
 s=open('src.html').read()
-for k,f in [('/*TEXT*/','text_base.js'),('/*ART*/','art.js'),('/*ENGINE*/','engine1.js'),('/*AUDIO*/','audio1.js'),('/*STORY*/','story_text.js'),('/*GAME*/','game.js'),('/*MINI*/','mini.js'),('/*PORT2*/','port2.js'),('/*WORLD*/','world.js'),('/*JUICE*/','juice.js'),('/*RUSH*/','rush.js'),('/*EXTRA*/','extra.js'),('/*LIFE3*/','life3.js'),('/*FONTS*/','fonts.css')]:
+for k,f in [('/*TEXT*/','text_base.js'),('/*ART*/','art.js'),('/*ENGINE*/','engine1.js'),('/*AUDIO*/','audio1.js'),('/*STORY*/','story_text.js'),('/*GAME*/','game.js'),('/*MINI*/','mini.js'),('/*PORT2*/','port2.js'),('/*WORLD*/','world.js'),('/*JUICE*/','juice.js'),('/*RUSH*/','rush.js'),('/*EXTRA*/','extra.js'),('/*LIFE3*/','life3.js'),('/*V18*/','v18.js'),('/*FONTS*/','fonts.css')]:
     assert k in s,k
     s=s.replace(k,open(f).read(),1)
 open('index.html','w').write(s)

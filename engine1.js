@@ -205,8 +205,8 @@ function miniFor(s){
   if(r()<.6){const b=MINIS[s.setup],id=b[Math.floor(r()*b.length)];return{id,kind:MKIND(id)}}
   return null;}
 function unit(s,p,price,disc,join,pg){pg=pg||{};
-  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=comOf(s,p)+K.PAY+(join?K.CAMPFEE:0),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'))*(s.up&&s.up.shelf?.95:1);
-  const fix=K.FIX+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
+  const P=PROD[p.key],eff=price*(1-(join?disc:0)),vxFee=pg.vx?Math.min(eff*K.VX,K.VXCAP):0,feeRate=(comOf(s,p)+K.PAY+(join?K.CAMPFEE:0))*(s.vatF||1),rr=P.rr*(join?1.3:1)*(1-.07*skl(s,'care'))*(s.up&&s.up.shelf?.95:1)*(s.card?.9:1);
+  const fix=K.FIX+(s.ordFee||0)+SETUP[s.setup].pack+(P.bulky||0)+(s.flags.pack>1?s.flags.pack:0)+(pg.ri?K.RI:0);
   const keep=eff*(1-feeRate-K.TAX)-vxFee-p.cost,retCost=(pg.ri?0:s.retship*(s.mall?.5:1))+K.WO*p.cost+keep;
   const ret=rr*retCost,contrib=keep-ret-fix;
   return{eff,fee:eff*feeRate+vxFee+fix,tax:eff*K.TAX,cost:p.cost,ret,contrib,margin:contrib/eff,be:contrib>0?eff/contrib:Infinity,rr,feeRate};}
@@ -316,7 +316,7 @@ function play(s,d){
   let deferred=payout*.4;if(d.early&&deferred>0){earlyFee=deferred*K.EARLY*(skl(s,'fin')>=1?.5:1);cashIn+=deferred-earlyFee;deferred=0}
   // household tax refund at year end (revenue <= 1 billion VND/year is tax-free from 2026)
   s.yearRev+=tot.netSales;s.yearTax+=tot.tax;let taxRefund=0;
-  if(mo===12){if(s.setup!=='brand'&&s.yearRev<=K.TAXFREE)taxRefund=s.yearTax;s.yearRev=0;s.yearTax=0}
+  if(mo===12){if(s.setup!=='brand'&&s.yearRev<=K.TAXFREE&&s.mode!=='story')taxRefund=s.yearTax;s.yearRev=0;s.yearTax=0}
   const gross=tot.netSales-tot.fees-tot.tax-tot.cogs-tot.retShip;
   const profit=gross-tot.spend-tot.hold-opex-c.extra-liqLoss-(s.addCost||0)-earlyFee-buyFee-freelance-studio-course-wpLoss+taxRefund;
   s.pending=deferred+frozen;s.cash+=cashIn-tot.spend-tot.hold-opex-c.extra-freelance+taxRefund-wpCash;

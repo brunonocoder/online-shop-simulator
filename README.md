@@ -1,10 +1,10 @@
 # Online Shop Simulator
 
-A cozy pixel story game (farm-sim style town, original art) about running a small online shop in a fictional Saigon neighbourhood. Walk around town, enter shops, meet people, make choices, and try to repay your aunt's ₫100M loan before Tết. Vietnamese and English.
+A cozy pixel story game (farm-sim style town, original art) about running a small online shop in a fictional Saigon neighbourhood. Walk around town, enter shops, meet people, make choices, and try to repay the ₫100M your failed café still owes to three people: your friend Duy, Aunt Tư and a loan app. Vietnamese and English.
 
 **Play:** https://online-shop-simulator.vercel.app (mirror: https://claude.ai/artifact/FyDYMvqttQ5UXwMDuQS3uM)
 
-> Learning game. Numbers are simplified. All people, shops, the district and the marketplace are fictional. Not business or financial advice.
+> Learning game. Numbers are simplified. All people, shops, the district and the marketplace are fictional. Law & tax info is current as of 24 Dec 2026 and simplified. Not business, legal, tax or financial advice.
 
 ## The game
 - **One year, about 40–50 minutes**: 4 chapters × 3 months, starting in May. Year 2 is optional free play.
@@ -91,6 +91,16 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Street traffic (motorbikes, delivery bikes, vans; right-hand lanes) and your own rideable motorbike
 - The "For rent" lot is now a listing that shows what renting a storeroom means and what you still need
 - New 64×64 portraits with 4 expressions, more hairstyles and outfits; matching sprite details
-- Energy boosts: coffee, bánh mì cart, nap, swimming, games (max +2 time slots a day)
+- Energy boosts: coffee, bánh mì cart, nap, swimming, games (max +1 time slot a day)
 - 📱 Phone: calls, email, games, shop, report, bank, market prices, weather, music
 - Review report: `docs/REPORT-v1.7.md`
+
+## v1.8 "Real Debts"
+- New premise: a failed café, three lenders with different terms (friend, family, a loan app with 2%/month interest) and a Debt book in the phone
+- 40-second intro cutscene (auto-advance, skip)
+- Story beats from real seller stories (anonymized): the ₫3,000 per-order fee, a review from a buyer who didn't read the instructions, a swapped return parcel, the discount hangover after a big sale
+- Law & tax: ID verification, product-origin check, VAT back to 10% from January, the yearly revenue notice to reclaim the 1.5% withheld, and a dated news app with sources
+- Auto play: auto-advance dialogue, "let the day play itself", live town behind the title screen
+- Anonymous in-game feedback and a `?playtest=1` mode for observed playtests (`docs/PLAYTEST.md`)
+- Blinking characters, pond sparkles, seasonal leaves and petals, lamp flicker
+- Design: `docs/DESIGN-v1.8.md` · Review report: `docs/REPORT-v1.8.md`
