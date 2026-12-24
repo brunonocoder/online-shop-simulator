@@ -38,7 +38,7 @@ function unstick(){const m=MP(),tx0=Math.floor(PL.x/TS),ty0=Math.floor(PL.y/TS);
 function free(x,y){return!solidAt(x-4,y-5)&&!solidAt(x+4,y-5)&&!solidAt(x-4,y-1)&&!solidAt(x+4,y-1)&&!(PL.ride&&wetAt(x,y-2))}
 let last=0;
 function checkDoor(){const[tx,ty]=ptile(),d=MP().doors.find(d=>d.x===tx&&d.y===ty);if(d)enterDoor(d)}
-function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);juiceUpdate(dt);trafficUpdate(dt);swimUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=PL.ride?(PL.rv=Math.min(210,(PL.rv||60)+dt*240)):64*[1,2,3][lv]*(PL.swim?.5:1);
+function update(dt){PL.walking=false;if(FADE>0)FADE=Math.max(0,FADE-dt*3);lifeUpdate(dt);juiceUpdate(dt);trafficUpdate(dt);swimUpdate(dt);if(UI||!S)return;if(!free(PL.x,PL.y))unstick();const lv=Math.max(RUN,KEYS.shift?1:0),run=lv>0,SPD=PL.ride?(PL.rv=Math.min(330,(PL.rv||110)+dt*560)):64*[1,2,3][lv]*(PL.swim?.5:1);
   let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
   if(!vx&&!vy){vx=JOY.x;vy=JOY.y}const mg=Math.hypot(vx,vy);
   if(mg>.15){path=null;pending=null;PEND=null;const k=Math.min(1,mg)/mg;const dx=vx*k*SPD*dt,dy=vy*k*SPD*dt;if(free(PL.x+dx,PL.y))PL.x+=dx;if(free(PL.x,PL.y+dy))PL.y+=dy;PL.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);if(Math.abs(vx)>.2)PL.face=vx>0?2:3;PL.walking=true;checkDoor()}
@@ -55,8 +55,8 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
   camX=mw<=VW?(mw-VW)/2:Math.max(0,Math.min(mw-VW,PL.x-VW/2));camY=mh<=VH?(mh-VH)/2-(m.outdoor?0:12):Math.max(0,Math.min(mh-VH,PL.y-14-VH/2));
   cx.drawImage(m.gc,R2(-camX),R2(-camY),R2(mw),R2(mh));
   if(mark){cx.strokeStyle='#fff';cx.lineWidth=SC/2;cx.globalAlpha=mark.t*2;cx.strokeRect(R2(mark.x-6-camX),R2(mark.y-6-camY),R2(12),R2(12));cx.globalAlpha=1}
-  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts(),...extraEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);drawRipples();
-  for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}if(e.k==='veh'){drawVeh(e.v,R2);continue}if(e.k==='pbike'){drawParked(e.b,R2);continue}if(e.k==='me'&&PL.ride){drawMeRide(e,R2);continue}const fr=FR[e.k];if(!fr)continue;if(e.k==='me'&&PL.swim){drawMeSwim(e,fr,R2,ts);continue}cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
+  const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts(),...extraEnts(),...petEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);drawRipples();
+  for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}if(e.k==='pet'){drawPet(e.p,R2,ts);continue}if(e.k==='veh'){drawVeh(e.v,R2);continue}if(e.k==='pbike'){drawParked(e.b,R2);continue}if(e.k==='me'&&PL.ride){drawMeRide(e,R2);continue}const fr=FR[e.k];if(!fr)continue;if(e.k==='me'&&PL.swim){drawMeSwim(e,fr,R2,ts);continue}cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
     const bob=e.k!=='me'&&!e.mv&&Math.sin(ts/600+e.k.length*1.7)>.92?1:0;cx.drawImage(fr[e.dir][e.f],R2(e.x-8-camX),R2(e.y-32-camY+bob),R2(16),R2(33));blink18(e,R2,bob,ts)}
   cx.drawImage(m.fc,R2(-camX),R2(-camY),R2(mw),R2(mh));drawSeasonFront(ts);drawFX18(ts);drawBirds(ts);
   if(m.outdoor&&S)m.signs.forEach(([x,y,i])=>sign(x,y,T.places[i]));

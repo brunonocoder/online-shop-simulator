@@ -3,13 +3,13 @@
 const X18={
 vi:{
  lend:{tu:'Cô Tư',duy:'Duy',app:'App Vay Nhanh'},
- lendSub:{tu:'gia đình · không lấy lãi',duy:'bạn hùn quán cũ · không lấy lãi',app:'app vay · lãi 2%/tháng'},
+ get lendSub(){return{tu:'gia đình · không lấy lãi',duy:'bạn hùn quán cũ · không lấy lãi',app:`app vay · lãi ${Math.round(diffOf().rate*100)}%/tháng`}},
  bookT:'📒 Sổ nợ',owe:'Còn nợ',due:'Hạn',int:'Lãi đã cộng',done:'Đã trả xong ✓',late:'trễ hẹn',
  dueL:m=>m===10?'Tết (tháng 2)':m===13?'cuối năm':'tháng '+moy(m),
  pay:a=>`Trả ${a}`,payAll:'Trả hết',spare:c=>`Tiền có thể dùng (sau tiền hàng đã đặt): ${c}`,
  bookNote:'Trả sớm khoản có lãi thì đỡ tiền lãi, nhưng nhớ chừa tiền mặt để nhập hàng. Không có đáp án đúng duy nhất.',
  payd:(a,k)=>`Đã trả ${a} cho ${k}.`,cleared:k=>`Xong nợ với ${k}! ✓`,noSpare:'Không đủ tiền mặt rảnh để trả khoản này.',
- intNote:(i,o)=>`App Vay Nhanh cộng thêm ${i} tiền lãi. Còn nợ app: ${o}.`,
+ intNote:(i,o)=>`App Vay Nhanh cộng thêm ${i} tiền lãi. Còn nợ app: ${o}.`,intL:'Lãi vay app (cộng vào nợ)',taxL:'Thuế: hoàn lại / phạt',earlyEnd:m=>`Kết thúc sớm · ${m}`,earlyR:o=>`Bạn dừng lại khi vẫn còn nợ ${o}. Tiền mặt chưa đủ trả hết. Lần sau thử lại nha.`,
  bankDebt:'Tổng nợ còn lại',openBook:'Mở Sổ nợ ›',
  // Duy
  duyRem:'Duy nhắn: "Tháng sau tui cưới rồi nha. Thiệp gửi qua tin nhắn rồi đó. À, 30 triệu hồi hùn quán, nhớ giùm tui."',
@@ -33,13 +33,13 @@ vi:{
 },
 en:{
  lend:{tu:'Aunt Tư',duy:'Duy',app:'Vay Nhanh app'},
- lendSub:{tu:'family · no interest',duy:'old café partner · no interest',app:'loan app · 2% interest/month'},
+ get lendSub(){return{tu:'family · no interest',duy:'old café partner · no interest',app:`loan app · ${Math.round(diffOf().rate*100)}% interest/month`}},
  bookT:'📒 Debt book',owe:'Owed',due:'Due',int:'Interest added',done:'Paid off ✓',late:'late',
  dueL:m=>m===10?'Tết (February)':m===13?'end of year':['','January','February','March','April','May','June','July','August','September','October','November','December'][moy(m)],
  pay:a=>`Pay ${a}`,payAll:'Pay it all',spare:c=>`Cash you can use (after stock already ordered): ${c}`,
  bookNote:'Paying the interest loan early saves interest, but keep cash for stock. There is no single right answer.',
  payd:(a,k)=>`Paid ${a} to ${k}.`,cleared:k=>`Debt to ${k} cleared! ✓`,noSpare:'Not enough spare cash for this.',
- intNote:(i,o)=>`The Vay Nhanh app added ${i} of interest. You owe the app ${o}.`,
+ intNote:(i,o)=>`The Vay Nhanh app added ${i} of interest. You owe the app ${o}.`,intL:'Loan app interest (added to debt)',taxL:'Tax: refund / fine',earlyEnd:m=>`Ended early · ${m}`,earlyR:o=>`You stopped while still owing ${o}. Your cash wasn't enough to pay it all. Try again next time.`,
  bankDebt:'Total still owed',openBook:'Open Debt book ›',
  duyRem:'Duy texts: "I get married next month! The invite is in your messages. Oh, and the 30 million from the café, please don\'t forget."',
  duyDue:(n,o)=>[`${n}, it\'s Duy.`,'The wedding is at the end of this month. I paid the restaurant deposit and I\'m still short.',`There\'s ${o} left from the café. Can you help me out?`],
@@ -70,11 +70,11 @@ function debtStatus(){if(!S.debts)return;if(owedAll()<=0){const late=Object.valu
 function payDebt(k,v){v=Math.min(v,owed(k),G.cash);if(v<=0)return 0;G.cash-=v;S.debts[k].paid+=v;sfx('cash');
   if(owed(k)<=0){S.debts[k].doneM=G.month;sfx('great');toast(X().cleared(lname(k)))}else toast(X().payd(money(v),lname(k)));
   debtStatus();hud();save();return v}
-function markLate(k){const d=S.debts[k];if(!d||owed(k)<=0)return;d.late=1;if(k==='app'&&!d.fee){d.fee=1;const f=Math.round(owed(k)*LATEFEE/1e4)*1e4;d.int+=f;return f}return 0}
+function markLate(k){const d=S.debts[k];if(!d||owed(k)<=0)return;d.late=1;if(k==='app'&&!d.fee){d.fee=1;const f=Math.round(owed(k)*diffOf().fee/1e4)*1e4;d.int+=f;return f}return 0}
 function debtSettle(){if(!S.debts)return;const left=owedAll();if(left>0&&G.cash>=left)for(const k in S.debts)if(owed(k)>0){markLate(k);G.cash-=owed(k);S.debts[k].paid=S.debts[k].amt+S.debts[k].int}
   S.flags.paid=0;if(owedAll()<=0)S.flags.paid=Object.values(S.debts).some(d=>d.late)?2:1}
 // month end: interest on the app loan, charged to the balance (not to cash)
-function debtMonthEnd(m,notes){if(S.y2||!S.debts||!S.debts.app)return;const o=owed('app');if(o<=0)return;const i=Math.round(o*DEBT0.app.rate/1e3)*1e3;S.debts.app.int+=i;S.intPaid=(S.intPaid||0)+i;notes.push(X().intNote(money(i),money(owed('app'))))}
+function debtMonthEnd(m,notes){S.intM=0;S.taxM=0;if(S.y2||!S.debts||!S.debts.app)return;const o=owed('app');if(o<=0)return;const i=Math.round(o*diffOf().rate/1e3)*1e3;S.debts.app.int+=i;S.intPaid=(S.intPaid||0)+i;S.intM=i;notes.push(X().intNote(money(i),money(owed('app'))))}
 const spare=()=>Math.max(0,G.cash-estBuy());
 const partAmt=k=>{const a=Math.floor(Math.min(owed(k)*.5,spare()*.6)/1e6)*1e6;return a>=1e6?a:0};
 // due-day scenes. Delays: Duy → Tết, Tư → end of April, app → late fee, settled at year end
@@ -155,7 +155,7 @@ function cutscene(done){const W=320,H=180,box=document.createElement('div');box.
     const fr=FR.me||FR.m;if(fr)x.drawImage(fr[1][0],154,124,16,33);P(150,157,24,2,'rgba(0,0,0,.35)');rain(t,130,.55);for(let i=0;i<12;i++){const k=(t/100+i*7)%10;if(k<2)P((i*61)%W,154+(i%4)*6,3,1,'rgba(200,220,255,.6)')}}
   function s1(t){P(0,0,W,H,'#3b2518');for(let i=0;i<12;i++)P(0,i*16+((i*5)%7),W,1,'#4a3020');P(58,16,206,150,'#1e140e');P(60,14,100,150,'#f3ead2');P(160,14,100,150,'#efe4c8');P(159,14,2,150,'#c9b890');
     for(let y=34;y<160;y+=12){P(64,y,92,1,'#c5d3e6');P(164,y,92,1,'#c5d3e6')}P(76,14,1,150,'#e3a0a0');
-    const L=LEDG[LANG],cps=36,total=Math.floor(t/1000*cps);let used=0,px=0,py=0;x.textAlign='left';
+    const L=LEDG[LANG].map(t=>t.replace('2%',Math.round(diffOf().rate*100)+'%')),cps=36,total=Math.floor(t/1000*cps);let used=0,px=0,py=0;x.textAlign='left';
     L.forEach((s,i)=>{const n=Math.max(0,Math.min(s.length,total-used));used+=s.length+6;if(!n)return;const yy=i===0?30:i<5?46+i*14:126;x.font=i===0?'9px Pixel':'8px Pixel';x.fillStyle=i===5?'#8a1f1f':'#2b2f5a';const str=s.slice(0,n);
       if(i===0){x.textAlign='center';x.fillText(str,110,yy);x.textAlign='left'}else x.fillText(str,82,yy);px=82+x.measureText(str).width;py=yy;if(i===4)P(82,112,70,1,'#2b2f5a')});
     if(used<=total+6&&total>0){x.strokeStyle='#c0392b';x.lineWidth=1.5;x.beginPath();x.ellipse(116,123,44,9,0,0,Math.min(1,(total-used+6)/30)*7);x.stroke()}
@@ -252,8 +252,8 @@ function v18Lap(o){const y=Y();if(S.flags.idvLate&&!S.flags.idv)o.unshift({t:'�
 function v18MonthEnd(m,notes,r){const y=Y();if(G.mode!=='story')return;
   const deep=(D.join&&D.disc>=.15)||(D.prods||[]).some(p=>p&&(p.promo||0)>=.15);S.deepN=deep?(S.deepN||0)+1:0;
   S.calRev=(S.calRev||0)+(r.netSales||0);S.calTax=(S.calTax||0)+(r.tax||0);
-  if(S.taxY&&S.taxY.filed===m&&!S.taxY.paid&&S.taxY.rev<=K.TAXFREE&&G.setup!=='brand'){S.taxY.paid=1;G.cash+=S.taxY.tax;notes.push(y.taxRef(money(S.taxY.tax)))}
-  if(S.taxY&&!S.taxY.filed&&!S.taxY.fine&&moy(m)===1&&G.setup!=='brand'){S.taxY.fine=1;G.cash-=TAXFINE;notes.push(y.taxLate(money(TAXFINE)))}
+  if(S.taxY&&S.taxY.filed===m&&!S.taxY.paid&&S.taxY.rev<=K.TAXFREE&&G.setup!=='brand'){S.taxY.paid=1;G.cash+=S.taxY.tax;S.taxM=(S.taxM||0)+S.taxY.tax;notes.push(y.taxRef(money(S.taxY.tax)))}
+  if(S.taxY&&!S.taxY.filed&&!S.taxY.fine&&moy(m)===1&&G.setup!=='brand'){S.taxY.fine=1;G.cash-=TAXFINE;S.taxM=(S.taxM||0)-TAXFINE;notes.push(y.taxLate(money(TAXFINE)))}
   if(moy(m)===12){S.taxY={rev:S.calRev,tax:S.calTax,filed:0,y:Math.ceil(m/12)};S.calRev=0;S.calTax=0}}
 function newsApp(){const y=Y(),R=lx();sheet(`<div class="ph"><div class="phh"><button class="mini" id="phb">${R.back}</button><b>${y.newsT}</b></div><div class="phbody">${y.news.map(n=>`<div class="pcard nws"><small class="ndate">${n[0]} · ${y.newsReal}</small><b class="nt">${n[1]}</b><p class="small">${n[2]}</p><p class="small"><b>${y.newsMean}:</b> ${n[3]}</p><small class="nsrc">${n[4]}</small></div>`).join('')}<p class="small">${y.newsNote}</p></div><div class="phhome"><i></i></div></div>`,'phonesh');$('phb').onclick=()=>phone()}
 LX.vi.apps.news='Tin luật';LX.en.apps.news='News';
@@ -318,7 +318,7 @@ function survey(from){const f=FB(),A={fun:0,learn:'',hard:'',rec:''},ui=$('ui'),
 let lastIn=performance.now(),idleLogged=false,firstAct=false;
 addEventListener('pointerdown',()=>{lastIn=performance.now();idleLogged=false},true);addEventListener('keydown',()=>{lastIn=performance.now();idleLogged=false},true);
 // ---------- polish: blink, pond sparkle, seasonal leaves/petals, lamp flicker ----------
-function blink18(e,R2,bob,ts){if(e.dir!==0||e.k==='veh')return;const sd=(e.k.charCodeAt(0)||0)*311+e.k.length*977,ph=(ts+sd)%3900;if(ph>140)return;const L=e.k==='me'?LOOKS[(S&&S.g)||'m']:LOOKS[e.k];if(!L||!L.skin)return;
+function blink18(e,R2,bob,ts){if(e.dir!==0||e.k==='veh')return;const sd=(e.k.charCodeAt(0)||0)*311+e.k.length*977,ph=(ts+sd)%3900;if(ph>140)return;const L=e.k==='me'?((S&&S.look)||LOOKS[(S&&S.g)||'m']):LOOKS[e.k];if(!L||!L.skin)return;
   const o=(e.f===1||e.f===2)?1:0,X=e.x-8-camX,Y=e.y-32-camY+bob;cx.fillStyle=L.skin;cx.fillRect(R2(X+5),R2(Y+8+o),R2(2),R2(2));cx.fillRect(R2(X+9),R2(Y+8+o),R2(2),R2(2));cx.fillStyle='#2b1d14';cx.fillRect(R2(X+5),R2(Y+9+o),R2(2),R2(.7));cx.fillRect(R2(X+9),R2(Y+9+o),R2(2),R2(.7))}
 const lampF=(lx,ts)=>{const k=Math.sin(ts/61+lx)*Math.sin(ts/103+lx*.7);return k>.9?.5:1};
 let WT=null,WTm=null;

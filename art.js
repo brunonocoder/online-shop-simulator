@@ -80,7 +80,8 @@ function paintGround(map){const w=map.W*TS,h=map.H*TS,img=new ImageData(w,h),a=i
       case'g':case'f':c=n<.06?PAL.grassD:n>.95?PAL.grassL:PAL.grass[n2<.33?0:n2<.7?1:2];break;
       case'd':c=n<.08?PAL.dirtD:n>.94?PAL.dirtL:PAL.dirt[n2<.4?0:n2<.8?1:2];break;
       case'c':{const row=y>>2,ox=(row%2)*3,sx=(x+ox)%6,sy=y%4,id=hash((x+ox)/6|0,row,3);c=sx===0||sy===0?PAL.stoneD:sx===1||sy===1?PAL.stoneL:id<.33?PAL.stone[0]:id<.66?PAL.stone[1]:PAL.stone[2];if(n>.97)c=PAL.stoneD;break}
-      case'w':{c=PAL.water[n2<.5?0:1];if((y%6===0)&&hash(x>>2,y,5)>.7)c=PAL.waterL;break}
+      case'w':{c=PAL.water[n2<.5?0:1];if((y%6===0)&&hash(x>>2,y,5)>.7)c=PAL.waterL;if(map.outdoor&&ty>=30){const dp=Math.min(1,(ty-29.5)/4);c=shade(c,1-dp*.28)}break}
+      case's':{const wet=T(tx,ty+1)==='w'&&j>9;c=wet?(n<.1?'#bfa06a':'#d4b77d'):n<.05?'#d2b47c':n>.96?'#fff3cf':n2<.5?'#ead6a0':'#e4cd94';if(!wet&&hash(x,y,77)>.996)c='#f6e0e8';break}
       case'F':{const r=j>>2,ox=(r%2)*8,seam=(i+ox)%16===0||j%4===0;c=seam?PAL.woodD:n<.06?shade(PAL.wood[0],.88):PAL.wood[r%3];break}
       case'M':c=(i%8===0||j%8===0)?PAL.mtileD:PAL.mtile[((x>>3)+(y>>3))%2];if(n>.96)c=PAL.mtileD;break;
       case'K':c=((x>>3)+(y>>3))%2?PAL.cafA:PAL.cafB;if(n<.04)c=shade(c,.92);break;
@@ -90,7 +91,7 @@ function paintGround(map){const w=map.W*TS,h=map.H*TS,img=new ImageData(w,h),a=i
       set(x,y,cc(c))}
     // edges: grass tufts over dirt/stone borders, sand ring around water
     if(t==='d'||t==='c'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt==='g'||nt==='f'){for(let k=0;k<TS;k++){const ex=dx?(dx<0?X:X+TS-1):X+k,ey=dy?(dy<0?Y:Y+TS-1):Y+k;if(hash(ex,ey,11)<.55)set(ex,ey,cc(PAL.grass[1]));if(hash(ex,ey,12)<.25)set(ex+(dx?(dx<0?1:-1):0),ey+(dy?(dy<0?1:-1):0),cc(PAL.grassD))}}}}
-    if(t==='w'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt!=='w'){for(let k=0;k<TS;k++)for(let q=0;q<3;q++){const ex=dx?(dx<0?X+q:X+TS-1-q):X+k,ey=dy?(dy<0?Y+q:Y+TS-1-q):Y+k;set(ex,ey,cc(q<2?PAL.sand:PAL.waterD))}}}}
+    if(t==='w'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt!=='w'&&nt!=='#'&&nt!=='s'){for(let k=0;k<TS;k++)for(let q=0;q<3;q++){const ex=dx?(dx<0?X+q:X+TS-1-q):X+k,ey=dy?(dy<0?Y+q:Y+TS-1-q):Y+k;set(ex,ey,cc(q<2?PAL.sand:PAL.waterD))}}}}
     if(t==='g'){for(let k=0;k<3;k++){const h1=hash(tx,ty,20+k);if(h1>.55){const gx=X+2+Math.floor(hash(tx,ty,30+k)*11),gy=Y+3+Math.floor(hash(tx,ty,40+k)*10);set(gx,gy,cc(PAL.grassD));set(gx+2,gy,cc(PAL.grassD));set(gx+1,gy+1,cc(PAL.grassD));set(gx+1,gy-1,cc(PAL.grassL))}}}
     if(t==='f'){const cols=['#ff8fb1','#ffd35c','#9ec9ff','#ffffff','#ff6b6b'];for(let k=0;k<4;k++){const fx=X+2+Math.floor(hash(tx,ty,50+k)*12),fy=Y+2+Math.floor(hash(tx,ty,60+k)*12),fc=cc(cols[Math.floor(hash(tx,ty,70+k)*cols.length)]);set(fx,fy,fc);set(fx+1,fy,fc);set(fx,fy+1,fc);set(fx+1,fy+1,cc('#fff3b0'));set(fx,fy+2,cc(PAL.grassD))}}}
   return img}
@@ -217,9 +218,9 @@ function interiorFX(m,g){const W=m.W*TS,H=m.H*TS;
 function mkMap(W,H,fill){return{W,H,g:Array.from({length:H},()=>Array(W).fill(fill)),solid:Array.from({length:H},()=>Array(W).fill(false)),doors:[],paint:[],front:[],lamps:[],signs:[]}}
 const fillT=(m,a,b,c,d,t)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)m.g[y][x]=t};
 const solidR=(m,a,b,c,d)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)if(m.solid[y])m.solid[y][x]=true};
-function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.tier=tier;
+function buildTown(tier){tier=tier||0;const m=mkMap(32,34,'g');m.outdoor=true;m.tier=tier;
   fillT(m,0,10,31,11,'c');fillT(m,11,12,19,17,'c');fillT(m,4,8,4,9,'d');fillT(m,14,8,14,9,'d');fillT(m,25,8,25,9,'d');fillT(m,13,8,15,8,'d');fillT(m,24,8,26,8,'d');
-  fillT(m,1,14,6,17,'w');fillT(m,15,18,15,22,'d');fillT(m,8,20,22,20,'d');
+  fillT(m,1,14,6,17,'g');[[1,14],[2,14],[5,14],[6,14],[1,17],[6,17],[3,16],[4,15]].forEach(([a,b])=>m.g[b][a]='f');fillT(m,15,18,15,25,'d');fillT(m,0,25,31,28,'s');fillT(m,0,29,31,33,'w');fillT(m,15,25,15,25,'d');fillT(m,8,20,22,20,'d');
   [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
   fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
   solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,13,13,16,14);
@@ -238,7 +239,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
   m.trees=trees;trees.forEach(([a,b])=>m.solid[b][a]=true);
   [[9,9],[21,9],[9,12],[21,12],[30,9]].forEach(([a,b])=>{m.lamps.push([a,b]);m.solid[b][a]=true});m.paint.push(x=>m.lamps.forEach(([a,b])=>lamp(x,a,b)));m.front=[f=>{lights(f,9*TS+9,9*TS-10,21*TS+9,9*TS-10);lights(f,21*TS+9,9*TS-10,30*TS+9,9*TS-10)}];
-  m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
+  coastSetup(m);m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],[17.5,24.6,7],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
 function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][x]='W';m.g[1][x]='W';m.g[H-1][x]='V'}for(let y=0;y<H;y++){m.g[y][0]='V';m.g[y][W-1]='V'}m.wallTop=0;
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}

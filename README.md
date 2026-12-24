@@ -104,3 +104,14 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Anonymous in-game feedback and a `?playtest=1` mode for observed playtests (`docs/PLAYTEST.md`)
 - Blinking characters, pond sparkles, seasonal leaves and petals, lamp flicker
 - Design: `docs/DESIGN-v1.8.md` · Review report: `docs/REPORT-v1.8.md`
+
+## v1.9 "Coastal Village"
+- The town now reaches a beach: sand, a swimmable sea, palm trees, basket boats, a coconut stall. The bike is faster and worth riding
+- More detail outside: power poles and wires, laundry, road markings, garden beds, bigger parked scooters, light shading on every townsperson, nón lá hats
+- Two cats and three dogs that wander, sleep, follow you and can be petted
+- Riders steer around people standing in the lane instead of jamming
+- New phone shop page and product page (sold count, stars, reviews that follow your game), a store name you choose on day 1, pixel news headers, a detailed weather app
+- Character look options (skin, hair, colours, top, trousers or skirt) and Easy / Normal / Hard
+- End the game early from the menu; monthly profit now includes interest and tax lines, matching the yearly totals
+- English mode shows Vietnamese names without tone marks
+- Review report: `docs/REPORT-v1.9.md`
