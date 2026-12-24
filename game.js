@@ -349,7 +349,7 @@ function tierSheet(t){const cur=TIER[t-1],nx=TIER[t],p=G.prods[0],u=unit(G,p,ref
    <table class="cmp"><tr><th></th><th>${STx.cmp.now}</th><th>${STx.tierS2[t]}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table>
    <p class="p">${STx.cmp.be(be,money(Math.round(per)))}</p>${debt?`<p class="p warn">${STx.cmp.debt}</p>`:''}
    <ul class="reqs">${reqs.map(r=>`<li class="${r[1]?'ok':'no'}">${r[1]?'✓':'✗'} ${r[0]}</li>`).join('')}</ul>
-   <div class="btns"><button class="go" id="tgo" ${ok?'':'disabled'}>${STx.tierGo[t](money(nx.cost))}</button><button id="tno">${STx.later}</button></div></div>`,'dlg panel tier');
+   ${ok?'':`<p class="p warn">${lx().missing(reqs.filter(r=>!r[1]).length)}</p>`}<div class="btns">${ok?`<button class="go" id="tgo">${STx.tierGo[t](money(nx.cost))}</button><button id="tno">${STx.later}</button>`:`<button class="go" id="tno">${lx().notReady}</button><button id="tgo" disabled hidden></button>`}</div></div>`,'dlg panel tier');
   $('tno').onclick=()=>{sfx('click');closeSheet()};$('tgo').onclick=()=>{if(!tierOK(t))return;sfx('cash');doTier(t)}}
 function doTier(t){const nx=TIER[t];G.cash-=nx.cost;G.setup=nx.setup;G.opex=nx.opex;G.slots=nx.slots;S.flags['tierM'+t]=G.month;rebuildTown(t);track('tier',{t,m:G.month});
   S.q=t===2?'mall':'store';closeSheet();say('khai',STx.tierDone[t],null,()=>hud())}

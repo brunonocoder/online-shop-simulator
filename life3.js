@@ -1,13 +1,13 @@
 // ---------- v1.7 life: swimming, street traffic, your motorbike, food cart, for-rent lot, energy boosts, phone ----------
 const LX={
-vi:{src:{coffee:'cà phê',food:'bánh mì',nap:'ngủ trưa',swim:'bơi',fun:'giải trí'},boostOK:(s,n,m)=>`⚡ Nạp năng lượng nhờ ${s}: +1 ô thời gian (${n}/${m} hôm nay)`,boostCap:'Hôm nay em nạp đủ năng lượng rồi (tối đa +2 ô/ngày).',
+vi:{src:{coffee:'cà phê',food:'bánh mì',nap:'ngủ trưa',swim:'bơi',fun:'giải trí'},boostOK:(s,n,m)=>`⚡ Nạp năng lượng nhờ ${s}: +1 ô thời gian (${n}/${m} hôm nay)`,boostCap:'Hôm nay em nạp năng lượng rồi (tối đa +1 ô/ngày).',
  swimIn:'🏊 Mát quá! Bơi một lúc cho khoẻ nha.',ride:'🛵 Lên xe',off:'🛵 Xuống xe',rideHint:'Đội mũ bảo hiểm rồi nha! Xe chạy nhanh hơn chạy bộ. Bấm 🛵 Xuống xe để dựng xe.',noRide:'Xe máy chỉ chạy ngoài phố thôi.',
  coffee:p=>`☕ Gọi ly cà phê sữa đá · ${p} (+1 ô)`,coffeeL:['Nè, cà phê sữa đá. Uống xong tỉnh hẳn, làm thêm được một việc nữa đó.'],
  cartT:'🥖 Xe bánh mì chú Tám. Thơm phức!',bmi:p=>`Mua ổ bánh mì · ${p} (+1 ô)`,cartAte:'Ăn no rồi, làm tiếp thôi!',full:'Hôm nay em ăn rồi.',
  nap:'😴 Ngủ trưa 20 phút (+1 ô)',napDone:'Ngủ trưa dậy khoẻ re!',napNo:'Chưa mệt đâu, làm thêm chút đã.',
  rentL:o=>['🪧 CHO THUÊ: kho 60 m², có cửa cuốn, xe tải vào được.','Thuê chỗ này là bước lên <b>hộ kinh doanh</b>: có kho chứa hàng, thuê người phụ đóng gói, bán được nhiều món hơn và sàn đẩy shop nhiều hơn.',`Chi phí cố định khoảng ${o}/tháng (tiền thuê, lương người phụ, điện nước). Bấm xem điều kiện để biết em còn thiếu gì.`],rentSee:'📋 Xem điều kiện thuê',rentLab:'🪧 Chỗ cho thuê',
  phone:'Điện thoại',apps:{call:'Gọi điện',mail:'Email',game:'Trò chơi',shop:'Shop của em',rep:'Báo cáo',bank:'Ngân hàng',mkt:'Giá thị trường',wx:'Thời tiết',music:'Nhạc'},back:'◂',
- calling:n=>`📞 Đang gọi ${n}…`,mom:'Mẹ',callDone:'Hết lượt gọi tháng này rồi.',
+ calling:n=>`📞 Đang gọi ${n}…`,mom:'Mẹ',callDone:'Hết lượt gọi tháng này rồi.',callNote:'Gọi điện để hỏi thăm và nghe mẹo, không tốn ô thời gian. Muốn thân hơn (♥) thì gặp trực tiếp nha.',notReady:'Để dành thêm ⏳',missing:n=>`Chưa đủ điều kiện: còn thiếu ${n} mục bên trên.`,
  calls:{mom:['Alo con hả? Ăn cơm chưa? Nhớ ngủ sớm nha con.','Mẹ nghe dì Hai khen shop con gói hàng kỹ lắm. Mẹ vui ghê!','Làm ăn có lúc lên lúc xuống, con đừng nản. Có gì cứ gọi mẹ.'],
   khai:['Nhớ xem báo cáo cuối tháng nha: tiền đi đâu, lời ở đâu.','Quảng cáo mà lỗ thì giảm ngân sách, đừng cố.','Ghé quán anh uống ly cà phê, tỉnh người làm thêm việc.'],
   sau:['Tháng này hàng về đủ, cần thì ghé bà lấy sớm nghen.','Lấy nhiều bà bớt thêm cho, con cứ tính.','Mùa mưa ship chậm, con nhập dư một chút cho chắc.'],
@@ -17,15 +17,15 @@ vi:{src:{coffee:'cà phê',food:'bánh mì',nap:'ngủ trưa',swim:'bơi',fun:'g
  bankT:'🏦 Ngân hàng',bCash:'Tiền mặt',bDebt:'Nợ cô Tư',bDue:'hạn trước Tết',bPaid:'Đã trả ✓',bOpex:'Chi phí cố định/tháng',bInc:'Hàng đang về',bNote:'Nhớ chừa tiền cho tiền nhập hàng tháng sau.',
  mktT:'🔍 Giá thị trường',mYou:'Giá của em',mMkt:'Thị trường',mCheap:p=>`Rẻ hơn thị trường ${p}%`,mDear:p=>`Đắt hơn thị trường ${p}%`,mEven:'Ngang thị trường',mNote:'Giá thị trường lấy từ các shop cùng loại (số liệu trong game). Rẻ quá thì mất lời, đắt quá thì mất khách.',
  wxT:'🌦 Thời tiết',wxRain:'Mùa mưa: đơn dễ giao trễ, nhớ chừa ô đóng gói.',wxHot:'Nắng nóng: khách lướt app nhiều buổi tối.',wxCool:'Trời mát: mùa sale cuối năm sắp tới.',wxOk:'Trời đẹp: giao hàng thuận lợi.',
- gameT:'🎮 Trò chơi',gNote:'Chơi cho vui, giải trí giúp nạp năng lượng (+1 ô, mỗi ngày một lần).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Bật nhạc',musicOff:'Tắt nhạc'},
-en:{src:{coffee:'coffee',food:'a bánh mì',nap:'a nap',swim:'a swim',fun:'some fun'},boostOK:(s,n,m)=>`⚡ Energy from ${s}: +1 time slot (${n}/${m} today)`,boostCap:'You are fully charged today (max +2 slots a day).',
+ gameT:'🎮 Trò chơi',gNote:'Chơi cho vui. Giải trí giúp nạp năng lượng: +1 ô nếu hôm nay em chưa nạp (tối đa +1 ô/ngày từ ăn, cà phê, ngủ trưa, bơi hay chơi game).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Bật nhạc',musicOff:'Tắt nhạc'},
+en:{src:{coffee:'coffee',food:'a bánh mì',nap:'a nap',swim:'a swim',fun:'some fun'},boostOK:(s,n,m)=>`⚡ Energy from ${s}: +1 time slot (${n}/${m} today)`,boostCap:'You already recharged today (max +1 slot a day).',
  swimIn:'🏊 So refreshing! Swim a little to recharge.',ride:'🛵 Ride',off:'🛵 Get off',rideHint:'Helmet on! The bike is faster than running. Tap 🛵 Get off to park it.',noRide:'The bike only runs on the street.',
  coffee:p=>`☕ Order an iced milk coffee · ${p} (+1 slot)`,coffeeL:['Here, iced milk coffee. You\'ll be wide awake for one more task.'],
  cartT:'🥖 Uncle Tám\'s bánh mì cart. Smells amazing!',bmi:p=>`Buy a bánh mì · ${p} (+1 slot)`,cartAte:'Full and ready to work!',full:'You already ate today.',
  nap:'😴 Take a 20-minute nap (+1 slot)',napDone:'Fresh after a nap!',napNo:'Not tired yet, do a bit more first.',
  rentL:o=>['🪧 FOR RENT: 60 m² storeroom with a roller door, truck access.','Renting this is how you become a <b>small business</b>: a storeroom, a hired packer, more products and more marketplace traffic.',`Fixed costs are about ${o} a month (rent, packer\'s pay, utilities). Check the requirements to see what you still need.`],rentSee:'📋 See the requirements',rentLab:'🪧 For rent',
  phone:'Phone',apps:{call:'Calls',mail:'Email',game:'Games',shop:'My shop',rep:'Report',bank:'Bank',mkt:'Market prices',wx:'Weather',music:'Music'},back:'◂',
- calling:n=>`📞 Calling ${n}…`,mom:'Mom',callDone:'No more calls this month.',
+ calling:n=>`📞 Calling ${n}…`,mom:'Mom',callDone:'No more calls this month.',callNote:'Call to say hi and get a tip, no time slot used. To get closer (♥), meet in person.',notReady:'Not ready yet ⏳',missing:n=>`Not ready: ${n} requirement(s) above still missing.`,
  calls:{mom:['Hello dear, have you eaten? Go to bed early, okay?','Auntie Hai said your shop packs so carefully. I\'m so proud!','Business has ups and downs. Don\'t give up, and call me anytime.'],
   khai:['Read your month-end report: where the money went, where the profit is.','If ads lose money, cut the budget. Don\'t push it.','Drop by for a coffee. It\'ll wake you up for one more task.'],
   sau:['Stock is in this month. Come early if you need it.','Buy more and I\'ll give you a better price.','Rainy season means slow shipping. Stock a little extra.'],
@@ -35,10 +35,10 @@ en:{src:{coffee:'coffee',food:'a bánh mì',nap:'a nap',swim:'a swim',fun:'some 
  bankT:'🏦 Bank',bCash:'Cash',bDebt:'Owed to Aunt Tư',bDue:'due before Tết',bPaid:'Paid ✓',bOpex:'Fixed costs/month',bInc:'Stock on the way',bNote:'Keep cash for next month\'s stock.',
  mktT:'🔍 Market prices',mYou:'Your price',mMkt:'Market',mCheap:p=>`${p}% below market`,mDear:p=>`${p}% above market`,mEven:'Same as market',mNote:'Market price comes from similar shops (game data). Too cheap loses profit, too pricey loses buyers.',
  wxT:'🌦 Weather',wxRain:'Rainy season: deliveries run late, keep slots for packing.',wxHot:'Hot season: buyers scroll the app in the evening.',wxCool:'Cooler days: the year-end sales are coming.',wxOk:'Nice weather: smooth deliveries.',
- gameT:'🎮 Games',gNote:'Play for fun. Entertainment recharges you (+1 slot, once a day).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Music on',musicOff:'Music off'}};
+ gameT:'🎮 Games',gNote:'Play for fun. Entertainment recharges you: +1 slot if you haven\'t recharged today (max +1 slot a day from food, coffee, a nap, a swim or games).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Music on',musicOff:'Music off'}};
 const lx=()=>LX[LANG];
 // ---------- energy boosts: max +2 extra time slots a day ----------
-const BOOST_MAX=2;
+const BOOST_MAX=1;
 function boostOf(){S.d.boost=S.d.boost||{n:0};return S.d.boost}
 function boost(src){const b=boostOf(),R=lx();if(b[src])return false;b[src]=1;if(b.n>=BOOST_MAX){toast(R.boostCap);return false}b.n++;S.slots++;S.maxS=(S.maxS||6)+1;toast(R.boostOK(R.src[src],b.n,BOOST_MAX));sfx('chime');floatNum('+1 ⏳',$('energy'),'pos');hud();save();return true}
 const dayUsed=()=>{const m=S.maxS||6;return(m-S.slots)*6/m};
@@ -98,9 +98,9 @@ function phone(app){if(!S||!G)return;const R=lx();sfx('click');
   if(app==='mail')return mailbox();if(app==='shop')return shopView();if(app==='rep')return reportPanel();
   if(app==='music'){$('snd').click();return phone()}
   if(app==='call'){const ks=['mom','khai','sau','tung','vy','tu'].filter(k=>k==='mom'||(k==='tu'?!S.y2:(S.hearts[k]||0)>0||(k==='khai'&&S.flags.khai1)));S.d.calls=S.d.calls||{};
-    wrap(R.apps.call,`<div class="phlist">${ks.map(k=>`<button class="phrow" data-c="${k}" ${S.d.calls[k]?'disabled':''}><img src="${purl(k)}" alt=""><span><b>${catText(T.names[k])}</b>${S.hearts[k]!=null?`<small>${'♥'.repeat(S.hearts[k])}</small>`:''}</span><i>${S.d.calls[k]?'✓':'📞'}</i></button>`).join('')}</div>`);hook();
+    wrap(R.apps.call,`<p class="small">${R.callNote}</p><div class="phlist">${ks.map(k=>`<button class="phrow" data-c="${k}" ${S.d.calls[k]?'disabled':''}><img src="${purl(k)}" alt=""><span><b>${catText(T.names[k])}</b>${S.hearts[k]!=null?`<small>${'♥'.repeat(S.hearts[k])}</small>`:''}</span><i>${S.d.calls[k]?'✓':'📞'}</i></button>`).join('')}</div>`);hook();
     document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;if(S.d.calls[k])return toast(R.callDone);S.d.calls[k]=1;sfx('ring');toast(R.calling(catText(T.names[k])));
-      setTimeout(()=>{const L=R.calls[k],line=L[(G.month+Object.keys(S.d.calls).length)%L.length];if(k!=='mom'&&S.hearts[k]!=null&&S.hearts[k]<3&&Math.random()<.5)heart(k);say(k,[line],null,()=>phone('call'))},700)});return}
+      setTimeout(()=>{const L=R.calls[k],line=L[(G.month+Object.keys(S.d.calls).length)%L.length];say(k,[line],null,()=>phone('call'))},700)});return}
   if(app==='bank'){const owe=!S.flags.paid&&!S.y2;wrap(R.bankT,`<div class="ln"><span>${R.bCash}</span><b>${money(G.cash)}</b></div><div class="ln"><span>${R.bDebt}</span><b class="${owe?'neg':'pos'}">${owe?money(DEBT)+' · '+R.bDue:R.bPaid}</b></div><div class="ln"><span>${R.bOpex}</span><b>${money(G.opex)}</b></div><div class="ln"><span>${R.bInc}</span><b>${incomingN()}</b></div><p class="small">${R.bNote}</p>`);return hook()}
   if(app==='mkt'){wrap(R.mktT,G.prods.filter(p=>p.live<=G.month).map(p=>{const i=G.prods.indexOf(p),d=D.prods[i]||{},you=Math.round((d.price||refPrice(G,p))*(1-(d.promo||0))),mk=refPrice(G,p),df=Math.round((you/mk-1)*100);
       return`<div class="pcard"><b>${pn(p.key)}</b><div class="ln"><span>${R.mYou}</span><b>${money(you)}</b></div><div class="ln"><span>${R.mMkt}</span><b>${money(mk)}</b></div><small class="${df>5?'neg':df<-5?'warnc':'pos'}">${df>2?R.mDear(df):df<-2?R.mCheap(-df):R.mEven}</small></div>`}).join('')+`<p class="small">${R.mNote}</p>`);return hook()}

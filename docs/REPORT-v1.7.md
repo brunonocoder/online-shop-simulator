@@ -5,6 +5,34 @@
 - Date: 24 Dec 2026
 - What I want from the reviewer: check the items in **"What to check"** at the end, try the game on a phone, and report bugs, confusing steps and balance problems. Everything below is in the code; numbers marked *assumption* are design choices, not research.
 
+
+## 0. v1.7.1 fixes after Gemini's first review (24 Dec)
+| Gemini point | Decision | Change |
+|---|---|---|
+| +2 slots a day breaks action scarcity | Agreed | Boosts capped at **+1 slot a day** (any source). Text in the café, cart, bed and Games app updated |
+| Free monthly calls inflate hearts | Agreed | Calls give **no hearts** now (tips and warmth only). A rapport counter was tried but contacts only appear after you meet someone (≥1 ♥), so a "0→1 by phone" rule would never trigger. Hearts come from in-person time and story choices |
+| Mom / Aunt Tư could print "undefined ♥" in chapter heart cards | Checked: not a bug | They are not in `S.hearts` (only khai, sau, vy, tung, minh, linh, hang), and calls never add keys. Test `t17b` confirms |
+| Email + Mailbox double gift claim | Checked: not a bug | Both open the same `S.mail` entry and its `got` flag. Test `t17b` claims at the mailbox, then opens the same letter from the phone: no second claim button |
+| "For rent" sheet when requirements are not met | Agreed | No disabled "Rent" button any more: the sheet says how many requirements are missing and the main button reads **"Để dành thêm ⏳ / Not ready yet ⏳"** |
+| Keep 9 apps in a 3×3 grid | Kept | No change |
+| Next ideas ranking: reactive competitor > motorbike same-day delivery > festivals > NPC schedules | Noted | Not built yet |
+
+### Raw source files (for code review)
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/life3.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/port2.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/rush.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/extra.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/juice.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/world.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/game.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/engine1.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/art.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/text_base.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/story_text.js
+- https://raw.githubusercontent.com/brunonocoder/online-shop-simulator/main/src.html
+
+Save fields added in v1.6–v1.7 and their fallbacks (for checklist #10): `S.maxS` (read as `S.maxS||6`), `S.d.boost` (created by `boostOf()`), `S.bikeP` (null → home spot via `bikeP()`), `S.mail`/`S.mailSent` (created in `mailCheck()`), `S.rlog` (checked before use), `G.up` (`G.up&&G.up.x` everywhere), `G.rushC` (`s.rushC||0` in the engine).
+
 ## 1. What changed in v1.7 (requests from Phat)
 | # | Request | What was built | Main code |
 |---|---|---|---|
@@ -13,8 +41,8 @@
 | 3 | Motorbike / traffic | Street traffic: motorbikes, delivery bikes with cargo boxes and small vans (about one every 2–5.5 s). Lower lane drives east and upper lane drives west, matching Vietnam's right-hand traffic. Vehicles brake for the player, walkers and each other, honk if you block them, and turn headlights on in the evening. Your own motorbike is parked by your home: tap 🛵 Ride (helmet on), ride at up to ~210 px/s, tap 🛵 Get off to park. Riding into doors parks the bike outside; the bike cannot enter water; routes avoid the pond while riding | `life3.js` `trafficUpdate`, `vehSprite`, `mount`, `dismount`, `bikeItem`; `world.js` speed, free(), door parking |
 | 4 | "For rent" sign: what does it do? | It was only a label on the empty lot (where the storeroom appears when you grow to Small business). Now it is interactive: a rental listing explains what renting means (storeroom, hired packer, more products, more traffic, fixed cost ≈ ₫20M/month) and opens the same requirement sheet as Khải's growth offer. The sign disappears after you rent | `life3.js` `rentLot`; `game.js` item `rent` (only at tier 0) |
 | 5 | Better character design (Stardew-like) | New 64×64 portraits (were 36×36), all original: shaped faces and jaws, ears, eyes with whites, iris, highlight and lashes, brows, nose shading, cheeks, age lines for older characters, 9 hairstyles (swept, side part, spiky, long, wavy, bob, ponytail, bun, cap), outfits (tee, shirt, blouse, áo bà ba with small flowers, hoodie, apron, courier vest) and accessories (glasses, earrings, hair clip, headband). Colored outlines instead of flat black. 4 expressions per character (neutral, happy, worried, surprised); dialogue picks one from keywords in the line. Walking sprites got matching details (ponytail, spiky hair, bob, headband, apron, vest stripe) and the same soft outline. A "Mom" character was added for calls | `port2.js` `drawPortrait`, `exprOf`, `outlineC`; `art.js` `LOOKS`, `drawChar` |
-| 6 | More action time from eating, sleeping, fun | Energy boosts give +1 time slot each, **max +2 per day** (the day's bar grows from 6 to up to 8 cells; time of day scales). Sources, each once a day: ☕ coffee at Khải's café (₫25k), 🥖 bánh mì cart in town (₫20k), 😴 nap at your bed (only after using 3+ slots), 🏊 swimming for 6 s, 🎮 games (phone games or the café arcade) | `life3.js` `boost`, `dayUsed`, `nap`, `foodCart`; `game.js` hud, bed, talkKhai, arcadeMenu |
-| 7 | Phone interface | 📱 button in the bottom bar opens a phone with 9 apps: Calls (Mom, Khải, Mrs Sáu, Tùng, Vy, Aunt Tư; one call each per month, a short line with a tip, 50% chance of +1 heart while hearts are below 3), Email (same letters as the mailbox), Games (Coin Flap, Box Stack for fun), My shop (customer view), Report (business dashboard), Bank (cash, debt, fixed costs, stock on the way), Market prices (your price vs market price per product), Weather (season effect on deliveries/buying), Music (toggle) | `life3.js` `phone()` |
+| 6 | More action time from eating, sleeping, fun | Energy boosts give +1 time slot, **max +1 per day** since v1.7.1 (was +2; the day's bar grows from 6 to 7 cells; time of day scales). Sources, each once a day: ☕ coffee at Khải's café (₫25k), 🥖 bánh mì cart in town (₫20k), 😴 nap at your bed (only after using 3+ slots), 🏊 swimming for 6 s, 🎮 games (phone games or the café arcade) | `life3.js` `boost`, `dayUsed`, `nap`, `foodCart`; `game.js` hud, bed, talkKhai, arcadeMenu |
+| 7 | Phone interface | 📱 button in the bottom bar opens a phone with 9 apps: Calls (Mom, Khải, Mrs Sáu, Tùng, Vy, Aunt Tư; one call each per month, a short line with a tip; since v1.7.1 calls give **no hearts**, friendship needs in-person time), Email (same letters as the mailbox), Games (Coin Flap, Box Stack for fun), My shop (customer view), Report (business dashboard), Bank (cash, debt, fixed costs, stock on the way), Market prices (your price vs market price per product), Weather (season effect on deliveries/buying), Music (toggle) | `life3.js` `phone()` |
 | 8 | Other mechanics | Built: food cart, market-price app, traffic. Ideas not built are listed in section 4 | |
 
 ## 2. What changed in v1.6 (built the same day)
@@ -50,12 +78,11 @@
 - Two full-year bot playthroughs (VI phone, EN desktop): no errors. Bots do not use Rush Hour, boosts or the bike, so balance with those features is **not** measured
 
 ## 6. Known limitations and risks
-- **Balance:** +2 slots a day is +33% actions. Boosts are cheap (₫20–25k) or free (swim, nap, games). This may make the game easier; needs real players
+- **Balance:** +1 slot a day is +17% actions (12 extra slots a year). Boosts are cheap (₫20–25k) or free (swim, nap, games). Still needs real players
 - Expressions are picked from keywords, so some lines may get the wrong face
 - Vehicles are visual only: no accidents, no time cost for being blocked
 - The bike shows a side view only (when moving up/down it keeps the last left/right look)
 - Traffic, ripples and walkers add canvas work; not profiled on low-end Android phones
-- Calls give a 50% chance of +1 heart a month per friend while hearts < 3: may inflate friendship
 - Phone overlay on very short screens (< 600 px tall) scrolls inside the phone
 
 ## 7. What to check (reviewer checklist)
