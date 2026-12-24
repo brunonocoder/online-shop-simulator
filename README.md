@@ -115,3 +115,12 @@ Three seller tiers from the earlier planning game, now inside the story:
 - End the game early from the menu; monthly profit now includes interest and tax lines, matching the yearly totals
 - English mode shows Vietnamese names without tone marks
 - Review report: `docs/REPORT-v1.9.md`
+
+## v2.0 "Coconut Isle"
+- Bigger town: an east district with a photo studio, a night market for trend surveys, a park, and a ferry pier
+- Coconut Isle: a craft co-op with an exclusive product for your category, a lighthouse photo spot, hidden shells, crabs
+- Shop work you play: photo shoot, SEO title builder, interactive livestream, stock check on a conveyor
+- A "Today" board that walks you to the next task, a grouped laptop menu, a wardrobe mirror
+- Calmer, smoother traffic; prettier buildings
+- New title screen, setup page, settings (music, sound, auto dialogue, text size, walking speed)
+- Review report: `docs/REPORT-v2.0.md`

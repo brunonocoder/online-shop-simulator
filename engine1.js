@@ -236,7 +236,7 @@ function play(s,d){
   const MDc=MODE[s.mode||'normal'],c={scl:clamp(s.opex/25e6,.3,4)*MDc.cost,org:1,roas:MDc.roas,rr:MDc.rr,extra:0,rating:0,priceMult:1,feeAdd:0,adMult:1,freeze:0,perOrder:0,bulk:0,buyFee:0,stockSale:0,days:0,pen:0,tag:{},wp:null,res:null};
   if(ev&&!ev.policy){const E=EVENTS[ev.id],i=ev.choice??0;(E.ch[i]||E.ch[0])(c,r,s);ev.choice=i;ev.res=c.res}
   if(ev&&ev.id==='tet')c.org*=.85;
-  for(const md of s.mods)if(md.until>=m){if(md.roas)c.roas*=md.roas;if(md.org)c.org*=md.org}
+  for(const md of s.mods)if(md.until>=m){if(md.roas)c.roas*=md.roas;if(md.org)c.org*=md.org;if(md.rr)c.rr*=md.rr}
   if(s.flags.pack>1)c.perOrder+=s.flags.pack;
   // mini-game result
   const mg=s.mini[m];let miniNote=null;

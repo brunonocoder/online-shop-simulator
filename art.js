@@ -81,6 +81,7 @@ function paintGround(map){const w=map.W*TS,h=map.H*TS,img=new ImageData(w,h),a=i
       case'd':c=n<.08?PAL.dirtD:n>.94?PAL.dirtL:PAL.dirt[n2<.4?0:n2<.8?1:2];break;
       case'c':{const row=y>>2,ox=(row%2)*3,sx=(x+ox)%6,sy=y%4,id=hash((x+ox)/6|0,row,3);c=sx===0||sy===0?PAL.stoneD:sx===1||sy===1?PAL.stoneL:id<.33?PAL.stone[0]:id<.66?PAL.stone[1]:PAL.stone[2];if(n>.97)c=PAL.stoneD;break}
       case'w':{c=PAL.water[n2<.5?0:1];if((y%6===0)&&hash(x>>2,y,5)>.7)c=PAL.waterL;if(map.outdoor&&ty>=30){const dp=Math.min(1,(ty-29.5)/4);c=shade(c,1-dp*.28)}break}
+      case'p':{const r=j%5,seam=r===0,post=(i<2||i>13)&&j%8<3;c=post?'#4a2c18':seam?'#6b4428':n<.08?'#8a5a36':(Math.floor(i/5)+Math.floor(j/5))%2?'#b07a46':'#a86d3c';break}
       case's':{const wet=T(tx,ty+1)==='w'&&j>9;c=wet?(n<.1?'#bfa06a':'#d4b77d'):n<.05?'#d2b47c':n>.96?'#fff3cf':n2<.5?'#ead6a0':'#e4cd94';if(!wet&&hash(x,y,77)>.996)c='#f6e0e8';break}
       case'F':{const r=j>>2,ox=(r%2)*8,seam=(i+ox)%16===0||j%4===0;c=seam?PAL.woodD:n<.06?shade(PAL.wood[0],.88):PAL.wood[r%3];break}
       case'M':c=(i%8===0||j%8===0)?PAL.mtileD:PAL.mtile[((x>>3)+(y>>3))%2];if(n>.96)c=PAL.mtileD;break;
@@ -91,7 +92,7 @@ function paintGround(map){const w=map.W*TS,h=map.H*TS,img=new ImageData(w,h),a=i
       set(x,y,cc(c))}
     // edges: grass tufts over dirt/stone borders, sand ring around water
     if(t==='d'||t==='c'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt==='g'||nt==='f'){for(let k=0;k<TS;k++){const ex=dx?(dx<0?X:X+TS-1):X+k,ey=dy?(dy<0?Y:Y+TS-1):Y+k;if(hash(ex,ey,11)<.55)set(ex,ey,cc(PAL.grass[1]));if(hash(ex,ey,12)<.25)set(ex+(dx?(dx<0?1:-1):0),ey+(dy?(dy<0?1:-1):0),cc(PAL.grassD))}}}}
-    if(t==='w'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt!=='w'&&nt!=='#'&&nt!=='s'){for(let k=0;k<TS;k++)for(let q=0;q<3;q++){const ex=dx?(dx<0?X+q:X+TS-1-q):X+k,ey=dy?(dy<0?Y+q:Y+TS-1-q):Y+k;set(ex,ey,cc(q<2?PAL.sand:PAL.waterD))}}}}
+    if(t==='w'){for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0]]){const nt=T(tx+dx,ty+dy);if(nt!=='w'&&nt!=='#'&&nt!=='s'&&nt!=='p'){for(let k=0;k<TS;k++)for(let q=0;q<3;q++){const ex=dx?(dx<0?X+q:X+TS-1-q):X+k,ey=dy?(dy<0?Y+q:Y+TS-1-q):Y+k;set(ex,ey,cc(q<2?PAL.sand:PAL.waterD))}}}}
     if(t==='g'){for(let k=0;k<3;k++){const h1=hash(tx,ty,20+k);if(h1>.55){const gx=X+2+Math.floor(hash(tx,ty,30+k)*11),gy=Y+3+Math.floor(hash(tx,ty,40+k)*10);set(gx,gy,cc(PAL.grassD));set(gx+2,gy,cc(PAL.grassD));set(gx+1,gy+1,cc(PAL.grassD));set(gx+1,gy-1,cc(PAL.grassL))}}}
     if(t==='f'){const cols=['#ff8fb1','#ffd35c','#9ec9ff','#ffffff','#ff6b6b'];for(let k=0;k<4;k++){const fx=X+2+Math.floor(hash(tx,ty,50+k)*12),fy=Y+2+Math.floor(hash(tx,ty,60+k)*12),fc=cc(cols[Math.floor(hash(tx,ty,70+k)*cols.length)]);set(fx,fy,fc);set(fx+1,fy,fc);set(fx,fy+1,fc);set(fx+1,fy+1,cc('#fff3b0'));set(fx,fy+2,cc(PAL.grassD))}}}
   return img}
@@ -218,28 +219,28 @@ function interiorFX(m,g){const W=m.W*TS,H=m.H*TS;
 function mkMap(W,H,fill){return{W,H,g:Array.from({length:H},()=>Array(W).fill(fill)),solid:Array.from({length:H},()=>Array(W).fill(false)),doors:[],paint:[],front:[],lamps:[],signs:[]}}
 const fillT=(m,a,b,c,d,t)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)m.g[y][x]=t};
 const solidR=(m,a,b,c,d)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)if(m.solid[y])m.solid[y][x]=true};
-function buildTown(tier){tier=tier||0;const m=mkMap(32,34,'g');m.outdoor=true;m.tier=tier;
-  fillT(m,0,10,31,11,'c');fillT(m,11,12,19,17,'c');fillT(m,4,8,4,9,'d');fillT(m,14,8,14,9,'d');fillT(m,25,8,25,9,'d');fillT(m,13,8,15,8,'d');fillT(m,24,8,26,8,'d');
-  fillT(m,1,14,6,17,'g');[[1,14],[2,14],[5,14],[6,14],[1,17],[6,17],[3,16],[4,15]].forEach(([a,b])=>m.g[b][a]='f');fillT(m,15,18,15,25,'d');fillT(m,0,25,31,28,'s');fillT(m,0,29,31,33,'w');fillT(m,15,25,15,25,'d');fillT(m,8,20,22,20,'d');
+function buildTown(tier){tier=tier||0;const m=mkMap(46,34,'g');m.outdoor=true;m.tier=tier;
+  fillT(m,0,10,45,11,'c');fillT(m,11,12,19,17,'c');fillT(m,4,8,4,9,'d');fillT(m,14,8,14,9,'d');fillT(m,25,8,25,9,'d');fillT(m,13,8,15,8,'d');fillT(m,24,8,26,8,'d');
+  fillT(m,1,14,6,17,'g');[[1,14],[2,14],[5,14],[6,14],[1,17],[6,17],[3,16],[4,15]].forEach(([a,b])=>m.g[b][a]='f');fillT(m,15,18,15,25,'d');fillT(m,0,25,45,28,'s');fillT(m,0,29,45,33,'w');fillT(m,15,25,15,25,'d');fillT(m,8,20,22,20,'d');
   [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
   fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
-  solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,13,13,16,14);
+  solidR(m,0,0,45,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,13,13,16,14);
   m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;m.solid[8][2]=true;
   m.doors.push({x:4,y:7,to:'room',tx:4,ty:6,dir:1},{x:14,y:7,to:'market',tx:6,ty:6,dir:1},{x:25,y:7,to:'cafe',tx:5,ty:6,dir:1});
   if(tier){solidR(m,23,13,29,18);m.solid[18][26]=false;m.doors.push({x:26,y:18,to:'store',tx:6,ty:6,dir:1})}else{solidR(m,23,13,29,18)}
-  m.paint.push(x=>{for(let i=0;i<32;i++){disc(x,i*TS+8,10,12,'#2f6e36');disc(x,i*TS+6,6,9,'#3f8a42');R(x,'#58a64c',i*TS+3,2,3,3)}
+  m.paint.push(x=>{for(let i=0;i<m.W;i++){disc(x,i*TS+8,10,12,'#2f6e36');disc(x,i*TS+6,6,9,'#3f8a42');R(x,'#58a64c',i*TS+3,2,3,3)}
     building(x,{x:1,y:2,w:7,roof:'#b5523b',wall:'plank',win:[1,5],door:4,chim:5,flowers:1});
     building(x,{x:10,y:2,w:10,roof:'#4f8a5c',wall:'brick',win:[1,2,6,8],door:14,awn:'#3f9a5a'});
     building(x,{x:22,y:2,w:8,roof:'#3f6fae',wall:'plaster',win:[1,6],door:25,awn:'#d9443a'});
     kiosk(x,{x:13,y:13,w:4});fence(x,0,9,4);fence(x,5,9,4);crate(x,10,8);crate(x,19,8);sack(x,11,8);barrel(x,18,8);table(x,28,9,1);chair(x,27,9);chair(x,29,9);
     if(tier)building(x,{x:23,y:13,w:7,roof:tier>1?'#c9952a':'#8a6a3a',wall:tier>1?'plaster':'plank',win:[1,5],door:26,awn:tier>1?'#2f6fb5':null});else{fence(x,23,13,3);fence(x,27,13,3);fence(x,23,18,3);fence(x,27,18,3);crate(x,24,15);crate(x,28,16);sack(x,25,17)}
-    mailboxArt(x,2,8);bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');moto(x,11,17,'#2f6fb5');moto(x,19,13,'#e8b04a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
-    R(x,'#a8a39a',0,10*TS-2,32*TS,2);R(x,'#d0ccc2',0,10*TS-2,32*TS,1);R(x,'#a8a39a',0,12*TS,11*TS,2);R(x,'#a8a39a',20*TS,12*TS,12*TS,2);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
-  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[18,16],[11,17],[19,13],[26,12],[27,12],[20,8],[12,8],[16,8],[23,8],[27,8],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
+    mailboxArt(x,2,8);bench(x,6,12);bench(x,20,16);moto(x,18,16,'#d9443a');cart(x,26,12);bin(x,20,8);plant(x,12,8);plant(x,16,8,1);plant(x,23,8,1);plant(x,27,8);manhole(x,16,10);manhole(x,5,11);manhole(x,27,11);
+    R(x,'#a8a39a',0,10*TS-2,m.W*TS,2);R(x,'#d0ccc2',0,10*TS-2,m.W*TS,1);R(x,'#a8a39a',0,12*TS,11*TS,2);R(x,'#a8a39a',20*TS,12*TS,(m.W-20)*TS,2);[[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>bush(x,a,b))});
+  [[0,9],[1,9],[2,9],[3,9],[5,9],[6,9],[7,9],[8,9],[10,8],[19,8],[11,8],[18,8],[28,9],[6,12],[7,12],[20,16],[21,16],[18,16],[26,12],[27,12],[20,8],[12,8],[16,8],[23,8],[27,8],[0,22],[1,23],[5,23],[10,23],[19,23],[26,23],[31,22],[30,23],[8,22],[24,22]].forEach(([a,b])=>m.solid[b][a]=true);
   const trees=[[9,14,0],[3,21,'fruit'],[12,22,0],[20,22,0],[28,19,'fruit'],[30,16,0],[26,21,0],[7,18,0],[22,19,0],[17,21,0]];
   m.trees=trees;trees.forEach(([a,b])=>m.solid[b][a]=true);
   [[9,9],[21,9],[9,12],[21,12],[30,9]].forEach(([a,b])=>{m.lamps.push([a,b]);m.solid[b][a]=true});m.paint.push(x=>m.lamps.forEach(([a,b])=>lamp(x,a,b)));m.front=[f=>{lights(f,9*TS+9,9*TS-10,21*TS+9,9*TS-10);lights(f,21*TS+9,9*TS-10,30*TS+9,9*TS-10)}];
-  coastSetup(m);m.signs=[[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],[17.5,24.6,7],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
+  eastSetup(m);coastSetup(m);m.signs=[...(m.xsigns||[]),[4.5,5.3,0],[14.5,5.3,1],[25.5,5.3,2],[14.5,12.5,3],[17.5,24.6,7],tier?[26.5,16.3,tier>1?6:5]:[26.5,15.6,4]];return m}
 function interior(W,H,exitX){const m=mkMap(W,H,'F');for(let x=0;x<W;x++){m.g[0][x]='W';m.g[1][x]='W';m.g[H-1][x]='V'}for(let y=0;y<H;y++){m.g[y][0]='V';m.g[y][W-1]='V'}m.wallTop=0;
   for(let x=0;x<W;x++){m.solid[0][x]=m.solid[1][x]=m.solid[H-1][x]=true}for(let y=0;y<H;y++){m.solid[y][0]=m.solid[y][W-1]=true}
   m.g[H-1][exitX]='F';m.solid[H-1][exitX]=false;m.paint.push(x=>mat(x,exitX,H-1));return m}

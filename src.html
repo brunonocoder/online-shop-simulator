@@ -187,6 +187,7 @@ function sndBtn(){const b=$('snd');if(b){b.textContent=SND.on.music?'♪':'🔇'
 /*LIFE3*/
 /*V18*/
 /*V19*/
+/*V20*/
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
 $('menub').onclick=()=>{if(S)showMenu()};
