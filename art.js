@@ -8,18 +8,19 @@ function outline(x,w,h,col){const d=x.getImageData(0,0,w,h),a=d.data,o=new Uint8
 
 // ---------- characters 16×32 ----------
 const LOOKS={
- m:{skin:'#f1c49a',hair:'#3b2a20',style:'short',top:'#4b8fd6',bot:'#3b4260',shoe:'#3a2a22'},
- f:{skin:'#f6d0aa',hair:'#2e1d16',style:'long',top:'#ee7a62',bot:'#4f5d80',shoe:'#7a3a3a',blush:1,skirt:1},
- khai:{skin:'#e9b98e',hair:'#1f1a1a',style:'short',top:'#e9e1cb',bot:'#5a4838',shoe:'#2a2522',glasses:1},
- sau:{skin:'#e2ad85',hair:'#dcd8d0',style:'bun',top:'#5f9160',bot:'#2e2b2b',shoe:'#2a2522'},
- vy:{skin:'#f3cba6',hair:'#5a2a26',style:'long',top:'#8a46c2',bot:'#26222e',shoe:'#1a1a1a',blush:1},
- tung:{skin:'#e0a77c',hair:'#1f1a17',style:'short',top:'#f08a24',bot:'#2f3f5a',shoe:'#222',cap:'#e8581f'},
- minh:{skin:'#eebf93',hair:'#2a1e18',style:'short',top:'#5fae6b',bot:'#3a3f55',shoe:'#2a2522'},
- linh:{skin:'#f6d3b2',hair:'#c96b3c',style:'long',top:'#ff7eb6',bot:'#f4f1ea',shoe:'#ff7eb6',blush:1,skirt:1},
- hang:{skin:'#efc49c',hair:'#3b2a22',style:'bun',top:'#f2c14e',bot:'#5a6b8a',shoe:'#3a2a2a',glasses:1},
- tu:{skin:'#e8b68c',hair:'#5d4c46',style:'bun',top:'#a2507f',bot:'#3a2c38',shoe:'#2a2522'},
- p1:{skin:'#e8b68c',hair:'#d9d9d9',style:'bun',top:'#7a9a5a',bot:'#4a3a32',shoe:'#2a2522'},p2:{skin:'#c98c62',hair:'#1c1410',style:'short',top:'#d9773a',bot:'#2f3a55',shoe:'#2a2522'},p3:{skin:'#f0c8a0',hair:'#5a3a22',style:'long',top:'#e8a0c8',bot:'#6a5a8a',shoe:'#3a2a3a'},p4:{skin:'#d8a478',hair:'#4a4a4a',style:'short',top:'#3f6f9a',bot:'#5a4a3a',shoe:'#2a2522'},
- ut:{skin:'#e6b087',hair:'#2a1c16',style:'bun',top:'#3f8f9a',bot:'#4a3a32',shoe:'#2a2522',blush:1}};
+ m:{skin:'#f1c49a',hair:'#3b2a20',style:'short',top:'#4b8fd6',bot:'#3b4260',shoe:'#3a2a22',pst:'swept',outfit:'tee',sst:'swept'},
+ f:{skin:'#f6d0aa',hair:'#2e1d16',style:'long',top:'#ee7a62',bot:'#4f5d80',shoe:'#7a3a3a',blush:1,skirt:1,pst:'long',outfit:'blouse',collar:'#fff3ea',iris:'#6a3a22'},
+ khai:{skin:'#e9b98e',hair:'#1f1a1a',style:'short',top:'#e9e1cb',bot:'#5a4838',shoe:'#2a2522',glasses:1,pst:'side',outfit:'apron',apron:'#7a4e2e',sapron:'#7a4e2e'},
+ sau:{skin:'#e2ad85',hair:'#dcd8d0',style:'bun',top:'#5f9160',bot:'#2e2b2b',shoe:'#2a2522',pst:'bunO',outfit:'aoba',old:1,cheek:1},
+ vy:{skin:'#f3cba6',hair:'#5a2a26',style:'long',top:'#8a46c2',bot:'#26222e',shoe:'#1a1a1a',blush:1,pst:'pony',outfit:'hoodie',earring:'#ffd35c',tie:'#ffd35c',sst:'pony'},
+ tung:{skin:'#e0a77c',hair:'#1f1a17',style:'short',top:'#f08a24',bot:'#2f3f5a',shoe:'#222',cap:'#e8581f',pst:'cap',outfit:'vest',vest:'#f08a24',under:'#f4efe4',svest:1},
+ minh:{skin:'#eebf93',hair:'#2a1e18',style:'short',top:'#5fae6b',bot:'#3a3f55',shoe:'#2a2522',pst:'spiky',outfit:'tee',sst:'spiky'},
+ linh:{skin:'#f6d3b2',hair:'#c96b3c',style:'long',top:'#ff7eb6',bot:'#f4f1ea',shoe:'#ff7eb6',blush:1,skirt:1,pst:'wavy',outfit:'blouse',collar:'#ffffff',clip:'#ffd35c',earring:'#ffffff',iris:'#7a4a2a'},
+ hang:{skin:'#efc49c',hair:'#3b2a22',style:'bun',top:'#f2c14e',bot:'#5a6b8a',shoe:'#3a2a2a',glasses:1,pst:'bob',outfit:'shirt',gframe:'#8a3a2a',blush:1,sst:'bob'},
+ tu:{skin:'#e8b68c',hair:'#5d4c46',style:'bun',top:'#a2507f',bot:'#3a2c38',shoe:'#2a2522',pst:'bunO',outfit:'aoba',old:1,gray:1,earring:'#3fae7a',cheek:1},
+ p1:{skin:'#e8b68c',hair:'#d9d9d9',style:'bun',top:'#7a9a5a',bot:'#4a3a32',shoe:'#2a2522',pst:'bunO',outfit:'aoba',old:1},p2:{skin:'#c98c62',hair:'#1c1410',style:'short',top:'#d9773a',bot:'#2f3a55',shoe:'#2a2522',pst:'short',outfit:'tee',beard:1},p3:{skin:'#f0c8a0',hair:'#5a3a22',style:'long',top:'#e8a0c8',bot:'#6a5a8a',shoe:'#3a2a3a',pst:'long',outfit:'blouse',blush:1},p4:{skin:'#d8a478',hair:'#4a4a4a',style:'short',top:'#3f6f9a',bot:'#5a4a3a',shoe:'#2a2522',pst:'side',outfit:'shirt',old:1},
+ mom:{skin:'#eebf96',hair:'#4a3228',style:'bun',top:'#c96a5a',bot:'#3a2c38',shoe:'#2a2522',pst:'bunO',outfit:'aoba',old:1,cheek:1,gray:1},
+ ut:{skin:'#e6b087',hair:'#2a1c16',style:'bun',top:'#3f8f9a',bot:'#4a3a32',shoe:'#2a2522',blush:1,pst:'bun',outfit:'apron',apron:'#3f8f9a',band:'#e8a33a'}};
 function drawChar(x,L,d,f){
   if(d===3){x.save();x.translate(16,0);x.scale(-1,1);drawChar(x,L,2,f);x.restore();return}
   const P=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
@@ -32,6 +33,8 @@ function drawChar(x,L,d,f){
     const al=f===1?1:0,ar=f===2?1:0;P(tp,3,16+o-al,1,6);P(tpD,12,16+o-ar,1,6);P(sk,3,22+o-al,1,1);P(skD,12,22+o-ar,1,1)}
   else{P(tp,5,15+o,6,9);P(tpD,9,15+o,2,9);P(tpL,6,15+o,2,1);if(L.skirt){P(bt,4,21+o,8,3);P(btD,9,21+o,3,3)}
     const ax=f===1?-2:f===2?2:0;P(tpD,7+ax,16+o,2,6);P(skD,7+ax,22+o,2,1)}
+  const ap=L.sapron||(L.outfit==='apron'?L.apron:null);if(ap&&d!==1){if(!side){P(ap,5,18+o,6,7);P(shade(ap,1.2),5,18+o,6,1);P(ap,5,15+o,1,3);P(ap,10,15+o,1,3)}else{P(ap,8,18+o,3,7)}}
+  if(L.svest){P('#ffe24a',side?5:4,20+o,side?6:8,1)}
   P(skD,7,14+o,2,2);
   if(d===0){P(sk,3,3+o,10,11);P(skD,12,4+o,1,9);P(skD,4,13+o,8,1);
     P(hr,3,1+o,10,2);P(hr,2,3+o,12,3);P(hr,2,5+o,2,5);P(hr,12,5+o,2,5);P(hr,4,6+o,4,1);P(hr,9,6+o,2,1);P(hrL,5,2+o,4,1);P(hrD,12,5+o,1,5);
@@ -39,17 +42,18 @@ function drawChar(x,L,d,f){
     if(L.cap){P(L.cap,2,0+o,12,5);P(shade(L.cap,.78),2,5+o,12,1);P(shade(L.cap,1.3),4,1+o,4,1)}
     P(E,5,8+o,2,2);P(E,9,8+o,2,2);P('#fff',5,8+o,1,1);P('#fff',9,8+o,1,1);
     if(L.glasses){P(E,4,7+o,4,1);P(E,8,7+o,4,1);P(E,4,7+o,1,3);P(E,11,7+o,1,3);P(E,7,7+o,2,1)}
-    if(L.blush){P('#f0907c',4,11+o,2,1);P('#f0907c',10,11+o,2,1)}P('#b5584a',7,11+o,2,1)}
+    if(L.blush){P('#f0907c',4,11+o,2,1);P('#f0907c',10,11+o,2,1)}P('#b5584a',7,11+o,2,1);
+    if(L.sst==='spiky'){P(hr,4,0+o,1,1);P(hr,7,-1+o,2,2);P(hr,11,0+o,1,1);P(hrL,8,-1+o,1,1)}if(L.sst==='swept'){P(hr,8,6+o,4,1);P(hrD,11,7+o,1,1)}if(L.sst==='bob'){P(hr,2,9+o,2,4);P(hr,12,9+o,2,4);P(hrD,13,9+o,1,4)}if(L.sst==='pony'){P(L.tie||hrD,11,2+o,2,2)}if(L.band){P(L.band,2,4+o,12,1);P(shade(L.band,.75),2,5+o,12,1)}}
   else if(d===1){P(sk,3,3+o,10,11);P(hr,3,1+o,10,2);P(hr,2,3+o,12,10);P(hrD,12,4+o,2,9);P(hrL,5,2+o,4,1);P(hrD,4,11+o,8,1);
-    if(L.style==='long'){P(hr,3,13+o,10,8);P(hrD,11,13+o,2,8)}if(L.style==='bun'){P(hr,5,-1+o,6,3)}if(L.cap)P(L.cap,2,0+o,12,5)}
+    if(L.style==='long'&&L.sst!=='pony'){P(hr,3,13+o,10,8);P(hrD,11,13+o,2,8)}if(L.style==='bun'){P(hr,5,-1+o,6,3)}if(L.cap)P(L.cap,2,0+o,12,5);if(L.sst==='pony'){P(hr,7,12+o,3,7);P(hrD,9,12+o,1,7);P(L.tie||hrD,7,11+o,3,1)}if(L.sst==='spiky'){P(hr,5,0+o,1,1);P(hr,8,-1+o,2,2);P(hr,11,0+o,1,1)}if(L.band)P(L.band,2,4+o,12,1)}
   else{P(sk,4,3+o,9,11);P(skD,4,13+o,8,1);P(sk,13,9+o,1,2);
     P(hr,4,1+o,8,2);P(hr,3,3+o,10,3);P(hr,3,5+o,4,6);P(hrD,3,6+o,1,5);P(hrL,6,2+o,4,1);P(hr,11,5+o,2,1);
-    if(L.style==='long'){P(hr,3,9+o,4,13);P(hrD,3,9+o,1,13)}if(L.style==='bun'){P(hr,3,-1+o,5,3)}
+    if(L.style==='long'&&L.sst!=='pony'){P(hr,3,9+o,4,13);P(hrD,3,9+o,1,13)}if(L.sst==='pony'){P(hr,1,5+o,3,9);P(hrD,1,8+o,1,6);P(L.tie||hrD,3,5+o,1,2)}if(L.style==='bun'){P(hr,3,-1+o,5,3)}if(L.sst==='spiky'){P(hr,6,0+o,1,1);P(hr,9,-1+o,2,2)}if(L.sst==='bob'){P(hr,3,9+o,3,4)}if(L.band)P(L.band,3,4+o,10,1);
     if(L.cap){P(L.cap,3,0+o,10,5);P(shade(L.cap,.78),11,4+o,4,1)}
     P(E,10,8+o,2,2);P('#fff',11,8+o,1,1);if(L.glasses){P(E,8,7+o,5,1);P(E,9,7+o,1,3);P(E,12,7+o,1,3)}
     if(L.blush)P('#f0907c',10,11+o,2,1);P('#b5584a',11,11+o,2,1)}}
-function frames(L){const out=[];for(let d=0;d<4;d++){out[d]=[];for(let f=0;f<3;f++){const c=document.createElement('canvas');c.width=16;c.height=33;const x=c.getContext('2d');x.translate(0,1);drawChar(x,L,d,f);x.setTransform(1,0,0,1,0,0);outline(x,16,33);out[d][f]=c}}return out}
-function drawPortrait(L){const c=document.createElement('canvas');c.width=36;c.height=36;const x=c.getContext('2d'),P=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a+2,b+2,w,h)};
+function frames(L){const out=[];for(let d=0;d<4;d++){out[d]=[];for(let f=0;f<3;f++){const c=document.createElement('canvas');c.width=16;c.height=33;const x=c.getContext('2d');x.translate(0,1);drawChar(x,L,d,f);x.setTransform(1,0,0,1,0,0);outlineC(x,16,33,.34);out[d][f]=c}}return out}
+function drawPortrait36(L){const c=document.createElement('canvas');c.width=36;c.height=36;const x=c.getContext('2d'),P=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a+2,b+2,w,h)};
   const sk=L.skin,skD=shade(sk,.84),skL=shade(sk,1.12),hr=L.hair,hrD=shade(hr,.72),hrL=shade(hr,1.3),tp=L.top,tpD=shade(tp,.76),tpL=shade(tp,1.22),E='#2b1d14';
   if(L.style==='long'){P(hr,4,10,24,20);P(hrD,24,10,4,20)}
   P(tp,3,25,26,7);P(tpD,22,25,7,7);P(tpL,5,25,6,2);P(shade(tp,1.35),12,24,8,2);P(skD,12,20,8,5);P(sk,13,24,6,1);
@@ -61,7 +65,7 @@ function drawPortrait(L){const c=document.createElement('canvas');c.width=36;c.h
   if(L.glasses){P(E,9,11,7,1);P(E,17,11,7,1);P(E,9,11,1,6);P(E,15,11,1,6);P(E,17,11,1,6);P(E,23,11,1,6);P(E,9,16,7,1);P(E,17,16,7,1);P(E,15,13,2,1)}
   P(skD,16,15,1,3);if(L.blush){P('#f0907c',9,17,3,2);P('#f0907c',21,17,3,2)}P('#b5584a',14,19,5,1);P(shade('#b5584a',.85),15,20,3,1);
   outline(x,36,36);return c}
-const FR={},PORT={};for(const k in LOOKS){FR[k]=frames(LOOKS[k]);PORT[k]=drawPortrait(LOOKS[k])}
+const FR={},PORT={},PORTX={};for(const k in LOOKS){FR[k]=frames(LOOKS[k]);PORT[k]=drawPortrait(LOOKS[k]);PORTX[k]={n:PORT[k],h:drawPortrait(LOOKS[k],'h'),s:drawPortrait(LOOKS[k],'s'),a:drawPortrait(LOOKS[k],'a')}}
 
 // ---------- tile painting (ImageData) ----------
 const PAL={grass:['#5f9e3a','#6aab40','#74b648'],grassD:'#4c8a30',grassL:'#8fcf5a',dirt:['#c08b52','#c9955c','#b98149'],dirtD:'#9a6a3a',dirtL:'#d8ad75',
@@ -218,7 +222,7 @@ function buildTown(tier){tier=tier||0;const m=mkMap(32,24,'g');m.outdoor=true;m.
   fillT(m,1,14,6,17,'w');fillT(m,15,18,15,22,'d');fillT(m,8,20,22,20,'d');
   [[1,8],[2,8],[6,8],[7,8],[20,13],[21,13],[9,15],[9,16],[22,17],[0,12],[31,13],[2,12],[3,12]].forEach(([x,y])=>m.g[y][x]='f');
   fillT(m,23,13,29,18,tier?'g':'d');fillT(m,23,20,26,20,'d');m.g[19][26]='d';
-  solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,1,14,6,17);solidR(m,13,13,16,14);
+  solidR(m,0,0,31,1);solidR(m,1,2,7,7);solidR(m,10,2,19,7);solidR(m,22,2,29,7);solidR(m,13,13,16,14);
   m.solid[7][4]=m.solid[7][14]=m.solid[7][25]=false;m.solid[8][2]=true;
   m.doors.push({x:4,y:7,to:'room',tx:4,ty:6,dir:1},{x:14,y:7,to:'market',tx:6,ty:6,dir:1},{x:25,y:7,to:'cafe',tx:5,ty:6,dir:1});
   if(tier){solidR(m,23,13,29,18);m.solid[18][26]=false;m.doors.push({x:26,y:18,to:'store',tx:6,ty:6,dir:1})}else{solidR(m,23,13,29,18)}

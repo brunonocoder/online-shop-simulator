@@ -49,6 +49,12 @@ function sfx(k){if(TOUCH&&SND.on.sfx&&VIB[k]&&navigator.vibrate){try{navigator.v
    case'perfect':seq([84,91],.05,'square',.08);break;
    case'good':tone(d,mf(79),t,.08,'square',.07,.005,.08);break;
    case'miss':tone(d,110,t,.18,'square',.08,.005,.1);break;
+   case'honk':tone(d,440,t,.09,'square',.06,.002,.03);tone(d,440,t+.14,.12,'square',.06,.002,.04);break;
+   case'putt':noiseHit(d,t,.05,.035,180+Math.random()*60,2);break;
+   case'engine':tone(d,70,t,.35,'sawtooth',.05,.01,.2);tone(d,110,t+.2,.3,'sawtooth',.04,.01,.2);break;
+   case'splash':noiseHit(d,t,.25,.14,1600,.7);noiseHit(d,t+.05,.2,.08,800,.8);break;
+   case'swim':noiseHit(d,t,.18,.05,1100,.8);break;
+   case'ring':seq([88,84,88,84],.09,'sine',.08);break;
    case'ting':seq([93,100],.07,'sine',.13,.35);break;
    case'mail':noiseHit(d,t,.12,.12,3800,.9);seq([88],.1,'sine',.07,.2);break;
    case'thud':tone(d,90,t,.12,'sine',.25,.002,.1);break;}}

@@ -29,6 +29,8 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `story_text.js` | Story text in Vietnamese and English |
 | `mini.js` | Mini-games |
 | `audio1.js` | Generative music and sound effects (Web Audio) |
+| `port2.js` | 64×64 portraits with expressions |
+| `life3.js` | Swimming, traffic, motorbike, food cart, rent lot, energy boosts, phone |
 | `juice.js` | Game feel: coin bursts, cash ticker, shake, emote bubbles, dust, month-end tally |
 | `rush.js` | Rush Hour mini-game (live buyers, price reactions, chat, haggling, COD checks) |
 | `extra.js` | Mailbox letters and shop upgrades |
@@ -83,3 +85,12 @@ Three seller tiers from the earlier planning game, now inside the story:
 - **Shop upgrades**: ring light, packing table, stock shelf and label printer appear in your room and give small effects
 - 3 new achievements (21 in total)
 - Design references and gap analysis: see the project doc `oss-reference-games.md`
+
+## v1.7 "Town Life"
+- Swim in the pond (half speed, ripples), smoother townsfolk walking
+- Street traffic (motorbikes, delivery bikes, vans; right-hand lanes) and your own rideable motorbike
+- The "For rent" lot is now a listing that shows what renting a storeroom means and what you still need
+- New 64×64 portraits with 4 expressions, more hairstyles and outfits; matching sprite details
+- Energy boosts: coffee, bánh mì cart, nap, swimming, games (max +2 time slots a day)
+- 📱 Phone: calls, email, games, shop, report, bank, market prices, weather, music
+- Review report: `docs/REPORT-v1.7.md`

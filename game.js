@@ -8,7 +8,7 @@ const NPCS={
 for(const k in NPCS){const n=NPCS[k];n.x=n.tx*TS+8;n.y=n.ty*TS+14}
 const here=k=>{const n=NPCS[k];return!n.when||n.when()};
 const npcAt=(tx,ty)=>Object.keys(NPCS).some(k=>NPCS[k].map===CUR&&NPCS[k].tx===tx&&NPCS[k].ty===ty&&here(k));
-const walk=(tx,ty)=>{const m=MP();return tx>=0&&ty>=0&&tx<m.W&&ty<m.H&&!m.solid[ty][tx]&&!npcAt(tx,ty)};
+const walk=(tx,ty)=>{const m=MP();return tx>=0&&ty>=0&&tx<m.W&&ty<m.H&&!m.solid[ty][tx]&&!npcAt(tx,ty)&&!(PL.ride&&m.g[ty][tx]==='w')};
 let S=null,G=null,D=null,UI=false,path=null,pending=null,mark=null,FX=null;
 const PL={x:2*TS+8,y:4*TS+14,dir:0,t:0,walking:false};
 function newState(g,name){return{g,name,slots:6,hearts:{khai:0,sau:0,vy:0,tung:0,minh:0,linh:0,hang:0},rival:0,shortcut:0,flags:{},q:'meetKhai',d:dayReset(),stage:'day'}}
@@ -32,25 +32,27 @@ const ITEMS=[
  {id:'desk',map:'room',tiles:[[4,2],[5,2]],r:24,fn:laptop},{id:'bed',map:'room',tiles:[[1,2],[2,2],[1,3],[2,3]],r:26,fn:bed},{id:'box',map:'room',tiles:[[7,5],[8,5]],r:24,fn:packBox},
  {id:'sau',npc:'sau',r:34,fn:talkSau},{id:'khai',npc:'khai',r:26,fn:talkKhai},{id:'vy',npc:'vy',r:26,fn:talkVy},{id:'tung',npc:'tung',r:26,fn:talkTung},
  {id:'minh',npc:'minh',r:26,fn:talkMinh},{id:'linh',npc:'linh',r:26,fn:talkLinh},{id:'hang',npc:'hang',r:26,fn:talkHang},
- {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'arcade',map:'cafe',tiles:[[9,2]],r:24,fn:arcadeMenu},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard},{id:'mail',map:'town',tiles:[[2,8]],r:20,fn:mailbox,get lab(){return '✉ '+mx().box}}];
+ {id:'ut',npc:'ut',r:26,fn:talkUt},{id:'arcade',map:'cafe',tiles:[[9,2]],r:24,fn:arcadeMenu},{id:'packS',map:'store',tiles:[[6,3],[7,3],[8,3],[9,3]],r:24,fn:packBox},{id:'stockS',map:'store',tiles:[[1,1],[2,1],[3,1]],r:26,fn:stockBoard},{id:'mail',map:'town',tiles:[[2,8]],r:20,fn:mailbox,get lab(){return '✉ '+mx().box}},
+ {id:'rent',map:'town',tiles:[[25,18],[26,18],[27,18]],r:26,when:()=>tierOf()===0,fn:rentLot,get lab(){return lx().rentLab}},{id:'food',map:'town',tiles:[[26,12],[27,12]],r:26,fn:foodCart,get lab(){return '🥖 '+(LANG==='vi'?'Xe bánh mì':'Bánh mì cart')}}];
 for(const it of ITEMS){if(it.npc){const n=NPCS[it.npc];it.map=n.map;it.cx=n.x;it.cy=n.y-12}else{it.cx=it.tiles.reduce((a,t)=>a+t[0]*TS+8,0)/it.tiles.length;it.cy=it.tiles.reduce((a,t)=>a+t[1]*TS+8,0)/it.tiles.length}}
 const allItems=()=>ITEMS;
-const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc)));
+const liveItems=()=>ITEMS.filter(it=>it.map===CUR&&(!it.npc||here(it.npc))&&(!it.when||it.when()));
 const QTARGET={store:'ut',mall:'desk',meetKhai:'khai',buy:'sau',list:'desk',pack:'box',sleep:'bed',vy66:'vy',ship77:'tung',hang:'hang',fake:'desk',minh:'minh',minhMeet:'minh',linh:'linh',vy1111:'vy',merge:'vy'};
 function near(){let best=null,bd=1e9;for(const it of liveItems()){const d=Math.hypot(it.cx-PL.x,it.cy-(PL.y-8));if(d<=it.r&&d<bd){bd=d;best=it}}
   if(!best&&CUR==='town')for(const w of [...WALKERS.filter(w=>w.init),...(CAT.init?[Object.assign(CAT,{k:'cat'})]:[])]){const d=Math.hypot(w.x-PL.x,w.y-PL.y);if(d<=22&&d<bd){bd=d;best=lifeItem(w)}}
-  if(!best)for(const dr of MP().doors){const cx=dr.x*TS+8,cy=dr.y*TS+(CUR==='town'?14:10),d=Math.hypot(cx-PL.x,cy-PL.y);if(d<=26&&d<bd){bd=d;best={id:'door',lab:T.doorL[dr.to]||dr.to,cx,cy:cy-8,r:26,fn:()=>enterDoor(dr)}}}return best}
+  if(!best&&!PL.ride){const b=bikeItem();if(b)best=b}
+  if(!best)for(const dr of MP().doors){const cx=dr.x*TS+8,cy=dr.y*TS+(CUR==='town'?14:10),d=Math.hypot(cx-PL.x,cy-PL.y);if(d<=26&&d<bd){bd=d;best={id:'door',lab:T.doorL[dr.to]||dr.to,cx,cy:cy-8,r:26,fn:()=>enterDoor(dr)}}}if(!best&&PL.ride)best=bikeItem();return best}
 
 // ---------- ui helpers ----------
 function sheet(h,cls){const fresh=!UI||!$('ui').firstChild;UI=true;path=null;PEND=null;$('ui').innerHTML=`<div class="sheet ${cls||'panel'}${fresh?' pop':''}">${h}</div>`;$('act').style.display='none';const sh=$('ui').firstChild;if(sh)sh.scrollTop=0}
 function closeSheet(){UI=false;$('ui').innerHTML='';hud();save()}
-function portrait(c,who){if(!c||!PORT[who])return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,36,36);x.drawImage(PORT[who],0,0)}
+function portrait(c,who,ex){if(!c||!PORT[who])return;const x=c.getContext('2d'),im=(PORTX[who]&&PORTX[who][ex||'n'])||PORT[who];x.imageSmoothingEnabled=false;x.clearRect(0,0,64,64);x.drawImage(im,0,0)}
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
-function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="36" height="36"></canvas><b>${catText(T.names[who])}</b>${hearts(who)}</div>`}
+function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="64" height="64"></canvas><b>${catText(T.names[who])}</b>${hearts(who)}</div>`}
 function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===lines.length-1;
   const ln=catText(lines[i]),body=`<div class="dtext">${/<ul>/.test(ln)?`<div class="p">${ln}</div>`:`<p>${ln}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${catText(c.t)}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
-  sheet(who?`${body}<div class="dport"><canvas id="pt" width="36" height="36"></canvas><div class="nameplate">${catText(T.names[who])}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
-  if(who)portrait($('pt'),who);
+  sheet(who?`${body}<div class="dport"><canvas id="pt" width="64" height="64"></canvas><div class="nameplate">${catText(T.names[who])}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
+  if(who)portrait($('pt'),who,exprOf(lines[i]));
   if(last&&choices)document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('click');closeSheet();choices[+b.dataset.k].fn()});
   else $('nx').onclick=()=>{sfx('click');if(last){closeSheet();done&&done()}else{i++;show()}}};show()}
 function menu(who,text,opts){say(who,[text],[...opts,{t:T.close,fn:()=>{}}])}
@@ -59,9 +61,9 @@ function use(n){if(S.slots<n){toast(T.noTime);return false}S.slots-=n;hud();retu
 function heart(k,n=1){const b=S.hearts[k]||0;S.hearts[k]=Math.max(0,Math.min(5,b+n));if(n>0){sfx('chime');if(NPCS[k])emote('heart',NPCS[k],2)}
   if(k==='tung'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.tungPerk),400);if(k==='sau'&&b<2&&S.hearts[k]>=2)setTimeout(()=>toast(STx.sauPerk),400)}
 const incomingN=()=>G.prods.reduce((a,p)=>a+(p.incoming||[]).reduce((b,o)=>b+o.q,0),0);
-function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideHint();const used=6-S.slots,tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
+function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideHint();const used=Math.round(dayUsed()),tod=T.tod[Math.min(6,used)],wx=isRainy()?'🌧️':[5,6,7].includes(cal())?'☀️':[11,12,1].includes(cal())?'🍂':'🌤️',inc=incomingN();
   $('hud').innerHTML=`<div class="clock"><div class="cdate">${T.month(cal(),yr())}</div><div class="ctime"><span>${wx}</span> ${tod}</div><div class="cgold">${money(G.cash-estBuy())}</div></div><div class="stats">${mailUnread()?`<span class="mailn">✉ ${mailUnread()}</span>`:''}<span>📦 ${stockNow()}${inc?` <small>(${T.incoming(inc)})</small>`:''}</span><span>⭐ ${G.rating}</span><span class="tier">${['🏠','🏬','🏢'][tierOf()]} ${T.tierS[tierOf()]}${G.mall?' · Mall':''}</span></div>`;
-  $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:6},(_,i)=>`<i class="${5-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';cashTick(G.cash-estBuy());
+  $('energy').innerHTML=`<b>⏳</b><div class="ebar">${Array.from({length:S.maxS||6},(_,i)=>`<i class="${(S.maxS||6)-1-i>=S.slots?'u':''} e${Math.min(2,Math.floor((S.slots-1)/2))}"></i>`).join('')}</div>`;$('energy').style.display='block';cashTick(G.cash-estBuy());
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
@@ -84,12 +86,12 @@ function fakeReviews(){say(null,[STx.fakeMenu],[
 function packBox(){const est=Math.round(lastSold()*1.1+10),cap=packCap(),enough=cap>=est;menu(null,T.packT+`<br><small>${STx.packInfo(fmtN(est),fmtN(cap))}</small><br><small>${enough?STx.packEnough:STx.packShort(fmtN(est-cap))}</small>`,[{t:T.packA,fn:()=>{if(use(1)){S.d.pack++;if(packCap()>=est&&!S.d.packQ){S.d.packQ=1;G.rating=Math.min(100,G.rating+1);toast(STx.packQ)}else toast(T.packed);sfx('tape');if(S.q==='pack')S.q='sleep';hud()}}},
   {t:STx.mgStack,fn:()=>{if(!use(1))return;stackGame(sc=>{if(sc>=1)ach('stack');S.d.pack++;const n=Math.round(sc*130);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}},
   {t:STx.mgPack,fn:()=>{if(!use(1))return;rhythmGame(sc=>{S.d.pack++;const n=Math.round(sc*120);S.d.packBonus+=n;if(sc>=.7)S.d.rBonus+=1;if(S.q==='pack')S.q='sleep';toast(STx.packRes(120+n));hud();save()})}}])}
-function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},{t:T.sleepN,fn:()=>{}}])}
+function bed(){say(null,[T.bedT],[{t:T.sleepY,fn:closeMonthR},...(napOK()?[{t:lx().nap,fn:nap}]:[]),{t:T.sleepN,fn:()=>{}}])}
 function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',T.khai1(S.name),null,()=>{if(S.q==='meetKhai')S.q='buy';hud()});return}
   if(G.month>=10&&S.flags.debt&&!S.flags.truth&&!S.y2){S.flags.truth=1;if(S.rival<5)S.rival++;if(S.q==='truth')S.q='free';say('khai',STx.truth,null,()=>hud());return}
   if(S.hearts.khai>=3&&!S.flags.vx){S.flags.vx=1;D.vx=true;say('khai',STx.vxUnlock);return}
   const nt=tierOf()+1;if(nt<=2&&tierOK(nt)&&!S.flags['tierOff'+nt]){S.flags['tierOff'+nt]=1;say('khai',STx.tierPitch[nt],null,()=>tierSheet(nt));return}
-  menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
+  menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:lx().coffee(money(25000)),dis:!!boostOf().coffee||G.cash-estBuy()<25000,fn:()=>{G.cash-=25000;sfx('cash');if(boost('coffee'))say('khai',lx().coffeeL)}},{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
 function sauOffer(){const L=CATP[catOf()],has=k=>G.prods.some(p=>p.key===k);const k=tierOf()>=1&&!has(L[3])?L[3]:G.month>=7&&!has(L[2])?L[2]:G.month>=4&&!has(L[1])?L[1]:null;return k}
 function sauOfferOld(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'serum':G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
@@ -226,7 +228,7 @@ function phoneReview(kind,done){const R=STx.phone[kind],shop=STx.catW[catOf()].s
    ${R.more?`<p class="pmore">${R.more}</p>`:''}<div class="btns"><button class="go" id="pok">${R.btn}</button></div></div>`,'panel phonewrap');
   sfx('tick');$('pok').onclick=()=>{sfx('click');closeSheet();done()}}
 
-function arcadeMenu(){const done=S.d.flap;menu(null,STx.arcT+`<br><small>${done?STx.arcDone:STx.arcSub}</small>`,[{t:STx.arcPlay,dis:!!done,fn:()=>{S.d.flap=1;flapGame((sc,c)=>{if(c>=15)ach('flap');const cash=Math.min(5e5,c*25000);if(cash>0){G.cash+=cash;toast(STx.arcWin(money(cash)))}if(sc>=.6)heart('khai');hud();save()})}}])}
+function arcadeMenu(){const done=S.d.flap;menu(null,STx.arcT+`<br><small>${done?STx.arcDone:STx.arcSub}</small>`,[{t:STx.arcPlay,dis:!!done,fn:()=>{S.d.flap=1;flapGame((sc,c)=>{if(c>=15)ach('flap');const cash=Math.min(5e5,c*25000);if(cash>0){G.cash+=cash;toast(STx.arcWin(money(cash)))}if(sc>=.6)heart('khai');boost('fun');hud();save()})}}])}
 
 // ---------- business dashboard (laptop) ----------
 const VZ={blue:'#257de0',orange:'#f47230',aqua:'#00b894',yellow:'#f2a600',magenta:'#ee7fac',green:'#008a17',violet:'#6a4ce2',ink:'#2a1c14',ink2:'#7a5a40',grid:'#e7d3ad',surf:'#fffaf0',neg:'#c0392b'};
@@ -310,7 +312,7 @@ function drawCard(c,d,title,ls){const x=c.getContext('2d'),W=540,H=675;x.imageSm
   x.fillStyle='#2a1f17';x.fillRect(0,0,W,H);try{x.drawImage(MAPS.town.gc,8*TS,0,22*TS,26*TS*H/W*22/26,0,0,W,H*0.55)}catch(e){}
   const g=x.createLinearGradient(0,H*.25,0,H*.6);g.addColorStop(0,'rgba(42,31,23,0)');g.addColorStop(1,'#2a1f17');x.fillStyle=g;x.fillRect(0,0,W,H*.6);
   x.fillStyle='#fbe4b2';x.fillRect(24,250,W-48,H-274);x.strokeStyle='#7a4a24';x.lineWidth=6;x.strokeRect(24,250,W-48,H-274);
-  try{x.drawImage(PORT.me,0,0,36,36,W/2-54,170,108,108)}catch(e){}x.strokeStyle='#7a4a24';x.lineWidth=5;x.strokeRect(W/2-54,170,108,108);
+  try{x.drawImage(PORT.me,0,0,64,64,W/2-54,170,108,108)}catch(e){}x.strokeStyle='#7a4a24';x.lineWidth=5;x.strokeRect(W/2-54,170,108,108);
   x.fillStyle='#2a1c14';x.textAlign='center';x.font='bold 30px Pixel, monospace';x.fillText(title,W/2,318);x.font='20px Pixel, monospace';x.fillStyle='#7a5a40';x.fillText(STx.rc.cardSub(S.name,T.catN[catOf()]),W/2,346);
   const st=[[fmtN(d.ord),STx.rc.orders],[shortM(d.rev),STx.rc.rev],[shortM(d.prof),STx.rc.prof]];st.forEach((s,i)=>{const cx=W/6+i*W/3-8*(i-1);x.fillStyle=i===2&&d.prof<0?'#c0392b':'#2a1c14';x.font='bold 30px Pixel, monospace';x.fillText(s[0],cx,402);x.fillStyle='#7a5a40';x.font='17px Pixel, monospace';x.fillText(s[1],cx,426)});
   x.textAlign='left';x.fillStyle='#2a1c14';x.font='bold 19px Pixel, monospace';x.fillText(STx.rc.lessonsT,46,466);x.font='17px Pixel, monospace';let y=492;
@@ -381,7 +383,7 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
    ${whoLine('khai')}<p>${tip}</p><div class="btns"><button class="go" id="nm">${T.nextMo}</button></div>`);portrait($('pt'),'khai');tallyFX(profit,r.sold);
   save();$('nm').onclick=()=>{sfx('click');closeSheet();if(G.over)return G.over==='done'&&S.y2?yearTwoEnd():ending();if([3,6,9].includes(m)&&!S.flags['che'+m]){S.flags['che'+m]=1;return chapterEnd(m/3)}nextMonth()}}
 function arrive(){let n=0;G.prods.forEach(p=>{p.incoming=(p.incoming||[]).filter(o=>{if(o.at<=G.month){const tot=p.stock*p.cost+o.q*o.uc;p.stock+=o.q;p.cost=Math.round(tot/Math.max(1,p.stock));n+=o.q;return false}return true})});if(n)setTimeout(()=>toast((LANG==='vi'?'📦 Hàng online đã về: +':'📦 Online stock arrived: +')+n),600)}
-function nextMonth(){arrive();track('month',{m:G.month,cash:Math.round(G.cash/1e6)});S.slots=G.tiredM===G.month&&!S.y2?5:6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
+function nextMonth(){arrive();track('month',{m:G.month,cash:Math.round(G.cash/1e6)});S.slots=G.tiredM===G.month&&!S.y2?5:6;S.maxS=6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
   setMap('room',2,4,0);hud();save();const ch={4:2,7:3,10:4,13:5}[G.month];if(ch&&!S.flags['chi'+ch]){S.flags['chi'+ch]=1;return chapterIntro(ch,showMorning)}showMorning()}
 function card(h){UI=true;$('start').style.display='flex';$('startCard').innerHTML=h}
 const LN=(l,v,c)=>`<div class="ln"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
@@ -422,9 +424,9 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
   c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pickCat=b.dataset.c;const v=$('nm').value;startScreen();$('nm').value=v});
-  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());roomSync();FR.me=FR[S.g];PORT.me=PORT[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
+  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());roomSync();FR.me=FR[S.g];PORT.me=PORT[S.g];PORTX.me=PORTX[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);S.cat=pickCat;G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:CATP[pickCat][0],first0:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
-    FR.me=FR[pick];PORT.me=PORT[pick];rebuildTown(0);roomSync();setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
+    FR.me=FR[pick];PORT.me=PORT[pick];PORTX.me=PORTX[pick];rebuildTown(0);roomSync();setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
 function showHelp(){if(!S||$('helpov')||$('mg')||$('start').style.display==='flex')return;const o=document.createElement('div');o.id='helpov';o.innerHTML=`<div class="sheet dlg panel"><div class="dtext"><p><b>${T.help}</b></p><div class="p">${T.helpBody}</div><div class="btns"><button class="go" id="hx">${T.ok} ▸</button></div></div></div>`;document.body.appendChild(o);$('hx').onclick=()=>{sfx('click');o.remove()}}
 function runBtn(){const b=$('runb');if(b){b.setAttribute('aria-pressed',RUN>0);b.title=RUN?T.run:T.walkL;const x=$('runx');if(x)x.textContent=RUN?'×'+(RUN+1):''}}
