@@ -33,6 +33,23 @@
 
 Save fields added in v1.6–v1.7 and their fallbacks (for checklist #10): `S.maxS` (read as `S.maxS||6`), `S.d.boost` (created by `boostOf()`), `S.bikeP` (null → home spot via `bikeP()`), `S.mail`/`S.mailSent` (created in `mailCheck()`), `S.rlog` (checked before use), `G.up` (`G.up&&G.up.x` everywhere), `G.rushC` (`s.rushC||0` in the engine).
 
+
+## 0b. v1.7.2 fixes from Gemini's code, save and wording review (24 Dec)
+| # | Issue | Fix |
+|---|---|---|
+| 1 | Rush Hour used a slot then quit when today's stock came only from Bà Sáu | `rushList()` counts today's local purchase (`delta`); the laptop checks it before `use(1)` |
+| 2 | Mom's Tết letter arrived in January | Now February (`cal()===2`, the Tết month) |
+| 3 | Coffee / bánh mì still showed "+1 slot" and charged after the daily cap | Both buttons disabled at the cap; the cart says you already recharged |
+| 4 | Parked bike could end up inside the new storeroom/HQ | `bikeP()` moves the bike home if its tile is solid or water |
+| 5 | Traffic ignored the cat; two overlapping bikes could block each other | Vehicles brake for the cat; vehicle-to-vehicle check only looks strictly ahead |
+| 6 | Wrong faces from "hả?", "trời", "Busy, sorry" | Narrowed keywords, word boundaries for short English words |
+| 7 | Phone polish | Calls lock while ringing and cancel cleanly; Aunt Tư's line follows paid/delayed state; Bank shows spendable cash, fixed costs incl. Minh's pay, April due date after a delay; market colour matches text; music toggle shows a toast; My shop hides products not launched yet |
+| 8 | Reload on the morning plan skipped the plan and story beats | `S.stage='morning'` saved in `nextMonth()` and `showMorning()`; Continue runs `beat()` for day stage |
+| 9 | Reload on the month-close or chapter-end screen left you in the new month with 0 slots | Month close saves `S.stage='closed'`; Continue runs the same `afterClose()` as the button (ending, chapter end or `nextMonth()`) |
+| 10 | Wording | All 37 rows of Gemini's table applied (bạn/shop UI voice, Cô Tư "con/nghen", Vy "chị–em", same-category rival in vy2 VI+EN, Vietnamese game names) |
+
+Tests: new `t172` (expressions, Tết letter, rush with local stock, cap buttons, bike reset, cat braking, overlap, unlaunched products, music toast, April due, 3 reload cases) plus all earlier suites in VI/EN phone/desktop.
+
 ## 1. What changed in v1.7 (requests from Phat)
 | # | Request | What was built | Main code |
 |---|---|---|---|

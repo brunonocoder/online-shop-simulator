@@ -68,6 +68,6 @@ function drawPortrait(L,ex){ex=ex||'n';const W=64,c=document.createElement('canv
   if(L.glasses){const gf=L.gframe||'#2b1d14';for(const ex0 of[26,38]){span(25,ex0-4,ex0+4,gf);span(33,ex0-4,ex0+4,gf);P(gf,ex0-4,25,1,9);P(gf,ex0+4,25,1,9);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(ex0-3,26,7,7);P('rgba(255,255,255,.5)',ex0-3,26,2,1)}span(28,31,33,gf);P(gf,19,28,3,1);P(gf,43,28,3,1)}
   outlineC(x,W,W);return c}
 // expression from a dialogue line (very rough keyword match)
-function exprOf(t){t=(t||'').toLowerCase();if(/😢|😟|tiếc|buồn|lo quá|xin lỗi|đáng tiếc|khổ|sorry|worried|sad|afraid|unfortunately|hard time|bad news/.test(t))return's';
-  if(/😮|trời|hả\?|thật sao|sao\?!|what\?!|really\?|wow|whoa|no way/.test(t))return'a';
-  if(/😊|😄|🎉|tuyệt|chúc mừng|giỏi|vui|cảm ơn|great|congrat|awesome|well done|thank|nice|haha|love/.test(t))return'h';return'n'}
+function exprOf(t){t=(t||'').toLowerCase().replace(/busy, sorry/g,'busy');if(/😢|😟|tiếc|buồn|lo quá|xin lỗi|đáng tiếc|khổ quá|\bsorry\b|worried|\bsad\b|afraid|unfortunately|hard time|bad news/.test(t))return's';
+  if(/😮|trời ơi|trời!|thật hả\?|thiệt hả\?|thật sao|sao\?!|hả!|what\?!|really\?|\bwow\b|whoa|no way/.test(t))return'a';
+  if(/😊|😄|🎉|tuyệt|chúc mừng|giỏi|vui|cảm ơn|great|congrat|awesome|well done|thank|\bnice\b|haha|\blove\b/.test(t))return'h';return'n'}

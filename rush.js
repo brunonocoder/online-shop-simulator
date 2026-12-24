@@ -1,18 +1,18 @@
 // ---------- Sales Rush: one live evening of orders (buyers react to your price, chat, haggle, COD bombs) ----------
 const RX={
 vi:{title:'⚡ Giờ cao điểm',lap:'⚡ Giờ cao điểm (trực shop buổi tối)',lapNew:'MỚI',
- intro:`Tối nay 8–9 giờ là lúc khách vào shop đông nhất. Xem khách phản ứng với giá của em và chốt đơn:<ul><li>😍 hời quá · 🙂 vừa giá → khách tự đặt</li><li>😐 phân vân → tặng mã 5% để chốt</li><li>💬 tin nhắn → bấm <b>Trả lời</b> trước khi khách đi</li><li>🙏 xin bớt giá → em tự quyết</li><li>🚩 đơn COD đáng ngờ → gọi xác nhận trước</li></ul><small>Đây là mô phỏng một buổi tối để em đọc phản ứng của khách. Doanh số thật vẫn tính cuối tháng. Trả lời nhanh giúp tăng tỉ lệ chốt đơn cả tháng.</small>`,
- start:'Mở shop ▸',end:'Kết thúc sớm',love:'Hời quá, đặt liền!',ok:'Chốt đơn.',meh:'Phân vân quá…',meh2:'Thôi để mai tính.',mad:'Đắt quá, thôi.',vou:'🎟 Tặng mã 5%',vouUsed:'Có mã giảm, chốt luôn!',
+ intro:`8–9 giờ tối là lúc khách ghé shop đông nhất. Xem khách phản ứng với giá bán và chốt đơn:<ul><li>😍 hời quá · 🙂 vừa giá → khách tự chốt</li><li>😐 phân vân → tung mã giảm 5% để kéo đơn</li><li>💬 tin nhắn → bấm <b>Trả lời</b> trước khi khách thoát</li><li>🙏 trả giá → tùy bạn quyết</li><li>🚩 đơn COD đáng ngờ → gọi xác nhận trước</li></ul><small>Đây là buổi tối mô phỏng để bạn đọc phản ứng khách hàng. Doanh số thật vẫn tính vào cuối tháng. Trả lời nhanh giúp tăng tỉ lệ chốt đơn cả tháng.</small>`,
+ start:'Mở shop ▸',end:'Kết thúc sớm',love:'Hời quá, đặt liền!',ok:'Chốt đơn.',meh:'Phân vân quá…',meh2:'Thôi để mai tính.',mad:'Mắc quá, thôi khỏi.',vou:'🎟 Tặng mã 5%',vouUsed:'Có mã giảm, chốt luôn!',
  reply:'Trả lời',chats:['Shop ơi còn hàng không ạ?','Ship về Đà Nẵng mấy ngày shop?','Hàng có giống hình không shop?','Có màu khác không ạ?','Hàng chính hãng không shop?','Hôm nay đặt mai có giao không?','Có hướng dẫn dùng không shop?'],
  replied:'Cảm ơn shop, đặt luôn!',lookMore:'Cảm ơn shop, để mình xem thêm.',slow:'Shop rep chậm quá…',
  hag:n=>`Bớt ${n} nha shop 🥺`,yes:'Đồng ý',gift:'Tặng quà nhỏ',no:'Giữ giá',agreed:'Chốt! Cảm ơn shop.',gifted:'Ôi có quà, chốt luôn!',heldYes:'Thôi được, chốt giá này.',heldNo:'Vậy mình qua shop khác nha.',
  bomb:q=>`🚩 Đơn COD ${q} hộp · tài khoản mới tạo · chưa có đánh giá · địa chỉ "gần chợ"`,bOk:'Xác nhận đơn',bCall:'📞 Gọi xác nhận',bCaught:'Gọi không ai nghe → huỷ đơn. Thoát một đơn bom!',bLegit:'Khách nghe máy, xác nhận. Giao bình thường.',bIn:'Đã xác nhận đơn…',
  combo:n=>`Combo x${n}!`,sumT:'Hết giờ cao điểm',sOrd:(n,v)=>`🛒 <b>${n}/${v}</b> khách ghé đã đặt hàng (tỉ lệ chốt <b>${v?Math.round(n/v*100):0}%</b>)`,sChat:(a,b)=>`💬 Trả lời <b>${a}/${b}</b> tin nhắn`,
  sHag:(n,t,p)=>`🙏 Bớt giá cho ${n} khách, tổng ${t}. Mỗi lần bớt như vậy mất khoảng <b>${p}%</b> tiền lời của đơn đó.`,sGift:n=>`🎁 Tặng quà nhỏ cho ${n} khách (khách vui, dễ đánh giá tốt)`,
- sCaught:n=>`🚩 Chặn được <b>${n}</b> đơn bom`,sIn:(n,c)=>`⚠ Nhận ${n} đơn COD đáng ngờ. Nếu khách bom, em mất phí ship hai chiều khoảng ${c} mỗi đơn.`,
- rHead:(k,p)=>`Khách phản ứng với giá <b>${k}</b> ở ${p}:`,tHigh:r=>`Nhiều khách thấy đắt. Giá thị trường khoảng ${r}: thử giảm giá hoặc thêm khuyến mãi.`,tLow:'Nhiều khách thấy quá hời. Em có thể tăng giá một chút mà vẫn bán được.',tOk:'Giá đang vừa với đa số khách.',
+ sCaught:n=>`🚩 Chặn được <b>${n}</b> đơn bom`,sIn:(n,c)=>`⚠ Đã nhận ${n} đơn COD đáng ngờ. Nếu bị bom hàng, shop tốn phí hoàn hai chiều khoảng ${c}/đơn.`,
+ rHead:(k,p)=>`Phản ứng của khách với <b>${k}</b> (giá ${p}):`,tHigh:r=>`Khá nhiều khách chê giá cao. Giá thị trường tầm ${r}: thử hạ giá hoặc bật khuyến mãi.`,tLow:'Nhiều khách khen quá hời. Bạn có thể nhích giá lên chút để lời dày hơn.',tOk:'Giá đang vừa với đa số khách.',
  eff:(c,r)=>`Tháng này: tỉ lệ chốt đơn <b>+${c}%</b>${r?` · điểm shop <b>+${r}</b>`:''}`,best:n=>`Combo cao nhất: x${n}`,done:'Xong',
- rlog:(p,a)=>`⚡ Lần trực shop trước ở ${p}: 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Đơn COD bị bom',used:'Tháng này em đã trực shop rồi.',
+ rlog:(p,a)=>`⚡ Lần trực trước (giá ${p}): 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Đơn COD bị bom',used:'Tháng này bạn đã trực giờ cao điểm rồi.',
  names:['meomun_98','chi.ha92','tuananh.nt','ngocnhi_','be.bong','hoang.long','thao.my','kimchi.ng','duy_khang','an.nhien','minh.chau','bao.ngoc','quoc.huy','lan.anh_','tien.dat','phuong.vy','gau.truc','nhu.y']},
 en:{title:'⚡ Rush Hour',lap:'⚡ Rush Hour (watch the shop tonight)',lapNew:'NEW',
  intro:`8–9 PM is when most buyers visit. Watch how they react to your price and close the sales:<ul><li>😍 great deal · 🙂 fair price → they order by themselves</li><li>😐 unsure → give a 5% voucher to close</li><li>💬 messages → tap <b>Reply</b> before they leave</li><li>🙏 asking for a discount → your call</li><li>🚩 suspicious cash-on-delivery order → call to confirm first</li></ul><small>This is a simulated evening so you can read buyers' reactions. Real sales are still counted at month end. Fast replies raise your conversion for the whole month.</small>`,
@@ -37,7 +37,7 @@ function buyerFaces(){if(FACES)return FACES;FACES=[];const sk=['#f2c9a0','#e8b48
     f('#2a1c14',6,8,1,2);f('#2a1c14',9,8,1,2);f('#ffffff',6,8,1,1);f('#ffffff',9,8,1,1);if(i%5===2){f('#3a2a1e',5,7,3,1);f('#3a2a1e',8,7,3,1)}
     f('#e89a8a',5,10,1,1);f('#e89a8a',10,10,1,1);f(i%2?'#c96a5a':'#a8503f',7,11,2,1);FACES.push(c.toDataURL())}return FACES}
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=G.prods.map((p,i)=>({p,i})).filter(o=>o.p.stock>0&&o.p.live<=G.month);if(!list.length)return toast(T.needStock);
+function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=rushList();if(!list.length)return toast(T.needStock);
   UI=true;const o=document.createElement('div');o.id='mg';o.innerHTML=`<div class="mgc rushc"><b class="mgt">${R.title}</b><div class="p small rintro">${R.intro}</div><button class="go" id="mgGo">${R.start}</button></div>`;document.body.appendChild(o);
   const info=list.map(({p,i})=>{const d=D.prods[i]||{},eff=Math.round((d.price||refPrice(G,p))*(1-(d.promo||0))),P=PROD[p.key],u=unit(G,p,eff,0,false,{vx:!!D.vx});return{p,key:p.key,eff,ref:P.ref*drift(G),sig:clamp(.3/CATINFO[P.cat].el,.1,.22),contrib:u.contrib,d:[0,0,0,0]}});
   const react=(f,b)=>{const w=f.ref*(.92+.16*G.rating/100)*Math.exp(gauss()*f.sig)*(b||1),r=f.eff/w;return r<.85?0:r<1?1:r<1.15?2:3};
@@ -83,3 +83,5 @@ function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=G.prods.map((
     o.querySelector('.mgc').innerHTML=`<b class="mgt">${R.sumT}</b><div class="rsum"><p>${R.sOrd(st.sold,st.vis)}</p><p>${R.sChat(st.rep,st.chats)}</p>${st.hag?`<p>${R.sHag(st.hag,money(st.hagAmt),avgLoss)}</p>`:''}${st.gifts?`<p>${R.sGift(st.gifts)}</p>`:''}${st.caught?`<p>${R.sCaught(st.caught)}</p>`:''}${st.bombIn?`<p class="neg">${R.sIn(st.bombIn,money(bc))}</p>`:''}${st.best>=3?`<p class="small">${R.best(st.best)}</p>`:''}
       ${rows}<p class="news">${R.eff(conv,rb)}</p></div><button class="go" id="mgOk">${R.done}</button>`;
     sfx(a>=.7?'win':'good');$('mgOk').onclick=()=>{sfx('click');o.remove();UI=false;hud();save();done&&done()}}}
+
+function rushList(){return G.prods.map((p,i)=>({p,i})).filter(o=>(o.p.stock+Math.max(0,(D.prods[o.i]||{}).delta||0))>0&&o.p.live<=G.month)}

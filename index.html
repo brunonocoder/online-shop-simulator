@@ -580,9 +580,9 @@ function drawPortrait(L,ex){ex=ex||'n';const W=64,c=document.createElement('canv
   if(L.glasses){const gf=L.gframe||'#2b1d14';for(const ex0 of[26,38]){span(25,ex0-4,ex0+4,gf);span(33,ex0-4,ex0+4,gf);P(gf,ex0-4,25,1,9);P(gf,ex0+4,25,1,9);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(ex0-3,26,7,7);P('rgba(255,255,255,.5)',ex0-3,26,2,1)}span(28,31,33,gf);P(gf,19,28,3,1);P(gf,43,28,3,1)}
   outlineC(x,W,W);return c}
 // expression from a dialogue line (very rough keyword match)
-function exprOf(t){t=(t||'').toLowerCase();if(/😢|😟|tiếc|buồn|lo quá|xin lỗi|đáng tiếc|khổ|sorry|worried|sad|afraid|unfortunately|hard time|bad news/.test(t))return's';
-  if(/😮|trời|hả\?|thật sao|sao\?!|what\?!|really\?|wow|whoa|no way/.test(t))return'a';
-  if(/😊|😄|🎉|tuyệt|chúc mừng|giỏi|vui|cảm ơn|great|congrat|awesome|well done|thank|nice|haha|love/.test(t))return'h';return'n'}
+function exprOf(t){t=(t||'').toLowerCase().replace(/busy, sorry/g,'busy');if(/😢|😟|tiếc|buồn|lo quá|xin lỗi|đáng tiếc|khổ quá|\bsorry\b|worried|\bsad\b|afraid|unfortunately|hard time|bad news/.test(t))return's';
+  if(/😮|trời ơi|trời!|thật hả\?|thiệt hả\?|thật sao|sao\?!|hả!|what\?!|really\?|\bwow\b|whoa|no way/.test(t))return'a';
+  if(/😊|😄|🎉|tuyệt|chúc mừng|giỏi|vui|cảm ơn|great|congrat|awesome|well done|thank|\bnice\b|haha|\blove\b/.test(t))return'h';return'n'}
 
 /*ENGINE*/
 // ===== Online Shop Simulator engine v0.5 (numbers: see claude/oss-research-calibration.md) =====
@@ -1287,7 +1287,7 @@ function hud(){if(!S||!G)return;if(G.month>1&&typeof hideHint==='function')hideH
   const q=S.slots===0&&S.q!=='sleep'?T.q.sleep:T.q[S.q]||STx.q[S.q]||T.q2[S.q]||'';$('qt').textContent=q||'';$('quest').style.display=q?'flex':'none'}
 
 // ---------- day actions → engine decisions ----------
-function laptop(){const o=[{t:rx().lap+(S.flags.rushSeen?'':` <b class="newtag">${rx().lapNew}</b>`)+(S.d.rush?' ✓':''),dis:!!S.d.rush,fn:()=>{if(S.d.rush)return toast(rx().used);if(stockNow()<=0)return toast(T.needStock);if(!use(1))return;S.flags.rushSeen=1;rushGame(()=>hud())}},{t:STx.repBtn,fn:()=>reportPanel()},{t:STx.shopBtn,fn:shopView},{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},{t:mx().up,fn:upgradePanel},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
+function laptop(){const o=[{t:rx().lap+(S.flags.rushSeen?'':` <b class="newtag">${rx().lapNew}</b>`)+(S.d.rush?' ✓':''),dis:!!S.d.rush,fn:()=>{if(S.d.rush)return toast(rx().used);if(!rushList().length)return toast(T.needStock);if(!use(1))return;S.flags.rushSeen=1;rushGame(()=>hud())}},{t:STx.repBtn,fn:()=>reportPanel()},{t:STx.shopBtn,fn:shopView},{t:STx.skBtn+(G.sp>0?` <b class="pos">(${G.sp})</b>`:''),fn:skillsPanel},{t:STx.newBtn,fn:newProdMenu},{t:mx().up,fn:upgradePanel},...(tierOf()===2?[{t:G.mall?STx.mallOn:STx.mallBtn,fn:mallApply}]:[]),
    {t:T.lst+(S.d.list?' ✓':''),dis:S.d.list>=1,fn:()=>{if(use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;sfx('coin');toast(T.listed);if(S.q==='list')S.q='pack';hud()}}},
    {t:T.vid+(S.d.video?` ✓${S.d.video>1?'×'+S.d.video:''}`:''),dis:S.d.video>=3,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(1)){if(!D.focus.media)D.focus.media=1;else D.prods[0].video=Math.min(2,(D.prods[0].video||0)+1);S.d.video++;if(S.d.video>=3)ach('video3');sfx('coin');toast(T.filmed)}}},
    {t:T.live+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(use(2)){D.acts.live=1;S.d.live++;if(S.q==='b99')S.q='free';sfx('win');toast(T.lived)}}}];
@@ -1311,7 +1311,7 @@ function talkKhai(){if(!S.flags.khai1){S.flags.khai1=1;heart('khai');say('khai',
   if(G.month>=10&&S.flags.debt&&!S.flags.truth&&!S.y2){S.flags.truth=1;if(S.rival<5)S.rival++;if(S.q==='truth')S.q='free';say('khai',STx.truth,null,()=>hud());return}
   if(S.hearts.khai>=3&&!S.flags.vx){S.flags.vx=1;D.vx=true;say('khai',STx.vxUnlock);return}
   const nt=tierOf()+1;if(nt<=2&&tierOK(nt)&&!S.flags['tierOff'+nt]){S.flags['tierOff'+nt]=1;say('khai',STx.tierPitch[nt],null,()=>tierSheet(nt));return}
-  menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:lx().coffee(money(25000)),dis:!!boostOf().coffee||G.cash-estBuy()<25000,fn:()=>{G.cash-=25000;sfx('cash');if(boost('coffee'))say('khai',lx().coffeeL)}},{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
+  menu('khai',T.khaiMenu,[...(nt<=2&&G.month>=5?[{t:STx.growBtn,fn:()=>tierSheet(nt)}]:[]),{t:lx().coffee(money(25000)),dis:!!boostOf().coffee||boostOf().n>=BOOST_MAX||G.cash-estBuy()<25000,fn:()=>{G.cash-=25000;sfx('cash');if(boost('coffee'))say('khai',lx().coffeeL)}},{t:T.sit,fn:()=>{if(use(1)){heart('khai');say('khai',[T.sat,T.tips[(S.hearts.khai+G.month)%T.tips.length]])}}},{t:T.tip,fn:()=>say('khai',[T.tips[Math.floor(Math.random()*T.tips.length)]])}])}
 function sauOffer(){const L=CATP[catOf()],has=k=>G.prods.some(p=>p.key===k);const k=tierOf()>=1&&!has(L[3])?L[3]:G.month>=7&&!has(L[2])?L[2]:G.month>=4&&!has(L[1])?L[1]:null;return k}
 function sauOfferOld(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'serum':G.month>=7&&!G.prods.some(p=>p.key==='liptint')?'liptint':G.month>=4&&!G.prods.some(p=>p.key==='micellar')?'micellar':null;return k&&G.prods.length<G.slots?k:null}
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
@@ -1366,7 +1366,7 @@ function talkVy(){NPCS.vy.dir=face(NPCS.vy);const m=G.month;
 function face(n){const dx=PL.x-n.x,dy=PL.y-n.y;return Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1)}
 
 // ---------- morning card ----------
-function showMorning(){S.stage='morning';syncD();if(S.mailM!==G.month){S.mailM=G.month;mailCheck()}const c=CAMP[cal()],ev=G.ev[G.month],join=!!(c&&D.join),L=adsLv(),last=G.hist[G.hist.length-1];
+function showMorning(){S.stage='morning';syncD();save();if(S.mailM!==G.month){S.mailM=G.month;mailCheck()}const c=CAMP[cal()],ev=G.ev[G.month],join=!!(c&&D.join),L=adsLv(),last=G.hist[G.hist.length-1];
   const rows=G.prods.map((p,i)=>{const d=D.prods[i],pm=d.promo||0,u=unit(G,p,d.price*(1-pm),join?D.disc:0,join,{vx:!!D.vx}),soon=p.live>G.month,ref=refPrice(G,p),gap=Math.round((d.price/ref-1)*100);
     return`<div class="prow"><div class="ln"><span><b>${pn(p.key)}</b>${soon?` <small>(${LANG==='vi'?'lên kệ tháng sau':'on sale next month'})</small>`:''}<br><small>${T.stock}: ${p.stock}${last?` · ${LANG==='vi'?'bán':'sold'} ${(last.rows.find(r=>r.key===p.key)||{sold:0}).sold}`:''} · ${T.mkt} ${money(refPrice(G,p))}</small></span>
      <b class="pr"><button class="mini" data-pm="${i}">−</button> ${money(d.price)} <button class="mini" data-pp="${i}">+</button></b></div>
@@ -1496,7 +1496,7 @@ function drawRep(tab,H){const c=$('repc'),cw=Math.max(300,c.clientWidth||640),W=
   c.onpointermove=show;c.onpointerdown=show;c.onpointerleave=()=>tip.style.display='none'}
 function shopView(){const R=STx.shopV,sold=k=>G.hist.reduce((a,h)=>a+((h.rows||[]).find(r=>r.key===k)||{sold:0}).sold,0),stars=Math.max(1,Math.min(5,G.rating/20)).toFixed(1);
   sheet(`<div class="phone"><div class="pbar"><span>9:41</span><span>📶 🔋</span></div><div class="papp"><b>${STx.catW[catOf()].shop(S.name)}${G.mall?' <span class="mallb">Mall</span>':''}</b><small>★ ${stars} · ${R.followers(fmtN(80+Math.round(G.hist.reduce((a,h)=>a+h.sold,0)*.3)))}</small></div>
-   <div class="pgrid">${G.prods.map((p,i)=>{const d=D.prods[i]||{},pm=d.promo||0,pr=(d.price||refPrice(G,p))*(1-pm);return `<div class="pcard"><div class="pimg" style="background:${['#f6c9a8','#c9e0f6','#d8f0c8','#f0d8f0'][i%4]}"><span>${CATI[catOf()]}</span>${pm?`<em>−${pm*100}%</em>`:''}</div><div class="pinf"><p>${pn(p.key)}</p><b>${money(Math.round(pr/1000)*1000)}</b>${pm?` <s>${money(d.price)}</s>`:''}<small>★ ${stars} · ${R.sold(fmtN(sold(p.key)))} · ${R.rev(fmtN(p.reviews||0))}</small>${p.stock<=0?`<small class="neg">${R.out}</small>`:''}</div></div>`}).join('')}</div>
+   <div class="pgrid">${G.prods.map((p,i)=>{if(p.live>G.month)return'';const d=D.prods[i]||{},pm=d.promo||0,pr=(d.price||refPrice(G,p))*(1-pm);return `<div class="pcard"><div class="pimg" style="background:${['#f6c9a8','#c9e0f6','#d8f0c8','#f0d8f0'][i%4]}"><span>${CATI[catOf()]}</span>${pm?`<em>−${pm*100}%</em>`:''}</div><div class="pinf"><p>${pn(p.key)}</p><b>${money(Math.round(pr/1000)*1000)}</b>${pm?` <s>${money(d.price)}</s>`:''}<small>★ ${stars} · ${R.sold(fmtN(sold(p.key)))} · ${R.rev(fmtN(p.reviews||0))}</small>${p.stock<=0?`<small class="neg">${R.out}</small>`:''}</div></div>`}).join('')}</div>
    <p class="pmore" style="color:#555">${R.tip}</p><div class="btns"><button class="go" id="pok">${T.close}</button></div></div>`,'panel phonewrap');$('pok').onclick=()=>{sfx('click');closeSheet()}}
 
 // ---------- year recap + share card ----------
@@ -1601,9 +1601,10 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
    ${rebate?ln(T.rRebate,'+'+money(rebate),'pos'):''}${copyR?ln(STx.copyCh[0].split(' (')[0],'+'+money(copyR),'pos'):''}${linhCut?ln('Linh 10%','−'+money(linhCut),'neg'):''}${bombC?ln(rx().bombLine+` ×${S.d.bombN}`,'−'+money(bombC),'neg'):''}
    <div class="ln tot"><span>${T.rProfit}</span><b class="${profit>=0?'pos':'neg'}">${money(profit)}</b></div>${ln(T.rCash,money(G.cash))}
    ${whoLine('khai')}<p>${tip}</p><div class="btns"><button class="go" id="nm">${T.nextMo}</button></div>`);portrait($('pt'),'khai');tallyFX(profit,r.sold);
-  save();$('nm').onclick=()=>{sfx('click');closeSheet();if(G.over)return G.over==='done'&&S.y2?yearTwoEnd():ending();if([3,6,9].includes(m)&&!S.flags['che'+m]){S.flags['che'+m]=1;return chapterEnd(m/3)}nextMonth()}}
+  S.stage='closed';S.closedM=m;save();$('nm').onclick=()=>{sfx('click');closeSheet();afterClose(m)}}
+function afterClose(m){if(G.over)return G.over==='done'&&S.y2?yearTwoEnd():ending();if([3,6,9].includes(m)&&!S.flags['che'+m]){S.flags['che'+m]=1;save();return chapterEnd(m/3)}nextMonth()}
 function arrive(){let n=0;G.prods.forEach(p=>{p.incoming=(p.incoming||[]).filter(o=>{if(o.at<=G.month){const tot=p.stock*p.cost+o.q*o.uc;p.stock+=o.q;p.cost=Math.round(tot/Math.max(1,p.stock));n+=o.q;return false}return true})});if(n)setTimeout(()=>toast((LANG==='vi'?'📦 Hàng online đã về: +':'📦 Online stock arrived: +')+n),600)}
-function nextMonth(){arrive();track('month',{m:G.month,cash:Math.round(G.cash/1e6)});S.slots=G.tiredM===G.month&&!S.y2?5:6;S.maxS=6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
+function nextMonth(){arrive();track('month',{m:G.month,cash:Math.round(G.cash/1e6)});S.slots=G.tiredM===G.month&&!S.y2?5:6;S.maxS=6;if(S.slots<6)setTimeout(()=>toast(STx.tired),900);S.d=dayReset();D=freshD(D);S.stage='morning';if(!['vy66','ship77','minhMeet','hang','fake','linh','vy1111','minh','merge','truth'].includes(S.q))S.q=S.flags.khai1?'free':S.q;
   setMap('room',2,4,0);hud();save();const ch={4:2,7:3,10:4,13:5}[G.month];if(ch&&!S.flags['chi'+ch]){S.flags['chi'+ch]=1;return chapterIntro(ch,showMorning)}showMorning()}
 function card(h){UI=true;$('start').style.display='flex';$('startCard').innerHTML=h}
 const LN=(l,v,c)=>`<div class="ln"><span>${l}</span><b class="${c||''}">${v}</b></div>`;
@@ -1644,7 +1645,7 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
   c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pickCat=b.dataset.c;const v=$('nm').value;startScreen();$('nm').value=v});
-  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());roomSync();FR.me=FR[S.g];PORT.me=PORT[S.g];PORTX.me=PORTX[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='morning')showMorning()};
+  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;rebuildTown(tierOf());roomSync();FR.me=FR[S.g];PORT.me=PORT[S.g];PORTX.me=PORTX[S.g];setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='closed')afterClose(S.closedM||G.month-1);else if(S.stage==='morning')showMorning();else beat()};
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);S.cat=pickCat;G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:100e6,months:12,first:CATP[pickCat][0],first0:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;D=freshD();
     FR.me=FR[pick];PORT.me=PORT[pick];PORTX.me=PORTX[pick];rebuildTown(0);roomSync();setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});chapterIntro(1,()=>{hud();showMorning()})}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}
@@ -1926,18 +1927,18 @@ function tallyFX(profit,sold){const sh=$('ui').firstChild;if(!sh)return;const be
 // ---------- Sales Rush: one live evening of orders (buyers react to your price, chat, haggle, COD bombs) ----------
 const RX={
 vi:{title:'⚡ Giờ cao điểm',lap:'⚡ Giờ cao điểm (trực shop buổi tối)',lapNew:'MỚI',
- intro:`Tối nay 8–9 giờ là lúc khách vào shop đông nhất. Xem khách phản ứng với giá của em và chốt đơn:<ul><li>😍 hời quá · 🙂 vừa giá → khách tự đặt</li><li>😐 phân vân → tặng mã 5% để chốt</li><li>💬 tin nhắn → bấm <b>Trả lời</b> trước khi khách đi</li><li>🙏 xin bớt giá → em tự quyết</li><li>🚩 đơn COD đáng ngờ → gọi xác nhận trước</li></ul><small>Đây là mô phỏng một buổi tối để em đọc phản ứng của khách. Doanh số thật vẫn tính cuối tháng. Trả lời nhanh giúp tăng tỉ lệ chốt đơn cả tháng.</small>`,
- start:'Mở shop ▸',end:'Kết thúc sớm',love:'Hời quá, đặt liền!',ok:'Chốt đơn.',meh:'Phân vân quá…',meh2:'Thôi để mai tính.',mad:'Đắt quá, thôi.',vou:'🎟 Tặng mã 5%',vouUsed:'Có mã giảm, chốt luôn!',
+ intro:`8–9 giờ tối là lúc khách ghé shop đông nhất. Xem khách phản ứng với giá bán và chốt đơn:<ul><li>😍 hời quá · 🙂 vừa giá → khách tự chốt</li><li>😐 phân vân → tung mã giảm 5% để kéo đơn</li><li>💬 tin nhắn → bấm <b>Trả lời</b> trước khi khách thoát</li><li>🙏 trả giá → tùy bạn quyết</li><li>🚩 đơn COD đáng ngờ → gọi xác nhận trước</li></ul><small>Đây là buổi tối mô phỏng để bạn đọc phản ứng khách hàng. Doanh số thật vẫn tính vào cuối tháng. Trả lời nhanh giúp tăng tỉ lệ chốt đơn cả tháng.</small>`,
+ start:'Mở shop ▸',end:'Kết thúc sớm',love:'Hời quá, đặt liền!',ok:'Chốt đơn.',meh:'Phân vân quá…',meh2:'Thôi để mai tính.',mad:'Mắc quá, thôi khỏi.',vou:'🎟 Tặng mã 5%',vouUsed:'Có mã giảm, chốt luôn!',
  reply:'Trả lời',chats:['Shop ơi còn hàng không ạ?','Ship về Đà Nẵng mấy ngày shop?','Hàng có giống hình không shop?','Có màu khác không ạ?','Hàng chính hãng không shop?','Hôm nay đặt mai có giao không?','Có hướng dẫn dùng không shop?'],
  replied:'Cảm ơn shop, đặt luôn!',lookMore:'Cảm ơn shop, để mình xem thêm.',slow:'Shop rep chậm quá…',
  hag:n=>`Bớt ${n} nha shop 🥺`,yes:'Đồng ý',gift:'Tặng quà nhỏ',no:'Giữ giá',agreed:'Chốt! Cảm ơn shop.',gifted:'Ôi có quà, chốt luôn!',heldYes:'Thôi được, chốt giá này.',heldNo:'Vậy mình qua shop khác nha.',
  bomb:q=>`🚩 Đơn COD ${q} hộp · tài khoản mới tạo · chưa có đánh giá · địa chỉ "gần chợ"`,bOk:'Xác nhận đơn',bCall:'📞 Gọi xác nhận',bCaught:'Gọi không ai nghe → huỷ đơn. Thoát một đơn bom!',bLegit:'Khách nghe máy, xác nhận. Giao bình thường.',bIn:'Đã xác nhận đơn…',
  combo:n=>`Combo x${n}!`,sumT:'Hết giờ cao điểm',sOrd:(n,v)=>`🛒 <b>${n}/${v}</b> khách ghé đã đặt hàng (tỉ lệ chốt <b>${v?Math.round(n/v*100):0}%</b>)`,sChat:(a,b)=>`💬 Trả lời <b>${a}/${b}</b> tin nhắn`,
  sHag:(n,t,p)=>`🙏 Bớt giá cho ${n} khách, tổng ${t}. Mỗi lần bớt như vậy mất khoảng <b>${p}%</b> tiền lời của đơn đó.`,sGift:n=>`🎁 Tặng quà nhỏ cho ${n} khách (khách vui, dễ đánh giá tốt)`,
- sCaught:n=>`🚩 Chặn được <b>${n}</b> đơn bom`,sIn:(n,c)=>`⚠ Nhận ${n} đơn COD đáng ngờ. Nếu khách bom, em mất phí ship hai chiều khoảng ${c} mỗi đơn.`,
- rHead:(k,p)=>`Khách phản ứng với giá <b>${k}</b> ở ${p}:`,tHigh:r=>`Nhiều khách thấy đắt. Giá thị trường khoảng ${r}: thử giảm giá hoặc thêm khuyến mãi.`,tLow:'Nhiều khách thấy quá hời. Em có thể tăng giá một chút mà vẫn bán được.',tOk:'Giá đang vừa với đa số khách.',
+ sCaught:n=>`🚩 Chặn được <b>${n}</b> đơn bom`,sIn:(n,c)=>`⚠ Đã nhận ${n} đơn COD đáng ngờ. Nếu bị bom hàng, shop tốn phí hoàn hai chiều khoảng ${c}/đơn.`,
+ rHead:(k,p)=>`Phản ứng của khách với <b>${k}</b> (giá ${p}):`,tHigh:r=>`Khá nhiều khách chê giá cao. Giá thị trường tầm ${r}: thử hạ giá hoặc bật khuyến mãi.`,tLow:'Nhiều khách khen quá hời. Bạn có thể nhích giá lên chút để lời dày hơn.',tOk:'Giá đang vừa với đa số khách.',
  eff:(c,r)=>`Tháng này: tỉ lệ chốt đơn <b>+${c}%</b>${r?` · điểm shop <b>+${r}</b>`:''}`,best:n=>`Combo cao nhất: x${n}`,done:'Xong',
- rlog:(p,a)=>`⚡ Lần trực shop trước ở ${p}: 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Đơn COD bị bom',used:'Tháng này em đã trực shop rồi.',
+ rlog:(p,a)=>`⚡ Lần trực trước (giá ${p}): 😍${a[0]} 🙂${a[1]} 😐${a[2]} 😠${a[3]}`,bombLine:'Đơn COD bị bom',used:'Tháng này bạn đã trực giờ cao điểm rồi.',
  names:['meomun_98','chi.ha92','tuananh.nt','ngocnhi_','be.bong','hoang.long','thao.my','kimchi.ng','duy_khang','an.nhien','minh.chau','bao.ngoc','quoc.huy','lan.anh_','tien.dat','phuong.vy','gau.truc','nhu.y']},
 en:{title:'⚡ Rush Hour',lap:'⚡ Rush Hour (watch the shop tonight)',lapNew:'NEW',
  intro:`8–9 PM is when most buyers visit. Watch how they react to your price and close the sales:<ul><li>😍 great deal · 🙂 fair price → they order by themselves</li><li>😐 unsure → give a 5% voucher to close</li><li>💬 messages → tap <b>Reply</b> before they leave</li><li>🙏 asking for a discount → your call</li><li>🚩 suspicious cash-on-delivery order → call to confirm first</li></ul><small>This is a simulated evening so you can read buyers' reactions. Real sales are still counted at month end. Fast replies raise your conversion for the whole month.</small>`,
@@ -1962,7 +1963,7 @@ function buyerFaces(){if(FACES)return FACES;FACES=[];const sk=['#f2c9a0','#e8b48
     f('#2a1c14',6,8,1,2);f('#2a1c14',9,8,1,2);f('#ffffff',6,8,1,1);f('#ffffff',9,8,1,1);if(i%5===2){f('#3a2a1e',5,7,3,1);f('#3a2a1e',8,7,3,1)}
     f('#e89a8a',5,10,1,1);f('#e89a8a',10,10,1,1);f(i%2?'#c96a5a':'#a8503f',7,11,2,1);FACES.push(c.toDataURL())}return FACES}
 function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
-function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=G.prods.map((p,i)=>({p,i})).filter(o=>o.p.stock>0&&o.p.live<=G.month);if(!list.length)return toast(T.needStock);
+function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=rushList();if(!list.length)return toast(T.needStock);
   UI=true;const o=document.createElement('div');o.id='mg';o.innerHTML=`<div class="mgc rushc"><b class="mgt">${R.title}</b><div class="p small rintro">${R.intro}</div><button class="go" id="mgGo">${R.start}</button></div>`;document.body.appendChild(o);
   const info=list.map(({p,i})=>{const d=D.prods[i]||{},eff=Math.round((d.price||refPrice(G,p))*(1-(d.promo||0))),P=PROD[p.key],u=unit(G,p,eff,0,false,{vx:!!D.vx});return{p,key:p.key,eff,ref:P.ref*drift(G),sig:clamp(.3/CATINFO[P.cat].el,.1,.22),contrib:u.contrib,d:[0,0,0,0]}});
   const react=(f,b)=>{const w=f.ref*(.92+.16*G.rating/100)*Math.exp(gauss()*f.sig)*(b||1),r=f.eff/w;return r<.85?0:r<1?1:r<1.15?2:3};
@@ -2009,26 +2010,28 @@ function rushGame(done){track('mini',{g:'rush'});const R=rx(),list=G.prods.map((
       ${rows}<p class="news">${R.eff(conv,rb)}</p></div><button class="go" id="mgOk">${R.done}</button>`;
     sfx(a>=.7?'win':'good');$('mgOk').onclick=()=>{sfx('click');o.remove();UI=false;hud();save();done&&done()}}}
 
+function rushList(){return G.prods.map((p,i)=>({p,i})).filter(o=>(o.p.stock+Math.max(0,(D.prods[o.i]||{}).delta||0))>0&&o.p.live<=G.month)}
+
 // ---------- mailbox (letters from friends, family, the marketplace) + shop upgrades ----------
 const MX={
-vi:{box:'Hộp thư',empty:'Hộp thư trống. Đầu tháng sau ghé xem nhé.',claim:'Nhận quà 🎁',back:'◂ Hộp thư',got:'Đã nhận',new:'MỚI',
+vi:{box:'Hộp thư',empty:'Hộp thư đang trống. Đầu tháng sau ghé coi lại nha.',claim:'Nhận quà 🎁',back:'◂ Hộp thư',got:'Đã nhận',new:'MỚI',
  from:{mom:'Mẹ',plat:'Ban quản lý sàn',ward:'Tổ dân phố',buyer:'Một khách quen'},
  gift:{cash:v=>`${money(v)} tiền mặt`,sp:v=>`${v} điểm kỹ năng`,pack:v=>`+${v} đơn đóng gói tháng này`,rating:v=>`+${v} điểm shop`},
  L:{
   mom1:'Con thương,\nMẹ nghe con mở shop online, mẹ mừng lắm mà cũng lo. Nhớ ăn uống đầy đủ, đừng thức khuya quá. Mẹ gửi ít tiền đi chợ, con cầm lấy mà xoay xở.\nMẹ',
   chat2:n=>`Chào chủ shop ${n},\nMẹo tuần này: khách nhắn hỏi mà shop trả lời chậm thì khách đi mất. Buổi tối là giờ đông khách nhất. Thử mở <b>Giờ cao điểm</b> trên laptop để trực chat.\nBan quản lý sàn`,
   plat3:n=>`Chào chủ shop ${n},\nKhách tin <b>đánh giá có hình</b> hơn lời quảng cáo. Gói hàng kỹ, kèm một lời cảm ơn nhỏ, khách sẽ dễ để lại đánh giá đẹp.\nBan quản lý sàn`,
-  tu1:n=>`Cháu ${n},\nCô ghé ngang hỏi thăm thôi. Nhớ là trước Tết cháu trả cô 100 triệu nha. Làm ăn cứ từ từ, đừng liều. Cô tin cháu.\nCô Tư`,
+  tu1:n=>`${n} ơi,\nCô nhắn hỏi thăm con thôi. Nhớ ráng gom đủ 100 triệu trả cô trước Tết nghen. Làm ăn cứ chắc tay, đừng làm liều. Cô tin con.\nCô Tư`,
   s99:'Thông báo: tháng này có Sale 9.9!\nĐơn thường tăng mạnh trong ngày sale. Nhớ chuẩn bị đủ hàng, đủ sức đóng gói, và tính kỹ giá sau giảm còn lời không trước khi đăng ký.\nBan quản lý sàn',
-  moon:'Kính mời bà con,\nĐêm rằm tháng Tám, tổ dân phố tổ chức rước đèn cho các cháu ở quảng trường. Nhà nào có đèn ông sao thì treo trước cửa cho vui nhé!\nTổ dân phố',
+  moon:'Thân mời bà con khu phố,\nĐêm rằm tháng Tám, khu phố có tổ chức rước đèn Trung thu cho mấy nhỏ ngoài sân chung. Nhà mình ai có lồng đèn ông sao nhớ treo trước cửa cho xôm tụ nghen!\nTổ dân phố',
   s1111:'11.11 là ngày sale lớn nhất năm.\nĐơn có thể gấp mấy lần ngày thường. Kiểm tra tồn kho, người đóng gói, và giá sau giảm. Chúc shop bội thu!\nBan quản lý sàn',
-  xmas:n=>`Giáng sinh vui vẻ nha ${n}!\nNăm nay hai đứa mình cùng cày sale mệt xỉu. Gửi bạn tấm thiệp này, mong năm sau đơn về ầm ầm. Nhớ nghỉ ngơi đó!\nVy`,
-  tu2:n=>`Cháu ${n},\nTháng sau là Tết rồi. Sáng mùng một cô ghé nha. Cháu tính trước tiền nong, có gì khó cứ nói thật với cô.\nCô Tư`,
-  tet:'Con ơi,\nTết này con có về nhà không? Mẹ gói bánh chưng rồi. Mẹ gửi con bao lì xì đầu năm, chúc con buôn may bán đắt.\nMẹ',
+  xmas:n=>`Giáng sinh vui vẻ nha ${n}!\nNăm nay chị em mình cày mùa sale đuối thiệt sự. Gửi em tấm thiệp nhỏ, chúc sang năm đơn nổ ầm ầm. Nhớ giữ sức đó!\nVy`,
+  tu2:n=>`${n} à,\nTháng sau Tết tới rồi, sáng mùng Một cô ghé thăm nghen. Con thu xếp tiền bạc trước đi, có kẹt gì thì cứ nói thiệt với cô.\nCô Tư`,
+  tet:'Con ơi,\nTết này con có sắp xếp về nhà được không? Mẹ nấu nồi bánh tét rồi nè. Mẹ gửi con chút lộc đầu năm, chúc shop con buôn may bán đắt.\nMẹ',
   khai3:n=>`${n} ơi,\nAnh thấy em tiến bộ nhanh lắm. Anh có một suất học thử khoá online, tặng em luôn. Học xong nhớ áp dụng nha.\nKhải`,
-  sau2:n=>`Con ${n},\nBà dư mấy chồng thùng carton với cuộn băng keo, con lấy mà dùng cho đỡ tốn. Bán đắt nhớ ghé bà lấy hàng nghen.\nBà Sáu`,
+  sau2:n=>`${n} nè con,\nBà còn dư mấy xấp thùng carton với mấy cuộn băng keo, gửi qua cho con xài đỡ tốn. Bán đắt hàng nhớ ghé sạp bà lấy mối nghen.\nBà Sáu`,
   tung2:n=>`Gửi shop ${n},\nCảm ơn em lúc nào cũng gói hàng gọn gàng, anh giao đỡ cực. Anh xin được voucher ship của công ty, tặng em.\nTùng`,
-  vy2:n=>`Ê ${n},\nHôm bữa nói chuyện vui ghê. Mình bán khác ngành nhưng cực như nhau, có gì cần cứ hú mình nha.\nVy`,
+  vy2:n=>`Nè ${n},\nBữa trước ngồi nói chuyện vui lắm. Tuy bán chung ngành cạnh tranh thiệt, nhưng nỗi khổ chủ shop thì y chang nhau. Cần gì cứ hú chị nha.\nVy`,
   fan:'Gửi shop,\nMình nhận hàng rồi, gói kỹ lắm, còn có lời cảm ơn viết tay nữa. Mình đã đánh giá 5 sao và giới thiệu cho bạn bè. Cảm ơn shop nhiều!\nMột khách quen',
   late:'Nhắc nhở từ sàn,\nShop có đơn giao trễ gần đây. Giao trễ nhiều sẽ làm tụt điểm shop và ít được đề xuất. Hãy tăng sức đóng gói hoặc thuê người phụ.\nBan quản lý sàn'},
  up:'🛋 Sắm đồ cho shop',upT:'Sắm đồ cho shop',upNote:'Giao trong ngày, không tốn ô thời gian. Hiệu quả là giả định của game, không phải số liệu thật.',own:'Đã có ✓',buy:p=>`Mua · ${p}`,bought:n=>`Đã lắp ${n}!`,
@@ -2050,7 +2053,7 @@ en:{box:'Mailbox',empty:'No letters. Check again early next month.',claim:'Take 
   khai3:n=>`${n},\nYou're learning fast. I have a free seat in an online course: it's yours. Put it to use!\nKhải`,
   sau2:n=>`${n} dear,\nI have spare cartons and tape. Take them and save a bit. Come buy from me when sales are good!\nMrs Sáu`,
   tung2:n=>`To ${n}'s shop,\nThanks for always packing so neatly, it makes my job easier. I got a shipping voucher from the company, it's for you.\nTùng`,
-  vy2:n=>`Hey ${n},\nThat chat the other day was fun. We sell different things but the grind is the same. Shout if you need anything.\nVy`,
+  vy2:n=>`Hey ${n},\nThat chat the other day was fun. We're rivals in the same category, but the grind is the same. Shout if you need anything.\nVy`,
   fan:'Dear shop,\nMy order arrived, packed so carefully, with a handwritten thank-you too. I left 5 stars and told my friends. Thank you!\nA regular customer',
   late:'A reminder from the marketplace,\nYour shop had late deliveries recently. Many late orders lower your shop score and your visibility. Add packing capacity or hire help.\nMarketplace team'},
  up:'🛋 Upgrade your shop',upT:'Upgrade your shop',upNote:'Same-day delivery, no time slot used. Effects are game assumptions, not real data.',own:'Owned ✓',buy:p=>`Buy · ${p}`,bought:n=>`${n} installed!`,
@@ -2060,7 +2063,7 @@ const mx=()=>MX[LANG];
 const MAILS=[
  {id:'mom1',f:'mom',w:()=>G.month===1,g:{cash:3e5}},{id:'chat2',f:'plat',w:()=>G.month===2},{id:'plat3',f:'plat',w:()=>G.month===3},{id:'tu1',f:'tu',w:()=>G.month===3&&!S.y2},
  {id:'s99',f:'plat',w:()=>G.month===5},{id:'moon',f:'ward',w:()=>cal()===9},{id:'s1111',f:'plat',w:()=>G.month===7},{id:'xmas',f:'vy',w:()=>cal()===12},
- {id:'tu2',f:'tu',w:()=>G.month===9&&!S.y2},{id:'tet',f:'mom',w:()=>cal()===1,g:{cash:5e5}},
+ {id:'tu2',f:'tu',w:()=>G.month===9&&!S.y2},{id:'tet',f:'mom',w:()=>cal()===2,g:{cash:5e5}},
  {id:'khai3',f:'khai',w:()=>S.hearts.khai>=3,g:{sp:1}},{id:'sau2',f:'sau',w:()=>S.hearts.sau>=2,g:{pack:80}},{id:'tung2',f:'tung',w:()=>S.hearts.tung>=2,g:{cash:3e5}},{id:'vy2',f:'vy',w:()=>S.hearts.vy>=2},
  {id:'fan',f:'buyer',w:()=>G.rating>=85,g:{rating:1}},{id:'late',f:'plat',w:()=>(S.lateMonths||0)>=1}];
 const mailUnread=()=>S&&S.mail?S.mail.filter(m=>!m.r).length:0;
@@ -2087,24 +2090,24 @@ function upgradePanel(){const M=mx();G.up=G.up||{};const free=G.cash-estBuy();
 
 // ---------- v1.7 life: swimming, street traffic, your motorbike, food cart, for-rent lot, energy boosts, phone ----------
 const LX={
-vi:{src:{coffee:'cà phê',food:'bánh mì',nap:'ngủ trưa',swim:'bơi',fun:'giải trí'},boostOK:(s,n,m)=>`⚡ Nạp năng lượng nhờ ${s}: +1 ô thời gian (${n}/${m} hôm nay)`,boostCap:'Hôm nay em nạp năng lượng rồi (tối đa +1 ô/ngày).',
- swimIn:'🏊 Mát quá! Bơi một lúc cho khoẻ nha.',ride:'🛵 Lên xe',off:'🛵 Xuống xe',rideHint:'Đội mũ bảo hiểm rồi nha! Xe chạy nhanh hơn chạy bộ. Bấm 🛵 Xuống xe để dựng xe.',noRide:'Xe máy chỉ chạy ngoài phố thôi.',
- coffee:p=>`☕ Gọi ly cà phê sữa đá · ${p} (+1 ô)`,coffeeL:['Nè, cà phê sữa đá. Uống xong tỉnh hẳn, làm thêm được một việc nữa đó.'],
- cartT:'🥖 Xe bánh mì chú Tám. Thơm phức!',bmi:p=>`Mua ổ bánh mì · ${p} (+1 ô)`,cartAte:'Ăn no rồi, làm tiếp thôi!',full:'Hôm nay em ăn rồi.',
+vi:{src:{coffee:'cà phê',food:'bánh mì',nap:'ngủ trưa',swim:'bơi',fun:'giải trí'},boostOK:(s,n,m)=>`⚡ Nạp năng lượng nhờ ${s}: +1 ô thời gian (${n}/${m} hôm nay)`,boostCap:'Hôm nay bạn đã nạp năng lượng rồi (tối đa +1 ô/ngày).',
+ swimIn:'🏊 Nước mát rượi! Bơi một chút cho khoẻ người.',ride:'🛵 Lên xe',off:'🛵 Xuống xe',rideHint:'Đã đội nón bảo hiểm! Chạy xe lẹ hơn đi bộ nhiều. Bấm 🛵 Xuống xe để dựng xe.',noRide:'Xe máy chỉ chạy ngoài phố thôi.',
+ coffee:p=>`☕ Gọi ly cà phê sữa đá · ${p} (+1 ô)`,coffeeL:['Cà phê sữa đá của em nè. Uống cho tỉnh táo rồi về làm thêm việc.'],
+ cartT:'🥖 Xe bánh mì chú Tám. Thơm phức!',bmi:p=>`Mua ổ bánh mì · ${p} (+1 ô)`,cartAte:'Ăn no rồi, làm tiếp thôi!',full:'Hôm nay bạn ăn rồi.',
  nap:'😴 Ngủ trưa 20 phút (+1 ô)',napDone:'Ngủ trưa dậy khoẻ re!',napNo:'Chưa mệt đâu, làm thêm chút đã.',
- rentL:o=>['🪧 CHO THUÊ: kho 60 m², có cửa cuốn, xe tải vào được.','Thuê chỗ này là bước lên <b>hộ kinh doanh</b>: có kho chứa hàng, thuê người phụ đóng gói, bán được nhiều món hơn và sàn đẩy shop nhiều hơn.',`Chi phí cố định khoảng ${o}/tháng (tiền thuê, lương người phụ, điện nước). Bấm xem điều kiện để biết em còn thiếu gì.`],rentSee:'📋 Xem điều kiện thuê',rentLab:'🪧 Chỗ cho thuê',
- phone:'Điện thoại',apps:{call:'Gọi điện',mail:'Email',game:'Trò chơi',shop:'Shop của em',rep:'Báo cáo',bank:'Ngân hàng',mkt:'Giá thị trường',wx:'Thời tiết',music:'Nhạc'},back:'◂',
+ rentL:o=>['🪧 CHO THUÊ: kho 60 m², có cửa cuốn, xe tải vào được.','Thuê chỗ này là bước lên <b>hộ kinh doanh</b>: có kho chứa hàng, thuê người phụ đóng gói, bán được nhiều món hơn và sàn đẩy shop nhiều hơn.',`Chi phí cố định khoảng ${o}/tháng (tiền thuê, lương người phụ, điện nước). Bấm xem điều kiện để biết bạn còn thiếu gì.`],rentSee:'📋 Xem điều kiện thuê',rentLab:'🪧 Chỗ cho thuê',
+ phone:'Điện thoại',apps:{call:'Gọi điện',mail:'Email',game:'Trò chơi',shop:'Shop của bạn',rep:'Báo cáo',bank:'Ngân hàng',mkt:'Giá thị trường',wx:'Thời tiết',music:'Nhạc'},back:'◂',
  calling:n=>`📞 Đang gọi ${n}…`,mom:'Mẹ',callDone:'Hết lượt gọi tháng này rồi.',callNote:'Gọi điện để hỏi thăm và nghe mẹo, không tốn ô thời gian. Muốn thân hơn (♥) thì gặp trực tiếp nha.',notReady:'Để dành thêm ⏳',missing:n=>`Chưa đủ điều kiện: còn thiếu ${n} mục bên trên.`,
  calls:{mom:['Alo con hả? Ăn cơm chưa? Nhớ ngủ sớm nha con.','Mẹ nghe dì Hai khen shop con gói hàng kỹ lắm. Mẹ vui ghê!','Làm ăn có lúc lên lúc xuống, con đừng nản. Có gì cứ gọi mẹ.'],
-  khai:['Nhớ xem báo cáo cuối tháng nha: tiền đi đâu, lời ở đâu.','Quảng cáo mà lỗ thì giảm ngân sách, đừng cố.','Ghé quán anh uống ly cà phê, tỉnh người làm thêm việc.'],
-  sau:['Tháng này hàng về đủ, cần thì ghé bà lấy sớm nghen.','Lấy nhiều bà bớt thêm cho, con cứ tính.','Mùa mưa ship chậm, con nhập dư một chút cho chắc.'],
-  tung:['Mùa mưa đơn dễ trễ, em đóng gói sớm giùm anh nha.','Gói kỹ thì ít hoàn, anh giao cũng nhẹ.','Tối nay anh chạy tuyến mới, đơn em đi nhanh hơn rồi đó.'],
-  vy:['Ê, bên mình tháng này cũng căng. Cố lên nha!','Nghe nói sắp có đợt sale lớn, nhớ tính giá kỹ.','Hôm nào rảnh đi cà phê nha.'],
-  tu:['Cô gọi hỏi thăm thôi. Nhớ hạn trước Tết nha cháu.','Làm ăn đàng hoàng, cô tin cháu.']},
- bankT:'🏦 Ngân hàng',bCash:'Tiền mặt',bDebt:'Nợ cô Tư',bDue:'hạn trước Tết',bPaid:'Đã trả ✓',bOpex:'Chi phí cố định/tháng',bInc:'Hàng đang về',bNote:'Nhớ chừa tiền cho tiền nhập hàng tháng sau.',
- mktT:'🔍 Giá thị trường',mYou:'Giá của em',mMkt:'Thị trường',mCheap:p=>`Rẻ hơn thị trường ${p}%`,mDear:p=>`Đắt hơn thị trường ${p}%`,mEven:'Ngang thị trường',mNote:'Giá thị trường lấy từ các shop cùng loại (số liệu trong game). Rẻ quá thì mất lời, đắt quá thì mất khách.',
- wxT:'🌦 Thời tiết',wxRain:'Mùa mưa: đơn dễ giao trễ, nhớ chừa ô đóng gói.',wxHot:'Nắng nóng: khách lướt app nhiều buổi tối.',wxCool:'Trời mát: mùa sale cuối năm sắp tới.',wxOk:'Trời đẹp: giao hàng thuận lợi.',
- gameT:'🎮 Trò chơi',gNote:'Chơi cho vui. Giải trí giúp nạp năng lượng: +1 ô nếu hôm nay em chưa nạp (tối đa +1 ô/ngày từ ăn, cà phê, ngủ trưa, bơi hay chơi game).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Bật nhạc',musicOff:'Tắt nhạc'},
+  khai:['Nhớ xem báo cáo cuối tháng nha: tiền đi đâu, lời ở đâu.','Quảng cáo mà lỗ thì giảm ngân sách, đừng cố.','Rảnh thì ghé quán làm ly cà phê với anh, tỉnh người làm được thêm việc đó.'],
+  sau:['Tháng này hàng về đủ, cần thì ghé bà lấy sớm nghen.','Lấy nhiều bà bớt thêm cho, con cứ tính.','Mùa mưa giao hàng chậm, con lấy dư ra chút cho chắc ăn.'],
+  tung:['Mùa mưa đơn dễ trễ, em đóng gói sớm giùm anh nha.','Gói kỹ thì đỡ hư móp, khách ít hoàn mà anh giao cũng yên tâm.','Tối nay anh chạy tuyến mới, đơn em đi nhanh hơn rồi đó.'],
+  vy:['Ê, bên chị tháng này cũng căng lắm. Cố lên nha!','Nghe nói sắp có đợt sale lớn, nhớ tính giá kỹ.','Hôm nào rảnh đi cà phê nha.'],
+  tu:['Cô gọi hỏi thăm thôi. Nhớ ráng gom tiền trước Tết nghen con.','Cứ làm ăn đàng hoàng nghen, cô tin con.','Cô nhắc nhẹ: hạn mới là cuối tháng Tư nghen con.']},
+ bankT:'🏦 Ngân hàng',bCash:'Tiền mặt',bDebt:'Nợ cô Tư',bDue:'hạn trước Tết',bDueApr:'hạn cuối tháng Tư',bPaid:'Đã trả ✓',bOpex:'Chi phí cố định/tháng',bInc:'Hàng đang về',bNote:'Nhớ chừa sẵn tiền mặt để tháng sau nhập hàng.',
+ mktT:'🔍 Giá thị trường',mYou:'Giá của shop',mMkt:'Thị trường',mCheap:p=>`Rẻ hơn thị trường ${p}%`,mDear:p=>`Cao hơn thị trường ${p}%`,mEven:'Ngang thị trường',mNote:'Giá thị trường lấy từ các shop cùng loại (số liệu trong game). Rẻ quá thì mất lời, đắt quá thì mất khách.',
+ wxT:'🌦 Thời tiết',wxRain:'Mùa mưa: đơn dễ giao trễ, nhớ chừa ô đóng gói.',wxHot:'Trời nắng nóng: buổi tối khách hay lướt app mua sắm nhiều hơn.',wxCool:'Trời mát: mùa sale cuối năm sắp tới.',wxOk:'Trời đẹp: giao hàng thuận lợi.',
+ gameT:'🎮 Trò chơi',gNote:'Chơi giải trí giúp nạp năng lượng: +1 ô nếu hôm nay bạn chưa nạp (tối đa +1 ô/ngày từ ăn uống, cà phê, ngủ trưa, bơi hoặc chơi game).',gFlap:'🪙 Bay hái xu',gStack:'📦 Xếp thùng',musicOn:'Bật nhạc',musicOff:'Tắt nhạc'},
 en:{src:{coffee:'coffee',food:'a bánh mì',nap:'a nap',swim:'a swim',fun:'some fun'},boostOK:(s,n,m)=>`⚡ Energy from ${s}: +1 time slot (${n}/${m} today)`,boostCap:'You already recharged today (max +1 slot a day).',
  swimIn:'🏊 So refreshing! Swim a little to recharge.',ride:'🛵 Ride',off:'🛵 Get off',rideHint:'Helmet on! The bike is faster than running. Tap 🛵 Get off to park it.',noRide:'The bike only runs on the street.',
  coffee:p=>`☕ Order an iced milk coffee · ${p} (+1 slot)`,coffeeL:['Here, iced milk coffee. You\'ll be wide awake for one more task.'],
@@ -2118,8 +2121,8 @@ en:{src:{coffee:'coffee',food:'a bánh mì',nap:'a nap',swim:'a swim',fun:'some 
   sau:['Stock is in this month. Come early if you need it.','Buy more and I\'ll give you a better price.','Rainy season means slow shipping. Stock a little extra.'],
   tung:['Rainy season delays orders. Pack early for me, please.','Careful packing means fewer returns, easier for me too.','I\'m on a new route tonight, your orders will go faster.'],
   vy:['Hey, it\'s tough on my side too this month. Hang in there!','I heard a big sale is coming. Check your prices.','Let\'s grab a coffee when you\'re free.'],
-  tu:['Just checking in. Remember the deadline before Tết.','Do business honestly. I believe in you.']},
- bankT:'🏦 Bank',bCash:'Cash',bDebt:'Owed to Aunt Tư',bDue:'due before Tết',bPaid:'Paid ✓',bOpex:'Fixed costs/month',bInc:'Stock on the way',bNote:'Keep cash for next month\'s stock.',
+  tu:['Just checking in. Remember to save up before Tết.','Keep doing honest business. I believe in you.','A gentle reminder: the new deadline is the end of April.']},
+ bankT:'🏦 Bank',bCash:'Cash',bDebt:'Owed to Aunt Tư',bDue:'due before Tết',bDueApr:'due end of April',bPaid:'Paid ✓',bOpex:'Fixed costs/month',bInc:'Stock on the way',bNote:'Keep cash for next month\'s stock.',
  mktT:'🔍 Market prices',mYou:'Your price',mMkt:'Market',mCheap:p=>`${p}% below market`,mDear:p=>`${p}% above market`,mEven:'Same as market',mNote:'Market price comes from similar shops (game data). Too cheap loses profit, too pricey loses buyers.',
  wxT:'🌦 Weather',wxRain:'Rainy season: deliveries run late, keep slots for packing.',wxHot:'Hot season: buyers scroll the app in the evening.',wxCool:'Cooler days: the year-end sales are coming.',wxOk:'Nice weather: smooth deliveries.',
  gameT:'🎮 Games',gNote:'Play for fun. Entertainment recharges you: +1 slot if you haven\'t recharged today (max +1 slot a day from food, coffee, a nap, a swim or games).',gFlap:'🪙 Coin Flap',gStack:'📦 Box Stack',musicOn:'Music on',musicOff:'Music off'}};
@@ -2131,7 +2134,7 @@ function boost(src){const b=boostOf(),R=lx();if(b[src])return false;b[src]=1;if(
 const dayUsed=()=>{const m=S.maxS||6;return(m-S.slots)*6/m};
 function napOK(){const b=boostOf();return!b.nap&&b.n<BOOST_MAX&&(S.maxS||6)-S.slots>=3&&S.slots>0}
 function nap(){if(!napOK())return toast(lx().napNo);FADE=1;sfx('mail');setTimeout(()=>{boost('nap');toast(lx().napDone)},300)}
-function foodCart(){const R=lx(),b=boostOf(),c=20000;say(null,[R.cartT],[{t:R.bmi(money(c)),dis:!!b.food||G.cash-estBuy()<c,fn:()=>{G.cash-=c;sfx('cash');boost('food')||toast(R.cartAte)}}])}
+function foodCart(){const R=lx(),b=boostOf(),c=20000;say(null,[b.n>=BOOST_MAX&&!b.food?R.boostCap:R.cartT],[{t:R.bmi(money(c)),dis:!!b.food||b.n>=BOOST_MAX||G.cash-estBuy()<c,fn:()=>{G.cash-=c;sfx('cash');if(boost('food'))toast(R.cartAte)}}])}
 function rentLot(){const R=lx();say(null,R.rentL(money(TIER[1].opex)),[{t:R.rentSee,fn:()=>tierSheet(1)}])}
 // ---------- swimming ----------
 function wetAt(x,y){const m=MP();if(!m.outdoor)return false;const tx=Math.floor(x/TS),ty=Math.floor(y/TS);return ty>=0&&ty<m.H&&tx>=0&&tx<m.W&&m.g[ty][tx]==='w'}
@@ -2159,15 +2162,15 @@ const evening=()=>S&&dayUsed()>=4;
 function trafficUpdate(dt){if(CUR!=='town'||!S){VEH.length=0;return}const mw=MP().W*TS;vehT-=dt;
   if(vehT<=0){vehT=2+Math.random()*3.5;const dir=Math.random()<.5?1:-1,r=Math.random(),kind=r<.12?'van':r<.34?'cargo':'moto',x0=dir>0?-24:mw+24,L=LOOKS[['p1','p2','p3','p4','minh','tung','hang'][Math.floor(Math.random()*7)]];
     if(!VEH.some(v=>v.dir===dir&&Math.abs(v.x-x0)<46))VEH.push({kind,dir,x:x0,y:LANE[dir],v:0,max:kind==='van'?46+Math.random()*12:58+Math.random()*30,col:VCOL[Math.floor(Math.random()*VCOL.length)],top:L.top,helm:VCOL[Math.floor(Math.random()*VCOL.length)],stop:0,honk:0})}
-  for(const v of VEH){const ahead=(px,py,gap)=>Math.abs(py-v.y)<10&&(px-v.x)*v.dir>-4&&(px-v.x)*v.dir<gap;const byMe=ahead(PL.x,PL.y,PL.ride?36:30);
-    const block=byMe||WALKERS.some(w=>w.init&&ahead(w.x,w.y,28))||VEH.some(o=>o!==v&&o.dir===v.dir&&ahead(o.x,o.y,o.kind==='van'||v.kind==='van'?40:32));
+  for(const v of VEH){const ahead=(px,py,gap,back)=>Math.abs(py-v.y)<10&&(px-v.x)*v.dir>(back||0)&&(px-v.x)*v.dir<gap;const byMe=ahead(PL.x,PL.y,PL.ride?36:30,-4);
+    const block=byMe||WALKERS.some(w=>w.init&&ahead(w.x,w.y,28,-4))||(CAT.init&&ahead(CAT.x,CAT.y,24,-4))||VEH.some(o=>o!==v&&o.dir===v.dir&&ahead(o.x,o.y,o.kind==='van'||v.kind==='van'?40:32));
     v.v+=((block?0:v.max)-v.v)*Math.min(1,dt*(block?7:1.4));v.x+=v.v*v.dir*dt;if(byMe){v.stop+=dt;if(v.stop>.6&&!v.honk){v.honk=1;sfx('honk')}}else v.stop=0}
   VEH=VEH.filter(v=>v.x>-70&&v.x<mw+70)}
 function drawVeh(v,R2){const sp=vehSprite(v.kind,v.col,v.top,v.helm,v.dir<0,true),w=sp.width;cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(R2(v.x-camX),R2(v.y-camY),R2(w/2-2),R2(2.5),0,0,7);cx.fill();
   cx.drawImage(sp,R2(v.x-w/2-camX),R2(v.y-22-camY),R2(w),R2(24));if(evening()){cx.fillStyle='rgba(255,232,150,.22)';const hx=v.x+v.dir*(w/2);cx.beginPath();cx.moveTo(R2(hx-camX),R2(v.y-10-camY));cx.lineTo(R2(hx+v.dir*34-camX),R2(v.y-16-camY));cx.lineTo(R2(hx+v.dir*34-camX),R2(v.y-camY));cx.closePath();cx.fill()}}
 // ---------- your motorbike ----------
 const bikeHome=()=>({x:5*TS+8,y:8*TS+13});
-function bikeP(){if(S&&!S.bikeP&&!PL.ride)S.bikeP=bikeHome();return S?S.bikeP:null}
+function bikeP(){if(!S)return null;if(!S.bikeP&&!PL.ride)S.bikeP=bikeHome();const b=S.bikeP;if(b&&MAPS.town){const m=MAPS.town,tx=Math.floor(b.x/TS),ty=Math.floor((b.y-2)/TS);if(tx<0||ty<0||tx>=m.W||ty>=m.H||m.solid[ty][tx]||m.g[ty][tx]==='w')S.bikeP=bikeHome()}return S.bikeP}
 function mount(){if(CUR!=='town')return toast(lx().noRide);PL.ride=true;S.bikeP=null;PL.rv=60;sfx('engine');if(!S.flags.rode){S.flags.rode=1;toast(lx().rideHint)}hud()}
 function dismount(){if(!PL.ride)return;PL.ride=false;S.bikeP={x:PL.x,y:PL.y};sfx('thud');hud();save()}
 function bikeItem(){if(CUR!=='town'||!S||PL.swim)return null;if(PL.ride)return{id:'bike',lab:lx().off,cx:PL.x,cy:PL.y-8,r:99,fn:dismount};const b=bikeP();if(!b)return null;const d=Math.hypot(b.x-PL.x,b.y-PL.y);return d<=20?{id:'bike',lab:lx().ride,cx:b.x,cy:b.y-8,r:20,fn:mount}:null}
@@ -2183,14 +2186,14 @@ function phone(app){if(!S||!G)return;const R=lx();sfx('click');
     sheet(`<div class="ph">${st}<div class="phgrid">${A.map(([k,i,c,n])=>`<button class="phapp" data-a="${k}"><span class="phic" style="background:${c}">${i}${n?`<em>${n}</em>`:''}</span><small>${R.apps[k]}</small></button>`).join('')}</div><div class="phhome"><i id="phx"></i></div></div>`,'phonesh');
     document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>phone(b.dataset.a));$('phx').onclick=()=>{sfx('click');closeSheet()};$('ui').firstChild.onclick=e=>{if(e.target===$('ui').firstChild)closeSheet()};return}
   if(app==='mail')return mailbox();if(app==='shop')return shopView();if(app==='rep')return reportPanel();
-  if(app==='music'){$('snd').click();return phone()}
+  if(app==='music'){$('snd').click();toast(SND.on.music?'🎵 '+R.musicOn:'🔇 '+R.musicOff);return phone()}
   if(app==='call'){const ks=['mom','khai','sau','tung','vy','tu'].filter(k=>k==='mom'||(k==='tu'?!S.y2:(S.hearts[k]||0)>0||(k==='khai'&&S.flags.khai1)));S.d.calls=S.d.calls||{};
     wrap(R.apps.call,`<p class="small">${R.callNote}</p><div class="phlist">${ks.map(k=>`<button class="phrow" data-c="${k}" ${S.d.calls[k]?'disabled':''}><img src="${purl(k)}" alt=""><span><b>${catText(T.names[k])}</b>${S.hearts[k]!=null?`<small>${'♥'.repeat(S.hearts[k])}</small>`:''}</span><i>${S.d.calls[k]?'✓':'📞'}</i></button>`).join('')}</div>`);hook();
-    document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;if(S.d.calls[k])return toast(R.callDone);S.d.calls[k]=1;sfx('ring');toast(R.calling(catText(T.names[k])));
-      setTimeout(()=>{const L=R.calls[k],line=L[(G.month+Object.keys(S.d.calls).length)%L.length];say(k,[line],null,()=>phone('call'))},700)});return}
-  if(app==='bank'){const owe=!S.flags.paid&&!S.y2;wrap(R.bankT,`<div class="ln"><span>${R.bCash}</span><b>${money(G.cash)}</b></div><div class="ln"><span>${R.bDebt}</span><b class="${owe?'neg':'pos'}">${owe?money(DEBT)+' · '+R.bDue:R.bPaid}</b></div><div class="ln"><span>${R.bOpex}</span><b>${money(G.opex)}</b></div><div class="ln"><span>${R.bInc}</span><b>${incomingN()}</b></div><p class="small">${R.bNote}</p>`);return hook()}
+    document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const k=b.dataset.c;if(S.d.calls[k])return toast(R.callDone);S.d.calls[k]=1;document.querySelectorAll('[data-c]').forEach(x=>x.disabled=true);sfx('ring');toast(R.calling(catText(T.names[k])));
+      setTimeout(()=>{if(!document.querySelector('#ui .ph')){S.d.calls[k]=0;return}const F=S.flags,L=R.calls[k],line=k==='tu'?L[F.paid?1:F.delay?2:0]:L[(G.month+Object.keys(S.d.calls).length)%L.length];say(k,[line],null,()=>phone('call'))},700)});return}
+  if(app==='bank'){const owe=!S.flags.paid&&!S.y2;wrap(R.bankT,`<div class="ln"><span>${R.bCash}</span><b>${money(G.cash-estBuy())}</b></div><div class="ln"><span>${R.bDebt}</span><b class="${owe?'neg':'pos'}">${owe?money(DEBT)+' · '+(S.flags.delay?R.bDueApr:R.bDue):R.bPaid}</b></div><div class="ln"><span>${R.bOpex}</span><b>${money(G.opex+(G.opexAdd||0))}</b></div><div class="ln"><span>${R.bInc}</span><b>${incomingN()}</b></div><p class="small">${R.bNote}</p>`);return hook()}
   if(app==='mkt'){wrap(R.mktT,G.prods.filter(p=>p.live<=G.month).map(p=>{const i=G.prods.indexOf(p),d=D.prods[i]||{},you=Math.round((d.price||refPrice(G,p))*(1-(d.promo||0))),mk=refPrice(G,p),df=Math.round((you/mk-1)*100);
-      return`<div class="pcard"><b>${pn(p.key)}</b><div class="ln"><span>${R.mYou}</span><b>${money(you)}</b></div><div class="ln"><span>${R.mMkt}</span><b>${money(mk)}</b></div><small class="${df>5?'neg':df<-5?'warnc':'pos'}">${df>2?R.mDear(df):df<-2?R.mCheap(-df):R.mEven}</small></div>`}).join('')+`<p class="small">${R.mNote}</p>`);return hook()}
+      return`<div class="pcard"><b>${pn(p.key)}</b><div class="ln"><span>${R.mYou}</span><b>${money(you)}</b></div><div class="ln"><span>${R.mMkt}</span><b>${money(mk)}</b></div><small class="${df>2?'neg':df<-2?'warnc':'pos'}">${df>2?R.mDear(df):df<-2?R.mCheap(-df):R.mEven}</small></div>`}).join('')+`<p class="small">${R.mNote}</p>`);return hook()}
   if(app==='wx'){const c=cal();wrap(R.wxT,`<p style="font-size:44px;margin:6px 0;text-align:center">${isRainy()?'🌧️':[5,6,7].includes(c)?'☀️':[11,12,1].includes(c)?'🍂':'🌤️'}</p><p>${isRainy()?R.wxRain:[5,6,7].includes(c)?R.wxHot:[10,11,12].includes(c)?R.wxCool:R.wxOk}</p>`);return hook()}
   if(app==='game'){wrap(R.gameT,`<p class="small">${R.gNote}</p><div class="btns"><button class="go" id="g1">${R.gFlap}</button><button class="go" id="g2">${R.gStack}</button></div>`);hook();
     const fin=()=>{UI=false;boost('fun');hud();save()};$('g1').onclick=()=>{closeSheet();flapGame((sc,c)=>{if(c>=15)ach('flap');fin()})};$('g2').onclick=()=>{closeSheet();stackGame(sc=>{if(sc>=1)ach('stack');fin()})};return}}
