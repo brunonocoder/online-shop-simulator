@@ -7,8 +7,8 @@ vi:{
  bookT:'📒 Sổ nợ',owe:'Còn nợ',due:'Hạn',int:'Lãi đã cộng',done:'Đã trả xong ✓',late:'trễ hẹn',
  dueL:m=>m===10?'Tết (tháng 2)':m===13?'cuối năm':'tháng '+moy(m),
  pay:a=>`Trả ${a}`,payAll:'Trả hết',spare:c=>`Tiền có thể dùng (sau tiền hàng đã đặt): ${c}`,
- bookNote:'Trả sớm khoản có lãi thì đỡ tiền lãi, nhưng nhớ chừa tiền mặt để nhập hàng. Không có đáp án đúng duy nhất.',
- payd:(a,k)=>`Đã trả ${a} cho ${k}.`,cleared:k=>`Xong nợ với ${k}! ✓`,noSpare:'Không đủ tiền mặt rảnh để trả khoản này.',
+ bookNote:'Trả sớm khoản vay có lãi sẽ đỡ tốn lãi, nhưng nhớ chừa vốn nhập hàng. Tùy cách bạn xoay dòng tiền.',
+ payd:(a,k)=>`Đã trả ${a} cho ${k}.`,cleared:k=>`Xong nợ với ${k}! ✓`,noSpare:'Chưa đủ tiền mặt khả dụng để trả mức này.',
  intNote:(i,o)=>`App Vay Nhanh cộng thêm ${i} tiền lãi. Còn nợ app: ${o}.`,intL:'Lãi vay app (cộng vào nợ)',taxL:'Thuế: hoàn lại / phạt',earlyEnd:m=>`Kết thúc sớm · ${m}`,earlyR:o=>`Bạn dừng lại khi vẫn còn nợ ${o}. Tiền mặt chưa đủ trả hết. Lần sau thử lại nha.`,
  bankDebt:'Tổng nợ còn lại',openBook:'Mở Sổ nợ ›',
  // Duy
@@ -71,7 +71,7 @@ function payDebt(k,v){v=Math.min(v,owed(k),G.cash);if(v<=0)return 0;G.cash-=v;S.
   if(owed(k)<=0){S.debts[k].doneM=G.month;sfx('great');toast(X().cleared(lname(k)))}else toast(X().payd(money(v),lname(k)));
   debtStatus();hud();save();return v}
 function markLate(k){const d=S.debts[k];if(!d||owed(k)<=0)return;d.late=1;if(k==='app'&&!d.fee){d.fee=1;const f=Math.round(owed(k)*diffOf().fee/1e4)*1e4;d.int+=f;return f}return 0}
-function debtSettle(){if(!S.debts)return;const left=owedAll();if(left>0&&G.cash>=left)for(const k in S.debts)if(owed(k)>0){markLate(k);G.cash-=owed(k);S.debts[k].paid=S.debts[k].amt+S.debts[k].int}
+function debtSettle(){if(!S.debts)return;if(G.pending>0&&!S.early){S.relY=G.pending;G.cash+=G.pending;G.pending=0}const fee=(S.debts.app&&!S.debts.app.fee&&owed('app')>0)?Math.round(owed('app')*diffOf().fee/1e4)*1e4:0,left=owedAll()+fee;if(owedAll()>0&&G.cash>=left)for(const k in S.debts)if(owed(k)>0){markLate(k);G.cash-=owed(k);S.debts[k].paid=S.debts[k].amt+S.debts[k].int}
   S.flags.paid=0;if(owedAll()<=0)S.flags.paid=Object.values(S.debts).some(d=>d.late)?2:1}
 // month end: interest on the app loan, charged to the balance (not to cash)
 function debtMonthEnd(m,notes){S.intM=0;S.taxM=0;if(S.y2||!S.debts||!S.debts.app)return;const o=owed('app');if(o<=0)return;const i=Math.round(o*diffOf().rate/1e3)*1e3;S.debts.app.int+=i;S.intPaid=(S.intPaid||0)+i;S.intM=i;notes.push(X().intNote(money(i),money(owed('app'))))}
@@ -184,7 +184,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const Y18={vi:{
  idv:['📢 Sàn thông báo: Luật Thương mại điện tử có hiệu lực từ 1/7/2026. Sàn phải xác minh danh tính người bán.','Xác minh CCCD và quét khuôn mặt trong tháng này. Shop chưa xác minh sẽ bị giảm hiển thị.'],
  idvCh:['Xác minh ngay (chụp CCCD, quét mặt)','Để sau'],idvOk:'Đã xác minh danh tính. Shop hiển thị bình thường.',idvLater:'Shop đang bị giảm hiển thị. Vào laptop để xác minh.',idvLap:'🪪 Xác minh danh tính người bán',
- fee3k:['Em nghe chưa? Sàn thu thêm phí hạ tầng 3 ngàn mỗi đơn từ tháng này.','Anh bán bút bi, sổ tay, toàn đồ dưới 50 ngàn. Đơn 20 ngàn lời có 2 ngàn, trừ 3 ngàn là lỗ.','Tăng giá thì khách qua shop khác. Mấy ngàn đồng nghe nhỏ, nhân với vài ngàn đơn là cả triệu.'],
+ fee3k:['Em nghe chưa? Sàn thu thêm phí hạ tầng 3 ngàn mỗi đơn từ tháng này.','Anh bán bút bi, sổ tay, toàn đồ dưới 50 ngàn. Đơn 20 ngàn lời có 2 ngàn, trừ 3 ngàn là lỗ.','Tăng giá thì khách qua shop khác. Ba ngàn nghe nhỏ, chứ nhân lên mấy ngàn đơn là bay cả chục triệu.'],
  fee3kN:(p,a,b)=>`Lãi mỗi đơn ${p} của bạn: ${a} → ${b}. Phí cố định mỗi đơn đè nặng nhất lên hàng giá rẻ.`,
  instr:['⭐⭐ Khách đánh giá: "Dùng không được, phí tiền."','Bạn đọc lại tin nhắn: khách chưa đọc hướng dẫn in trên hộp.','Bạn báo sàn. Sàn trả lời: "Shop vui lòng tự trao đổi với khách để được cập nhật đánh giá."'],
  instrCh:['Nhắn khách, gửi video hướng dẫn · 1 ô','In thẻ hướng dẫn bỏ vào mỗi đơn (+₫300/đơn)','Kệ, khách sai mà'],
@@ -252,14 +252,14 @@ function v18Lap(o){const y=Y();if(S.flags.idvLate&&!S.flags.idv)o.unshift({t:'�
 function v18MonthEnd(m,notes,r){const y=Y();if(G.mode!=='story')return;
   const deep=(D.join&&D.disc>=.15)||(D.prods||[]).some(p=>p&&(p.promo||0)>=.15);S.deepN=deep?(S.deepN||0)+1:0;
   S.calRev=(S.calRev||0)+(r.netSales||0);S.calTax=(S.calTax||0)+(r.tax||0);
-  if(S.taxY&&S.taxY.filed===m&&!S.taxY.paid&&S.taxY.rev<=K.TAXFREE&&G.setup!=='brand'){S.taxY.paid=1;G.cash+=S.taxY.tax;S.taxM=(S.taxM||0)+S.taxY.tax;notes.push(y.taxRef(money(S.taxY.tax)))}
-  if(S.taxY&&!S.taxY.filed&&!S.taxY.fine&&moy(m)===1&&G.setup!=='brand'){S.taxY.fine=1;G.cash-=TAXFINE;S.taxM=(S.taxM||0)-TAXFINE;notes.push(y.taxLate(money(TAXFINE)))}
-  if(moy(m)===12){S.taxY={rev:S.calRev,tax:S.calTax,filed:0,y:Math.ceil(m/12)};S.calRev=0;S.calTax=0}}
+  if(S.taxY&&S.taxY.filed===m&&!S.taxY.paid&&S.taxY.rev<=K.TAXFREE&&!S.taxY.brand){S.taxY.paid=1;G.cash+=S.taxY.tax;S.taxM=(S.taxM||0)+S.taxY.tax;notes.push(y.taxRef(money(S.taxY.tax)))}
+  if(S.taxY&&!S.taxY.filed&&!S.taxY.fine&&!S.y2&&moy(m)===1&&!S.taxY.brand){S.taxY.fine=1;G.cash-=TAXFINE;S.taxM=(S.taxM||0)-TAXFINE;notes.push(y.taxLate(money(TAXFINE)))}
+  if(moy(m)===12){S.taxY={rev:S.calRev,tax:S.calTax,filed:0,y:Math.ceil(m/12),brand:G.setup==='brand'};S.calRev=0;S.calTax=0}}
 function newsApp(){const y=Y(),R=lx();sheet(`<div class="ph"><div class="phh"><button class="mini" id="phb">${R.back}</button><b>${y.newsT}</b></div><div class="phbody">${y.news.map(n=>`<div class="pcard nws"><small class="ndate">${n[0]} · ${y.newsReal}</small><b class="nt">${n[1]}</b><p class="small">${n[2]}</p><p class="small"><b>${y.newsMean}:</b> ${n[3]}</p><small class="nsrc">${n[4]}</small></div>`).join('')}<p class="small">${y.newsNote}</p></div><div class="phhome"><i></i></div></div>`,'phonesh');$('phb').onclick=()=>phone()}
 LX.vi.apps.news='Tin luật';LX.en.apps.news='News';
 document.head.insertAdjacentHTML('beforeend',`<style>.nws{padding:8px 10px}.nws .ndate{display:block;opacity:.7;font-size:13px}.nws .nt{display:block;font-size:19px;margin:2px 0;font-weight:400;color:#7a2e1a}.nws .small{font-size:15px}.nws .nsrc{display:block;opacity:.6;font-size:12px;font-style:italic}</style>`);
 // ---------- auto play: auto-advance dialogue, autopilot day, title-screen demo ----------
-const Z18={vi:{autoDay:'⏭ Để ngày tự chạy',apStop:'⏹ Dừng tự chạy',apBuy:(q,n)=>`Tự chạy: nhập ${q} ${n} ở chợ sỉ`,apList:'Tự chạy: tối ưu trang sản phẩm',apVid:'Tự chạy: quay video sản phẩm',apPack:'Tự chạy: đóng gói đơn',apBed:'Tự chạy: xong việc, đi ngủ chốt tháng',apOff:'Đã dừng tự chạy. Bạn điều khiển tiếp nhé.',apNote:'Tự chạy làm việc cơ bản, không chơi mini-game nên ít điểm thưởng hơn tự làm. Giá và quảng cáo vẫn theo kế hoạch của bạn.'},
+const Z18={vi:{autoDay:'⏭ Để ngày tự chạy',apStop:'⏹ Dừng tự chạy',apBuy:(q,n)=>`Tự chạy: nhập ${q} ${n} ở chợ sỉ`,apList:'Tự chạy: tối ưu trang sản phẩm',apVid:'Tự chạy: quay video sản phẩm',apPack:'Tự chạy: đóng gói đơn',apBed:'Tự chạy: xong việc, đi ngủ chốt tháng',apOff:'Đã dừng tự chạy. Bạn điều khiển tiếp nha.',apNote:'Tự chạy làm việc cơ bản, không chơi mini-game nên ít điểm thưởng hơn tự làm. Giá và quảng cáo vẫn theo kế hoạch của bạn.'},
  en:{autoDay:'⏭ Let the day play itself',apStop:'⏹ Stop autopilot',apBuy:(q,n)=>`Autopilot: buying ${q} ${n} at the wholesale market`,apList:'Autopilot: improving the product page',apVid:'Autopilot: filming a product video',apPack:'Autopilot: packing orders',apBed:'Autopilot: done, going to bed to close the month',apOff:'Autopilot stopped. You\'re in control.',apNote:'Autopilot does the basic tasks and skips mini-games, so it earns fewer bonuses than playing yourself. Prices and ads follow your plan.'}};
 const Z=()=>Z18[LANG];
 let AUTO_D=false,autoT=0;try{AUTO_D=localStorage.getItem('oss1-auto')==='1'}catch(e){}
@@ -274,7 +274,7 @@ function apStopBtn(on){let b=$('apStop');if(on&&!b){document.body.insertAdjacent
 function apEnd(user){AP=0;apStopBtn(false);try{path=null;pending=null;PEND=null}catch(e){}if(user)toast(Z().apOff)}
 function autoDay(){if(AP)return;AP=1;apStopBtn(true);track('autoday',{m:G.month});const z=Z(),rec=G.hist[G.hist.length-1],sold=k=>{if(!rec)return 0;const r=(rec.rows||[]).find(q=>q.key===k);return r?r.sold:(rec.sold||0)/Math.max(1,G.prods.length)};
   const st=[];
-  if(here('sau'))G.prods.forEach((p,i)=>{if(p.live>G.month||!D.prods[i])return;const est=Math.max(40,Math.round(sold(p.key)*1.15)),cur=Math.max(0,D.prods[i].delta),have=p.stock+cur;if(have>=est)return;
+  if(here('sau'))G.prods.forEach((p,i)=>{if(p.live>G.month||!D.prods[i]||ISLP_KEYS.includes(p.key))return;const est=Math.max(40,Math.round(sold(p.key)*1.15)),cur=Math.max(0,D.prods[i].delta),have=p.stock+cur;if(have>=est)return;
     st.push(['sau',()=>{let q=Math.ceil((est-have)/50)*50;while(q>0){const tot=cur+q,add=tot*unitCost(G,p,'local',tot)-(cur>0?cur*unitCost(G,p,'local',cur):0);if(G.cash-estBuy()>=add)break;q-=50}
       if(q>0&&use(1)){D.prods[i].delta=cur+q;D.prods[i].ch='local';sfx('cash');toast(z.apBuy(q,pn(p.key)));if(S.q==='buy')S.q='list'}}])});
   st.push(['desk',()=>{if(!S.d.list&&S.slots>2&&use(1)){if(!D.focus.list)D.focus.list=1;else D.prods.forEach(p=>p.seo=true);S.d.list++;if(S.q==='list')S.q='pack';toast(z.apList)}
@@ -289,7 +289,7 @@ function demoTick(dt){if(!DEMO)return;if(S){DEMO=null;$('start').classList.remov
 // ---------- feedback: anonymous survey + playtest log ----------
 const FEEDBACK_URL='';// paste a Tally form link here (hidden fields: fun, learn, hard, rec, note, m, end, ord, lang, dev, v)
 const GH_ISSUES='https://github.com/brunonocoder/online-shop-simulator/issues/new';
-const F18={vi:{btn:'💬 Góp ý cho game (1 phút)',t:'Góp ý ẩn danh',q1:'Chơi có vui không?',q2:'Bạn có học được gì mới về bán hàng online không?',q2o:['Có','Một chút','Không'],q3:'Chỗ nào khó hiểu nhất?',q3o:['Tiền & nợ','Giá, phí, lãi mỗi đơn','Đi lại, tìm chỗ','Không biết làm gì tiếp','Chữ nhiều quá','Không có'],q4:'Bạn có giới thiệu game cho bạn bè không?',q4o:['Chắc chắn','Có thể','Không'],q5:'Một điều bạn muốn đổi (không bắt buộc)',send:'Gửi góp ý',copy:'Đã chép câu trả lời. Dán vào tin nhắn gửi người làm game nhé. Cảm ơn bạn!',gh:'Hoặc gửi qua GitHub',thx:'Cảm ơn bạn! Mở trang góp ý để bấm gửi.',note:'Không thu thập tên hay thông tin cá nhân. Chỉ gửi câu trả lời và vài số liệu ván chơi (tháng, kết thúc, số đơn).',pt:'📋 Số liệu playtest',ptT:'Số liệu playtest (máy này)',ptCopy:'Chép số liệu',ptClear:'Xóa',ptNote:'Dùng khi bạn ngồi xem người khác chơi: ghi lại hành vi, không phải ý kiến.'},
+const F18={vi:{btn:'💬 Góp ý cho game (1 phút)',t:'Góp ý ẩn danh',q1:'Chơi có vui không?',q2:'Bạn có học được gì mới về bán hàng online không?',q2o:['Có','Một chút','Không'],q3:'Chỗ nào khó hiểu nhất?',q3o:['Tiền & nợ','Giá, phí, lãi mỗi đơn','Đi lại, tìm chỗ','Không biết làm gì tiếp','Chữ nhiều quá','Không có'],q4:'Bạn có giới thiệu game cho bạn bè không?',q4o:['Chắc chắn','Có thể','Không'],q5:'Một điều bạn muốn đổi (không bắt buộc)',send:'Gửi góp ý',copy:'Đã chép câu trả lời. Dán vào tin nhắn gửi người làm game nha. Cảm ơn bạn!',gh:'Hoặc gửi qua GitHub',thx:'Cảm ơn bạn! Mở trang góp ý để bấm gửi.',note:'Không thu thập tên hay thông tin cá nhân. Chỉ gửi câu trả lời và vài số liệu ván chơi (tháng, kết thúc, số đơn).',pt:'📋 Số liệu playtest',ptT:'Số liệu playtest (máy này)',ptCopy:'Chép số liệu',ptClear:'Xóa',ptNote:'Dùng khi bạn ngồi xem người khác chơi: ghi lại hành vi, không phải ý kiến.'},
  en:{btn:'💬 Give feedback (1 min)',t:'Anonymous feedback',q1:'Was it fun?',q2:'Did you learn something new about selling online?',q2o:['Yes','A little','No'],q3:'What was most confusing?',q3o:['Money & debts','Prices, fees, profit per order','Getting around','Not knowing what to do next','Too much text','Nothing'],q4:'Would you recommend it to a friend?',q4o:['Definitely','Maybe','No'],q5:'One thing you would change (optional)',send:'Send feedback',copy:'Answers copied. Paste them in a message to the developer. Thank you!',gh:'Or send it on GitHub',thx:'Thank you! The feedback page opens so you can press send.',note:'No names or personal data. Only your answers and a few game numbers (month, ending, orders).',pt:'📋 Playtest stats',ptT:'Playtest stats (this device)',ptCopy:'Copy stats',ptClear:'Clear',ptNote:'Use it when you watch someone play: it records behaviour, not opinions.'}};
 const FB=()=>F18[LANG];
 const PT=/playtest/.test(location.search+location.hash);

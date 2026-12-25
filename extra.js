@@ -7,7 +7,7 @@ vi:{box:'Hộp thư',empty:'Hộp thư đang trống. Đầu tháng sau ghé coi
   mom1:'Con thương,\nMẹ nghe con mở shop online, mẹ mừng lắm mà cũng lo. Nhớ ăn uống đầy đủ, đừng thức khuya quá. Mẹ gửi ít tiền đi chợ, con cầm lấy mà xoay xở.\nMẹ',
   chat2:n=>`Chào chủ shop ${n},\nMẹo tuần này: khách nhắn hỏi mà shop trả lời chậm thì khách đi mất. Buổi tối là giờ đông khách nhất. Thử mở <b>Giờ cao điểm</b> trên laptop để trực chat.\nBan quản lý sàn`,
   plat3:n=>`Chào chủ shop ${n},\nKhách tin <b>đánh giá có hình</b> hơn lời quảng cáo. Gói hàng kỹ, kèm một lời cảm ơn nhỏ, khách sẽ dễ để lại đánh giá đẹp.\nBan quản lý sàn`,
-  tu1:n=>`${n} ơi,\nCô nhắn hỏi thăm con thôi. Nhớ chừa tiền cho thằng Duy trước, rồi tới 40 triệu của cô hồi Tết nghen. Làm ăn cứ chắc tay, đừng làm liều. Cô tin con.\nCô Tư`,
+  tu1:n=>`${n} ơi,\nCô nhắn hỏi thăm con thôi. Nhớ chừa tiền cho thằng Duy trước, rồi tới 40 triệu của cô dịp Tết nghen. Làm ăn cứ chắc tay, đừng làm liều. Cô tin con.\nCô Tư`,
   s99:'Thông báo: tháng này có Sale 9.9!\nĐơn thường tăng mạnh trong ngày sale. Nhớ chuẩn bị đủ hàng, đủ sức đóng gói, và tính kỹ giá sau giảm còn lời không trước khi đăng ký.\nBan quản lý sàn',
   moon:'Thân mời bà con khu phố,\nĐêm rằm tháng Tám, khu phố có tổ chức rước đèn Trung thu cho mấy nhỏ ngoài sân chung. Nhà mình ai có lồng đèn ông sao nhớ treo trước cửa cho xôm tụ nghen!\nTổ dân phố',
   s1111:'11.11 là ngày sale lớn nhất năm.\nĐơn có thể gấp mấy lần ngày thường. Kiểm tra tồn kho, người đóng gói, và giá sau giảm. Chúc shop bội thu!\nBan quản lý sàn',

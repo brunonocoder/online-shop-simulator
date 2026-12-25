@@ -91,7 +91,7 @@ function trafficUpdate(dt){if(CUR!=='town'||!S){VEH.length=0;return}const mw=MP(
 // ---------- dogs and cats ----------
 const PETS=[{k:'mun',kind:'cat',a:'#26232b',b:'#f4f1ea',home:[3,13],r:5,name:'Mun'},{k:'tam',kind:'cat',a:'#f4f1ea',b:'#e8a35a',c:'#2a2522',home:[24,9],r:4,name:'Tam Thể'},
  {k:'vang',kind:'dog',a:'#d9a05a',b:'#f0cf98',ear:'up',home:[12,16],r:7,name:'Vàng'},{k:'dom',kind:'dog',a:'#f4f1ea',b:'#2a2a2a',ear:'flop',spots:1,home:[19,26],r:8,name:'Đốm'},
- {k:'lu',kind:'dog',a:'#8a5a3a',b:'#b07a52',ear:'flop',small:1,fluff:1,home:[9,19],r:5,name:'Lu'}].map(p=>Object.assign(p,{x:0,y:0,path:[],wait:1+Math.random()*3,dir:2,t:0,mode:'idle',init:false,mt:0}));
+ {k:'lu',kind:'dog',a:'#8a5a3a',b:'#b07a52',ear:'flop',small:1,fluff:1,home:[9,19],r:5,name:'Lu'}].map(p=>Object.assign(p,{map:'town',x:0,y:0,path:[],wait:1+Math.random()*3,dir:2,t:0,mode:'idle',init:false,mt:0}));
 const PSPR={};
 function petSprite(p,f){const key=p.k+f;if(PSPR[key])return PSPR[key];const dog=p.kind==='dog',w=dog?22:18,h=dog?16:13,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),P=(cl,a,b,ww,hh)=>{x.fillStyle=cl;x.fillRect(a,b,ww||1,hh||1)},A=p.a,B=p.b,AD=shade(A,.78),AL=shade(A,1.15),E='#1a1418';
   if(f==='sleep'){if(dog){P(A,3,8,15,6);P(AL,4,8,12,1);P(AD,3,13,15,1);P(A,14,6,6,6);P(AD,15,6,3,2);P(E,16,9,2,1);P(B,6,12,6,1);P(A,1,10,3,3)}else{P(A,3,6,12,6);P(AL,4,6,9,1);P(AD,3,11,12,1);P(A,11,4,5,5);P(A,11,3,1,1);P(A,15,3,1,1);P(E,13,6,2,1);P(A,1,8,3,3);P(A,2,11,9,1);if(p.c)P(p.c,6,7,3,2);P(B,8,9,3,2)}}
@@ -111,9 +111,9 @@ function petsUpdate(dt){if(CUR!=='town'||!S||UI)return;for(const p of PETS){
   if(p.path.length){stepTo(p,p.kind==='dog'?(p.small?30:38):24,dt);p.mode='walk';if(Math.abs((p.path[0]?p.path[0][0]*TS+8:p.x)-p.x)>1)p.dir=(p.path[0][0]*TS+8)>p.x?2:3;continue}
   p.walking=false;if(p.wait>0){p.wait-=dt;continue}
   const r=Math.random();if(p.kind==='dog'&&dp<60&&r<.45){const tx=Math.floor(PL.x/TS),ty=Math.floor(PL.y/TS);p.path=smoothPath(p,townRoute(Math.floor(p.x/TS),Math.floor(p.y/TS),tx,ty).slice(0,10,).slice(0,-1));p.wait=1.5;continue}
-  if(r<(p.kind==='cat'?.35:.15)){p.mode=Math.random()<.5?'sleep':'sit';p.wait=4+Math.random()*7;continue}
+  if(r<(p.kind==='cat'?.35:.15)&&![10,11].includes(Math.floor(p.y/TS))){p.mode=Math.random()<.5?'sleep':'sit';p.wait=4+Math.random()*7;continue}
   let tx=p.home[0]+Math.round((Math.random()*2-1)*p.r),ty=p.home[1]+Math.round((Math.random()*2-1)*p.r);
-  if(townOK(tx,ty)){p.path=smoothPath(p,townRoute(Math.floor(p.x/TS),Math.floor(p.y/TS),tx,ty).slice(0,24));p.mode='walk'}p.wait=1+Math.random()*3}}
+  if([10,11].includes(ty))ty+=ty===10?-2:2;if(townOK(tx,ty)){p.path=smoothPath(p,townRoute(Math.floor(p.x/TS),Math.floor(p.y/TS),tx,ty).slice(0,24));p.mode='walk'}p.wait=1+Math.random()*3}}
 function petEnts(){return CUR==='town'&&S?PETS.filter(p=>p.init).map(p=>({k:'pet',p,x:p.x,y:p.y})):[]}
 function drawPet(p,R2,ts){const f=p.mode==='walk'&&p.walking!==false&&p.path.length?(Math.floor(ts/140)%2):p.mode==='sleep'?'sleep':p.mode==='sit'?'sit':(p.kind==='dog'&&Math.floor(ts/300)%2?1:0);
   const sp=petSprite(p,f),w=sp.width,h=sp.height,sc=p.small?.82:1,ww=w*sc,hh=h*sc;cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(R2(p.x-camX),R2(p.y-camY),R2(ww/2-2),R2(2),0,0,7);cx.fill();
@@ -137,7 +137,7 @@ function drawSea19(ts){if(CUR!=='town')return;const m=MP();if(m.H<30)return;cons
   for(let i=0;i<2;i++){const bx=((ts/1000)*(6+i*3)+i*260)%(w+120)-60,by=(31.6+i*1.3)*TS+Math.sin(ts/600+i)*1.5,X=R2(bx-camX),Y=R2(by-camY),P=(c,a,b,ww,hh)=>{cx.fillStyle=c;cx.fillRect(X+R2(a),Y+R2(b),R2(ww),R2(hh))};
     P('#00000022',-14,4,30,2);P(i?'#2f6fb5':'#3f9a5a',-14,-2,28,5);P('#e8443a',-14,-2,28,1);P('#f4efe4',-10,1,20,1);P('#6b4428',-1,-18,1,16);P('#f4efe4',0,-17,9,11);P('#e8e2d0',0,-7,9,1);P('#2a2a30',-12,-1,2,2)}}
 // ---------- English mode: Vietnamese names without tone marks (DOM text + canvas text) ----------
-const DT=new Map();function deTone(s){if(typeof s!=='string'||!/[^\x00-\x7F]/.test(s))return s;let r=DT.get(s);if(r!=null)return r;r=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFC');if(DT.size>4000)DT.clear();DT.set(s,r);return r}
+const DT=new Map();function deTone(s){if(typeof s!=='string'||!/[^\x00-\x7F]/.test(s))return s;if(/caf[éÉ]|CAFÉ/.test(s)&&!/[^\x00-\x7FéÉ]/.test(s))return s;let r=DT.get(s);if(r!=null)return r;r=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').normalize('NFC');if(DT.size>4000)DT.clear();DT.set(s,r);return r}
 function deToneNode(n){if(LANG!=='en')return;if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest('[data-l],textarea,script,style,[data-raw]'))return;const v=n.nodeValue,r=deTone(v);if(r!==v)n.nodeValue=r;return}if(n.nodeType===1&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.tagName)){const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode()))deToneNode(t)}}
 new MutationObserver(ms=>{if(LANG!=='en')return;for(const m of ms){if(m.type==='characterData')deToneNode(m.target);else m.addedNodes.forEach(deToneNode)}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 {const P=CanvasRenderingContext2D.prototype,f=P.fillText,s=P.strokeText;P.fillText=function(t,...a){return f.call(this,LANG==='en'?deTone(String(t)):t,...a)};P.strokeText=function(t,...a){return s.call(this,LANG==='en'?deTone(String(t)):t,...a)}}
@@ -187,7 +187,7 @@ const SVx=()=>SV[LANG];
 const hsh=(a,b)=>{let h=0;const s=a+'|'+b;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return(h%10000)/10000};
 const fmtK=n=>n>=1000?(Math.round(n/100)/10).toLocaleString(LANG==='vi'?'vi-VN':'en-US')+'k':String(Math.round(n));
 const soldOf=k=>G.hist.reduce((a,h)=>a+((h.rows||[]).find(r=>r.key===k)||{sold:0}).sold,0);
-const starAvg=()=>Math.max(1,Math.min(5,G.rating/20));
+const starAvg=()=>Math.max(1,Math.min(5,5-.5*Math.pow(Math.max(0,100-G.rating)/30,1.3)));
 const USERS=['ng***h','tr***2','m***y','ha***9','b***n','th***t','k***a','l***7','ph***c','du***g','an***1','vy***o'];
 function reviewsOf(i){const p=G.prods[i],v=SVx(),av=starAvg(),n=Math.max(0,Math.round(p.reviews||0)),out=[],F=S.flags;
   if(i===0){if(F.fakeHit&&!F.fakeDone)v.sp.fake.forEach((t,k)=>out.push({u:['xx***1','qq***9','zz***0'][k],s:1,t,m:5}));
@@ -209,7 +209,7 @@ function shopView(tab){const v=SVx(),c=catOf(),name=ST[LANG].catW[c].shop(S.name
   $('pok').onclick=()=>{sfx('click');closeSheet()};$('svn').onclick=()=>shopNameAsk(()=>shopView());document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{sfx('tick');shopView(b.dataset.t)});document.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{sfx('click');productPage(+b.dataset.pi)})}
 function revHtml(r){return`<div class="sv-rev"><div class="sv-ru"><i>${r.u[0].toUpperCase()}</i><b>${r.u}</b>${starBar(r.s)}</div><p>${r.t}</p><small>${T.month(moy(r.m),Math.ceil(r.m/12))}</small></div>`}
 function productPage(i){const v=SVx(),p=G.prods[i],c=catOf(),{base,pm,pr}=priceOf(i),av=starAvg(),sold=soldOf(p.key),revs=reviewsOf(i),n=Math.max(revs.length,Math.round(p.reviews||0)),camp=CAMP[cal()],join=!!(camp&&D.join);
-  const dist=[5,4,3,2,1].map(s=>{let k=0;for(let j=0;j<60;j++){const h=hsh(p.key,j);if(Math.max(1,Math.min(5,Math.round(av+(h-.5)*2.6+.3)))===s)k++}return[s,k/60]});
+  const sr=reviewsOf(i).filter(r=>r.s<=2&&r.u.includes('*')&&!USERS.includes(r.u)),dist=[5,4,3,2,1].map(s=>{let k=0;for(let j=0;j<60;j++){const h=hsh(p.key,j);if(Math.max(1,Math.min(5,Math.round(av+(h-.5)*2.6+.3)))===s)k++}k+=3*sr.filter(r=>r.s===s).length;return[s,k/(60+3*sr.length)]});
   sheet(`<div class="phone sv"><div class="pbar"><span>9:41</span><span>📶 🔋</span></div><div class="sv-top"><button class="mini" id="svb">◂</button><b>${v.detail}</b></div>
    <div class="sv-big" style="background:${['#fde4cf','#dcebfa','#e2f3d8','#f6e2f6'][i%4]}"><img src="${prodIcon(p.key)}" alt="">${pm?`<em>−${Math.round(pm*100)}%</em>`:''}</div>
    <div class="sv-sec"><div class="sv-pr"><b>${money(pr)}</b>${pm?`<s>${money(base)}</s>`:''}<span>${v.soldS==='sold'?fmtK(sold)+' sold':'Đã bán '+fmtK(sold)}</span></div><h3>${pn(p.key)}</h3>
@@ -303,9 +303,9 @@ function diffApply(){const d=diffOf();if(d.org!==1)G.mods.push({until:9999,org:d
 const LOOK0={skin:['#f6d0aa','#f1c49a','#e3a97e','#c98c62','#a86f4c'],hair:['#1e1614','#3b2a20','#6b4428','#8a3a2a','#c9a06a'],top:['#4b8fd6','#ee7a62','#3f9a5a','#e8b04a','#8a46c2','#f4efe4','#2a2a34'],
  style:{short:{style:'short',pst:'swept',sst:'swept'},spiky:{style:'short',pst:'spiky',sst:'spiky'},side:{style:'short',pst:'side',sst:''},bob:{style:'short',pst:'bob',sst:'bob'},long:{style:'long',pst:'long',sst:''},pony:{style:'long',pst:'pony',sst:'pony'},bun:{style:'bun',pst:'bun',sst:''},cap:{style:'short',pst:'cap',sst:'',cap:'#d9443a'}},
  outfit:['tee','shirt','hoodie','blouse']};
-const Z19T={vi:{look:'Ngoại hình',skin:'Màu da',hair:'Tóc',hairC:'Màu tóc',top:'Màu áo',outfit:'Kiểu áo',bot:'Phía dưới',pants:'Quần',skirt:'Váy',styles:{short:'Vuốt',spiky:'Dựng',side:'Rẽ ngôi',bob:'Bob',long:'Dài',pony:'Đuôi ngựa',bun:'Búi',cap:'Mũ lưỡi trai'},outfits:{tee:'Áo thun',shirt:'Sơ mi',hoodie:'Hoodie',blouse:'Áo kiểu'},
-  diff:'Độ khó',dn:{easy:'Dễ',normal:'Vừa',hard:'Khó'},dd:{easy:'Vốn ₫130tr · app vay lãi 1%/tháng · khách nhiều hơn 15% · Duy chờ tới tháng 1 · Khải lên kế hoạch 8 lần',normal:'Vốn ₫100tr · lãi 2%/tháng · Khải lên kế hoạch 4 lần. Như đề xuất.',hard:'Vốn ₫95tr · lãi 3%/tháng, phạt trễ 10% · khách ít hơn 7% · Khải chỉ giúp 2 lần'},
-  end:'🏁 Kết thúc ván ngay',endQ:m=>[`Kết thúc ván ở ${m}?`,'Các tháng còn lại sẽ bỏ qua. Tiền mặt hiện có sẽ dùng để trả nợ còn lại, rồi bạn xem kết thúc và bảng tổng kết.','Ván đã lưu sẽ bị xóa.'],endY:'Kết thúc và xem kết quả',endN:'Chơi tiếp',end2:'🏁 Kết thúc năm 2 ngay'},
+const Z19T={vi:{look:'Ngoại hình',skin:'Màu da',hair:'Tóc',hairC:'Màu tóc',top:'Màu áo',outfit:'Kiểu áo',bot:'Quần / váy',pants:'Quần',skirt:'Váy',styles:{short:'Vuốt',spiky:'Dựng',side:'Rẽ ngôi',bob:'Bob',long:'Dài',pony:'Đuôi ngựa',bun:'Búi',cap:'Mũ lưỡi trai'},outfits:{tee:'Áo thun',shirt:'Sơ mi',hoodie:'Hoodie',blouse:'Áo kiểu'},
+  diff:'Độ khó',dn:{easy:'Dễ',normal:'Vừa',hard:'Khó'},dd:{easy:'Vốn ₫130tr · app vay lãi 1%/tháng · khách nhiều hơn 15% · Duy chờ tới tháng 1 · Khải lên kế hoạch 8 lần',normal:'Vốn ₫100tr · lãi 2%/tháng · Khải lên kế hoạch 4 lần. Mức khuyên dùng.',hard:'Vốn ₫95tr · lãi 3%/tháng, phạt trễ 10% · khách ít hơn 7% · Khải chỉ giúp 2 lần'},
+  end:'🏁 Kết thúc ván ngay',endQ:m=>[`Kết thúc ván ở ${m}?`,'Các tháng còn lại sẽ bỏ qua. Tiền mặt hiện có sẽ dùng để trả nợ còn lại, rồi bạn xem kết thúc và bảng tổng kết.','Dữ liệu lưu hiện tại sẽ bị xóa.'],endY:'Kết thúc và xem kết quả',endN:'Chơi tiếp',end2:'🏁 Kết thúc năm 2 ngay'},
  en:{look:'Look',skin:'Skin',hair:'Hair',hairC:'Hair colour',top:'Top colour',outfit:'Top',bot:'Bottom',pants:'Trousers',skirt:'Skirt',styles:{short:'Swept',spiky:'Spiky',side:'Side part',bob:'Bob',long:'Long',pony:'Ponytail',bun:'Bun',cap:'Cap'},outfits:{tee:'T-shirt',shirt:'Shirt',hoodie:'Hoodie',blouse:'Blouse'},
   diff:'Difficulty',dn:{easy:'Easy',normal:'Normal',hard:'Hard'},dd:{easy:'₫130M to start · loan app 1%/month · 15% more buyers · Duy waits until January · Khải plans 8 times',normal:'₫100M to start · 2%/month · Khải plans 4 times. Recommended.',hard:'₫95M to start · 3%/month, 10% late fee · 7% fewer buyers · Khải helps only twice'},
   end:'🏁 End the game now',endQ:m=>[`End the game in ${m}?`,'The remaining months are skipped. Your cash pays what you still owe, then you see your ending and summary.','Your saved game will be deleted.'],endY:'End and see results',endN:'Keep playing',end2:'🏁 End Year 2 now'}};
@@ -313,7 +313,7 @@ const Z19=()=>Z19T[LANG];
 let CUSTOM={};try{CUSTOM=JSON.parse(localStorage.getItem('oss1-look')||'{}')}catch(e){}
 function customLook(g){const b=LOOKS[g]||LOOKS.m,c=CUSTOM[g]||{},L=Object.assign({},b);if(c.skin)L.skin=c.skin;if(c.hair)L.hair=c.hair;if(c.top)L.top=c.top;if(c.outfit)L.outfit=c.outfit;if(c.style){delete L.cap;Object.assign(L,LOOK0.style[c.style])}if(c.skirt!=null)L.skirt=c.skirt;return L}
 function applyMe(){const L=(S&&S.look)||customLook(S?S.g:pick);FR.me=frames19(L);PORT.me=drawPortrait(L);PORTX.me={n:PORT.me,h:drawPortrait(L,'h'),s:drawPortrait(L,'s'),a:drawPortrait(L,'a')};try{delete PURL.me}catch(e){}}
-let PRVF=null,PRVK='',LKOPEN=false;
+let PRVF=null,PRVK="",LKOPEN=true;
 function lookPanel(){const z=Z19(),c=CUSTOM[pick]||(CUSTOM[pick]={}),L=customLook(pick),sw=(k,arr)=>`<div class="lk-sw">${arr.map(v=>`<button class="lk-c${L[k]===v?' on':''}" data-lk="${k}" data-v="${v}" style="background:${v}" aria-label="${v}"></button>`).join('')}</div>`,
   ch=(k,obj,cur)=>`<div class="lk-ch">${Object.keys(obj).map(v=>`<button class="sopt${cur===v?' on':''}" data-lk="${k}" data-v="${v}">${obj[v]}</button>`).join('')}</div>`,curStyle=c.style||Object.keys(LOOK0.style).find(s=>LOOK0.style[s].pst===L.pst)||'';
   return`<details class="lkd" ${LKOPEN?'open':''}><summary>🎨 ${z.look}</summary><div class="lk"><div class="lk-prev"><canvas id="lkc" width="48" height="99"></canvas><canvas id="lkp" width="64" height="64"></canvas></div><div class="lk-opts"><p class="lblc">${z.skin}</p>${sw('skin',LOOK0.skin)}<p class="lblc">${z.hair}</p>${ch('style',z.styles,curStyle)}<p class="lblc">${z.hairC}</p>${sw('hair',LOOK0.hair)}

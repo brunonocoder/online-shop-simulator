@@ -88,7 +88,7 @@ Object.assign(PROD,{cocooil:{cat:'beauty',cost:62000,ref:159000,rr:.025,base:110
  fishtreat:{cat:'pet',cost:36000,ref:89000,rr:.02,base:140,season:[1,1,1,1,1,1,1,1,1,1,1.1,1.1],tags:[],moq:50},
  coconutbowl:{cat:'life',cost:42000,ref:119000,rr:.03,base:100,season:[1,1,1,1,1,1,1,1,1,1.1,1.3,1.3],tags:['gift'],moq:50}});
 const ISLP={beauty:'cocooil',fashion:'strawhat',pet:'fishtreat',life:'coconutbowl'};
-Object.assign(ST.vi.pn,{cocooil:'Dầu dừa ép lạnh (Đảo Dừa)',strawhat:'Nón cói đan tay (Đảo Dừa)',fishtreat:'Cá khô cho mèo (Đảo Dừa)',coconutbowl:'Bát gáo dừa (Đảo Dừa)'});
+Object.assign(ST.vi.pn,{cocooil:'Dầu dừa ép lạnh (Đảo Dừa)',strawhat:'Nón cói đan tay (Đảo Dừa)',fishtreat:'Cá khô cho mèo (Đảo Dừa)',coconutbowl:'Chén gáo dừa (Đảo Dừa)'});
 Object.assign(ST.en.pn,{cocooil:'Cold-pressed coconut oil (Coconut Isle)',strawhat:'Hand-woven straw hat (Coconut Isle)',fishtreat:'Dried fish cat treats (Coconut Isle)',coconutbowl:'Coconut shell bowl (Coconut Isle)'});
 {const _pi=prodIcon;prodIcon=function(k){if(PICON[k])return PICON[k];if(!ISLP_KEYS.includes(k))return _pi(k);const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),P=(cl,a,b,w,h)=>{x.fillStyle=cl;x.fillRect(a,b,w||1,h||1)};
   if(k==='cocooil'){P('#f6efd8',10,9,12,20);P('#ffffff',11,10,3,18);P('#d8cfb4',19,9,3,20);P('#6b4428',12,4,8,5);P('#8a5a36',13,4,3,2);P('#5e3a22',11,15,10,8);disc(x,16,19,3,'#f4efe4');P('#3f8a42',13,13,6,2)}
@@ -99,19 +99,19 @@ Object.assign(ST.en.pn,{cocooil:'Cold-pressed coconut oil (Coconut Isle)',strawh
 const ISLP_KEYS=Object.values(ISLP);
 // ---------- text ----------
 const V20T={vi:{
- ferryQ:['⛴ Phà ra Đảo Dừa. Khứ hồi ₫20k, đi mất 1 ô thời gian.','Trên đảo có HTX làm hàng thủ công, ngọn hải đăng để chụp ảnh sản phẩm, và vỏ ốc đẹp nằm rải rác.'],ferryGo:'Lên phà (₫20k · 1 ô)',ferryBack:'⛴ Về đất liền',ferryArr:'Tới Đảo Dừa! Gió biển mát rượi.',ferryHome:'Đã về bến phà.',ferryLab:'⛴ Bến phà',
+ ferryQ:['⛴ Phà ra Đảo Dừa. Khứ hồi ₫20k, đi mất 1 ô thời gian.','Trên đảo có HTX đồ thủ công, ngọn hải đăng chụp hình sản phẩm rất ăn ảnh, và nhiều vỏ ốc đẹp dọc bãi cát.'],ferryGo:'Lên phà (₫20k · 1 ô)',ferryBack:'⛴ Về đất liền',ferryArr:'Tới Đảo Dừa! Gió biển mát rượi.',ferryHome:'Đã về bến phà.',ferryLab:'⛴ Bến phà',
  bien1:n=>[`Chào con! Cô là Hai Biển, ở HTX Dừa Biển.`,'Cả xóm đảo làm hàng bằng tay: ép dầu, đan nón, phơi cá, làm bát gáo dừa.','Hàng tụi cô không có trên mấy shop lớn. Mỗi tháng làm được ít thôi, nên bán được giá.'],
  coopT:(p,c,r,left)=>`🥥 Hàng của HTX: <b>${p}</b><br><small>Giá vốn ${c} · giá bán gợi ý ${r} · tháng này còn ${left} sản phẩm</small>`,coopAdd:f=>`Nhận bán hàng HTX (phí lên sàn ${f})`,coopBuy:(q,c)=>`Lấy ${q} sản phẩm · ${c}`,coopLeft:'Tháng này HTX hết hàng rồi. Tháng sau quay lại nha con.',coopDone:p=>`Đã nhận bán ${p}. Tháng sau lên sàn. Nhớ chụp ảnh đẹp ở hải đăng!`,coopFull:'Shop hết chỗ đăng sản phẩm mới. Mở rộng shop trước nha.',coopNote:'Hàng độc quyền: đối thủ không bán, khách ít so giá, nhưng mỗi tháng HTX chỉ làm 150 sản phẩm.',bienLab:'Cô Hai Biển',
- shell:(n)=>`🐚 Nhặt được vỏ ốc đẹp! (${n}/5)`,shellAll:'🐚 Đủ 5 vỏ ốc! Cô Hai Biển làm cho bạn một chiếc vòng: khách ghé shop thích lắm.',shellLab:'🐚 Vỏ ốc',
+ shell:(n)=>`🐚 Nhặt được vỏ ốc đẹp! (${n}/5)`,shellAll:'🐚 Đủ 5 vỏ ốc! Cô Hai Biển kết tặng bạn dây chuông ốc treo góc quay hàng: khách xem clip khen rần rần!',shellLab:'🐚 Vỏ ốc',
  lightLab:'📸 Chụp ảnh ở hải đăng',studioLab:'📸 Thuê studio chụp ảnh',homeShoot:'📸 Chụp ảnh sản phẩm tại nhà',pickP:'Chọn sản phẩm để chụp',
  trendLab:'📈 Xem xu hướng chợ đêm',trendT:'📈 Xu hướng tháng sau (khảo sát chợ đêm)',trendRow:(p,d)=>`${p}: ${d>=0?'↑':'↓'} ${Math.abs(d)}% so với tháng này`,trendHot:p=>`Món đang lên: <b>${p}</b>. Chuẩn bị hàng và quảng cáo trước khi đối thủ kịp nhập.`,trendNote:'Dựa trên mùa vụ và lịch sale. Tham khảo thôi, không chắc 100%.',trendDone:'Hôm nay bạn đã khảo sát rồi.',
  // mini-games
- phT:'📸 Chụp ảnh sản phẩm',phH:'Chọn phông nền, rồi bấm Chụp khi tâm ngắm trùng sản phẩm và thanh nét ở vùng xanh. 3 lần chụp.',phBg:['Gỗ ấm','Trắng tối giản','Thiên nhiên'],phSnap:'📸 Chụp',phRes:(s,l)=>`Ảnh đẹp ${s}/100 (${l}). Ảnh tốt giúp khách bấm mua nhiều hơn.`,phLoc:{home:'tại nhà',studio:'studio',island:'hải đăng'},phPick:'Chọn phông nền:',
+ phT:'📸 Chụp ảnh sản phẩm',phH:'Chọn phông nền, căn sản phẩm vào giữa tâm ngắm rồi bấm Chụp lúc thanh lấy nét chạm vùng xanh (3 tấm).',phBg:['Gỗ ấm','Trắng tối giản','Thiên nhiên'],phSnap:'📸 Chụp',phRes:(s,l)=>`Độ bắt mắt: ${s}/100 (${l}). Hình sản phẩm chỉn chu giúp khách dễ chốt đơn hơn.`,phLoc:{home:'tại nhà',studio:'studio',island:'hải đăng'},phPick:'Chọn phông nền:',
  seoT:'✍️ Viết tiêu đề sản phẩm',seoH:'Chạm từ khóa để thêm vào tiêu đề (tối đa 60 ký tự). Từ khóa đúng và được tìm nhiều giúp khách thấy shop. Tránh từ spam và mượn tên hãng.',seoLen:n=>`${n}/60 ký tự`,seoOk:'Đăng tiêu đề',seoVol:'lượt tìm',seoRes:(s,w)=>`Điểm tiêu đề ${s}/100.${w?' '+w:''}`,seoSpam:'Từ spam làm sàn hạ hiển thị.',seoBrand:'Mượn tên hãng có thể bị gỡ sản phẩm.',seoFirst:'Nên để tên sản phẩm ở đầu.',seoClear:'Xóa',
- kw:{beauty:['chính hãng','dưỡng ẩm','da nhạy cảm','kiềm dầu','mini size','date xa'],fashion:['form rộng','unisex','cotton','chống nắng','nhiều size','có sẵn'],pet:['cho mèo','khử mùi','an toàn','gói lớn','giá sỉ','chính hãng'],life:['tiện lợi','nhỏ gọn','sạc USB','giữ nhiệt','cao cấp','quà tặng']},spam:['rẻ nhất VN','HOT 2027 !!!'],brand:'auth giống hãng',
- lvT:'🎥 Livestream bán hàng',lvH:'Bình luận chạy liên tục. Chọn đúng cách xử lý: trả lời câu hỏi, ghim sản phẩm khi khách hỏi giá, tung mã khi khách chê đắt, chặn bình luận spam.',lvA:['💬 Trả lời','📌 Ghim SP','🎟 Tung mã','🚫 Chặn'],lvView:n=>`👀 ${n} người xem`,lvRes:(s,v)=>`Livestream ${s}/100 · đỉnh ${v} người xem. Đơn tháng này tăng nhờ live.`,
+ kw:{beauty:['chính hãng','dưỡng ẩm','da nhạy cảm','kiềm dầu','mini size','date xa'],fashion:['form rộng','unisex','cotton','chống nắng','nhiều size','có sẵn'],pet:['cho mèo','khử mùi','an toàn','gói lớn','giá sỉ','chính hãng'],life:['tiện lợi','nhỏ gọn','sạc USB','giữ nhiệt','cao cấp','quà tặng']},spam:['rẻ nhất VN','HOT 2027 !!!'],brand:'chuẩn auth như hãng',
+ lvT:'🎥 Livestream bán hàng',lvH:'Bình luận chạy liên tục. Chọn đúng cách xử lý: trả lời câu hỏi, ghim sản phẩm khi khách hỏi giá, tung mã khi khách chê đắt, chặn bình luận spam.',lvA:['💬 Trả lời','📌 Ghim SP','🎟 Tung mã','🚫 Chặn'],lvView:n=>`👀 ${n} người xem`,lvRes:(s,v)=>`Điểm phiên live: ${s}/100 · cao nhất ${v} mắt xem. Đơn tự nhiên tháng này tăng thêm!`,
  lvC:[[0,'Da dầu dùng được không shop?'],[0,'Ship mấy ngày vậy?'],[0,'Có hàng sẵn không?'],[0,'Hạn dùng tới khi nào?'],[1,'Giá bao nhiêu vậy?'],[1,'Link sản phẩm đâu ạ?'],[1,'Cho xin link với'],[2,'Có mã giảm giá không?'],[2,'Đắt quá shop ơi'],[2,'Mua 2 có bớt không?'],[3,'Kiếm tiền online 5tr/ngày, ib mình!!!'],[3,'xem live bên kia rẻ hơn kìa 🤡'],[3,'Follow chéo không?']],
- qcT:'🔍 Kiểm hàng nhập',qcH:'Hàng chạy trên băng chuyền. Chạm vào sản phẩm lỗi (móp, rò rỉ, sai màu, rách nhãn) trước khi trôi qua. Chạm nhầm hàng tốt bị trừ điểm.',qcRes:(c,d,f)=>`Bắt được ${c}/${d} hàng lỗi · chạm nhầm ${f}. Tháng này ít hàng hoàn hơn.`,qcLab:'🔍 Kiểm hàng nhập (1 ô)',qcNone:'Chưa có hàng để kiểm.',qcDone:'Hôm nay bạn đã kiểm hàng rồi.',
+ qcT:'🔍 Kiểm hàng nhập',qcH:'Hàng chạy trên băng chuyền. Chạm vào sản phẩm lỗi (móp, rò rỉ, sai màu, rách nhãn) trước khi trôi qua. Chạm nhầm hàng tốt bị trừ điểm.',qcRes:(c,d,f)=>`Loại được ${c}/${d} món lỗi · bấm nhầm ${f} món. Nhờ lọc kỹ nên tháng này giảm hẳn đơn hoàn.`,qcLab:'🔍 Kiểm hàng nhập (1 ô)',qcNone:'Chưa có hàng để kiểm.',qcDone:'Hôm nay bạn đã kiểm hàng rồi.',
  seoLap:'✍️ Viết tiêu đề SEO (mini-game) · 1 ô',liveLap:'🎥 Livestream (mini-game) · 2 ô',
  // ops board
  opsT:'📋 Việc hôm nay',ops:{buy:'Nhập hàng',seo:'Viết tiêu đề SEO',media:'Quay video / chụp ảnh',qc:'Kiểm hàng',pack:'Đóng gói',ship:'Gửi hàng cho anh Tùng',sleep:'Ngủ chốt tháng'},opsHint:'Chạm một việc để đi tới đó.',
@@ -139,13 +139,13 @@ LOOKS.bien={skin:'#c98c62',hair:'#3a2a22',style:'bun',top:'#3f8f9a',bot:'#3a2c38
 NPCS.bien={map:'island',tx:8,ty:9,dir:0};NPCS.bien.x=8*TS+8;NPCS.bien.y=9*TS+14;
 ACH.push('shells','island');ST.vi.achT.shells=['Nhà sưu tầm','Nhặt đủ 5 vỏ ốc trên Đảo Dừa'];ST.en.achT.shells=['Collector','Find all 5 shells on Coconut Isle'];ST.vi.achT.island=['Hàng độc quyền','Bán hàng của HTX Dừa Biển'];ST.en.achT.island=['Exclusive goods','Sell the Coconut Co-op\'s goods'];
 // ---------- ferry, island, studio, trends ----------
-function ferryGo(){const v=V();say(null,v.ferryQ,[{t:v.ferryGo,dis:S.slots<1||G.cash<2e4,fn:()=>{if(!use(1))return;G.cash-=2e4;sfx('engine');FADE=1;S.d.ferry=1;setMap('island',16,20,1);toast(v.ferryArr);hud();save();track('island',{m:G.month})}},{t:T.close,fn:()=>{}}])}
-function ferryBack(){FADE=1;sfx('engine');setMap('town',41,30,1);toast(V().ferryHome);hud()}
+function ferryGo(){const v=V();say(null,v.ferryQ,[{t:v.ferryGo,dis:S.slots<1||G.cash<2e4,fn:()=>{if(!use(1))return;G.cash-=2e4;sfx('engine');FADE=1;S.d.ferry=1;if(PL.ride){PL.ride=false;S.bikeP={x:40*TS+8,y:30*TS+13};S.bikePier=1}S.onIsl=G.month;setMap('island',16,20,1);if(S.bikePier)S.bikeP={x:40*TS+8,y:30*TS+13};toast(v.ferryArr);hud();save();track('island',{m:G.month})}},{t:T.close,fn:()=>{}}])}
+function ferryBack(){FADE=1;sfx('engine');S.onIsl=0;setMap('town',41,30,1);if(S.bikePier){S.bikeP={x:40*TS+8,y:30*TS+13};S.bikePier=0}toast(V().ferryHome);hud()}
 function talkBien(){const v=V();if(!S.flags.bien1){S.flags.bien1=1;S.hearts.bien=S.hearts.bien||0;heart('bien');return say('bien',v.bien1(S.name),null,coopMenu)}coopMenu()}
 function coopMenu(){const v=V(),k=ISLP[catOf()],P=PROD[k],has=G.prods.findIndex(p=>p.key===k),used=S.coopM===G.month?S.coopQ||0:0,left=150-used;
   const opts=[];if(has<0){const full=G.prods.length>=TIER[tierOf()].slots,f=newProdFee(G);opts.push({t:v.coopAdd(money(f)),dis:full||G.cash-estBuy()<f,fn:()=>{if(addProduct(G,k)){syncD();sfx('cash');ach('island');say('bien',[v.coopDone(pn(k))]);hud();save()}else toast(v.coopFull)}})}
   else if(left<=0)return say('bien',[v.coopLeft]);
-  else[50,100].filter(q=>q<=left).forEach(q=>{const c=q*unitCost(G,G.prods[has],'local',q);opts.push({t:v.coopBuy(q,money(c)),dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;const d=D.prods[has];d.delta=Math.max(0,d.delta)+q;d.ch='local';S.coopM=G.month;S.coopQ=used+q;sfx('cash');toast(T.bought(q,pn(k)));hud();save()}})});
+  else[50,100,150].filter(q=>q<=left).forEach(q=>{const c=q*unitCost(G,G.prods[has],'local',q);opts.push({t:v.coopBuy(q,money(c)),dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;const d=D.prods[has];d.delta=Math.max(0,d.delta)+q;d.ch='local';S.coopM=G.month;S.coopQ=used+q;sfx('cash');toast(T.bought(q,pn(k)));hud();save()}})});
   say('bien',[v.coopT(pn(k),money(unitCost(G,{key:k},'local',100)),money(P.ref),left)+`<br><small>${v.coopNote}</small>`],[...opts,{t:T.close,fn:()=>{}}])}
 function pickShell(k){S.shells=S.shells||{};if(S.shells[k])return;S.shells[k]=1;const n=Object.keys(S.shells).length;sfx('ting');if(n>=5){ach('shells');G.rating=Math.min(100,G.rating+2);say('bien',[V().shellAll]);}else toast(V().shell(n));hud();save()}
 function trendBoard(){const v=V();if(S.d.trend)return toast(v.trendDone);if(!use(1))return;S.d.trend=1;const nm=moy(G.month+1),cm=moy(G.month),f=k=>{const P=PROD[k];return SEASON[nm-1]*P.season[nm-1]*(CAMP[nm]?CAMP[nm][1]*.6+.4:1)},g=k=>{const P=PROD[k];return SEASON[cm-1]*P.season[cm-1]*(CAMP[cm]?CAMP[cm][1]*.6+.4:1)};
@@ -160,8 +160,8 @@ function photoGame(i,loc,done){const v=V(),p=G.prods[i],img=new Image();img.src=
   ctl.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{bg=+b.dataset.bg;sfx('tick');ctl.innerHTML=`<button class="go" id="snap" style="width:100%;font-size:18px">${v.phSnap}</button>`;$('snap').onclick=snap;t0=performance.now()});
   const pos=t=>({x:80+Math.sin(t*1.3)*34+Math.sin(t*2.9)*10,y:92+Math.cos(t*1.1)*26}),focus=t=>(Math.sin(t*2.2)+1)/2;
   function snap(){if(bg<0||!run)return;const t=(performance.now()-t0)/1000,q=pos(t),d=Math.hypot(q.x-80,q.y-92),aim=Math.max(0,1-d/40),fz=focus(t),fs=fz>.72?1:fz>.5?.6:.25;shots.push(aim*.55+fs*.45);flash=1;sfx('click');if(shots.length>=3){run=false;setTimeout(fin,500)}}
-  function fin(){const best=[...shots].sort((a,b)=>b-a).slice(0,2),q=(best[0]+best[1])/2,catBest={beauty:1,fashion:2,pet:2,life:0}[catOf()],mult={home:.75,studio:.95,island:1}[loc]*(bg===catBest?1.08:1)*(loc==='island'&&bg===2?1.06:1),sc=Math.max(0,Math.min(1,q*mult));
-    p.photo=Math.max(p.photo||0,Math.round(sc*2*100)/100);S.d.video=(S.d.video||0);S.d.photo=(S.d.photo||0)+1;if(!D.focus.media)D.focus.media=1;sfx(sc>=.7?'win':'good');
+  function fin(){ctl.innerHTML='';const best=[...shots].sort((a,b)=>b-a).slice(0,2),q=(best[0]+best[1])/2,catBest={beauty:1,fashion:2,pet:2,life:0}[catOf()],mult={home:.75,studio:.95,island:1}[loc]*(bg===catBest?1.08:1)*(loc==='island'&&bg===2?1.06:1),sc=Math.max(0,Math.min(1,q*mult));
+    p.photo=Math.max(p.photo||0,Math.round(sc*2*100)/100);S.d.video=(S.d.video||0);S.d.photo=(S.d.photo||0)+1;sfx(sc>=.7?'win':'good');
     mgEnd(o,`<p><b>${v.phRes(Math.round(sc*100),v.phLoc[loc])}</b></p>`,()=>done(sc))}
   (function loop(){if(!document.body.contains(o))return;const t=(performance.now()-t0)/1000;x.fillStyle=bg<0?'#2a2433':bgs[bg][0];x.fillRect(0,0,160,200);if(bg>=0){x.fillStyle=bgs[bg][1];x.fillRect(0,130,160,70);if(bg===2){x.fillStyle='#ffe9a8';x.beginPath();x.arc(128,34,12,0,7);x.fill();x.fillStyle='#3f8fd0';x.fillRect(0,110,160,20)}}
     const q=bg<0?{x:80,y:92}:pos(t);if(img.complete)x.drawImage(img,q.x-24,q.y-24,48,48);x.strokeStyle='#fff';x.lineWidth=1;x.strokeRect(20,32,120,120);x.beginPath();x.moveTo(80,82);x.lineTo(80,102);x.moveTo(70,92);x.lineTo(90,92);x.stroke();
@@ -169,18 +169,18 @@ function photoGame(i,loc,done){const v=V(),p=G.prods[i],img=new Image();img.src=
     shots.forEach((s,k)=>{x.fillStyle=s>.7?'#7fe08a':s>.45?'#ffd35c':'#e8443a';x.fillRect(22+k*14,160,10,10)});if(flash>0){x.fillStyle=`rgba(255,255,255,${flash})`;x.fillRect(0,0,160,200);flash-=.08}requestAnimationFrame(loop)})()})}
 // ---------- mini-game: SEO title ----------
 function seoGame(i,done){const v=V(),p=G.prods[i],c=catOf(),main=pn(p.key).replace(/ \(.*\)$/,''),kw=v.kw[c].map((w,k)=>({w,vol:1+Math.floor(hsh(p.key+w,1)*4),rel:.55+hsh(p.key+w,2)*.45})),all=[...kw,...v.spam.map(w=>({w,vol:4,rel:0,spam:1})),{w:v.brand,vol:5,rel:0,brand:1}].sort((a,b)=>hsh(a.w,3)-hsh(b.w,3));
-  track('mini',{g:'seo'});const o=mgShell(v.seoT,v.seoH,(cvm,x,o)=>{cvm.style.display='none';let pick=[main];const ctl=$('mgctl');
+  track('mini',{g:'seo'});const o=mgShell(v.seoT,v.seoH,(cvm,x,o)=>{cvm.style.display='none';let pick=[main];all.unshift({w:main,vol:3,rel:1,main:1});const ctl=$('mgctl');
   const draw=()=>{const title=pick.join(' '),len=title.length;ctl.innerHTML=`<div class="seo-t">${title}</div><p class="small">${v.seoLen(len)}</p><div class="seo-kw">${all.map((k,j)=>`<button class="sopt${pick.includes(k.w)?' on':''}" data-j="${j}">${k.w}<small>${'▮'.repeat(k.vol)}</small></button>`).join('')}</div><div class="btns"><button id="seox">${v.seoClear}</button><button class="go" id="seook">${v.seoOk}</button></div>`;
     ctl.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const k=all[+b.dataset.j];if(pick.includes(k.w))pick=pick.filter(w=>w!==k.w);else if((pick.join(' ')+' '+k.w).length<=60)pick.push(k.w);else{sfx('miss');return}sfx('tick');draw()});
-    $('seox').onclick=()=>{pick=[main];draw()};$('seook').onclick=fin};
-  const fin=()=>{const chosen=all.filter(k=>pick.includes(k.w)),best=kw.map(k=>k.vol*k.rel).sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b,0)+3,got=3*(pick[0]===main?1:.7)+chosen.reduce((a,k)=>a+k.vol*k.rel,0),spam=chosen.filter(k=>k.spam).length,brand=chosen.some(k=>k.brand);
+    $('seox').onclick=()=>{pick=[];draw()};$('seook').onclick=fin};
+  const fin=()=>{if(!pick.length)pick=[main];const chosen=all.filter(k=>!k.main&&pick.includes(k.w)),best=kw.map(k=>k.vol*k.rel).sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b,0)+3,got=3*(pick[0]===main?1:pick.includes(main)?.7:.3)+chosen.reduce((a,k)=>a+k.vol*k.rel,0),spam=chosen.filter(k=>k.spam).length,brand=chosen.some(k=>k.brand);
     let sc=Math.min(1,got/best)-.2*spam-(brand?.3:0);sc=Math.max(0,Math.min(1,sc));const warn=[spam?v.seoSpam:'',brand?v.seoBrand:'',pick[0]!==main?v.seoFirst:''].filter(Boolean).join(' ');
-    p.seo=Math.max(p.seo||0,.5+sc);if(brand){G.pen+=1}S.d.list=(S.d.list||0)+1;if(!D.focus.list)D.focus.list=1;if(S.q==='list')S.q='pack';sfx(sc>=.7?'win':'good');ctl.innerHTML='';mgEnd(o,`<p><b>${v.seoRes(Math.round(sc*100),warn)}</b></p>`,()=>done(sc))};
+    p.seo=Math.max(p.seo||0,.6+.6*sc);if(brand){G.pen+=1}S.d.list=(S.d.list||0)+1;if(!D.focus.list)D.focus.list=1;if(S.q==='list')S.q='pack';sfx(sc>=.7?'win':'good');ctl.innerHTML='';mgEnd(o,`<p><b>${v.seoRes(Math.round(sc*100),warn)}</b></p>`,()=>done(sc))};
   draw()})}
 // ---------- mini-game: livestream ----------
 function liveGame(done){const v=V(),pool=v.lvC;track('mini',{g:'live'});const o=mgShell(v.lvT,v.lvH,(cvm,x,o)=>{
   const N=14,cm=[];let t0=performance.now(),idx=0,ok=0,bad=0,view=12,peak=12,vou=0,run=true,hearts=[];
-  for(let k=0;k<N;k++){const c=pool[Math.floor(Math.random()*pool.length)];cm.push({a:c[0],t:c[1],at:.8+k*1.7,s:0,u:USERS[Math.floor(Math.random()*USERS.length)]})}
+  for(let k=0;k<N;k++){const c=pool[Math.floor(Math.random()*pool.length)];cm.push({a:c[0],t:c[1],at:.8+k*2.05,s:0,u:USERS[Math.floor(Math.random()*USERS.length)]})}
   const ctl=$('mgctl');ctl.innerHTML=`<div class="lv-btns">${v.lvA.map((a,k)=>`<button class="sopt" data-a="${k}">${a}</button>`).join('')}</div>`;
   const cur=()=>{const t=(performance.now()-t0)/1000;return cm.find(c=>!c.s&&t>=c.at&&t<c.at+4.2)};
   ctl.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const c=cur();if(!c||!run)return;const a=+b.dataset.a;if(a===c.a){c.s=1;ok++;view+=6+Math.floor(Math.random()*6);for(let i=0;i<4;i++)hearts.push({x:130+Math.random()*20,y:150,v:20+Math.random()*20,l:1});sfx('good');if(a===2)vou++}else{c.s=2;bad++;view=Math.max(5,view-5);sfx('miss')}peak=Math.max(peak,view)});
@@ -188,9 +188,9 @@ function liveGame(done){const v=V(),pool=v.lvC;track('mini',{g:'live'});const o=
     if(face)x.drawImage(face,48,24,64,64);const pimg=prodIcon(P0().key);if(!loop.im){loop.im=new Image();loop.im.src=pimg}if(loop.im.complete)x.drawImage(loop.im,100,70,36,36);
     x.fillStyle='#e8443a';x.fillRect(4,4,26,10);x.fillStyle='#fff';x.font='7px Pixel';x.textAlign='left';x.textBaseline='middle';x.fillText('LIVE',8,9.5);x.fillStyle='#0008';x.fillRect(34,4,64,10);x.fillStyle='#fff';x.fillText(v.lvView(view),37,9.5);
     for(const h of hearts){h.y-=h.v*.016;h.l-=.012;x.fillStyle=`rgba(255,110,140,${Math.max(0,h.l)})`;x.fillRect(h.x,h.y,4,3);x.fillRect(h.x+1,h.y+3,2,1)}hearts=hearts.filter(h=>h.l>0);
-    const vis=cm.filter(c=>t>=c.at&&t<c.at+6).slice(-4);vis.forEach((c,k)=>{const y=126+k*18;x.fillStyle=c.s===1?'#2f6e36':c.s===2?'#7a2e2e':(t<c.at+4.2?'#4a4060':'#333');x.fillRect(4,y,152,16);x.fillStyle='#ffd35c';x.font='6px Pixel';x.fillText(c.u,7,y+5);x.fillStyle='#fff';x.font='7px Pixel';x.fillText(c.t.slice(0,32),7,y+12)});
+    const vis=cm.filter(c=>t>=c.at&&t<c.at+6).slice(-4);const cu=cur();vis.forEach((c,k)=>{const y=126+k*18;if(c===cu){x.fillStyle='#ffd35c';x.fillRect(3,y-1,154,18)}x.fillStyle=c.s===1?'#2f6e36':c.s===2?'#7a2e2e':(t<c.at+4.2?'#4a4060':'#333');x.fillRect(4,y,152,16);x.fillStyle='#ffd35c';x.font='6px Pixel';x.fillText(c.u,7,y+5);x.fillStyle='#fff';x.font='7px Pixel';x.fillText(c.t.slice(0,32),7,y+12)});
     cm.forEach(c=>{if(!c.s&&t>=c.at+4.2){c.s=3;bad++;view=Math.max(5,view-3)}});
-    if(run&&t>cm[N-1].at+4.4){run=false;const sc=Math.max(0,Math.min(1,ok/N-.03*Math.max(0,vou-2)));D.acts.live=1;S.d.live=(S.d.live||0)+1;G.mods.push({until:G.month,org:1+.18*sc});if(S.q==='b99')S.q='free';sfx(sc>=.7?'win':'good');ctl.innerHTML='';mgEnd(o,`<p><b>${v.lvRes(Math.round(sc*100),peak)}</b></p>`,()=>done(sc));return}
+    if(run&&t>cm[N-1].at+4.4){run=false;const sc=Math.max(0,Math.min(1,ok/N-.03*Math.max(0,vou-2)));D.acts.live=1;S.d.live=(S.d.live||0)+1;G.mods.push({until:G.month,org:.9+.18*sc});if(S.q==='b99')S.q='free';sfx(sc>=.7?'win':'good');ctl.innerHTML='';mgEnd(o,`<p><b>${v.lvRes(Math.round(sc*100),peak)}</b></p>`,()=>done(sc));return}
     requestAnimationFrame(loop)})()})}
 // ---------- mini-game: quality check ----------
 function qcGame(done){const v=V();track('mini',{g:'qc'});const o=mgShell(v.qcT,v.qcH,(cvm,x,o)=>{
@@ -205,7 +205,7 @@ function qcGame(done){const v=V();track('mini',{g:'qc'});const o=mgShell(v.qcT,v
       if(it.def===1){x.fillStyle='#5a3a2a';x.fillRect(X-4,96,7,3);x.fillRect(X-2,94,3,7)}if(it.def===2){x.fillStyle='#7fc8f0';x.fillRect(X+6,110,3,5);x.fillRect(X+7,115,2,3)}if(it.def===4){x.fillStyle='#e8e2d0';x.fillRect(X-8,100,9,4);x.fillStyle='#2a2a2a';x.fillRect(X-8,100,9,1)}}
     for(const f of fb){const a=1-(t-f.t);if(a<=0)continue;x.globalAlpha=a;x.fillStyle=f.c;x.font='14px Pixel';x.textAlign='center';x.fillText(f.s,f.x,70-(t-f.t)*20);x.globalAlpha=1}
     x.fillStyle='#2a1c14';x.font='8px Pixel';x.textAlign='left';x.fillText(`✓ ${caught}  ✗ ${fa}`,6,14);
-    if(run&&px(items[N-1],t)>180){run=false;const sc=Math.max(0,Math.min(1,(caught-fa*.5)/defs));S.d.qc=1;G.mods.push({until:G.month,rr:1-.35*sc});sfx(sc>=.7?'win':'good');mgEnd(o,`<p><b>${v.qcRes(caught,defs,fa)}</b></p>`,()=>done(sc));return}
+    if(run&&px(items[N-1],t)>180){run=false;const sc=Math.max(0,Math.min(1,(caught-fa*.5)/defs));S.d.qc=1;G.mods.push({until:G.month,rr:1-.45*sc});if(sc>=.75)G.rating=Math.min(100,G.rating+1);sfx(sc>=.7?'win':'good');mgEnd(o,`<p><b>${v.qcRes(caught,defs,fa)}</b></p>`,()=>done(sc));return}
     requestAnimationFrame(loop)})()})}
 function qcStart(){const v=V();if(S.d.qc)return toast(v.qcDone);const any=G.prods.some((p,i)=>p.stock>0||(D.prods[i]&&D.prods[i].delta>0));if(!any)return toast(v.qcNone);if(!use(1))return;qcGame(()=>{hud();save()})}
 // ---------- hook new interactions into the world ----------
@@ -216,12 +216,12 @@ function qcStart(){const v=V();if(S.d.qc)return toast(v.qcDone);const any=G.prod
   add({id:'shoot',map:'studio',tiles:[[4,4],[5,4]],r:26,fn:studioShoot,get lab(){return V().studioLab}});
   add({id:'light',map:'island',tiles:[[23,9]],r:26,fn:()=>photoStart('island'),get lab(){return V().lightLab}});
   add({id:'bien',npc:'bien',map:'island',tiles:[[8,9]],cx:NPCS.bien.x,cy:NPCS.bien.y-12,r:26,fn:talkBien});
-  add({id:'mirror',map:'room',tiles:[[7,2]],r:22,fn:wardrobe,get lab(){return V().wardLab}});
+  add({id:'mirror',map:'room',tiles:[[5,1]],r:34,fn:wardrobe,get lab(){return V().wardLab}});
   MAPS.island.shells.forEach(([a,b],k)=>add({id:'shell'+k,map:'island',tiles:[[a,b]],r:20,when:()=>!(S.shells&&S.shells[k]),fn:()=>pickShell(k),get lab(){return V().shellLab}}))}
 // laptop: SEO title game, interactive livestream, home photo shoot; box: stock check
 {const _m=menu;menu=function(who,text,opts){if(text===T.laptop&&S&&G){const v=V();opts=opts.filter(o=>!(o.t&&o.t.startsWith(T.live)));
   opts.splice(Math.max(0,opts.length-1),0,{t:v.seoLap+(S.d.list?' ✓':''),dis:S.d.list>=2,fn:()=>{const live=G.prods.map((p,i)=>[p,i]).filter(([p])=>p.live<=G.month+1);const go=i=>{if(!use(1))return;seoGame(i,()=>{hud();save()})};if(live.length===1)return go(live[0][1]);say(null,[v.pickP],live.map(([p,i])=>({t:pn(p.key),fn:()=>go(i)})))}},
-   {t:v.liveLap+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(!use(2))return;liveGame(()=>{hud();save()})}},{t:v.homeShoot+' · 1 ô'.replace('ô',LANG==='vi'?'ô':'slot'),fn:()=>photoStart('home')})}
+   {t:v.liveLap+(S.d.live?' ✓':''),dis:S.d.live>=1,fn:()=>{if(stockNow()<=0)return toast(T.needStock);if(!use(2))return;liveGame(()=>{hud();save()})}},{t:v.homeShoot+(LANG==='vi'?' · 1 ô':' · 1 slot')+((S.d.photo||0)>=1?' ✓':''),dis:(S.d.photo||0)>=2,fn:()=>photoStart('home')})}
   if(text&&text.startsWith&&text.startsWith(T.packT)&&S&&G){opts=[...opts,{t:V().qcLab+(S.d.qc?' ✓':''),dis:!!S.d.qc,fn:qcStart}]}
   return (text===T.laptop&&S&&G&&!opts.__g)?groupLap(who,text,opts,_m):_m(who,text,opts)}}
 // ---------- calmer, smoother traffic (no up-down jitter) ----------
@@ -231,9 +231,9 @@ function trafficUpdate(dt){if(CUR!=='town'||!S){VEH.length=0;return}const mw=MP(
   const obs=[[PL.x,PL.y,1],...WALKERS.filter(w=>w.init).map(w=>[w.x,w.y,0]),...(CAT.init?[[CAT.x,CAT.y,0]]:[]),...PETS.filter(p=>p.init).map(p=>[p.x,p.y,0])];
   for(const v of VEH){const lane=LANE[v.dir],len=v.kind==='van'?30:22;v.off=v.off||0;v.side=v.side||0;v.wait=v.wait||0;v.stop=v.stop||0;
     let near=null;for(const o of obs){const dx=(o[0]-v.x)*v.dir;if(dx>-8&&dx<len+30&&Math.abs(o[1]-v.y)<10){near=o;break}}
-    const carAhead=VEH.some(o=>o!==v&&o.dir===v.dir&&(o.x-v.x)*v.dir>0&&(o.x-v.x)*v.dir<(o.kind==='van'||v.kind==='van'?54:42));
+    const carAhead=VEH.some(o=>o!==v&&Math.abs(o.y-v.y)<10&&(o.x-v.x)*v.dir>0&&(o.x-v.x)*v.dir<(o.dir!==v.dir?64:o.kind==='van'||v.kind==='van'?54:42));if(v.side&&VEH.some(o=>o!==v&&o.dir!==v.dir&&Math.abs(o.y-(lane+v.side*14))<12&&(o.x-v.x)*v.dir>0&&(o.x-v.x)*v.dir<110))v.side=0;
     const anyClose=obs.some(o=>{const dx=(o[0]-v.x)*v.dir;return dx>-34&&dx<len+40&&Math.abs(o[1]-lane)<13});
-    if(near){v.wait+=dt;if(!v.side&&v.wait>.3){const want=near[1]>=lane?-1:1,ty=lane+want*14,oncoming=VEH.some(o=>o!==v&&o.dir!==v.dir&&Math.abs(o.y-ty)<10&&Math.abs(o.x-v.x)<70);if(!oncoming)v.side=want}
+    if(near){v.wait+=dt;if(!v.side&&v.wait>.3){let want=near[1]>=lane?-1:1;if((want>0?12*TS-3-lane:lane-10*TS-3)<10)want=-want;const ty=lane+want*14,oncoming=VEH.some(o=>o!==v&&o.dir!==v.dir&&Math.abs(o.y-ty)<10&&Math.abs(o.x-v.x)<70);if(!oncoming)v.side=want}
       if(near[2]){v.stop+=dt;if(v.stop>1.2&&!v.honk){v.honk=1;sfx('honk')}}}
     else{v.stop=0;if(!anyClose){v.side=0;v.wait=0}}
     const tgt=Math.max(10*TS+3-lane,Math.min(12*TS-3-lane,v.side*14)),stepL=22*dt;v.off+=Math.max(-stepL,Math.min(stepL,tgt-v.off));v.y=lane+v.off;
@@ -244,7 +244,7 @@ function trafficUpdate(dt){if(CUR!=='town'||!S){VEH.length=0;return}const mw=MP(
 const CRABS=[[6,15],[26,15],[12,18],[21,18]].map(([a,b])=>({x:a*TS+8,y:b*TS+12,hx:a*TS+8,t:Math.random()*5,d:1}));
 function crabsDraw(ts){if(CUR!=='island')return;const R2=v=>Math.round(v*SC);for(const c of CRABS){c.t+=.016;if(Math.sin(c.t*.7)>0)c.x+=c.d*.35;if(Math.abs(c.x-c.hx)>26)c.d*=-1;const X=c.x-camX,Y=c.y-camY,P=(a,b,w,h,col)=>{cx.fillStyle=col;cx.fillRect(R2(X+a),R2(Y+b),R2(w),R2(h))},l=Math.floor(ts/120)%2;
   P(-4,1,8,1,'#00000030');P(-3,-3,6,4,'#e8582f');P(-2,-4,4,1,'#ff7a4a');P(-5,-2+l,2,2,'#e8582f');P(3,-2+(1-l),2,2,'#e8582f');P(-2,-5,1,1,'#1a1418');P(1,-5,1,1,'#1a1418');P(-4,0,1,2,'#c8481f');P(3,0,1,2,'#c8481f')}}
-function mirrorDraw(){if(CUR!=='room')return;const R2=v=>Math.round(v*SC),X=7*TS+3-camX,Y=1*TS-6-camY,P=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(R2(X+a),R2(Y+b),R2(w),R2(h))};P(0,0,10,24,'#6b4428');P(1,1,8,22,'#9fd3e8');P(2,2,3,6,'#d8f1fb');P(1,15,8,8,'#7fbcd6');P(-1,24,12,2,'#5e3a22')}
+function mirrorDraw(){if(CUR!=='room')return;const R2=v=>Math.round(v*SC),X=5*TS+3-camX,Y=1*TS-6-camY,P=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(R2(X+a),R2(Y+b),R2(w),R2(h))};P(0,0,10,24,'#6b4428');P(1,1,8,22,'#9fd3e8');P(2,2,3,6,'#d8f1fb');P(1,15,8,8,'#7fbcd6');P(-1,24,12,2,'#5e3a22')}
 {const _d=drawFX18;drawFX18=function(ts){_d(ts);try{crabsDraw(ts);mirrorDraw();ferryDraw(ts)}catch(e){}}}
 function ferryDraw(ts){if(CUR!=='town')return;const R2=v=>Math.round(v*SC),bx=43.2*TS-camX,by=31.6*TS+Math.sin(ts/700)*1.2-camY,P=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(R2(bx+a),R2(by+b),R2(w),R2(h))};
   P(-4,10,40,3,'#00000025');P(-4,0,40,10,'#f4efe4');P(-4,7,40,3,'#2f6fb5');P(-2,0,36,2,'#d9443a');P(6,-14,20,14,'#e8e2d0');P(8,-12,4,4,'#9fd3e8');P(14,-12,4,4,'#9fd3e8');P(20,-12,4,4,'#9fd3e8');P(5,-16,22,2,'#d9443a');P(24,-24,3,10,'#3a3a44')}
@@ -277,7 +277,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // ---------- title screen, new-game setup, settings, about ----------
 const MT={vi:{cont:'▶ Tiếp tục',newg:'✨ Chơi mới',set:'⚙️ Cài đặt',ach:'🏆 Thành tựu',about:'ℹ️ Giới thiệu',back:'◂ Quay lại',tag:'Một năm mở shop online ở thị trấn ven biển',newT:'Chơi mới',s1:'1 · Nhân vật',s2:'2 · Bán gì',s3:'3 · Độ khó',start:'Bắt đầu ▶',saveM:(m,c)=>`${m} · ${c}`,ver:'v2.0',
   setT:'Cài đặt',lang:'Ngôn ngữ',music:'Nhạc nền',sfx:'Âm thanh',autoD:'Tự chạy hội thoại',text:'Cỡ chữ',on:'Bật',off:'Tắt',norm:'Thường',big:'Lớn',run:'Tốc độ đi mặc định',runL:['Đi bộ','Chạy ×2','Chạy ×3'],
-  aboutT:'Giới thiệu',aboutP:['Game học cách vận hành shop online: phí sàn, thuế, tiền mặt, tồn kho, quảng cáo, đánh giá, nợ và lãi.','Mọi nhân vật, cửa hàng, sàn và địa điểm đều hư cấu. Số liệu được đơn giản hóa. Thông tin luật & thuế cập nhật tới 24/12/2026, không phải tư vấn pháp lý, thuế hay tài chính.','Làm bởi Phat (Tiến Phát) cùng Claude. Mã nguồn công khai trên GitHub.'],achT:'Thành tựu',achN:(a,b)=>`Đã mở ${a}/${b}`,
+  aboutT:'Giới thiệu',aboutP:['Trò chơi mô phỏng vận hành shop online: phí sàn, thuế, dòng tiền, tồn kho, quảng cáo, đánh giá, nợ và lãi.','Mọi nhân vật, cửa hàng, sàn và địa điểm đều hư cấu. Số liệu được đơn giản hóa. Thông tin luật & thuế cập nhật tới 24/12/2026, không phải tư vấn pháp lý, thuế hay tài chính.','Phát triển bởi Tiến Phát (Phat) cùng Claude. Mã nguồn mở trên GitHub.'],achT:'Thành tựu',achN:(a,b)=>`Đã mở ${a}/${b}`,
   catD:{beauty:'Biên lời tốt, nhiều mùa sale. Khách hay so giá.',fashion:'Theo mùa rõ, nhiều size dễ hoàn hàng.',pet:'Khách quay lại đều, hàng cồng kềnh.',life:'Đa dạng, hợp làm quà dịp cuối năm.'}},
  en:{cont:'▶ Continue',newg:'✨ New game',set:'⚙️ Settings',ach:'🏆 Achievements',about:'ℹ️ About',back:'◂ Back',tag:'One year running an online shop in a seaside town',newT:'New game',s1:'1 · Character',s2:'2 · What to sell',s3:'3 · Difficulty',start:'Start ▶',saveM:(m,c)=>`${m} · ${c}`,ver:'v2.0',
   setT:'Settings',lang:'Language',music:'Music',sfx:'Sound effects',autoD:'Auto-advance dialogue',text:'Text size',on:'On',off:'Off',norm:'Normal',big:'Large',run:'Default walking speed',runL:['Walk','Run ×2','Run ×3'],
@@ -337,7 +337,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .tv-b{width:100%;margin:6px 0;font-size:18px;padding:12px}.tv-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tv-row .tv-b{margin:0}
 .tv-cont{display:flex!important;align-items:center;gap:12px;width:100%;margin:10px 0 6px;text-align:left;padding:10px 12px}.tv-cont img{width:56px;height:56px;image-rendering:pixelated;border-radius:8px;background:#fff8}.tv-cont span{display:flex;flex-direction:column}.tv-cont b{font-size:20px}.tv-cont small{font-size:13px;opacity:.85}
 .tv-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.tv-top b{font-size:20px;flex:1}.tv-top .tv-lang{margin-left:auto}
-.tv-steps{position:sticky;top:-18px;z-index:2;display:flex;gap:6px;background:var(--parch,#f6e3b4);padding:6px 0;margin:0 -2px}.tv-steps a{flex:1;text-align:center;font-size:13px;padding:5px;border:2px solid #c9a06a;border-radius:8px;color:#3a2a1e;text-decoration:none;background:#fffaf0}
+.tv-steps{position:sticky;top:0;z-index:2;display:flex;gap:6px;background:var(--parch,#f6e3b4);padding:6px 0;margin:0 -2px}.tv-steps a{flex:1;text-align:center;font-size:13px;padding:5px;border:2px solid #c9a06a;border-radius:8px;color:#3a2a1e;text-decoration:none;background:#fffaf0}
 .tv-h{margin:14px 0 6px;font-size:17px;border-bottom:2px dashed #c9a06a;padding-bottom:3px}.tv-ci{display:flex;gap:2px}.tv-ci img{width:26px;height:26px;image-rendering:pixelated}.tv-df .sopt{flex:1;font-size:16px;padding:8px}
 .tv-set p{margin:10px 0 4px}.tv-tg{display:flex;gap:4px}.tv-tg button{flex:1;margin:0;padding:7px}.tv-tg button[aria-pressed=true]{background:linear-gradient(#ffe9a8,#f3c27e);outline:2px solid #5c9e34}
 .tv-ach{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tv-ach div{background:#fffaf0;border:2px solid #c9a06a;border-radius:8px;padding:6px;opacity:.55}.tv-ach div.on{opacity:1;border-color:#5c9e34}.tv-ach b{display:block;font-size:13px}.tv-ach small{font-size:11px}
@@ -349,7 +349,7 @@ WALK_WP.push([36,14],[40,19],[34,9],[43,8],[38,23],[44,16]);
 let islandWarn=0;setInterval(()=>{try{if(S&&CUR==='island'&&S.slots<=0&&islandWarn!==G.month){islandWarn=G.month;toast(LANG==='vi'?'⏳ Hết giờ rồi! Ra bến phà về nhà ngủ chốt tháng.':'⏳ Out of time! Take the ferry home and sleep to close the month.')}}catch(e){}},1000);
 {const _q=QTARGET;Object.defineProperty(window,'__qt',{value:1})}
 // ---------- laptop menu grouped: sell now / marketing / reports & shop ----------
-const LG={vi:{mkt:n=>`📣 Marketing & nội dung (${n})`,mng:'🛠 Báo cáo & quản lý shop',mktT:'📣 Marketing: làm khách thấy và tin shop',mngT:'🛠 Báo cáo, kỹ năng, sản phẩm, nâng cấp',back:'◂ Quay lại'},en:{mkt:n=>`📣 Marketing & content (${n})`,mng:'🛠 Reports & shop management',mktT:'📣 Marketing: get seen and trusted',mngT:'🛠 Reports, skills, products, upgrades',back:'◂ Back'}};
+const LG={vi:{mkt:n=>`📣 Marketing & nội dung (${n})`,mng:'🛠 Báo cáo & quản lý shop',mktT:'📣 Marketing & nội dung: kéo lượt xem, tăng uy tín',mngT:'🛠 Báo cáo, kỹ năng, sản phẩm, nâng cấp',back:'◂ Quay lại'},en:{mkt:n=>`📣 Marketing & content (${n})`,mng:'🛠 Reports & shop management',mktT:'📣 Marketing: get seen and trusted',mngT:'🛠 Reports, skills, products, upgrades',back:'◂ Back'}};
 function groupLap(who,text,opts,base){const g=LG[LANG],isM=o=>[T.lst,T.vid,V().seoLap,V().liveLap,V().homeShoot].some(s=>o.t&&o.t.startsWith(s.split(' · ')[0])),isR=o=>[STx.repBtn,STx.shopBtn,STx.skBtn,STx.newBtn,mx().up,STx.mallBtn,STx.mallOn].some(s=>s&&o.t&&o.t.startsWith(s));
     const mk=opts.filter(isM),mg=opts.filter(o=>isR(o)&&!isM(o)),top=opts.filter(o=>!isM(o)&&!isR(o)),left=mk.filter(o=>!o.dis).length;
     const sub=(title,list)=>()=>{const l=[...list,{t:g.back,fn:()=>laptop()}];l.__g=1;base(null,title,l)};

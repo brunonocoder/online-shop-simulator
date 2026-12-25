@@ -11,7 +11,8 @@ A cozy pixel story game (farm-sim style town, original art) about running a smal
 - **Each month is one playable day**: a morning plan (price, ads, sales), then 6 time slots to spend around town, then the month result.
 - **Real shop maths underneath**: platform fees, tax, cost of goods, returns, ads and ROAS, stock, bulk prices, payout delay, holidays.
 - **People and drama**: a mentor, a rival seller with her own past, a supplier, a courier, a best friend you can hire, a livestreamer and a first loyal customer. Choices change friendships, the rival track and the ending.
-- **7 endings** and two mini-games (Speed Packing, Rush Delivery).
+- **7 endings** and many mini-games (packing, delivery, photo shoot, SEO title, livestream, stock check).
+- **Live orders and competition** (v2.1): orders arrive during the day, a courier cut-off, buyer chats and problems to handle, and a search page that shows your rank against other shops.
 - Stock from the wholesale market (instant) or online suppliers on your laptop (brand distributor or international wholesale: cheaper, arrives next month, minimum orders, defects).
 - Works on phone (tap to walk, drag for joystick, 🏃 run ×3) and desktop (WASD/arrows, Shift to run, E to interact). ? opens a bullet-point guide.
 
@@ -34,6 +35,7 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `juice.js` | Game feel: coin bursts, cash ticker, shake, emote bubbles, dust, month-end tally |
 | `rush.js` | Rush Hour mini-game (live buyers, price reactions, chat, haggling, COD checks) |
 | `extra.js` | Mailbox letters and shop upgrades |
+| `v21t.js`, `v21.js`, `v21ui.js`, `v21w.js` | v2.1: texts, live orders + competition engine, Seller Hub / search / forum / wallet UI, world life |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
 | `sim1.js` | Headless balance simulator (`node sim1.js`) |
@@ -124,3 +126,12 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Calmer, smoother traffic; prettier buildings
 - New title screen, setup page, settings (music, sound, auto dialogue, text size, walking speed)
 - Review report: `docs/REPORT-v2.0.md`
+
+## v2.1 "Real Operations"
+- Live orders during the day: a ticker, a "to pack" counter, a courier pickup in the late afternoon, and 10 kinds of things to handle (buyer chats, risky COD, express orders, returns, fake orders, wholesale enquiries…)
+- Seller metrics (chat response, late shipments, cancellations, rank) change how many buyers you get; a Trusted Shop badge
+- Marketplace search: your rank against fictional local shops, overseas sellers, brand Mall stores and distributors, with sponsored slots, "why am I #N?" and monthly market events
+- Shop wallet: on the way → held by the platform → bank, safe-to-spend, early payout, last month's cash flow
+- Seller Forum (ask questions, help newbies, spot scams) and an account manager once your shop grows
+- More life in town: boats, gulls, kites, a bánh mì cart, park life, weddings, fireflies, fireworks, dolphins
+- Fixes from the Gemini v2.0 review: see `docs/REPORT-v2.1.md`

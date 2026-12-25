@@ -74,7 +74,7 @@ function laptop(){const o=[{t:rx().lap+(S.flags.rushSeen?'':` <b class="newtag">
   o.unshift({t:T.onl,fn:onlinePick});
   if(S.flags.fakeHit&&!S.flags.fakeDone)o.unshift({t:'⚠ '+STx.fakeLap,fn:fakeReviews});
   v18Lap(o);menu(null,T.laptop,o)}
-function onlinePick(){if(G.prods.length===1)return onlineSup(0);menu(null,T.onlWho,G.prods.map((p,i)=>({t:pn(p.key),fn:()=>onlineSup(i)})))}
+function onlinePick(){const L=G.prods.map((p,i)=>[p,i]).filter(([p])=>!ISLP_KEYS.includes(p.key));if(L.length===1)return onlineSup(L[0][1]);menu(null,T.onlWho,L.map(([p,i])=>({t:pn(p.key),fn:()=>onlineSup(i)})))}
 function onlineSup(i){const p=G.prods[i];menu(null,T.onlT+' · '+pn(p.key),['factory','china'].map(ch=>{const mq=moqOf(p,ch),uc=unitCost(G,p,ch,500);return{t:`${T.onlSup[ch]}<br><small>${T.onlSub[ch](money(uc),mq)}</small>`,fn:()=>onlineQty(i,ch)}}))}
 function onlineQty(i,ch){const p=G.prods[i],mq=moqOf(p,ch),qs=[...new Set([mq,100,200,500].filter(q=>q>=mq))].slice(0,4);
   say(null,[`${T.onlSup[ch]} · ${pn(p.key)}<br><small>${T.onlNote}</small>`],[...qs.map(q=>{const c=q*unitCost(G,p,ch,q);return{t:T.onlQ(q,money(c))+` · ${money(Math.round(c/q))}/${LANG==='vi'?'hộp':'unit'}`,dis:G.cash-estBuy()<c||S.slots<1,fn:()=>{if(G.cash-estBuy()<c)return toast(T.noCash);if(!use(1))return;G.cash-=c;S.d.onl=1;const good=Math.round(q*(1-SUP[ch].defect));p.incoming.push({q:good,uc:Math.round(c/good),at:G.month+SUP[ch].lead});sfx('cash');toast(T.onlDone(q,pn(p.key)));if(S.q==='buy')S.q='list';hud();save()}}}),{t:T.close,fn:()=>{}}])}
@@ -97,7 +97,7 @@ function sauOfferOld(){const k=tierOf()>=1&&!G.prods.some(p=>p.key==='serum')?'s
 function talkSau(){if(!S.flags.sau1){S.flags.sau1=1;heart('sau');say('sau',T.sau1(),null,talkSau);return}
   if(G.month===6&&!S.flags.copyAsked){S.flags.copyAsked=1;say('sau',STx.copyOffer,[{t:STx.copyCh[0],fn:()=>{S.flags.copyTake=G.month;say('sau',[STx.copyA],null,talkSau)}},{t:STx.copyCh[1],fn:()=>{heart('sau');say('sau',[STx.copyB],null,talkSau)}}]);return}
   const nk=sauOffer(),opts=[];
-  if(G.prods.length>1)G.prods.forEach((p,i)=>opts.push({t:`${pn(p.key)} · ${T.stock} ${p.stock+Math.max(0,D.prods[i].delta)}`,fn:()=>sauBuy(i)}));else return sauBuy(0,nk);
+  if(G.prods.filter(p=>!ISLP_KEYS.includes(p.key)).length>1)G.prods.forEach((p,i)=>!ISLP_KEYS.includes(p.key)&&opts.push({t:`${pn(p.key)} · ${T.stock} ${p.stock+Math.max(0,D.prods[i].delta)}`,fn:()=>sauBuy(i)}));else return sauBuy(0,nk);
   if(nk)opts.push({t:STx.newP(pn(nk),money(newProdFee(G))),fn:()=>pitchNew(nk)});
   opts.push({t:T.haggle,dis:S.flags['hag'+G.month],fn:()=>{S.flags['hag'+G.month]=1;heart('sau');say('sau',[T.haggled[S.hearts.sau%2]])}});
   menu('sau',STx.whichP,opts)}
@@ -398,12 +398,12 @@ function chapterEnd(n){const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.r
   $('cg').onclick=()=>{$('start').style.display='none';UI=false;nextMonth()}}
 function endKey(){if(G.over==='bankrupt')return'bankrupt';const F=S.flags;debtSettle();
   if(F.merge&&F.paid)return'merge';if(F.paid===1&&S.shortcut>=2)return'sale';if(F.paid===1)return S.rival>=1?'kind':'solo';if(F.paid===2)return'late';return'restart'}
-function ending(){const k=endKey();if(!S.flags.copy&&!S.flags.fakeRev)ach('honest');try{if(JSON.parse(localStorage.getItem('oss1-ends')||'[]').length>=6)ach('endings')}catch(e){};track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=S.early&&k==='restart'?X().earlyR(money(owedAll())):(T.endD[k]||STx.endD2[k]);S.ending=k;
+function ending(){const k=endKey();if(!S.early){if(S.flags.paid)ach('debt');if(!S.flags.copy&&!S.flags.fakeRev)ach('honest')}try{if(JSON.parse(localStorage.getItem('oss1-ends')||'[]').length>=6)ach('endings')}catch(e){};track('ending',{k,y2:S.y2?1:0});const tot=G.hist.reduce((a,h)=>a+h.profit,0),ord=G.hist.reduce((a,h)=>a+h.sold,0),t=T.endT[k]||STx.endT2[k],dsc=S.early&&k==='restart'?X().earlyR(money(owedAll())):(T.endD[k]||STx.endD2[k]);S.ending=k;
   sfx(k==='bankrupt'||k==='restart'?'lose':'great');
   card(`<p class="sub">${S.early?X().earlyEnd(T.month(moy(S.early),Math.ceil(S.early/12))):T.yearEnd}${S.diff&&S.diff!=="normal"?" · "+Z19().dn[S.diff]:""}</p><h1>${t}</h1><p>${dsc}</p><p class="note">${STx.tierEnd[tierOf()]}${G.mall?' '+STx.tierEndMall:''}</p>${LN(T.ordersTot,ord)}${LN(T.yearP,money(tot),tot>=0?'pos':'neg')}${LN(T.cash,money(G.cash))}${LN(T.debtLeft2,S.flags.paid?T.paidY:T.paidN+' · '+money(owedAll()))}${LN(T.rivalT,T.rivalV(S.rival))}
    ${heartGrid()}<p class="note">${endList(k)}</p>
    <button class="go" id="efb" style="width:100%;margin-bottom:8px;background:#7fb069">${FB().btn}</button>${k!=='bankrupt'?`<button class="go" id="rcp" style="width:100%;margin-bottom:8px;background:#e8a54b">${STx.rc.btn}</button><button class="go" id="y2" style="width:100%;margin-bottom:8px">${STx.y2}</button>`:''}<button id="again" style="width:100%;text-align:center">${T.again}</button>`);
-  try{const seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]');if(!seen.includes(k))seen.push(k);localStorage.setItem('oss1-ends',JSON.stringify(seen))}catch(e){}
+  try{const seen=JSON.parse(localStorage.getItem('oss1-ends')||'[]');if(!seen.includes(k)&&!S.early)seen.push(k);localStorage.setItem('oss1-ends',JSON.stringify(seen))}catch(e){}
   if($('y2'))$('y2').onclick=()=>{G.over=null;G.months=24;S.y2=1;begin(G);$('start').style.display='none';UI=false;nextMonth()};
   if($('rcp'))$('rcp').onclick=()=>{sfx('click');recap(k,t)};$('efb').onclick=()=>{sfx('click');survey('ending')};
   $('again').onclick=()=>{try{localStorage.removeItem('oss1-save')}catch(e){}location.reload()};save()}
