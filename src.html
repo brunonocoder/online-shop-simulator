@@ -7,6 +7,8 @@
 <meta name="description" content="A cozy pixel life-sim about running an online shop for a year. Free, in Vietnamese and English.">
 <meta name="theme-color" content="#e8a54b">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACVUlEQVR4XsWXPUhjQRDHJ3KCleCdoI2KKCcxooVpxEYEC0GwCcghh1xzNhbXGbRWBBsLKxtREVECNkIKIdioCDkOj0seMRzh4jWCH2ijYKHM6Kz79n1sMPv0B8nbt5md/39nd5O8EABAe1PdA17fmuy/s1CIxX9ufA1Mvyr6A+7SC7b83V/W6L4C39zEcZAJKE8u7sjHmmRAxWvQa6CZt805KsC4GtANkimlUmr5ZVwNIH6DZEqN8+KD/AFvjKCR95zNAJJobhD64cSiaFuxCSP9ke5h2/wcBuwLXOteDFP9fAzfE89N+FY4luD3+Y3Q/lg8EW1T/SoOA5211SKmrvGzaJvqV6EluC5Y9EJihVNxjUR6qY1XU/2qnq0CqdkoBfRPpSGT2RfiptqcX0a7CVkcKafthdZA0Ph+EfEe8AOr4hcnV80N/29CAEhm/otxqcKFLcf8UJe47/hU6cj/5+JeW0CtAQSFk2NRGFxJeyZsra+G8a1jYZLNydXBzU35njc7ojWA4qNWFkbjqwBWFtbD7Z4muEIsntkZcMRGhnbJCJvQGkAuD45FotuWv75ltYm3zT3F5uIwMrYHmyt9ZIpNlFQBlaP8L08D+cl++oxmjuK5ON2jOF9lE0hwx1ARR1AcsQ5f9pJ2CbCk8/Kct31XwAaXXa6CiqeBs+IJpJLLWjWMKwdtBcoBS87rLxPuwd+cXeqiJyP5XPJZLRe3I8jgKWDIwNK3lz+iJvi+/PSTnpiucaSLzVxRH2piXCBLwMlZTEWesHg4NV0FHVylEAa+5+P5I/pQHQw8SxQEAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBklEQVR4XmNkYGBg0JIX/w+iSQXXHr5kZARpPrs8liS9HCYFDD/OTGAwjlzMADaAJN1ogAXEX6MoCxbW3LICTF/3iSCKH3L/MQMTJbaDANgFl958AnOEHt0C08TyQQAeBiBvgJwEAlevHmXQ1rYGswmKgwLxxVLv/yD6/5c7RGFkPWAvwADMVhhAdgkugGJA6ZaLDE6KwgzsNVMYnNZ3IAy6fZaB4WYFwiKf3XA2RiyANJdb3Ea18GYFQ3j8AayOQHFBt48+QzdI2XqsasGGNGTwoEiiGADyMy6wcqEDw/XjZzCk8QYiPHCR/IwOwAbcuf2SYVYiJDkTC0B6QIARRJCboUDZGQCbLpTI2PPF/wAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -192,6 +194,7 @@ function sndBtn(){const b=$('snd');if(b){b.textContent=SND.on.music?'♪':'🔇'
 /*V21*/
 /*V21UI*/
 /*V21W*/
+/*V21ADS*/
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
 $('menub').onclick=()=>{if(S)showMenu()};

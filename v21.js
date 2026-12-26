@@ -23,7 +23,7 @@ function loTick(final){if(!LIVEON()||S.stage!=='day'&&!final)return;const L=LOs(
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
   if(!L.picked&&u>=4){L.picked=1;const a4=final?Math.round(P.sold*lcum(4)):L.arr,p4=Math.min(a4,packedAt(L,4));L.ship=p4;L.late1=Math.max(0,a4-p4);L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
-    if(!final){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4,L.late1),'p');toast(w.pickDone(p4,L.late1));sfx('honk')}}
+    if(!final&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4,L.late1),'p');toast(w.pickDone(p4,L.late1));sfx('honk')}}
   if(!final)spawnEx(L,u0,u,add);expireEx(L,final)}
 setInterval(()=>{try{if(S&&G&&S.stage==='day')loTick(false)}catch(e){}},600);
 {const _u=use;use=function(n){const ok=_u(n);if(ok)setTimeout(()=>{try{loTick(false)}catch(e){}},30);return ok}}

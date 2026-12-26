@@ -7,6 +7,8 @@
 <meta name="description" content="A cozy pixel life-sim about running an online shop for a year. Free, in Vietnamese and English.">
 <meta name="theme-color" content="#e8a54b">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACVUlEQVR4XsWXPUhjQRDHJ3KCleCdoI2KKCcxooVpxEYEC0GwCcghh1xzNhbXGbRWBBsLKxtREVECNkIKIdioCDkOj0seMRzh4jWCH2ijYKHM6Kz79n1sMPv0B8nbt5md/39nd5O8EABAe1PdA17fmuy/s1CIxX9ufA1Mvyr6A+7SC7b83V/W6L4C39zEcZAJKE8u7sjHmmRAxWvQa6CZt805KsC4GtANkimlUmr5ZVwNIH6DZEqN8+KD/AFvjKCR95zNAJJobhD64cSiaFuxCSP9ke5h2/wcBuwLXOteDFP9fAzfE89N+FY4luD3+Y3Q/lg8EW1T/SoOA5211SKmrvGzaJvqV6EluC5Y9EJihVNxjUR6qY1XU/2qnq0CqdkoBfRPpSGT2RfiptqcX0a7CVkcKafthdZA0Ph+EfEe8AOr4hcnV80N/29CAEhm/otxqcKFLcf8UJe47/hU6cj/5+JeW0CtAQSFk2NRGFxJeyZsra+G8a1jYZLNydXBzU35njc7ojWA4qNWFkbjqwBWFtbD7Z4muEIsntkZcMRGhnbJCJvQGkAuD45FotuWv75ltYm3zT3F5uIwMrYHmyt9ZIpNlFQBlaP8L08D+cl++oxmjuK5ON2jOF9lE0hwx1ARR1AcsQ5f9pJ2CbCk8/Kct31XwAaXXa6CiqeBs+IJpJLLWjWMKwdtBcoBS87rLxPuwd+cXeqiJyP5XPJZLRe3I8jgKWDIwNK3lz+iJvi+/PSTnpiucaSLzVxRH2piXCBLwMlZTEWesHg4NV0FHVylEAa+5+P5I/pQHQw8SxQEAAAAAElFTkSuQmCC">
+<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABBklEQVR4XmNkYGBg0JIX/w+iSQXXHr5kZARpPrs8liS9HCYFDD/OTGAwjlzMADaAJN1ogAXEX6MoCxbW3LICTF/3iSCKH3L/MQMTJbaDANgFl958AnOEHt0C08TyQQAeBiBvgJwEAlevHmXQ1rYGswmKgwLxxVLv/yD6/5c7RGFkPWAvwADMVhhAdgkugGJA6ZaLDE6KwgzsNVMYnNZ3IAy6fZaB4WYFwiKf3XA2RiyANJdb3Ea18GYFQ3j8AayOQHFBt48+QzdI2XqsasGGNGTwoEiiGADyMy6wcqEDw/XjZzCk8QYiPHCR/IwOwAbcuf2SYVYiJDkTC0B6QIARRJCboUDZGQCbLpTI2PPF/wAAAABJRU5ErkJggg==">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3494,7 +3496,7 @@ function loTick(final){if(!LIVEON()||S.stage!=='day'&&!final)return;const L=LOs(
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
   if(!L.picked&&u>=4){L.picked=1;const a4=final?Math.round(P.sold*lcum(4)):L.arr,p4=Math.min(a4,packedAt(L,4));L.ship=p4;L.late1=Math.max(0,a4-p4);L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
-    if(!final){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4,L.late1),'p');toast(w.pickDone(p4,L.late1));sfx('honk')}}
+    if(!final&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4,L.late1),'p');toast(w.pickDone(p4,L.late1));sfx('honk')}}
   if(!final)spawnEx(L,u0,u,add);expireEx(L,final)}
 setInterval(()=>{try{if(S&&G&&S.stage==='day')loTick(false)}catch(e){}},600);
 {const _u=use;use=function(n){const ok=_u(n);if(ok)setTimeout(()=>{try{loTick(false)}catch(e){}},30);return ok}}
@@ -3804,6 +3806,55 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rp21{background:#fffaf0;border:2px solid #c9a06a;border-radius:8px;padding:4px 8px;margin:6px 0}.rp21 summary{cursor:pointer;font-size:16px}
 .phgrid{grid-template-columns:repeat(3,1fr)}.ph .pcard{padding:7px 9px;border-radius:9px}.srgap{text-align:center;margin:2px 0;opacity:.7}
 </style>`);
+
+// ===== Ads: OFF by default. Google H5 Games Ads (Ad Placement API, via AdSense) on the web; the same code serves AdMob units inside an app WebView.
+// To turn on: an approved AdSense account + H5 Games Ads beta access + your own domain. Fill ADS below, set on:true, rebuild. See docs/ADS.md.
+// Preview the placements now with ?adtest=1 (grey placeholders, no real ads, no network).
+const ADS={on:false,client:'',        // 'ca-pub-XXXXXXXXXXXXXXXX' (AdSense publisher ID)
+  test:true,                          // data-adbreak-test="on" until Google approves the game; set false to serve real ads
+  admobInter:'',admobReward:'',       // 'ca-app-pub-…/…' only if the game runs inside an Android/iOS app WebView
+  banner:'',                          // AdSense display ad slot ID for the title/ending banner (optional)
+  firstMonth:3,gapMonths:3,           // no interstitial before month 3, then at most once every 3 months
+  rewardPerDay:1};                    // opt-in "watch an ad for +1 time slot", once per in-game day
+const ADQ=new URLSearchParams(location.search),ADTEST=ADQ.get('adtest')==='1';
+const ADHOST=!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)&&location.protocol.startsWith('http');
+const ADLIVE=ADS.on&&ADS.client&&ADHOST;
+const ADT={vi:{lbl:'Quảng cáo',rwQ:'Hết ô thời gian rồi. Xem một quảng cáo ngắn để có thêm 1 ô hôm nay?',rwY:'📺 Xem quảng cáo (+1 ô)',rwN:'Thôi, đi ngủ',rwOk:'⏳ +1 ô thời gian. Cảm ơn bạn đã ủng hộ game!',rwSkip:'Quảng cáo chưa xem hết nên chưa có ô thêm.',ph:'Vị trí quảng cáo (xem thử)',int:'Quảng cáo giữa tháng (xem thử)'},
+ en:{lbl:'Advertisement',rwQ:'You\'re out of time slots. Watch a short ad for 1 more slot today?',rwY:'📺 Watch an ad (+1 slot)',rwN:'No thanks',rwOk:'⏳ +1 time slot. Thanks for supporting the game!',rwSkip:'The ad wasn\'t finished, so no extra slot.',ph:'Ad placement (preview)',int:'Between-month ad (preview)'}};
+const AT=()=>ADT[LANG]||ADT.vi;
+if(ADLIVE){const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;s.crossOrigin='anonymous';s.dataset.adClient=ADS.client;
+  if(ADS.test)s.dataset.adbreakTest='on';if(ADS.admobInter)s.dataset.admobInterstitialSlot=ADS.admobInter;if(ADS.admobReward)s.dataset.admobRewardedSlot=ADS.admobReward;document.head.appendChild(s);
+  window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:SND.on.music||SND.on.sfx?'on':'off'})}
+function adPause(){try{if(SND.ctx)SND.ctx.suspend()}catch(e){}}
+function adResume(){try{if(SND.ctx&&!document.hidden)SND.ctx.resume()}catch(e){}}
+// preview overlay used by ?adtest=1
+function adFake(text,ms,done){const d=document.createElement('div');d.id='adfake';d.innerHTML=`<div><small>${AT().lbl}</small><b>${text}</b><i>${Math.round(ms/1000)}s</i></div>`;document.body.appendChild(d);adPause();
+  let t=Math.round(ms/1000);const iv=setInterval(()=>{t--;const i=d.querySelector('i');if(i)i.textContent=t+'s';if(t<=0){clearInterval(iv);d.remove();adResume();done&&done(true)}},1000)}
+// interstitial: only at a natural break (between months), never in the first months, spaced out
+function adNext(name,go){let fired=false;const fin=()=>{if(fired)return;fired=true;adResume();go()};
+  const ok=S&&G&&G.mode==='story'&&G.month>=ADS.firstMonth&&(!S.adM||G.month-S.adM>=ADS.gapMonths);if(!ok)return go();
+  if(ADTEST){S.adM=G.month;return adFake(AT().int,3000,fin)}if(!ADLIVE)return go();
+  S.adM=G.month;try{adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
+{const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADLIVE&&!ADTEST)return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
+// rewarded: opt-in only, offered when the day's slots run out, once per day
+function rewardOffer(){const t=AT();if(!S||!G||S.stage!=='day'||UI||(S.d.adRw||0)>=ADS.rewardPerDay)return;
+  const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=Math.max(S.maxS||6,S.slots);hud();save();toast(t.rwOk);sfx('good')};
+  if(ADTEST)return say(null,[t.rwQ],[{t:t.rwY,fn:()=>adFake(t.ph,4000,grant)},{t:t.rwN,fn:()=>{}}]);
+  if(!ADLIVE)return;try{adBreak({type:'reward',name:'extra-slot',beforeAd:adPause,afterAd:adResume,
+    beforeReward:show=>say(null,[t.rwQ],[{t:t.rwY,fn:()=>show()},{t:t.rwN,fn:()=>{}}]),adDismissed:()=>toast(t.rwSkip),adViewed:grant,adBreakDone:()=>{}})}catch(e){}}
+{const _u=use;use=function(n){const ok=_u(n);if(!ok&&(ADLIVE||ADTEST))setTimeout(rewardOffer,400);return ok}}
+// banner: title screen and ending only, away from buttons, clearly labelled
+function adBanner(host,where){if(!host||(!ADLIVE&&!ADTEST)||host.querySelector('.adslot'))return;const t=AT();
+  if(ADTEST){host.insertAdjacentHTML('beforeend',`<div class="adslot ph" data-where="${where}"><small>${t.lbl}</small><div>${t.ph} · 320×50</div></div>`);return}
+  if(!ADS.banner)return;host.insertAdjacentHTML('beforeend',`<div class="adslot" data-where="${where}"><small>${t.lbl}</small><ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="${ADS.client}" data-ad-slot="${ADS.banner}"></ins></div>`);try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+setInterval(()=>{try{const c=$('startCard');if(c&&$('start').style.display!=='none'&&c.offsetHeight&&(TVIEW==='title'||(G&&G.over)))adBanner(c,G&&G.over?'ending':'title')}catch(e){}},800);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.adslot{margin:26px auto 0;max-width:340px;text-align:center}.adslot small{display:block;font:11px system-ui;opacity:.6;margin-bottom:2px}
+.adslot.ph div{height:50px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#ddd,#ddd 8px,#eee 8px,#eee 16px);border:2px dashed #999;border-radius:6px;font:12px system-ui;color:#555}
+#adfake{position:fixed;inset:0;z-index:99;background:#000c;display:flex;align-items:center;justify-content:center}#adfake div{background:repeating-linear-gradient(45deg,#ddd,#ddd 10px,#eee 10px,#eee 20px);border:3px dashed #888;border-radius:12px;width:min(86vw,420px);height:min(60vh,520px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:16px system-ui;color:#333}
+#adfake small{opacity:.6}#adfake i{font-style:normal;font-size:22px}
+</style>`);
+if(ADHOST){MT.vi.aboutP.push('<a href="privacy.html" target="_blank" rel="noopener">🔒 Chính sách quyền riêng tư</a>');MT.en.aboutP.push('<a href="privacy.html" target="_blank" rel="noopener">🔒 Privacy policy</a>')}
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
