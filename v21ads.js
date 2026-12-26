@@ -9,7 +9,7 @@ const ADS={on:false,client:'',        // 'ca-pub-XXXXXXXXXXXXXXXX' (AdSense publ
   rewardPerDay:1};                    // opt-in "watch an ad for +1 time slot", once per in-game day
 const ADQ=new URLSearchParams(location.search),ADTEST=ADQ.get('adtest')==='1';
 const ADHOST=!/claude\.ai|claudeusercontent|anthropic/.test(location.hostname)&&location.protocol.startsWith('http');
-const ADLIVE=ADS.on&&ADS.client&&ADHOST;
+const ADLIVE=ADS.on&&ADS.client&&ADHOST;let ADON=()=>ADLIVE||ADTEST;
 const ADT={vi:{lbl:'Quảng cáo',rwQ:'Hết ô thời gian rồi. Xem một quảng cáo ngắn để có thêm 1 ô hôm nay?',rwY:'📺 Xem quảng cáo (+1 ô)',rwN:'Thôi, đi ngủ',rwOk:'⏳ +1 ô thời gian. Cảm ơn bạn đã ủng hộ game!',rwSkip:'Quảng cáo chưa xem hết nên chưa có ô thêm.',ph:'Vị trí quảng cáo (xem thử)',int:'Quảng cáo giữa tháng (xem thử)'},
  en:{lbl:'Advertisement',rwQ:'You\'re out of time slots. Watch a short ad for 1 more slot today?',rwY:'📺 Watch an ad (+1 slot)',rwN:'No thanks',rwOk:'⏳ +1 time slot. Thanks for supporting the game!',rwSkip:'The ad wasn\'t finished, so no extra slot.',ph:'Ad placement (preview)',int:'Between-month ad (preview)'}};
 const AT=()=>ADT[LANG]||ADT.vi;
@@ -26,14 +26,14 @@ function adNext(name,go){let fired=false;const fin=()=>{if(fired)return;fired=tr
   const ok=S&&G&&G.mode==='story'&&G.month>=ADS.firstMonth&&(!S.adM||G.month-S.adM>=ADS.gapMonths);if(!ok)return go();
   if(ADTEST){S.adM=G.month;return adFake(AT().int,3000,fin)}if(!ADLIVE)return go();
   S.adM=G.month;try{adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
-{const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADLIVE&&!ADTEST)return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
+{const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADON())return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
 // rewarded: opt-in only, offered when the day's slots run out, once per day
 function rewardOffer(){const t=AT();if(!S||!G||S.stage!=='day'||UI||(S.d.adRw||0)>=ADS.rewardPerDay)return;
   const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=Math.max(S.maxS||6,S.slots);hud();save();toast(t.rwOk);sfx('good')};
   if(ADTEST)return say(null,[t.rwQ],[{t:t.rwY,fn:()=>adFake(t.ph,4000,grant)},{t:t.rwN,fn:()=>{}}]);
   if(!ADLIVE)return;try{adBreak({type:'reward',name:'extra-slot',beforeAd:adPause,afterAd:adResume,
     beforeReward:show=>say(null,[t.rwQ],[{t:t.rwY,fn:()=>show()},{t:t.rwN,fn:()=>{}}]),adDismissed:()=>toast(t.rwSkip),adViewed:grant,adBreakDone:()=>{}})}catch(e){}}
-{const _u=use;use=function(n){const ok=_u(n);if(!ok&&(ADLIVE||ADTEST))setTimeout(rewardOffer,400);return ok}}
+{const _u=use;use=function(n){const ok=_u(n);if(!ok&&ADON())setTimeout(rewardOffer,400);return ok}}
 // banner: title screen and ending only, away from buttons, clearly labelled
 function adBanner(host,where){if(!host||(!ADLIVE&&!ADTEST)||host.querySelector('.adslot'))return;const t=AT();
   if(ADTEST){host.insertAdjacentHTML('beforeend',`<div class="adslot ph" data-where="${where}"><small>${t.lbl}</small><div>${t.ph} · 320×50</div></div>`);return}

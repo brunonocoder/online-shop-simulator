@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Online Shop Simulator</title>
 <meta name="description" content="A cozy pixel life-sim about running an online shop for a year. Free, in Vietnamese and English.">
 <meta name="theme-color" content="#e8a54b">
@@ -195,6 +195,7 @@ function sndBtn(){const b=$('snd');if(b){b.textContent=SND.on.music?'♪':'🔇'
 /*V21UI*/
 /*V21W*/
 /*V21ADS*/
+/*V21APP*/
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};
 $('menub').onclick=()=>{if(S)showMenu()};

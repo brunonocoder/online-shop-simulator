@@ -1,0 +1,14 @@
+{
+  "appId": "vn.tienphat.shopsim",
+  "appName": "Shop Sim",
+  "webDir": "www",
+  "backgroundColor": "#2a1f17",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "scrollEnabled": false
+  },
+  "plugins": {}
+}
