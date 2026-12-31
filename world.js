@@ -53,7 +53,7 @@ function sign(x,y,txt){const R2=v=>Math.round(v*SC);cx.font=`${Math.round(6.5*SC
 function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx.fillStyle='#16121c';cx.fillRect(0,0,cv.width,cv.height);
   const m=MP(),mw=m.W*TS,mh=m.H*TS,R2=v=>Math.round(v*SC);
   camX=mw<=VW?(mw-VW)/2:Math.max(0,Math.min(mw-VW,PL.x-VW/2));camY=mh<=VH?(mh-VH)/2-(m.outdoor?0:12):Math.max(0,Math.min(mh-VH,PL.y-14-VH/2));
-  cx.drawImage(m.gc,R2(-camX),R2(-camY),R2(mw),R2(mh));
+  cx.drawImage(m.gc,R2(-camX),R2(-camY),R2(mw),R2(mh));if(typeof drawUnder==='function')try{drawUnder(ts)}catch(e){}
   if(mark){cx.strokeStyle='#fff';cx.lineWidth=SC/2;cx.globalAlpha=mark.t*2;cx.strokeRect(R2(mark.x-6-camX),R2(mark.y-6-camY),R2(12),R2(12));cx.globalAlpha=1}
   const ents=[...Object.entries(NPCS).filter(([k,n])=>n.map===CUR&&here(k)).map(([k,n])=>({k,x:n.x,y:n.y,dir:n.dir,f:0})),{k:'me',x:PL.x,y:PL.y,dir:PL.dir,f:PL.walking?[1,0,2,0][Math.floor(PL.t*8)%4]:0},...lifeEnts(),...extraEnts(),...petEnts()].sort((a,b)=>a.y-b.y);drawSeasonGround(ts);drawDust(ts);drawRipples();
   for(const e of ents){if(e.k==='cat'){drawCat(ts);continue}if(e.k==='pet'){drawPet(e.p,R2,ts);continue}if(e.k==='veh'){drawVeh(e.v,R2);continue}if(e.k==='pbike'){drawParked(e.b,R2);continue}if(e.k==='me'&&PL.ride){drawMeRide(e,R2);continue}const fr=FR[e.k];if(!fr)continue;if(e.k==='me'&&PL.swim){drawMeSwim(e,fr,R2,ts);continue}cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(R2(e.x-camX),R2(e.y-camY),R2(6),R2(2.5),0,0,7);cx.fill();
@@ -71,7 +71,7 @@ function draw(ts){cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingEnabled=false;cx
     if(m.outdoor&&isRainy()){cx.fillStyle='rgba(40,60,110,.12)';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(190,215,255,.55)';for(let i=0;i<90;i++){const X=((i*131)%997)/997*cv.width,Y=((ts/1000*cv.height*1.4)+i*97)%cv.height;cx.fillRect(X-((Y/cv.height)*SC*3),Y,SC/2,SC*4)}}}
   if(FX){cx.globalAlpha=Math.min(1,FX.t);for(let i=0;i<46;i++){const X=(i*97%101)/101*cv.width,sp=FX.good?.25:.7,Y=((ts/1000*sp*cv.height*(1+(i%3)*.3))+i*73)%cv.height;if(FX.good){cx.fillStyle=i%4?'#ffd35c':'#fff2a8';cx.fillRect(X,Y,3*SC/2,3*SC/2)}else{cx.fillStyle='#8fb3e8';cx.fillRect(X,Y,SC/2,4*SC)}}cx.globalAlpha=1}
   if(FADE>0){cx.fillStyle=`rgba(10,8,14,${FADE})`;cx.fillRect(0,0,cv.width,cv.height)}}
-const isRainy=()=>!!(G&&[8,9,10].includes(cal()));
+const isRainy=()=>!!(G&&(typeof wkWx==='function'&&S?wkWx().rain:[8,9,10].includes(cal())));
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(FX){FX.t-=dt;if(FX.t<=0)FX=null}update(dt);draw(ts);requestAnimationFrame(loop)}
 function hideHint(){const h=$('hint');if(h)h.style.display='none'}
 function setHint(){$('hint').textContent=matchMedia('(pointer:coarse)').matches?T.hintT:T.hintK}

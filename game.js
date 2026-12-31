@@ -374,7 +374,7 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
   const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
   if(m===7){const v=Math.round(Math.max(250,avg(last3)*2.1));if(r.sold>=v){S.rival++;sfx('great');notes.push(STx.s1111Win(r.sold,v))}else notes.push(STx.s1111Lose(r.sold,v))}
-  const profit=r.profit+rebate+copyR-linhCut-bombC-(S.intM||0)+(S.taxM||0)+(S.offP||0)+(S.amV||0);r.profit=profit;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
+  const profit=r.profit+rebate+copyR-linhCut-bombC-(S.intM||0)+(S.taxM||0)+(S.offP||0)+(S.amV||0)+(S.fsP||0);r.profit=profit;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
   const be=r.rows[0]?r.rows[0].be:Infinity,tip=r.lost>0?T.kLost:late>0?(minhOn()?T.kLate:T.kPack):r.spend>0&&r.roasAct<be?T.kAds:m>=2&&!d.video?T.kVid:profit<0?(m<=3?T.kLoss:T.kLoss2):T.kGood;
   const other=r.extra+r.freelance+r.liqLoss+r.addCost+r.earlyFee+r.wpLoss-r.taxRefund,ln=(l,v,cl)=>`<div class="ln ${cl||''}"><span>${l}</span><b>${v}</b></div>`;
   const per=r.rows.length>1?`<p class="small">${r.rows.map(x=>`${pn(x.key)} ${x.sold}`).join(' · ')}</p>`:'';
@@ -427,7 +427,7 @@ function startScreen(){const c=$('startCard'),sv=loadSave();
   c.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;T=TX[LANG];STx=ST[LANG];try{localStorage.setItem('oss1-lang',LANG)}catch(e){}startScreen();setHint()});
   c.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick=b.dataset.g;const v=$('nm').value;startScreen();$('nm').value=v});
   c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{pickCat=b.dataset.c;const v=$('nm').value;startScreen();$('nm').value=v});
-  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;debtMigrate();rebuildTown(tierOf());roomSync();applyMe();setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='closed')afterClose(S.closedM||G.month-1);else if(S.stage==='morning')showMorning();else beat()};
+  if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;debtMigrate();rebuildTown(tierOf());roomSync();applyMe();setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='closed')afterClose(S.closedM||G.month-1);else if(S.stage==='wkm')weekMorning();else if(S.stage==='morning')showMorning();else beat()};
   $('go').onclick=()=>{const name=$('nm').value.trim()||(pick==='m'?T.defM:T.defF);S=newState(pick,name);S.cat=pickCat;S.diff=DIFFP;S.look=customLook(pick);G=newGame({seed:Math.floor(Math.random()*1e9),name,setup:'home',start:DIFFS[DIFFP].cash,months:12,first:CATP[pickCat][0],first0:'sunscreen',mode:'story'});G.opex=3e6;G.prods[0].reviews=20;diffApply();D=freshD();
     applyMe();rebuildTown(0);roomSync();setMap('room',2,4,0);try{localStorage.removeItem('oss1-save')}catch(e){}track('start',{lang:LANG,g:pick,phone:matchMedia('(pointer:coarse)').matches?1:0});$('start').style.display='none';cutscene(()=>chapterIntro(1,()=>{hud();showMorning()}))}}
 function previewLoop(ts){const cs=document.querySelectorAll('.looks canvas');cs.forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,16,33);x.drawImage(FR[i?'f':'m'][0][[1,0,2,0][Math.floor(ts/180)%4]],0,0)});requestAnimationFrame(previewLoop)}

@@ -291,7 +291,7 @@ function startScreen20(){const c=$('startCard'),sv=loadSave(),t=MTx();c.classLis
     c.innerHTML=`${langs}<div class="tv-logo"><canvas id="tvl" width="160" height="40"></canvas><h1 class="title">Online Shop<br>Simulator</h1><p class="sub">${t.tag}</p></div>${card}
      <button class="${sv?'':'go'} tv-b" id="newg">${t.newg}</button><div class="tv-row"><button class="tv-b" id="setb">${t.set}</button><button class="tv-b" id="achb">${t.ach}</button></div><button class="tv-b" id="aboutb">${t.about}</button><p class="note">${T.fic} · ${t.ver}</p>`;
     $('newg').onclick=()=>{sfx('click');TVIEW='new';startScreen()};$('setb').onclick=()=>{sfx('click');TVIEW='set';startScreen()};$('achb').onclick=()=>{sfx('click');TVIEW='ach';startScreen()};$('aboutb').onclick=()=>{sfx('click');TVIEW='about';startScreen()};
-    if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;debtMigrate();rebuildTown(tierOf());roomSync();applyMe();setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='closed')afterClose(S.closedM||G.month-1);else if(S.stage==='morning')showMorning();else beat()};
+    if(sv)$('ct').onclick=()=>{track('continue');S=sv.S;G=sv.G;D=sv.D;debtMigrate();rebuildTown(tierOf());roomSync();applyMe();setMap('room',2,4,0);$('start').style.display='none';UI=false;hud();if(S.stage==='closed')afterClose(S.closedM||G.month-1);else if(S.stage==='wkm')weekMorning();else if(S.stage==='morning')showMorning();else beat()};
     tvLogo()}
   else if(TVIEW==='new'){c.innerHTML=`<div class="tv-top"><button class="mini" id="tvb">${t.back}</button><b>${t.newT}</b>${langs}</div>
      <div class="tv-steps"><a href="#tvs1">${t.s1}</a><a href="#tvs2">${t.s2}</a><a href="#tvs3">${t.s3}</a></div>

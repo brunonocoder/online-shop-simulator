@@ -5,8 +5,8 @@ const DE=s=>LANG==='en'?deTone(s):s;
 // ---------- Seller Hub ----------
 let SAT='o',SAMSG='';
 function sellerApp(tab){if(!S||!G)return;if(tab)SAT=tab;if(S.am&&!S.am.intro){S.am.intro=1;SAT='a';SAMSG='👩‍💼 '+W().am.intro(S.name).join('<br>')}const w=W(),L=LIVEON()?LOs():null;if(L)loTick(false);
-  const tabs=['o','x','p','w','a'],nx=L?L.ex.length:0,bar=`<div class="satabs">${tabs.map(k=>`<button class="sat${SAT===k?' on':''}" data-sat="${k}">${w.sTabs[k]}${k==='x'&&nx?` <em>${nx}</em>`:''}</button>`).join('')}</div>`;
-  let body='';if(!L)body=`<p class="small">${w.oNote}</p>`;else if(SAT==='o')body=saOrders(L);else if(SAT==='x')body=saEx(L);else if(SAT==='p')body=saPerf(L);else if(SAT==='w')body=saWallet(L);else body=saAM(L);
+  const tabs=['o','x','p','f','w','a'],nx=L?L.ex.length:0,bar=`<div class="satabs">${tabs.map(k=>`<button class="sat${SAT===k?' on':''}" data-sat="${k}">${w.sTabs[k]}${k==='x'&&nx?` <em>${nx}</em>`:''}</button>`).join('')}</div>`;
+  let body='';if(!L)body=`<p class="small">${w.oNote}</p>`;else if(SAT==='o')body=saOrders(L);else if(SAT==='x')body=saEx(L);else if(SAT==='p')body=saPerf(L);else if(SAT==='w')body=saWallet(L);else if(SAT==='f')body=saFlash(L);else body=saAM(L);
   phWrap(w.app.seller,bar+(SAMSG?`<div class="samsg">${SAMSG}</div>`:'')+body,'sa');SAMSG='';
   document.querySelectorAll('[data-sat]').forEach(b=>b.onclick=()=>{sfx('tick');sellerApp(b.dataset.sat)});
   document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.ex.split(':').map(Number),e=L.ex.find(x=>x.id===id);if(!e)return sellerApp();const m=exResolve(e,i);if(m===undefined)return;if(UI&&document.querySelector('.ph.sa')){SAMSG=m||'';sellerApp()}});
@@ -15,13 +15,13 @@ function sellerApp(tab){if(!S||!G)return;if(tab)SAT=tab;if(S.am&&!S.am.intro){S.
   const as=$('saslot');if(as)as.onclick=()=>{if(!D.join)return toast(w.am.slotNeed);S.am.slot=G.month;sfx('good');sellerApp('a')};
   const ac=$('sacall');if(ac)ac.onclick=()=>{S.am.call=G.month;sfx('ring');say(null,['👩‍💼 '+W().am.n+': '+amAdvice()],[{t:lx().back,fn:()=>sellerApp('a')}])};
   const at=$('satrain');if(at)at.onclick=()=>{if(!use(1))return;S.am.trQ=Math.ceil(G.month/3);G.sp=(G.sp||0)+1;sfx('win');SAMSG=w.am.trainR;sellerApp('a')}}
-function saOrders(L){const w=W(),P=w.pipe,pk=packedAt(L,L.u),sh=L.picked?L.ship:0,q=Math.max(0,L.arr-pk),can=L.can+L.bcan,box=(k,v,c)=>`<div class="sab ${c||''}"><b>${fmtN(v)}</b><small>${P[k]}</small></div>`;
-  const seg=[0,1,2,3,4,5].map(i=>`<i class="${i<Math.floor(L.u)?'f':''}${i===3?' pk':''}"></i>`).join('');
+function saOrders(L){const w=W(),P=w.pipe,pk=packedAt(L,L.u),sh=L.ship||0,q=Math.max(0,L.arr-pk),can=L.can+L.bcan,box=(k,v,c)=>`<div class="sab ${c||''}"><b>${fmtN(v)}</b><small>${P[k]}</small></div>`;
+  const seg=[0,1,2,3,4,5].map(i=>`<i class="${i<Math.floor(dayUsed())?'f':''}${i===3?' pk':''}"></i>`).join('');
   return`<div class="sapipe">${box('arr',L.arr)}${box('q',q,q>0?'warn':'')}${box('pk',Math.max(0,pk-sh))}${box('sh',sh)}</div>${L.lost?`<p class="small neg">📭 ${fmtN(L.lost)} · ${P.lost}</p>`:''}${can?`<p class="small">✖ ${P.can}: ${can}</p>`:''}
-   <div class="satl">${seg}</div><p class="small">${L.picked?w.pickDone(L.ship,L.late1):w.pickT}</p><div class="btns"><button class="go" id="sagp">${w.goPack}</button></div>
-   <div class="saol">${L.feed.slice(0,10).map(o=>`<div class="sao"><span><b>${o.id}</b> · ${o.u} · ${o.c}</span><span>${o.q}× ${pn(o.key)} · ${w.pay[o.pay]} · ${w.ship[o.ship]}</span><em class="st-${o.st}">${w.stIco[o.st]}</em></div>`).join('')||`<p class="small">…</p>`}</div><p class="small">${w.oNote}</p>`}
+   <div class="satl">${seg}</div><p class="small">${L.picked?w.pickDone(L.sw||0,L.lw||0):w.pickT}</p><div class="btns"><button class="go" id="sagp">${w.goPack}</button></div>
+   <div class="saol">${L.feed.slice(0,10).map(o=>`<div class="sao"><span><img class="sav" src="${avUrl(o.u)}" alt=""><b>${o.id}</b> · ${o.u} · ${o.c}</span><span>${o.q}× ${pn(o.key)} · ${w.pay[o.pay]} · ${w.ship[o.ship]}</span><em class="st-${o.st}">${w.stIco[o.st]}</em></div>`).join('')||`<p class="small">…</p>`}</div><p class="small">${w.oNote}</p>`}
 function saEx(L){const w=W();if(!L.ex.length)return`<p class="saok">✓ ${w.noEx}</p>${saDone(L)}`;
-  return L.ex.map(e=>{const X=w.ex[e.k],left=Math.ceil(e.due-L.u),p=G.prods[e.pi]||P0();let d='',o=[];
+  return L.ex.map(e=>{const X=w.ex[e.k],left=Math.ceil((e.due-L.u)*WPM()-1e-6),p=G.prods[e.pi]||P0();let d='',o=[];
     if(e.k==='chat'){const b=w.chatQ[catOf()][e.qi];d=`${e.u}: "${b[0].replace('{p}',pn(p.key))}"<br><small>${w.chatN(e.n)}</small>`;o=e.ord.map(g=>b[1][g])}
     else{const f=X.d;d=e.k==='cod'?f(e.u,e.c,money(e.amt),e.b):e.k==='express'||e.k==='fake'?f(e.n):e.k==='oos'?f(pn(e.key||p.key),fmtN(L.lost)):e.k==='ret'?f(e.u,pn(p.key)):e.k==='bulk'?f(e.c,e.q,pn(p.key)):f(e.u);o=X.o}
     return`<div class="sax sax-${e.k}"><div class="saxh"><b>${X.ic} ${X.t}</b><small>${w.exLeft(left)}</small></div><p>${d}</p><div class="saxo">${o.map((t,i)=>`<button data-ex="${e.id}:${i}">${t}</button>`).join('')}</div></div>`}).join('')+saDone(L)}
@@ -85,7 +85,7 @@ let PHCTX=0;
 {const _p=phone;phone=function(a){if(!S||!G)return _p(a);if(a==='seller')return sellerApp();if(a==='rank'||a==='mkt')return searchApp();if(a==='forum')return forumApp();
   if(['shop','mail','rep'].includes(a)){PHCTX=1;return _p(a)}
   if(a)return _p(a);PHCTX=0;try{ptLog('phone')}catch(e){}sfx('click');const R=lx(),L=LIVEON()?LOs():null,F=S.fo,fr=F&&F.q&&(F.q.m<G.month||dayUsed()>=F.q.u+.99)&&F.q.seen!==1?1:0;
-  const A=[['call','📞','#3f9a5a'],['mail','✉️','#2f6fb5',mailUnread()],['shop','🛍','#f47230'],['seller','🏪','#e8663a',(L?L.ex.length:0)+(S.am&&!S.am.intro?1:0)],['rank','🔍','#c0392b'],['rep','📊','#257de0'],['bank','🏦','#00897b'],['forum','👥','#3a6fd8',fr],['news','📰','#8a6a3a'],['wx','🌦','#5aa0e8'],['game','🎮','#8a46c2'],['music','🎵','#ee7fac']];
+  const A=[['call','📞','#3f9a5a'],['mail','✉️','#2f6fb5',mailUnread()],['shop','🛍','#f47230'],['seller','🏪','#e8663a',(L?L.ex.length:0)+(S.am&&!S.am.intro?1:0)],['rank','🔍','#c0392b'],['rep','📊','#257de0'],['bank','🏦','#00897b'],['forum','👥','#3a6fd8',fr],['news','📰','#8a6a3a'],['vid','🎬','#e8443a'],['gal','🖼','#3f8f8a'],['wx','🌦','#5aa0e8'],['game','🎮','#8a46c2'],['music','🎵','#ee7fac']];
   sheet(`<div class="ph">${phStat()}<div class="phgrid">${A.map(([k,i,c,n])=>`<button class="phapp" data-a="${k}"><span class="phic" style="background:${c}">${i}${n?`<em>${n}</em>`:''}</span><small>${R.apps[k]}</small></button>`).join('')}</div><div class="phhome"><i id="phx"></i></div></div>`,'phonesh');
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='forum'&&F&&F.q)F.q.seen=1;phone(b.dataset.a)});$('phx').onclick=()=>{sfx('click');closeSheet()};$('ui').firstChild.onclick=e=>{if(e.target===$('ui').firstChild)closeSheet()}}}
 {const _cs=closeSheet;closeSheet=function(){PHCTX=0;return _cs.apply(this,arguments)}}
@@ -95,14 +95,14 @@ document.addEventListener('click',e=>{const h=e.target&&e.target.closest&&e.targ
 ['vi','en'].forEach(l=>{V20T[l].ops.orders=W21[l].opsX.orders;V20T[l].ops.packCut=W21[l].opsX.packCut});
 opsTasks=function(){if(!S||!G||S.stage!=='day'||!S.flags.khai1)return[];const est=Math.round(lastSold()*1.1+10),need=G.prods.some((p,i)=>p.live<=G.month&&!ISLP_KEYS.includes(p.key)&&p.stock+Math.max(0,(D.prods[i]||{}).delta||0)<Math.max(30,est/G.prods.length)),L=LIVEON()?LOs():null,pbox=tierOf()>=1&&MAPS.store?'packS':'box';
   const t=[['buy','sau',!need]];if(L&&(L.arr>0||L.ex.length))t.push(['orders','seller',L.ex.length===0]);t.push(['seo','desk',S.d.list>=1],['media','desk',(S.d.video||0)+(S.d.photo||0)>=1]);if(G.month>=2)t.push(['qc',pbox,!!S.d.qc]);
-  if(L){const a4=Math.round(loProj().sold*lcum(4));t.push(['packCut',pbox,L.picked?L.late1===0:packedAt(L,4)>=a4])}else t.push(['pack',pbox,packCap()>=est]);
+  if(L){const a4=Math.round(loProj().sold*lcumM(cutU()));t.push(['packCut',pbox,L.picked?!L.lw:packedAt(L,cutU())>=a4])}else t.push(['pack',pbox,packCap()>=est]);
   if((S.hearts.tung||0)>0)t.push(['ship','tung',!!S.d.ship]);t.push(['sleep','bed',false]);return t};
 document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-op="seller"]');if(b&&!UI){e.stopPropagation();sfx('tick');sellerApp('x')}},true);
 setInterval(()=>{const q=$('quest'),o=$('ops');if(!o)return;if(q&&q.style.display!=='none'&&q.offsetHeight){const r=q.getBoundingClientRect();o.style.top=Math.round(r.bottom+6)+'px'}else o.style.top=''},400);
 // laptop labels: quick optimise vs SEO game
 TX.vi.lst=W21.vi.lapG.quick+' · 1 ô';TX.en.lst=W21.en.lapG.quick+' · 1 slot';V20T.vi.seoLap=W21.vi.lapG.seo+' · 1 ô';V20T.en.seoLap=W21.en.lapG.seo+' · 1 slot';T=TX[LANG];
 // packing box shows the live queue
-{const _m=menu;menu=function(who,text,opts){if(typeof text==='string'&&text.startsWith(T.packT)&&LIVEON()){const L=LOs(),w=W();text+=`<br><small>🧾 ${w.pipe.q}: <b>${fmtN(queueNow())}</b> · ${L.picked?w.pickDone(L.ship,L.late1):w.pickT}</small>`}return _m(who,text,opts)}}
+{const _m=menu;menu=function(who,text,opts){if(typeof text==='string'&&text.startsWith(T.packT)&&LIVEON()){const L=LOs(),w=W();text+=`<br><small>🧾 ${w.pipe.q}: <b>${fmtN(queueNow())}</b> · ${L.picked?w.pickDone(L.sw||0,L.lw||0):w.pickT}</small>`}return _m(who,text,opts)}}
 // debt book: what the loan app really is; tax news: simplified
 {const _b=debtBook;debtBook=function(){const r=_b.apply(this,arguments);try{const b=document.querySelector('#ui .phbody');if(b)b.insertAdjacentHTML('beforeend',`<p class="small">${W().vayNote}</p>`)}catch(e){}return r}}
 {const _n=newsApp;newsApp=function(){const r=_n.apply(this,arguments);try{const b=document.querySelector('#ui .phbody');if(b)b.insertAdjacentHTML('beforeend',`<p class="small">${W().taxNote}</p>`)}catch(e){}return r}}

@@ -38,6 +38,12 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `v21t.js`, `v21.js`, `v21ui.js`, `v21w.js` | v2.1: texts, live orders + competition engine, Seller Hub / search / forum / wallet UI, world life |
 | `v22art.js` | v2.2 art: Saigon facades + sign lettering, risograph UI theme, character animation |
 | `v22life.js` | v2.3 town life: townspeople at work with props; hand-drawn 10×10 pixel icons that replace emoji in menus and the phone |
+| `v30week.js` | v3.0 weekly days: 1 in-game day = 1 week (or half a month / a month, set in Settings); weekly pickups, week cards, weather per week |
+| `v30ops.js` | v3.0 operations penalty points: weekly posting, grace week, 5 tiers, appeals with evidence, quarterly reset, quiet traffic drops |
+| `v30people.js` | v3.0 people moments: 40 weekly scenes with Tùng, Bà Sáu, Minh, family and creators, each with a cost and some with a follow-up |
+| `v30wx.js` | v3.0 weather and logistics: rainy-season pickups, storms in buyers' provinces with or without a platform bulletin, street floods with vacation / pre-order choices |
+| `v30flash.js` | v3.0 flash sale slots: registration, honest review (price vs lowest of last 4 weeks, tier, stock, quota), quiet slots, live countdown |
+| `v30phone.js` | v3.0 phone: buyer avatars, short-video feed, photo gallery, and the monthly newspaper Báo Chợ Phiên rendered as a shareable image |
 | `v21ads.js` | Ad placements (H5 Games Ads / AdMob), off by default |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
@@ -140,4 +146,5 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Fixes from the Gemini v2.0 review: see `docs/REPORT-v2.1.md`
 - v2.2 art pass: Saigon tube-house shopfronts with hand-painted signboards, patterned pavement tiles, risograph-style UI, step bounce / breathing / squash animation, bouncing traffic; fixes from the Gemini v2.1 review
 - v2.3 town life: five townspeople with jobs and props (sweeping, loading a delivery bike, cooking at a stall, reading the paper, watering plants) that follow the time of day; 60+ pixel icons replace emoji across the UI (the emoji stays in the text, so copy and search still work)
+- v3.0 "A real seller's year": 1 day = 1 week by default (pace setting in Settings), penalty points with appeals, 40 people moments, rainy season / storms / street floods, flash sale slots, the monthly newspaper, short-video and photo apps. Seller research notes in `docs/oss-seller-research.md`, Play listing and closed-test checklist in `docs/STORE.md`
 - New pixel-art app icon and favicon; ad placements ready but off (see `docs/ADS.md`, preview with `?adtest=1`)

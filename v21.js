@@ -15,22 +15,23 @@ const queueNow=()=>{const L=LOs();return L?Math.max(0,L.arr-packedAt(L,L.u)):0};
 function mkOrder(P,L){const w=W(),rows=P.rows.filter(r=>r.sold>0),tot=rows.reduce((a,r)=>a+r.sold,0)||1;let x=Math.random()*tot,key=(rows[0]||{key:P0().key}).key;for(const r of rows){x-=r.sold;if(x<=0){key=r.key;break}}
   const q=Math.random()<.72?1:Math.random()<.8?2:3,pr=Math.random(),pay=pr<.55?'cod':pr<.85?'vi':'card',sr=Math.random(),ship=sr<.7?'f':sr<.93?'s':'x';L.n++;
   return{id:'#'+(24000+G.month*317+L.n),u:rnd(USERS),c:rnd(CITIES[LANG]),q,key,pay,ship,st:'q',t:L.u}}
-function loTick(final){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
-  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcum(u)),add=Math.max(0,tgt-L.arr),lostT=Math.round(P.lost*lcum(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
+function loTick(final,wkEnd){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=wkEnd?WK()*6/WPM():final?6:moU(),du=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
+  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-L.arr),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
   if(add>0&&!final){const n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(P,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
     if(!S.flags.firstO){S.flags.firstO=1;if(!G.hist.length)setTimeout(()=>{toast(w.first);sfx('great')},500)}}
   if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
-  if(!L.picked&&u>=4){L.picked=1;const a4=final?Math.round(P.sold*lcum(4)):L.arr,p4=Math.min(a4,packedAt(L,4));L.ship=p4;L.late1=Math.max(0,a4-p4);L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
-    if(!final&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4,L.late1),'p');toast(w.pickDone(p4,L.late1));sfx('honk')}}
-  if(!final)spawnEx(L,u0,u,add);expireEx(L,final)}
+  if(!L.picked&&du>=4){L.picked=1;const cu=Math.min(L.u,cutU()),a4=(final||wkEnd)&&u>cu?Math.round(P.sold*lcumM(cu)):L.arr,p4=Math.min(a4,packedAt(L,cu)),B=Math.max(0,a4-p4),sh0=L.ship||0;
+    L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
+    if(!final&&!wkEnd&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4w,L.lw),'p');toast(w.pickDone(p4w,L.lw));sfx('honk')}}
+  if(!final)spawnEx(L,u0,u,add);expireEx(L,final&&!wkEnd)}
 setInterval(()=>{try{if(S&&G&&S.stage==='day')loTick(false)}catch(e){}},600);
 {const _u=use;use=function(n){const ok=_u(n);if(ok)setTimeout(()=>{try{loTick(false)}catch(e){}},30);return ok}}
 // ---------- exceptions: things a real seller handles all day ----------
 const EXW={chat:5,cod:2,express:1.5,review:1.2,ret:1,addr:.8,gift:.7,cancel:.8,bulk:.6,fake:.4};
 function exPool(){const m=G.month,t=['chat','review','addr','gift'];if(m>=2)t.push('cod','express','ret','cancel');if(m>=3)t.push('bulk');if(m>=4)t.push('fake');return t}
-function addEx(L,k,o){const e=Object.assign({id:++L.spawned,k,at:L.u,due:L.u+2,u:rnd(USERS),c:rnd(CITIES[LANG])},o||{});
+function addEx(L,k,o){const e=Object.assign({id:++L.spawned,k,at:L.u,due:L.u+2/WPM(),u:rnd(USERS),c:rnd(CITIES[LANG])},o||{});
   const live=G.prods.map((p,i)=>[p,i]).filter(([p])=>p.live<=G.month&&p.stock>0),pi=live.length?rnd(live)[1]:0;e.pi=e.pi??pi;
   if(k==='chat'){const bank=W().chatQ[catOf()];e.qi=Math.floor(Math.random()*bank.length);e.n=Math.max(1,Math.round((o&&o.add||10)*.12));e.ord=[0,1,2].sort(()=>Math.random()-.5);L.chT+=e.n}
   if(k==='cod'){e.amt=priceOf(e.pi).pr*(1+Math.floor(Math.random()*3));e.b=2+Math.floor(Math.random()*3)}
@@ -38,7 +39,7 @@ function addEx(L,k,o){const e=Object.assign({id:++L.spawned,k,at:L.u,due:L.u+2,u
   if(k==='fake')e.n=5+Math.floor(Math.random()*6);
   if(k==='bulk')e.q=[30,40,50][Math.floor(Math.random()*3)];
   L.ex.push(e);tick(W().tkEx(W().ex[k].t),'w');return e}
-function spawnEx(L,u0,u,add){if(L.ex.length>=5||L.spawned>=11)return;const lam=(u-u0)*(.45+Math.min(1.5,add/80));let n=Math.floor(lam)+(Math.random()<lam%1?1:0);
+function spawnEx(L,u0,u,add){if(L.ex.length>=5||L.spawned>=11)return;const lam=(u-u0)*(.45+Math.min(1.5,add*WPM()/80));let n=Math.floor(lam)+(Math.random()<lam%1?1:0);
   if(G.month===1&&!G.hist.length)n=Math.min(n,1);const pool=exPool();
   while(n-->0&&L.ex.length<5){let k;const tot=pool.reduce((a,x)=>a+EXW[x],0);let r=Math.random()*tot;for(const x of pool){r-=EXW[x];if(r<=0){k=x;break}}k=k||'chat';
     if(k==='bulk'){const p=G.prods.find((p,i)=>p.stock>=90&&!ISLP_KEYS.includes(p.key));if(!p)k='chat';else{addEx(L,k,{pi:G.prods.indexOf(p)});continue}}
@@ -65,7 +66,7 @@ function expireEx(L,final){const w=W();for(const e of [...L.ex]){if(!final&&L.u<
    case 'fake':if(Math.random()<.5){G.cash-=Math.ceil(e.n/2)*32000;L.boom+=Math.ceil(e.n/2)}msg=R.late;break;case 'cancel':G.cash-=3e4;msg=R.late;break}
   e.done=2;e.res=msg;L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e);L.done=L.done.slice(0,6)}}
 // ---------- seller performance ----------
-function perfOf(L){const arr=Math.max(1,L.arr),crr=L.chT?Math.min(1,.5+.5*L.chA/L.chT):(S.perfL?Math.max(.85,S.perfL.crr):.9),lsr=Math.min(1,(.4*L.late1+L.late)/arr),cr=Math.min(1,L.can/arr),badge=S.badge===G.month;
+function perfOf(L){const arr=Math.max(1,L.arr),crr=L.chT?Math.min(1,.5+.5*L.chA/L.chT):(S.perfL?Math.max(.85,S.perfL.crr):.9),lsr=Math.min(1,(.4*late1W()*L.late1+L.late)/arr),cr=Math.min(1,L.can/arr),badge=S.badge===G.month;
   const mult=clamp21(1+.1*(crr-.7)-.3*Math.max(0,lsr-.05)-.6*Math.max(0,cr-.02)+(badge?.03:0),.9,1.06);return{crr,lsr,cr,mult,badge}}
 function opsM(pf,rk){let om=pf.mult*clamp21(1+.012*(expRank()-rk),.93,1.07);if(om<1)om=1-(1-om)*({easy:.4,hard:1.2}[S.diff]||1);return om}
 // ---------- competition: marketplace search ----------
@@ -80,7 +81,7 @@ function mktOf(m){if(m<2)return null;if(hsh('mkt'+G.seed,m)<.2)return null;const
 function rscore(a){const f={kw:Math.pow(a.kw,1.4),ph:.55+.45*a.ph,pr:clamp21(Math.pow(a.pr,-1.5),.5,1.8),rt:clamp21((a.rt-3.6)/1.3,.15,1),sales:.3+.7*Math.min(1,Math.log10(1+a.sold)/4.3),ship:1-.025*Math.max(0,a.ship-2),perf:a.perf||1};
   return{s:f.kw*f.ph*f.pr*f.rt*f.sales*f.ship*f.perf*(a.mall?1.12:1)*(a.trust?1.05:1)*(a.boost||1),f}}
 function youAttr(i){const p=G.prods[i],{pr}=priceOf(i),ref=refPrice(G,p),L=LOs(),pf=L?perfOf(L):{mult:1};
-  return{you:1,n:ST[LANG].catW[catOf()].shop(S.name),kw:.55+.4*Math.min(1,(p.seo||0)/1.2),ph:Math.min(1,.2+.25*Math.min(2,p.photo||0)+.3*Math.min(1,p.vid||0)),pr:pr/ref,price:pr,rt:starAvg(),sold:soldOf(p.key)+(L&&L.m===G.month?Math.round(L.arr/Math.max(1,G.prods.length)):0),ship:L&&L.arr&&L.late1/L.arr>.2?3:2,perf:pf.mult,mall:G.mall,trust:S.badge===G.month,boost:S.watchM===G.month?1.08:1}}
+  return{you:1,n:ST[LANG].catW[catOf()].shop(S.name),kw:.55+.4*Math.min(1,(p.seo||0)/1.2),ph:Math.min(1,.2+.25*Math.min(2,p.photo||0)+.3*Math.min(1,p.vid||0)),pr:pr/ref,price:pr,rt:starAvg(),sold:soldOf(p.key)+(L&&L.m===G.month?Math.round(L.arr/Math.max(1,G.prods.length)):0),ship:L&&L.arr&&L.late1*late1W()/L.arr>.2?3:2,perf:pf.mult,mall:G.mall,trust:S.badge===G.month,boost:S.watchM===G.month?1.08:1}}
 function searchList(i){const p=G.prods[i],c=catOf(),m=G.month,ev=mktOf(m),ref=refPrice(G,p),out=[];
   const riv=RIV[c].concat(tierOf()===2?[['resell',(LANG==='vi'?'Đại lý ':'Reseller · ')+ST[LANG].catW[c].shop(S.name),3],['grey',LANG==='vi'?'Hàng Xách Tay Giá Tốt':'Hand-carried Bargains',5]]:[]);
   for(const [t,n,ci] of riv){const T0=RTY[t],h=k=>hsh(G.seed+n+k,Math.floor(m/2)),hm=k=>hsh(G.seed+n+k,m),lerp=(r,v)=>r[0]+(r[1]-r[0])*v;
@@ -109,7 +110,7 @@ function loFinish(){S.offP=0;S.amV=0;if(!LIVEON())return;const L=LOs();loTick(tr
   S.offP=L.offP;if(S.am&&S.am.useC&&D.budget>0){S.amV=Math.min(S.am.useC,D.budget);G.cash+=S.amV;S.am.useC=0}}
 function loReport(){const r=G.hist[G.hist.length-1],L=S.lo,w=W(),R=w.rep,sh=document.querySelector('#ui .sheet'),bt=sh&&sh.querySelector('.btns');if(!sh||!bt||!LIVEON()||!L)return;
   let am='';if(S.am&&S.am.tgtM===r.m){if(r.sold>=S.am.tgt){S.am.credit=amCredit();am=`<p class="news">${R.amHit} ${money(S.am.credit)}</p>`}else am=`<p class="small">${R.amMiss} (${r.sold}/${S.am.tgt})</p>`}
-  const p=S.perfL||{},ln=(a,b,cl)=>`<div class="ln ${cl||''}"><span>${a}</span><b>${b}</b></div>`,on=L.arr?1-((L.late1+L.late)/L.arr):1;
+  const p=S.perfL||{},ln=(a,b,cl)=>`<div class="ln ${cl||''}"><span>${a}</span><b>${b}</b></div>`,on=L.arr?1-Math.min(1,(L.late1*late1W()+L.late)/L.arr):1;
   bt.insertAdjacentHTML('beforebegin',`<details class="rp21"><summary>⚙ ${R.ops} · ${R.perf} ${p.mult>=0?'+':''}${p.mult||0}%</summary>${ln(R.on,pct21(Math.max(0,on)),on<.9?'neg':'')}${ln(R.chat,pct21(p.crr||0),p.crr<.7?'neg':'')}${ln(R.can,pct21(p.cr||0),p.cr>.03?'neg':'')}${ln(R.rank,'#'+(p.rank||'-'))}</details>
    ${G.pending>0?ln(R.held,money(G.pending)):''}${S.offP?ln(R.off,'+'+money(S.offP)+` (${money(L.off)})`,'pos'):''}${S.amV?ln(R.am,'+'+money(S.amV),'pos'):''}${S.badgeNew?`<p class="news">${R.badge}</p>`:''}${am}`)}
 {const _c=closeMonthR;closeMonthR=function(){try{loFinish()}catch(e){console.error(e)}_c.apply(this,arguments);try{loReport()}catch(e){console.error(e)}try{forumMonthEnd()}catch(e){}}}
