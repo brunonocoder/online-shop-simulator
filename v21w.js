@@ -5,7 +5,7 @@ function wlSay(k){if(WL.said[k]===G.month)return;WL.said[k]=G.month;toast(W().wo
 function tinyPerson(P,x,y,top,arm,hair,kid){const k=kid?.8:1,h=v=>v*k,sk='#f0c8a0',pa='#3a3048';P(x-4*k,y-1,8*k,2,'rgba(0,0,0,.2)');P(x-3*k,y-h(8),2.5*k,h(7),pa);P(x+.5*k,y-h(8),2.5*k,h(7),pa);P(x-3*k,y-1.5,2.5*k,1.5,'#2a2522');P(x+.5*k,y-1.5,2.5*k,1.5,'#2a2522');P(x-4*k,y-h(16),8*k,h(8.5),top);P(x-4*k,y-h(16),8*k,1,shade(top,1.15));
   if(arm){P(x-6*k,y-h(22),2*k,h(7),top);P(x+4*k,y-h(22),2*k,h(7),top);P(x-6*k,y-h(23),2*k,1.5,sk);P(x+4*k,y-h(23),2*k,1.5,sk)}else{P(x-5.5*k,y-h(15.5),1.8*k,h(7),top);P(x+3.7*k,y-h(15.5),1.8*k,h(7),top);P(x-5.5*k,y-h(8.8),1.8*k,1.5,sk);P(x+3.7*k,y-h(8.8),1.8*k,1.5,sk)}
   P(x-3.5*k,y-h(23),7*k,h(7),sk);P(x-4*k,y-h(24.5),8*k,h(3),hair||'#2a1c14');P(x-4*k,y-h(22),1.5*k,h(3),hair||'#2a1c14');P(x+2.5*k,y-h(22),1.5*k,h(3),hair||'#2a1c14');P(x-2*k,y-h(19.5),1,1,'#1a1418');P(x+1*k,y-h(19.5),1,1,'#1a1418')}
-function drawWorld21(ts){if(!S||!G)return;const R2=v=>Math.round(v*SC),P=wlPx(R2),t=ts/1000,u=dayUsed(),m=MP(),dt=.016;
+function drawWorld21(ts){if(!S||!G)return;const R2=v=>Math.round(v*SC),P=wlPx(R2),t=ts/1000,u=dayUsed(),m=MP(),dt=Math.min(.05,Math.max(0,(ts-(WL.lt||ts))/1000));WL.lt=ts;
   if(CUR==='town'&&m.H>=30){const w=m.W*TS;
     // fishing boats out at sea
     for(const b of WL.boats){b.x+=b.v*dt;if(b.x>w+40)b.x=-40;if(b.x<-40)b.x=w+40;const y=b.y*TS+Math.sin(t*1.3+b.x*.01)*1.2,x=b.x,f=b.v<0;
@@ -36,7 +36,7 @@ function drawWorld21(ts){if(!S||!G)return;const R2=v=>Math.round(v*SC),P=wlPx(R2
     if(d.on){d.p+=dt*.9;const x=d.x+d.p*40,y=21.8*TS-Math.sin(Math.min(1,d.p)*Math.PI)*16;P(x-6,y-2,12,4,'#6a8fb0');P(x-5,y-3,9,1,'#8fb0cc');P(x+4,y-4,2,2,'#6a8fb0');P(x-8,y-3,3,2,'#6a8fb0');P(x+3,y-1,1,1,'#1a1418');if(d.p>1){d.on=0;P(x-6,21.8*TS,12,2,'rgba(255,255,255,.6)')}if(Math.hypot(PL.x-x,PL.y-y)<160)wlSay('dolph')}}}
 {const _d=drawFX18;drawFX18=function(ts){_d(ts);try{drawWorld21(ts)}catch(e){}}}
 // friendlier pets: after you greet a dog it trots along with you for a bit
-{const _pu=petsUpdate;petsUpdate=function(dt){_pu(dt);if(CUR!=='town'||!S||UI)return;for(const p of PETS){if(p.kind!=='dog'||!p.init)continue;if(p.greet===G.month&&!p.follow&&p.mode==='sit'){p.follow=6+Math.random()*4}
+{const _pu=petsUpdate;petsUpdate=function(dt){_pu(dt);if(CUR!=='town'||!S||UI)return;for(const p of PETS){if(p.kind!=='dog'||!p.init)continue;if(p.followM!==G.month){p.followM=G.month;p.follow=0}if(p.greet===G.month&&!p.follow&&p.mode==='sit'){p.follow=6+Math.random()*4}
   if(p.follow>0){p.follow-=dt;const d=Math.hypot(PL.x-p.x,PL.y-p.y);if(d>26&&!p.path.length){const tx=Math.floor(PL.x/TS),ty=Math.floor(PL.y/TS);try{p.path=smoothPath(p,townRoute(Math.floor(p.x/TS),Math.floor(p.y/TS),tx,ty).slice(0,8).slice(0,-1))}catch(e){}}if(p.follow<=0)p.follow=-1}}}}
 document.head.insertAdjacentHTML('beforeend',`<style>
 #otk{position:fixed;left:8px;bottom:104px;z-index:4;display:flex;flex-direction:column-reverse;gap:4px;pointer-events:none;max-width:min(70vw,420px)}
@@ -45,7 +45,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes otkIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
 #ordw{position:fixed;left:8px;bottom:64px;z-index:4;display:none;margin:0;padding:5px 10px;font:15px "Pixel","Body",system-ui;background:#fbe8c0;border:3px solid #3a2a1e;border-radius:8px;box-shadow:2px 2px 0 #0004;color:#3a2a1e}
 #ordw.hot{background:#ffd35c;animation:ordP 1.6s infinite}@keyframes ordP{50%{transform:scale(1.05)}}
-@media(max-width:700px){#otk{bottom:96px;max-width:78vw}.otk-i{font-size:12px;padding:3px 6px}#ordw{bottom:58px;font-size:13px;padding:4px 8px}}
+@media(max-width:700px){#otk{bottom:150px;max-width:78vw}.sat{padding:5px 6px;font-size:13px}.otk-i{font-size:12px;padding:3px 6px}#ordw{bottom:58px;font-size:13px;padding:4px 8px}}
 .satabs{display:flex;gap:3px;overflow-x:auto;margin:0 -4px 6px;padding:0 4px}.sat{flex:1 0 auto;margin:0;padding:6px 8px;font-size:14px;background:#efe3c8;box-shadow:none;border-radius:8px 8px 0 0}.sat.on{background:#e8663a;color:#fff}.sat em{background:#c0392b;color:#fff;border-radius:9px;padding:0 5px;font-style:normal;font-size:12px}
 .samsg{background:#e2f3d8;border:2px solid #3f9a5a;border-radius:8px;padding:6px 8px;margin-bottom:6px;font-size:15px}
 .sapipe{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.sab{background:#fffaf0;border:2px solid #c9a06a;border-radius:8px;padding:5px 3px;text-align:center}.sab b{display:block;font-size:20px;color:#3a2a1e}.sab small{font-size:11px;line-height:1.1;display:block}.sab.warn{border-color:#c0392b;background:#fff1d6}

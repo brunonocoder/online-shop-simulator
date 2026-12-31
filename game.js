@@ -186,7 +186,7 @@ function beat(){const c=cal(),m=G.month,ev=G.ev[m],F=S.flags,once=k=>F[k]?false:
   if(debtBeat(m,once))return;
   if(storyBeat18(m,once))return;
   if(storyBeat19(m,once))return;
-  if(m===9&&once('warnN')){if(F.copy||F.fakeRev){G.pen+=4;G.rating=Math.max(0,G.rating-6);sfx('lose');
+  if(m===9&&once('warnN')){if(F.copy||(F.fakeRev&&!F.fakeCaught)){G.pen+=4;G.rating=Math.max(0,G.rating-6);sfx('lose');
       say(null,STx.warnNote,[{t:F.copy?STx.warnCh[0]:STx.warnCh2,fn:()=>{G.pen=Math.max(0,G.pen-3);if(F.copy)G.prods.forEach(p=>p.stock=Math.floor(p.stock*.7));S.shortcut=Math.max(0,S.shortcut-1);say(null,[STx.warnA],null,beat);hud()}},{t:STx.warnCh[1],fn:()=>say(null,[STx.warnB],null,beat)}])}
     else{G.mods.push({until:m+1,org:1.2});sfx('great');say(null,[STx.trustNote],null,beat)}return}
   if(c===2&&!S.y2&&once('debt')){dueScene('tu',beat);return}
@@ -374,7 +374,7 @@ function closeMonthR(){const m=G.month,c=cal(),d=S.d,last3=G.hist.slice(-3);if(m
   const avg=a=>a.length?a.reduce((x,h)=>x+h.sold,0)/a.length:0;
   if(m===5){const tgt=Math.round(Math.max(120,avg(last3.slice(-2))*1.6));if(!D.acts.live)notes.push(STx.b99No);else if(r.sold>=tgt){S.rival++;notes.push(STx.b99Win)}else notes.push(STx.b99Lose)}
   if(m===7){const v=Math.round(Math.max(250,avg(last3)*2.1));if(r.sold>=v){S.rival++;sfx('great');notes.push(STx.s1111Win(r.sold,v))}else notes.push(STx.s1111Lose(r.sold,v))}
-  const profit=r.profit+rebate+copyR-linhCut-bombC-(S.intM||0)+(S.taxM||0);r.profit=profit;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
+  const profit=r.profit+rebate+copyR-linhCut-bombC-(S.intM||0)+(S.taxM||0)+(S.offP||0)+(S.amV||0);r.profit=profit;FX={good:profit>=0,t:3.2};sfx(profit>=G.opex*.8?'great':profit>=0?'win':'lose');
   const be=r.rows[0]?r.rows[0].be:Infinity,tip=r.lost>0?T.kLost:late>0?(minhOn()?T.kLate:T.kPack):r.spend>0&&r.roasAct<be?T.kAds:m>=2&&!d.video?T.kVid:profit<0?(m<=3?T.kLoss:T.kLoss2):T.kGood;
   const other=r.extra+r.freelance+r.liqLoss+r.addCost+r.earlyFee+r.wpLoss-r.taxRefund,ln=(l,v,cl)=>`<div class="ln ${cl||''}"><span>${l}</span><b>${v}</b></div>`;
   const per=r.rows.length>1?`<p class="small">${r.rows.map(x=>`${pn(x.key)} ${x.sold}`).join(' · ')}</p>`:'';

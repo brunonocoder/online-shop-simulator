@@ -13,7 +13,7 @@ function sellerApp(tab){if(!S||!G)return;if(tab)SAT=tab;if(S.am&&!S.am.intro){S.
   const gp=$('sagp');if(gp)gp.onclick=()=>{closeSheet();const it=ITEMS.find(x=>x.id===(tierOf()>=1&&MAPS.store?'packS':'box'));if(it)setTimeout(()=>goTo(it),80)};
   const er=$('saer');if(er)er.onclick=()=>{D.early=!D.early;sfx('tick');sellerApp('w')};
   const as=$('saslot');if(as)as.onclick=()=>{if(!D.join)return toast(w.am.slotNeed);S.am.slot=G.month;sfx('good');sellerApp('a')};
-  const ac=$('sacall');if(ac)ac.onclick=()=>{S.am.call=G.month;sfx('ring');closeSheet();setTimeout(()=>say(null,[amAdvice()],null,()=>sellerApp('a')),500)};
+  const ac=$('sacall');if(ac)ac.onclick=()=>{S.am.call=G.month;sfx('ring');say(null,['👩‍💼 '+W().am.n+': '+amAdvice()],[{t:lx().back,fn:()=>sellerApp('a')}])};
   const at=$('satrain');if(at)at.onclick=()=>{if(!use(1))return;S.am.trQ=Math.ceil(G.month/3);G.sp=(G.sp||0)+1;sfx('win');SAMSG=w.am.trainR;sellerApp('a')}}
 function saOrders(L){const w=W(),P=w.pipe,pk=packedAt(L,L.u),sh=L.picked?L.ship:0,q=Math.max(0,L.arr-pk),can=L.can+L.bcan,box=(k,v,c)=>`<div class="sab ${c||''}"><b>${fmtN(v)}</b><small>${P[k]}</small></div>`;
   const seg=[0,1,2,3,4,5].map(i=>`<i class="${i<Math.floor(L.u)?'f':''}${i===3?' pk':''}"></i>`).join('');
@@ -34,7 +34,7 @@ function saPerf(L){const w=W(),P=w.perf,f=perfOf(L),l=S.perfL,rk=rankNow(),row=(
 function saWallet(L){const w=W().wal,P=loProj(),share=L.arr&&P.sold?L.arr/P.sold:0,transit=Math.max(0,Math.round(P.net*share/1e4)*1e4),due=dueSoon(),safe=G.cash-estBuy()-G.opex-(G.opexAdd||0)-due;
   const h=G.hist[G.hist.length-1],h2=G.hist[G.hist.length-2],c0=h2?h2.cash:G.start;
   const last=h?`<p class="lbl">${w.last}</p><div class="ln"><span>${w.lIn}</span><b class="pos">+${money(h.cashIn)}</b></div><div class="ln"><span>${w.lBuy}</span><b>−${money(h.buyCost)}</b></div>${h.spend?`<div class="ln"><span>${w.lAds}</span><b>−${money(h.spend)}</b></div>`:''}<div class="ln"><span>${w.lFix}</span><b>−${money(h.opex+h.hold)}</b></div>${(S.payH||{})[h.m]?`<div class="ln"><span>${w.lDebt}</span><b>−${money(S.payH[h.m])}</b></div>`:''}<div class="ln tot"><span>${w.lNet}</span><b class="${h.cash-c0>=0?'pos':'neg'}">${h.cash-c0>=0?'+':''}${money(h.cash-c0)}</b></div>`:'';
-  return`<p class="lbl">${w.flow}</p><div class="wflow"><div class="wb"><small>🚚 ${w.b1}</small><b>${money(transit)}</b><i>${w.b1d}</i></div><span>→</span><div class="wb"><small>🔒 ${w.b2}</small><b>${money(G.pending)}</b><i>${w.b2d}</i></div><span>→</span><div class="wb hi"><small>🏦 ${w.b3}</small><b>${money(G.cash)}</b><i>${w.b3d}</i></div></div>
+  return`<p class="lbl">${w.flow}</p><div class="wflow"><div class="wb"><small>🚚 ${w.b1}</small><b>${money(transit)}</b><i>${w.b1d}</i></div><span>→</span><div class="wb"><small>🔒 ${w.b2}</small><b>${money(G.pending)}</b><i>${w.b2d}</i></div><span>→</span><div class="wb hi"><small>🏦 ${w.b3}</small><b>${money(G.cash-estBuy())}</b><i>${w.b3d}</i></div></div>
    <p class="small">${w.payEnd(money(G.pending),money(Math.round(P.net*.6/1e4)*1e4))}</p><div class="ln tot"><span>${w.safe}</span><b class="${safe>=0?'pos':'neg'}">${money(safe)}</b></div><p class="small">${w.safeD}</p>
    <div class="btns"><button id="saer" class="${D.early?'go':''}">${D.early?w.earlyOn:w.early}</button></div><p class="small">${w.cod} ~55%. ${w.codD}</p>${last}`}
 function dueSoon(){if(!S.debts)return 0;let t=0;for(const k in S.debts){const d=S.debts[k],due=d.due||({duy:diffOf().duy||8,tu:10,app:12})[k]||12;if(owed(k)>0&&due-G.month<=2&&due>=G.month)t+=owed(k)}return t}
@@ -52,14 +52,14 @@ function searchApp(i,t){if(!S||!G)return;const live=G.prods.map((p,j)=>[p,j]).fi
   let list=R.org.slice();if(SRT===1)list.sort((a,b)=>b.sold-a.sold);if(SRT===2)list.sort((a,b)=>a.price-b.price);const yi=list.indexOf(R.you);list=list.slice(0,10);if(yi>=10)list.push(Object.assign({},R.you,{gap:yi+1}));if(SRT===0){list.splice(0,0,Object.assign({},R.ads[0],{spon:1}));list.splice(4,0,Object.assign({},R.ads[1],{spon:1}))}
   const img=prodIcon(p.key),row=a=>(a.gap?`<p class="small srgap">⋯ #${a.gap}</p>`:'')+`<div class="srr${a.you?' you':''}${a.spon?' spon':''}"><div class="srim"><img src="${img}" alt="" style="${a.you?'':`filter:hue-rotate(${Math.round(hsh(a.n,1)*300)}deg) saturate(.8)`}">${a.mall?`<b class="srm">${w.mall}</b>`:''}</div><div class="srin"><p>${a.spon?`<em class="srad">${w.ad}</em> `:''}${a.t==='xb'?`<em class="srxb">${w.xb}</em> `:''}${a.trust&&!a.mall?`<em class="srtr">${w.trust}</em> `:''}${a.you?`<em class="sryou">${w.you}</em> `:''}${a.n}</p><div><b>${money(a.price)}</b> <small>★${(a.rt||0).toFixed(1)} · ${w.sold(fmtK(a.sold))}</small></div><small>${w.ship(a.ship)}${a.city?' · '+a.city:''}</small></div></div>`;
   const top=R.org[0].you?R.org[1]:R.org[0],y=R.you.sc.f,tf=top.sc.f,keys=['kw','ph','pr','rt','sales','ship','perf'],rel=keys.map(k=>[k,y[k]/Math.max(.01,tf[k])]),weak=rel.slice().sort((a,b)=>a[1]-b[1])[0][0];
-  const why=`<details class="srwhy" open><summary>${w.why}${R.org[0].you?' #2':''}</summary>${keys.map(k=>{const mx=Math.max(y[k],tf[k],.01);return`<div class="srf"><span>${w.f[k]}</span><i><u style="width:${Math.round(y[k]/mx*100)}%"></u><s style="width:${Math.round(tf[k]/mx*100)}%"></s></i></div>`}).join('')}<p class="small warnc">→ ${w.tip[weak]}</p></details>`;
+  const why=`<details class="srwhy"><summary>${w.why}${R.org[0].you?' #2':''}</summary>${keys.map(k=>{const mx=Math.max(y[k],tf[k],.01);return`<div class="srf"><span>${w.f[k]}</span><i><u style="width:${Math.round(y[k]/mx*100)}%"></u><s style="width:${Math.round(tf[k]/mx*100)}%"></s></i></div>`}).join('')}<p class="small warnc">→ ${w.tip[weak]}</p></details>`;
   const ev=R.ev,evh=`<div class="pcard"><b>📈 ${w.mkt}</b><p class="small">${ev?`<b>${W().mkt[ev][0]}</b>: ${W().mkt[ev][1]}`:w.none}</p></div>`;
   phWrap(w.t,`<div class="srbar">🔍 ${kw}</div>${live.length>1?`<div class="srp">${live.map(([q,j])=>`<button class="${j===SRI?'on':''}" data-sri="${j}">${pn(q.key)}</button>`).join('')}</div>`:''}
    <div class="srsum"><b>${w.rankT(R.rank,R.n)}</b>${R.ads.some(a=>a.you)?`<small>${w.adT}</small>`:''}</div>${why}
-   <div class="btns col"><button id="srw" ${S.d.watch?'disabled':''}>${S.d.watch?w.watched:w.watch}</button>${ev==='copy'&&S.repM!==G.month?`<button id="srrep">${w.report}</button>`:''}</div>${evh}
+   <div class="btns col"><button id="srw" ${S.watchM===G.month?'disabled':''}>${S.watchM===G.month?w.watched:w.watch}</button>${ev==='copy'&&S.repM!==G.month?`<button id="srrep">${w.report}</button>`:''}</div>${evh}
    <div class="srt">${w.tabs.map((x,k)=>`<button class="${k===SRT?'on':''}" data-srt="${k}">${x}</button>`).join('')}</div><div class="srl">${list.map(row).join('')}</div><p class="small">${w.note}</p>`,'sr');
   document.querySelectorAll('[data-sri]').forEach(b=>b.onclick=()=>{sfx('tick');searchApp(+b.dataset.sri)});document.querySelectorAll('[data-srt]').forEach(b=>b.onclick=()=>{sfx('tick');searchApp(null,+b.dataset.srt)});
-  const bw=$('srw');if(bw)bw.onclick=()=>{if(!use(1))return;S.d.watch=1;sfx('good');toast(w.watchR);searchApp()};const br=$('srrep');if(br)br.onclick=()=>{if(!use(1))return;S.repM=G.month;sfx('good');toast(w.reported);searchApp()}}
+  const bw=$('srw');if(bw)bw.onclick=()=>{if(S.watchM===G.month)return;S.watchM=G.month;S.d.watch=1;sfx('good');toast(w.watchR);searchApp()};const br=$('srrep');if(br)br.onclick=()=>{if(!use(1))return;S.repM=G.month;sfx('good');toast(w.reported);searchApp()}}
 // ---------- seller forum ----------
 function FO(){S.fo=S.fo||{rep:0,good:0};return S.fo}
 function foData(){const h=G.hist[G.hist.length-1],p=P0(),u=unit(G,p,priceOf(0).pr,0,false,{}),i=G.prods.indexOf(p),R=searchList(i),y=R.you.sc.f,top=(R.org[0].you?R.org[1]:R.org[0]).sc.f,ks=['kw','ph','pr','rt','sales','ship','perf'],weak=ks.map(k=>[k,y[k]/Math.max(.01,top[k])]).sort((a,b)=>a[1]-b[1])[0][0];
@@ -78,7 +78,7 @@ function forumApp(view){if(!S||!G)return;const w=W().fo,F=FO(),q=F.q,ready=q&&(q
   const dm=$('fodm');if(dm)dm.onclick=()=>{const s=w.scam;closeSheet();say(null,[s.q],[{t:s.y,dis:G.cash-estBuy()<1.5e6,fn:()=>{G.cash-=1.5e6;G.rating=Math.min(100,G.rating+5);S.flags.fakeRev=1;F.scamM=G.month;S.shortcut=(S.shortcut||0)+1;sfx('cash');say(null,[s.done]);hud()}},{t:s.n,fn:()=>forumApp()}])}}
 function forumMonthEnd(){}
 // caught a month later
-setInterval(()=>{try{if(!S||!G||UI||S.stage!=='day')return;const F=S.fo;if(F&&F.scamM&&G.month>F.scamM&&!F.caught&&!path&&!PEND){F.caught=1;G.pen+=3;G.rating=Math.max(0,G.rating-8);sfx('lose');say(null,[W().fo.scam.caught]);hud()}}catch(e){}},1500);
+setInterval(()=>{try{if(!S||!G||UI||S.stage!=='day')return;const F=S.fo;if(F&&F.scamM&&G.month>F.scamM&&!F.caught&&!path&&!PEND&&!(typeof AP!=='undefined'&&AP)){F.caught=1;S.flags.fakeCaught=1;G.pen+=3;G.rating=Math.max(0,G.rating-8);sfx('lose');say(null,[W().fo.scam.caught]);hud()}}catch(e){}},1500);
 // ---------- phone: 12 apps, back to home, home bar works everywhere ----------
 ['vi','en'].forEach(l=>{Object.assign(LX[l].apps,W21[l].app)});
 let PHCTX=0;
@@ -119,7 +119,7 @@ let ISLB=0;setInterval(()=>{try{if(!ISLB&&S&&G&&S.onIsl===G.month&&CUR==='room'&
 // year-end: say that the held money was paid out at closing
 {const _e=ending;ending=function(){const r=_e.apply(this,arguments);try{if(S.relY){const n=document.querySelector('#startCard .note');if(n)n.insertAdjacentHTML('afterend',`<p class="small">${W().rep.rel}: +${money(S.relY)}</p>`)}}catch(e){}return r}}
 // autopilot handles the inbox the simple way: generic chat replies, safe choices, no extra slots
-setInterval(()=>{try{if(typeof AP==='undefined'||!AP||!LIVEON())return;const L=LOs(),safe={cod:0,express:1,review:1,ret:0,fake:0,addr:1,gift:1,bulk:2,cancel:0,oos:1};for(const e of [...L.ex]){exResolve(e,e.k==='chat'?e.ord.indexOf(1):safe[e.k])}}catch(e){}},1200);
+setInterval(()=>{try{if(typeof AP==='undefined'||!AP||!LIVEON())return;const L=LOs(),safe={cod:0,express:1,review:1,ret:(S.d.qc||S.d.photo||S.flags.packVid)?2:0,fake:0,addr:0,gift:1,bulk:2,cancel:0,oos:1};for(const e of [...L.ex]){exResolve(e,e.k==='chat'?e.ord.indexOf(1):safe[e.k])}}catch(e){}},1200);
 // day 1: point new sellers to the forum once Khải has explained the basics
 setInterval(()=>{try{if(S&&G&&S.flags.khai1&&!S.flags.foHint&&S.stage==='day'&&!UI&&G.month===1&&!G.hist.length){S.flags.foHint=1;setTimeout(()=>toast(LANG==='vi'?'💡 Bí gì thì mở 📱 Hội Seller: có cẩm nang cho người mới và mọi người trả lời câu hỏi.':'💡 Stuck? Open 📱 Seller Forum: a starter guide, and people answer your questions.'),2500)}}catch(e){}},1500);
 

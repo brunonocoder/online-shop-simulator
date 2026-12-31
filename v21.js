@@ -15,11 +15,11 @@ const queueNow=()=>{const L=LOs();return L?Math.max(0,L.arr-packedAt(L,L.u)):0};
 function mkOrder(P,L){const w=W(),rows=P.rows.filter(r=>r.sold>0),tot=rows.reduce((a,r)=>a+r.sold,0)||1;let x=Math.random()*tot,key=(rows[0]||{key:P0().key}).key;for(const r of rows){x-=r.sold;if(x<=0){key=r.key;break}}
   const q=Math.random()<.72?1:Math.random()<.8?2:3,pr=Math.random(),pay=pr<.55?'cod':pr<.85?'vi':'card',sr=Math.random(),ship=sr<.7?'f':sr<.93?'s':'x';L.n++;
   return{id:'#'+(24000+G.month*317+L.n),u:rnd(USERS),c:rnd(CITIES[LANG]),q,key,pay,ship,st:'q',t:L.u}}
-function loTick(final){if(!LIVEON()||S.stage!=='day'&&!final)return;const L=LOs(),u=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
+function loTick(final){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
   const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcum(u)),add=Math.max(0,tgt-L.arr),lostT=Math.round(P.lost*lcum(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
   if(add>0&&!final){const n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(P,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
     if(!S.flags.firstO){S.flags.firstO=1;if(!G.hist.length)setTimeout(()=>{toast(w.first);sfx('great')},500)}}
-  if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
+  if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
   if(!L.picked&&u>=4){L.picked=1;const a4=final?Math.round(P.sold*lcum(4)):L.arr,p4=Math.min(a4,packedAt(L,4));L.ship=p4;L.late1=Math.max(0,a4-p4);L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
@@ -48,13 +48,13 @@ function exResolve(e,i){const L=LOs(),w=W(),R=w.ex[e.k].r||{},fx=L.fx,p=G.prods[
   switch(e.k){
    case 'chat':{const g=e.ord[i];L.chA+=e.n;if(g===0){fx.conv+=.004;msg=w.chatR.best;sfx('good')}else if(g===1){fx.conv+=.0015;msg=w.chatR.ok;sfx('tick')}else{fx.rt-=.5;fx.rr+=.01;msg=w.chatR.bad;sfx('miss')}break}
    case 'cod':if(i===0){if(Math.random()<.6)msg=R.ok;else{L.bcan++;msg=R.can}}else if(i===1){if(Math.random()<.5)msg=R.pay;else{L.bcan++;msg=R.can}}else{if(Math.random()<.45){G.cash-=32000;L.boom++;msg=R.boom;sfx('miss')}else msg=R.safe}break;
-   case 'express':if(i===0){if(!use(1))return;fx.rt+=.5;fx.conv+=.002*e.n;msg=R.ok;sfx('tape')}else{L.bcan+=Math.ceil(e.n/2);msg=R.slow}break;
-   case 'oos':if(i===0){msg=R.go;done();closeSheet();const it=ITEMS.find(x=>x.id==='sau');if(it)setTimeout(()=>goTo(it),100);return}msg=R.hide;break;
+   case 'express':if(i===0){const fee=15000*e.n;if(G.cash-estBuy()<fee)return toast(T.noCash);G.cash-=fee;fx.rt+=.5;fx.conv+=.002*e.n;msg=R.ok;sfx('tape')}else{L.bcan+=Math.ceil(e.n/2);fx.rt-=.3;msg=R.slow}break;
+   case 'oos':if(i===0){msg=R.go;done();closeSheet();const isl=ISLP_KEYS.includes(e.key),it=ITEMS.find(x=>x.id===(isl?(CUR==='island'?'bien':'ferry'):'sau'));if(CUR==='island'&&!isl)ferryBack();if(it)setTimeout(()=>goTo(it),300);return}L.hide=L.hide||{};L.hide[e.key]=1;msg=R.hide;break;
    case 'review':if(i===0){if(G.cash-estBuy()<2e4)return toast(T.noCash);G.cash-=2e4;fx.rt+=1;msg=R.a}else if(i===1){fx.rt+=.5;msg=R.b}else{fx.rt-=.5;msg=R.c}break;
    case 'ret':{const a=priceOf(e.pi).pr;if(i===0){G.cash-=3e4;msg=R.a}else if(i===1){if(Math.random()<.6){G.cash-=Math.round(a*.3/1e3)*1e3;msg=R.b}else{G.cash-=3e4;fx.rt-=.5;msg=R.bx}}else{if(S.d.qc||S.d.photo||S.flags.packVid){msg=R.c;sfx('good')}else{G.cash-=3e4;fx.rt-=.5;msg=R.cx;sfx('miss')}}break}
    case 'fake':if(i===0){msg=R.a;sfx('good')}else{const k=Math.round(e.n*(Math.random()<.85?1:.6));G.cash-=k*32000;L.boom+=k;msg=k<e.n?R.bs:R.b;sfx('miss')}break;
    case 'addr':L.chA+=1;L.chT+=1;if(i===0){fx.rt+=.3;msg=R.a}else msg=R.b;break;
-   case 'gift':L.chA+=1;L.chT+=1;if(i===0){G.cash-=5e3;fx.rt+=.5;fx.conv+=.001;msg=R.a}else msg=R.b;break;
+   case 'gift':if(i===0&&G.cash-estBuy()<5e3)return toast(T.noCash);L.chA+=1;L.chT+=1;if(i===0){G.cash-=5e3;fx.rt+=.5;fx.conv+=.001;msg=R.a}else msg=R.b;break;
    case 'bulk':{const pr=priceOf(e.pi).pr,stock=p.stock;if(i===2||stock<e.q){msg=R.c;break}const sell=f=>{const rev=Math.round(e.q*pr*f/1e3)*1e3;p.stock-=e.q;G.cash+=rev;L.off+=rev;L.offP+=rev-e.q*p.cost;return rev};
      if(i===0){msg=R.a(money(sell(.85)));sfx('cash')}else if(Math.random()<.5){msg=R.b(money(sell(.92)));sfx('cash')}else msg=R.bx;break}
    case 'cancel':if(i===0){L.bcan++;msg=R.a}else if(Math.random()<.4){fx.conv+=.001;msg=R.b}else{L.bcan++;fx.rt-=.3;msg=R.bx}break}
@@ -65,7 +65,7 @@ function expireEx(L,final){const w=W();for(const e of [...L.ex]){if(!final&&L.u<
    case 'fake':if(Math.random()<.5){G.cash-=Math.ceil(e.n/2)*32000;L.boom+=Math.ceil(e.n/2)}msg=R.late;break;case 'cancel':G.cash-=3e4;msg=R.late;break}
   e.done=2;e.res=msg;L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e);L.done=L.done.slice(0,6)}}
 // ---------- seller performance ----------
-function perfOf(L){const arr=Math.max(1,L.arr),crr=L.chT?Math.min(1,.5+.5*L.chA/L.chT):(S.perfL?S.perfL.crr:.8),lsr=Math.min(1,(.4*L.late1+L.late)/arr),cr=Math.min(1,L.can/arr),badge=S.badge===G.month;
+function perfOf(L){const arr=Math.max(1,L.arr),crr=L.chT?Math.min(1,.5+.5*L.chA/L.chT):(S.perfL?Math.max(.85,S.perfL.crr):.9),lsr=Math.min(1,(.4*L.late1+L.late)/arr),cr=Math.min(1,L.can/arr),badge=S.badge===G.month;
   const mult=clamp21(1+.1*(crr-.7)-.3*Math.max(0,lsr-.05)-.6*Math.max(0,cr-.02)+(badge?.03:0),.9,1.06);return{crr,lsr,cr,mult,badge}}
 function opsM(pf,rk){let om=pf.mult*clamp21(1+.012*(expRank()-rk),.93,1.07);if(om<1)om=1-(1-om)*({easy:.4,hard:1.2}[S.diff]||1);return om}
 // ---------- competition: marketplace search ----------
@@ -80,7 +80,7 @@ function mktOf(m){if(m<2)return null;if(hsh('mkt'+G.seed,m)<.2)return null;const
 function rscore(a){const f={kw:Math.pow(a.kw,1.4),ph:.55+.45*a.ph,pr:clamp21(Math.pow(a.pr,-1.5),.5,1.8),rt:clamp21((a.rt-3.6)/1.3,.15,1),sales:.3+.7*Math.min(1,Math.log10(1+a.sold)/4.3),ship:1-.025*Math.max(0,a.ship-2),perf:a.perf||1};
   return{s:f.kw*f.ph*f.pr*f.rt*f.sales*f.ship*f.perf*(a.mall?1.12:1)*(a.trust?1.05:1)*(a.boost||1),f}}
 function youAttr(i){const p=G.prods[i],{pr}=priceOf(i),ref=refPrice(G,p),L=LOs(),pf=L?perfOf(L):{mult:1};
-  return{you:1,n:ST[LANG].catW[catOf()].shop(S.name),kw:.55+.4*Math.min(1,(p.seo||0)/1.2),ph:Math.min(1,.2+.25*Math.min(2,p.photo||0)+.3*Math.min(1,p.vid||0)),pr:pr/ref,price:pr,rt:starAvg(),sold:soldOf(p.key)+(L&&L.m===G.month?Math.round(L.arr/Math.max(1,G.prods.length)):0),ship:L&&L.arr&&L.late1/L.arr>.2?3:2,perf:pf.mult,mall:G.mall,trust:S.badge===G.month,boost:S.d&&S.d.watch?1.06:1}}
+  return{you:1,n:ST[LANG].catW[catOf()].shop(S.name),kw:.55+.4*Math.min(1,(p.seo||0)/1.2),ph:Math.min(1,.2+.25*Math.min(2,p.photo||0)+.3*Math.min(1,p.vid||0)),pr:pr/ref,price:pr,rt:starAvg(),sold:soldOf(p.key)+(L&&L.m===G.month?Math.round(L.arr/Math.max(1,G.prods.length)):0),ship:L&&L.arr&&L.late1/L.arr>.2?3:2,perf:pf.mult,mall:G.mall,trust:S.badge===G.month,boost:S.watchM===G.month?1.08:1}}
 function searchList(i){const p=G.prods[i],c=catOf(),m=G.month,ev=mktOf(m),ref=refPrice(G,p),out=[];
   const riv=RIV[c].concat(tierOf()===2?[['resell',(LANG==='vi'?'Đại lý ':'Reseller · ')+ST[LANG].catW[c].shop(S.name),3],['grey',LANG==='vi'?'Hàng Xách Tay Giá Tốt':'Hand-carried Bargains',5]]:[]);
   for(const [t,n,ci] of riv){const T0=RTY[t],h=k=>hsh(G.seed+n+k,Math.floor(m/2)),hm=k=>hsh(G.seed+n+k,m),lerp=(r,v)=>r[0]+(r[1]-r[0])*v;
@@ -99,7 +99,7 @@ function rankNow(){const live=G.prods.map((p,i)=>[p,i]).filter(([p])=>p.live<=G.
 // ---------- account manager ----------
 const amCredit=()=>[1e6,2e6,5e6][tierOf()];
 function amCheck(){if(!LIVEON()||S.am)return;if(tierOf()>=1||lastSold()>=250||(G.month>=6&&G.rating>=75)){S.am={since:G.month,credit:0};toast(W().am.unlock);sfx('ring')}}
-function amMonth(){const a=S.am;if(!a||a.tgtM===G.month)return;a.tgtM=G.month;a.tgt=Math.max(100,Math.round(lastSold()*1.15/10)*10);a.call=0;a.slot=0;if(a.creditM!==G.month){a.useC=a.credit||0;a.credit=0;a.creditM=G.month}}
+function amMonth(){const a=S.am;if(!a||a.tgtM===G.month)return;a.tgtM=G.month;const pc=!!CAMP[moy(G.month-1)],nc=!!CAMP[cal()];a.tgt=Math.max(100,Math.round(lastSold()*(pc&&!nc?.8:nc&&!pc?1.25:1.1)/10)*10);a.call=0;a.slot=0;if(a.creditM!==G.month){a.useC=a.credit||0;a.credit=0;a.creditM=G.month}}
 // ---------- finishing the day: metrics feed the month ----------
 function loFinish(){S.offP=0;S.amV=0;if(!LIVEON())return;const L=LOs();loTick(true);const c=capSplit();L.late=Math.max(0,L.arr-c.all);
   const pf=perfOf(L),rk=rankNow(),slot=S.am&&S.am.slot===G.month&&D.join?1.08:1;
@@ -111,7 +111,7 @@ function loReport(){const r=G.hist[G.hist.length-1],L=S.lo,w=W(),R=w.rep,sh=docu
   let am='';if(S.am&&S.am.tgtM===r.m){if(r.sold>=S.am.tgt){S.am.credit=amCredit();am=`<p class="news">${R.amHit} ${money(S.am.credit)}</p>`}else am=`<p class="small">${R.amMiss} (${r.sold}/${S.am.tgt})</p>`}
   const p=S.perfL||{},ln=(a,b,cl)=>`<div class="ln ${cl||''}"><span>${a}</span><b>${b}</b></div>`,on=L.arr?1-((L.late1+L.late)/L.arr):1;
   bt.insertAdjacentHTML('beforebegin',`<details class="rp21"><summary>⚙ ${R.ops} · ${R.perf} ${p.mult>=0?'+':''}${p.mult||0}%</summary>${ln(R.on,pct21(Math.max(0,on)),on<.9?'neg':'')}${ln(R.chat,pct21(p.crr||0),p.crr<.7?'neg':'')}${ln(R.can,pct21(p.cr||0),p.cr>.03?'neg':'')}${ln(R.rank,'#'+(p.rank||'-'))}</details>
-   ${G.pending>0?ln(R.held,money(G.pending)):''}${S.offP?ln(R.off,'+'+money(L.off),'pos'):''}${S.amV?ln(R.am,'+'+money(S.amV),'pos'):''}${S.badgeNew?`<p class="news">${R.badge}</p>`:''}${am}`)}
+   ${G.pending>0?ln(R.held,money(G.pending)):''}${S.offP?ln(R.off,'+'+money(S.offP)+` (${money(L.off)})`,'pos'):''}${S.amV?ln(R.am,'+'+money(S.amV),'pos'):''}${S.badgeNew?`<p class="news">${R.badge}</p>`:''}${am}`)}
 {const _c=closeMonthR;closeMonthR=function(){try{loFinish()}catch(e){console.error(e)}_c.apply(this,arguments);try{loReport()}catch(e){console.error(e)}try{forumMonthEnd()}catch(e){}}}
 // at the start of each day: account manager, market news, viral demand
 function dayStart(){if(!LIVEON()||S.dsM===G.month)return;S.dsM=G.month;amCheck();amMonth();const ev=mktOf(G.month);if(ev){if(ev==='viral')G.mods.push({until:G.month,org:1.05});setTimeout(()=>tick('📈 '+W().mkt[ev][0],'w'),2500)}

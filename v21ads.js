@@ -13,7 +13,7 @@ const ADLIVE=ADS.on&&ADS.client&&ADHOST;let ADON=()=>ADLIVE||ADTEST;
 const ADT={vi:{lbl:'Quảng cáo',rwQ:'Hết ô thời gian rồi. Xem một quảng cáo ngắn để có thêm 1 ô hôm nay?',rwY:'📺 Xem quảng cáo (+1 ô)',rwN:'Thôi, đi ngủ',rwOk:'⏳ +1 ô thời gian. Cảm ơn bạn đã ủng hộ game!',rwSkip:'Quảng cáo chưa xem hết nên chưa có ô thêm.',ph:'Vị trí quảng cáo (xem thử)',int:'Quảng cáo giữa tháng (xem thử)'},
  en:{lbl:'Advertisement',rwQ:'You\'re out of time slots. Watch a short ad for 1 more slot today?',rwY:'📺 Watch an ad (+1 slot)',rwN:'No thanks',rwOk:'⏳ +1 time slot. Thanks for supporting the game!',rwSkip:'The ad wasn\'t finished, so no extra slot.',ph:'Ad placement (preview)',int:'Between-month ad (preview)'}};
 const AT=()=>ADT[LANG]||ADT.vi;
-if(ADLIVE){const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;s.crossOrigin='anonymous';s.dataset.adClient=ADS.client;
+if(ADLIVE){const s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ADS.client;s.crossOrigin='anonymous';s.onload=()=>{window.ADS_READY=1};s.dataset.adClient=ADS.client;
   if(ADS.test)s.dataset.adbreakTest='on';if(ADS.admobInter)s.dataset.admobInterstitialSlot=ADS.admobInter;if(ADS.admobReward)s.dataset.admobRewardedSlot=ADS.admobReward;document.head.appendChild(s);
   window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:SND.on.music||SND.on.sfx?'on':'off'})}
 function adPause(){try{if(SND.ctx)SND.ctx.suspend()}catch(e){}}
@@ -25,19 +25,19 @@ function adFake(text,ms,done){const d=document.createElement('div');d.id='adfake
 function adNext(name,go){let fired=false;const fin=()=>{if(fired)return;fired=true;adResume();go()};
   const ok=S&&G&&G.mode==='story'&&G.month>=ADS.firstMonth&&(!S.adM||G.month-S.adM>=ADS.gapMonths);if(!ok)return go();
   if(ADTEST){S.adM=G.month;return adFake(AT().int,3000,fin)}if(!ADLIVE)return go();
-  S.adM=G.month;try{adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
+  if(!window.ADS_READY)return go();S.adM=G.month;try{adConfig({sound:SND.on.music||SND.on.sfx?'on':'off'});adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
 {const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADON())return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
 // rewarded: opt-in only, offered when the day's slots run out, once per day
 function rewardOffer(){const t=AT();if(!S||!G||S.stage!=='day'||UI||(S.d.adRw||0)>=ADS.rewardPerDay)return;
-  const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=Math.max(S.maxS||6,S.slots);hud();save();toast(t.rwOk);sfx('good')};
+  const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=(S.maxS||6)+1;hud();save();toast(t.rwOk);sfx('good')};
   if(ADTEST)return say(null,[t.rwQ],[{t:t.rwY,fn:()=>adFake(t.ph,4000,grant)},{t:t.rwN,fn:()=>{}}]);
-  if(!ADLIVE)return;try{adBreak({type:'reward',name:'extra-slot',beforeAd:adPause,afterAd:adResume,
+  if(!ADLIVE||!window.ADS_READY)return;try{adBreak({type:'reward',name:'extra-slot',beforeAd:adPause,afterAd:adResume,
     beforeReward:show=>say(null,[t.rwQ],[{t:t.rwY,fn:()=>show()},{t:t.rwN,fn:()=>{}}]),adDismissed:()=>toast(t.rwSkip),adViewed:grant,adBreakDone:()=>{}})}catch(e){}}
 {const _u=use;use=function(n){const ok=_u(n);if(!ok&&ADON())setTimeout(rewardOffer,400);return ok}}
 // banner: title screen and ending only, away from buttons, clearly labelled
 function adBanner(host,where){if(!host||(!ADLIVE&&!ADTEST)||host.querySelector('.adslot'))return;const t=AT();
   if(ADTEST){host.insertAdjacentHTML('beforeend',`<div class="adslot ph" data-where="${where}"><small>${t.lbl}</small><div>${t.ph} · 320×50</div></div>`);return}
-  if(!ADS.banner)return;host.insertAdjacentHTML('beforeend',`<div class="adslot" data-where="${where}"><small>${t.lbl}</small><ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="${ADS.client}" data-ad-slot="${ADS.banner}"></ins></div>`);try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+  return;host.insertAdjacentHTML('beforeend',`<div class="adslot" data-where="${where}"><small>${t.lbl}</small><ins class="adsbygoogle" style="display:inline-block;width:320px;height:50px" data-ad-client="${ADS.client}" data-ad-slot="${ADS.banner}"></ins></div>`);try{(adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
 setInterval(()=>{try{const c=$('startCard');if(c&&$('start').style.display!=='none'&&c.offsetHeight&&(TVIEW==='title'||(G&&G.over)))adBanner(c,G&&G.over?'ending':'title')}catch(e){}},800);
 document.head.insertAdjacentHTML('beforeend',`<style>
 .adslot{margin:26px auto 0;max-width:340px;text-align:center}.adslot small{display:block;font:11px system-ui;opacity:.6;margin-bottom:2px}
