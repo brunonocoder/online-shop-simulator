@@ -44,6 +44,7 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `v30wx.js` | v3.0 weather and logistics: rainy-season pickups, storms in buyers' provinces with or without a platform bulletin, street floods with vacation / pre-order choices |
 | `v30flash.js` | v3.0 flash sale slots: registration, honest review (price vs lowest of last 4 weeks, tier, stock, quota), quiet slots, live countdown |
 | `v30phone.js` | v3.0 phone: buyer avatars, short-video feed, photo gallery, and the monthly newspaper Báo Chợ Phiên rendered as a shareable image |
+| `v31.js` | v3.1: the player lies down in bed to sleep (with a fade to night), a jump-rope scene with turning rope and a playable jump-rope mini-game, taller 5×7 hand-painted shop signs with icons |
 | `v21ads.js` | Ad placements (H5 Games Ads / AdMob), off by default |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
