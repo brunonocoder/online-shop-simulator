@@ -37,6 +37,7 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `extra.js` | Mailbox letters and shop upgrades |
 | `v21t.js`, `v21.js`, `v21ui.js`, `v21w.js` | v2.1: texts, live orders + competition engine, Seller Hub / search / forum / wallet UI, world life |
 | `v22art.js` | v2.2 art: Saigon facades + sign lettering, risograph UI theme, character animation |
+| `v22life.js` | v2.3 town life: townspeople at work with props; hand-drawn 10×10 pixel icons that replace emoji in menus and the phone |
 | `v21ads.js` | Ad placements (H5 Games Ads / AdMob), off by default |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
@@ -138,4 +139,5 @@ Three seller tiers from the earlier planning game, now inside the story:
 - More life in town: boats, gulls, kites, a bánh mì cart, park life, weddings, fireflies, fireworks, dolphins
 - Fixes from the Gemini v2.0 review: see `docs/REPORT-v2.1.md`
 - v2.2 art pass: Saigon tube-house shopfronts with hand-painted signboards, patterned pavement tiles, risograph-style UI, step bounce / breathing / squash animation, bouncing traffic; fixes from the Gemini v2.1 review
+- v2.3 town life: five townspeople with jobs and props (sweeping, loading a delivery bike, cooking at a stall, reading the paper, watering plants) that follow the time of day; 60+ pixel icons replace emoji across the UI (the emoji stays in the text, so copy and search still work)
 - New pixel-art app icon and favicon; ad placements ready but off (see `docs/ADS.md`, preview with `?adtest=1`)
