@@ -1,6 +1,6 @@
 // ---------- mini-games: Packing Rhythm + Delivery Run (canvas, touch + keyboard) ----------
-function mgShell(title,hint,build){UI=true;const o=document.createElement('div');o.id='mg';o.innerHTML=`<div class="mgc"><b class="mgt">${title}</b><p class="small">${hint}</p><canvas id="mgcv" width="160" height="200"></canvas><div id="mgctl"></div><button class="go" id="mgGo">${STx.mgGo}</button></div>`;
-  document.body.appendChild(o);const cvm=$('mgcv'),x=cvm.getContext('2d');x.imageSmoothingEnabled=false;$('mgGo').onclick=()=>{$('mgGo').style.display='none';sfx('click');build(cvm,x,o)};return o}
+function mgShell(title,hint,build){UI=true;const o=document.createElement('div');o.id='mg';o.innerHTML=`<div class="mgc"><b class="mgt">${title}</b><p class="small">${hint}</p><canvas id="mgcv" width="640" height="800"></canvas><div id="mgctl"></div><button class="go" id="mgGo">${STx.mgGo}</button></div>`;
+  document.body.appendChild(o);const cvm=$('mgcv'),x=cvm.getContext('2d');x.setTransform(4,0,0,4,0,0);x.imageSmoothingEnabled=false;$('mgGo').onclick=()=>{$('mgGo').style.display='none';sfx('click');build(cvm,x,o)};return o}
 function mgEnd(o,html,done){const c=o.querySelector('.mgc'),k=o.querySelector('#mgctl');if(k)k.innerHTML='';c.insertAdjacentHTML('beforeend',`<div class="mgres">${html}<button class="go" id="mgOk">${STx.mgDone}</button></div>`);
   $('mgOk').onclick=()=>{o.remove();UI=false;done()}}
 function rhythmGame(done){track('mini',{g:'pack'});const o=mgShell(STx.mgPackT,STx.mgPackH,(cvm,x)=>{
