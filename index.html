@@ -4823,9 +4823,9 @@ Object.assign(LX.vi.src||(LX.vi.src={}),{rope:'nhảy dây'});Object.assign(LX.e
 function ropeGame(){const vi=LANG==='vi';sfx('click');
   sheet(`<div class="dtext rg"><p><b>${vi?'Nhảy dây':'Jump rope'}</b></p><p class="small">${vi?'Bấm (hoặc phím cách) đúng lúc dây quét xuống chân. Nhảy được 10 cái: tỉnh người, +1 ô thời gian (tính chung giới hạn mỗi ngày).':'Tap (or Space) just as the rope sweeps down to your feet. Make 10 jumps to wake yourself up: +1 time slot (shares the daily limit).'}</p>
    <canvas id="rgc" width="200" height="140"></canvas><p id="rgs" class="news">${vi?'Bấm để bắt đầu':'Tap to start'}</p><div class="btns"><button class="go" id="rgj">${vi?'NHẢY':'JUMP'}</button><button id="rgx">${vi?'Thôi':'Stop'}</button></div></div>`,'dlg');
-  const c=$('rgc'),x=c.getContext('2d'),P=(cl,a,b,w,h)=>{x.fillStyle=cl;x.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};x.imageSmoothingEnabled=false;
+  const c=$('rgc'),x=c.getContext('2d'),P=(a,b,w,h,cl)=>{if(typeof a==='string'){const t=a;a=b;b=w;w=h;h=cl;cl=t}x.fillStyle=cl;x.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};x.imageSmoothingEnabled=false;
   let st='ready',th=Math.PI,om=Math.PI*2*.8,air=0,vy=0,yv=0,n=0,last=performance.now(),run=true,best=S.ropeBest||0,passed=false;
-  const kid=(px,py,col,hair,up)=>{P(px-3,py-20,6,6,'#e0aa80');P(px-3,py-21,6,2,hair);P(px-1,py-18,1,1,'#2b1d16');P(px+1,py-18,1,1,'#2b1d16');P(px-4,py-14,8,8,col);P(px-3,py-6,2,6,'#3a4a6a');P(px+1,py-6,2,6,'#3a4a6a');if(up){P(px-6,py-17,2,5,'#e0aa80');P(px+4,py-17,2,5,'#e0aa80')}else{P(px-6,py-13,2,5,'#e0aa80');P(px+4,py-13,2,5,'#e0aa80')}};
+  const kid=(px,py,col,hair,up)=>{const k=1.5,Q=(a,b,w,h,c)=>P(px+a*k,py+b*k,w*k,h*k,c);Q(-3,-20,6,6,'#e0aa80');Q(-3,-21,6,2,hair);Q(-2,-18,1,1,'#2b1d16');Q(1,-18,1,1,'#2b1d16');Q(-4,-14,8,8,col);Q(-3,-6,2,6,'#3a4a6a');Q(1,-6,2,6,'#3a4a6a');if(up){Q(-6,-17,2,5,'#e0aa80');Q(4,-17,2,5,'#e0aa80')}else{Q(-6,-13,2,5,'#e0aa80');Q(4,-13,2,5,'#e0aa80')}};
   const jump=()=>{if(st==='ready'){st='play';$('rgs').textContent='0';return}if(st==='over'){st='ready';n=0;th=Math.PI;om=Math.PI*2*.8;$('rgs').textContent=vi?'Bấm để bắt đầu':'Tap to start';return}if(air<=0){vy=-95;air=1;sfx('tick')}};
   $('rgj').onclick=jump;const kd=e=>{if(e.key===' '||e.key==='ArrowUp'){e.preventDefault();jump()}};addEventListener('keydown',kd);
   const end=()=>{run=false;removeEventListener('keydown',kd)};
@@ -4839,8 +4839,8 @@ function ropeGame(){const vi=LANG==='vi';sfx('click');
         $('rgs').textContent=msg+' '+(vi?'Bấm để chơi lại.':'Tap to play again.');best=S.ropeBest;save()}}}
     // draw
     P('#bfe3a0',0,0,200,140);P('#a8d08a',0,110,200,30);for(let i=0;i<20;i++)P('#93c278',(i*37)%200,112+(i*11)%26,2,1);
-    const hand=86,cs=Math.cos(th),sn=Math.sin(th),ropeL=front=>{if((sn>0)!==front)return;x.strokeStyle=front?'#fff':'#ddd5c8';x.lineWidth=2;x.beginPath();x.moveTo(40,hand);x.quadraticCurveTo(100,hand+2*(st==='over'?26:28*cs)+sn*4,160,hand);x.stroke()};
-    kid(36,118,'#e8443a','#2a1c14',sn>0);kid(164,118,'#7fb069','#5a3a22',sn<0);ropeL(false);
+    const hand=100,cs=Math.cos(th),sn=Math.sin(th),ropeL=front=>{if((sn>0)!==front)return;x.strokeStyle=front?'#fff':'#ddd5c8';x.lineWidth=2;x.beginPath();x.moveTo(44,hand+(sn>0?-2:2));x.quadraticCurveTo(100,hand+2*(st==='over'?26:28*cs)+sn*4,156,hand+(sn>0?2:-2));x.stroke()};
+    kid(36,126,'#e8443a','#2a1c14',cs<0);kid(164,126,'#7fb069','#5a3a22',cs<0);ropeL(false);
     const py=118+yv*.35;P(92,py-26,16,12,'#e0aa80');P(92,py-28,16,4,'#2b1d16');P(96,py-21,2,2,'#2b1d16');P(102,py-21,2,2,'#2b1d16');P(90,py-14,20,14,'#3f6fae');P(93,py,5,8,'#2a2522');P(102,py,5,8,'#2a2522');if(st==='over')P(98,py-17,4,2,'#d8342c');
     ropeL(true);x.fillStyle='rgba(0,0,0,.18)';x.beginPath();x.ellipse(100,127,10-Math.min(6,-yv*.08),2,0,0,7);x.fill();
     requestAnimationFrame(loop)};requestAnimationFrame(loop)}
