@@ -3,7 +3,7 @@
 // orders, pickups, exceptions and weather; growth actions stay once a month, chores (packing, restock, people) are weekly.
 const PACE_KEY='oss1-pace';
 function paceDefault(){try{const v=+localStorage.getItem(PACE_KEY);if([1,2,4].includes(v))return v}catch(e){}return 4}
-function WPM(){if(!S)return 1;if(![1,2,4].includes(S.wpm))S.wpm=paceDefault();return S.wpm}
+function WPM(){if(!S)return 1;if(![1,2,4].includes(S.wpm)){const old=G&&G.hist&&G.hist.length&&S.wk==null;S.wpm=old?1:paceDefault();if(old&&S.wpm!==paceDefault())S.wpmNext=paceDefault()}return S.wpm}
 const WK=()=>Math.min(WPM(),Math.max(1,S&&S.wk||1));
 const WKT={vi:{wk:n=>'Tuần '+n,wkOf:(n,m)=>`Tuần ${n}/${m}`,bed:(n)=>`Đi ngủ, sang tuần ${n}?`,bedLast:'Đi ngủ và chốt tháng?',noTimeW:'Hết giờ tuần này rồi. Về giường ngủ để sang tuần mới.',
    mornT:(w,m)=>`Tuần ${w} · ${m}`,last:'Tuần trước',arr:'Đơn mới',ship:'Đã giao shipper',miss:'Lỡ chuyến lấy hàng',cash:'Tiền mặt',thisW:'Tuần này',go:'Bắt đầu tuần',
@@ -48,9 +48,9 @@ const weekEndHooks=[];
 function endWeek(){const L=LOs();try{loTick(true,true)}catch(e){console.error(e)}for(const f of weekEndHooks){try{f()}catch(e){console.error(e)}}
   const w=S.wkLog||(S.wkLog={}),k=G.month+'.'+WK(),a0=S.wA0||{arr:0,ship:0,cash:L?L.c0:G.cash};
   w[k]={arr:L?L.arr-(a0.arr||0):0,ship:L?L.ship-(a0.ship||0):0,miss:L?L.lw||0:0,cash:G.cash-(a0.cash||G.cash),ex:L?L.ex.length:0,storm:wkWx().storm,noPick:!!S.noPickW,waived:!!S.waivedW};S.noPickW=0;S.waivedW=0;
-  S.wk=WK()+1;startWeek(w[k])}
+  S.wkN=wkIdx()+1;S.wk=WK()+1;startWeek(w[k])}
 function startWeek(prev){const L=LOs();S.slots=6;S.maxS=6;S.d.boost={n:0,w:WK()};if(L){L.picked=0;L.sw=0;L.lw=0}S.wA0={arr:L?L.arr:0,ship:L?L.ship:0,cash:G.cash};
-  try{if(typeof weekHooks!=='undefined')for(const f of weekHooks)f()}catch(e){console.error(e)}
+  for(const f of weekHooks){try{f()}catch(e){console.error(e)}}
   setMap('room',2,4,0);S.stage='wkm';hud();save();weekMorning(prev)}
 const weekHooks=[];
 function weekNotes(){const t=WKX(),out=[],c=cal(),sd=saleDay(c),n=WPM(),wk=WK();
@@ -64,11 +64,11 @@ function weekMorning(prev){const t=WKX(),ln=(a,b,c)=>`<div class="ln ${c||''}"><
   $('wkgo').onclick=()=>{sfx('click');closeSheet();S.stage='day';hud();save();try{if(typeof weekGoHooks!=='undefined')for(const f of weekGoHooks)f()}catch(e){console.error(e)}}}
 const weekGoHooks=[];
 // month start: week 1 (the month plan screen is the morning of week 1)
-{const _n=nextMonth;nextMonth=function(){S.wk=1;S.wA0=null;if(S.wpmNext){S.wpm=S.wpmNext;S.wpmNext=0}const r=_n.apply(this,arguments);const L=LOs();S.wA0={arr:L?L.arr:0,ship:0,cash:G.cash};return r}}
+{const _n=nextMonth;nextMonth=function(){S.wkN=S.wkN!=null?S.wkN+1:(G.month-1)*WPM()+1;S.wk=1;S.wA0=null;S.noPickW=0;S.waivedW=0;if(S.wpmNext){S.wpm=S.wpmNext;S.wpmNext=0}const r=_n.apply(this,arguments);const L=LOs();S.wA0={arr:L?L.arr:0,ship:0,cash:G.cash};return r}}
 // a save that was in the week-morning card resumes there
 {const _r=typeof resumeGame==='function'?resumeGame:null}
 // pace setting (title settings sheet)
-function paceSet(v){try{localStorage.setItem(PACE_KEY,String(v))}catch(e){}if(S&&G&&G.hist&&G.hist.length+((S.wk||1)>1?1:0)>0&&v!==WPM()){S.wpmNext=v;toast(WKX().paceNote)}else if(S)S.wpm=v}
+function paceSet(v){try{localStorage.setItem(PACE_KEY,String(v))}catch(e){}if(S&&G&&G.hist&&G.hist.length+((S.wk||1)>1?1:0)>0&&v!==WPM()){S.wpmNext=v;toast(WKX().paceNote)}else if(S){S.wpm=v;S.wpmNext=0}}
 document.head.insertAdjacentHTML('beforeend',`<style>.wkdots{display:flex;gap:6px;margin:2px 0 8px}.wkdots i{width:22px;height:8px;border:2px solid var(--riso-ink,#2b1d16);background:transparent}.wkdots i.d{background:var(--riso-teal,#3f8f8a)}.wkdots i.c{background:var(--riso-red,#d8342c)}</style>`);
 {const _gs=gameSettings;gameSettings=function(){_gs.apply(this,arguments);const box=document.querySelector('#ui .tv-set');if(!box)return;const t=WKX(),cur=S&&S.wpmNext||(S?WPM():paceDefault());
   box.insertAdjacentHTML('beforeend',`<p>${t.pace}</p><div class="tv-tg tv-pace">${[4,2,1].map(v=>`<button data-pace="${v}" aria-pressed="${v===cur}">${t.paceO[v]}</button>`).join('')}</div>`);

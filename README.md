@@ -46,6 +46,11 @@ One self-contained `index.html` (no server, no dependencies at runtime). Browser
 | `v30phone.js` | v3.0 phone: buyer avatars, short-video feed, photo gallery, and the monthly newspaper Báo Chợ Phiên rendered as a shareable image |
 | `v31.js` | v3.1: the player lies down in bed to sleep (with a fade to night), a jump-rope scene with turning rope and a playable jump-rope mini-game, taller 5×7 hand-painted shop signs with icons |
 | `v32.js` | v3.2: readable text boxes, phone badge + ring + toast for new email, forum replies and Seller Hub tasks, mini-game "quick finish" (after 3 plays) and "hire someone" options; mini-games render at 4× for crisp text |
+| `v33text.js` | v3.3 Phố Mới voices (post office, ATM, phone shop, mart, petrol, apartments, express buyers, street) and a much bigger newspaper pool |
+| `v33map.js` | v3.3 the town grows from 46 to 80 tiles: main road east, avenue, south road, coast, 4 new locals, traffic across the full width |
+| `v33mech.js` | v3.3 shop gameplay in Phố Mới: post-office self drop-off, ATM payout, phone lens for product photos, mart coffee, bike fuel and petrol, express deliveries to the apartments |
+| `v33art.js` | v3.3 Phố Mới artwork: shops with signboards, petrol station, 6-floor apartments, crosswalks, traffic lights, power poles, park, coast |
+| `v33z.js` | v3.3 integration: rebuild the town once, pixel icons for new symbols, phone layout fixes |
 | `v21ads.js` | Ad placements (H5 Games Ads / AdMob), off by default |
 | `fonts.css` | Embedded fonts (VT323, Baloo 2) |
 | `build.py` | Joins everything into `index.html` |
@@ -148,5 +153,6 @@ Three seller tiers from the earlier planning game, now inside the story:
 - Fixes from the Gemini v2.0 review: see `docs/REPORT-v2.1.md`
 - v2.2 art pass: Saigon tube-house shopfronts with hand-painted signboards, patterned pavement tiles, risograph-style UI, step bounce / breathing / squash animation, bouncing traffic; fixes from the Gemini v2.1 review
 - v2.3 town life: five townspeople with jobs and props (sweeping, loading a delivery bike, cooking at a stall, reading the paper, watering plants) that follow the time of day; 60+ pixel icons replace emoji across the UI (the emoji stays in the text, so copy and search still work)
+- v3.3 "Phố Mới": built by a team of agents (map, mechanics, art, content, code review, QA; reports in `docs/team/`). Plus the reviewer's 19 bug fixes and Gemini's skip/hire rebalance (hiring now buys back time)
 - v3.0 "A real seller's year": 1 day = 1 week by default (pace setting in Settings), penalty points with appeals, 40 people moments, rainy season / storms / street floods, flash sale slots, the monthly newspaper, short-video and photo apps. Seller research notes in `docs/oss-seller-research.md`, Play listing and closed-test checklist in `docs/STORE.md`
 - New pixel-art app icon and favicon; ad placements ready but off (see `docs/ADS.md`, preview with `?adtest=1`)

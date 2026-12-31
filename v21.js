@@ -16,14 +16,14 @@ function mkOrder(P,L){const w=W(),rows=P.rows.filter(r=>r.sold>0),tot=rows.reduc
   const q=Math.random()<.72?1:Math.random()<.8?2:3,pr=Math.random(),pay=pr<.55?'cod':pr<.85?'vi':'card',sr=Math.random(),ship=sr<.7?'f':sr<.93?'s':'x';L.n++;
   return{id:'#'+(24000+G.month*317+L.n),u:rnd(USERS),c:rnd(CITIES[LANG]),q,key,pay,ship,st:'q',t:L.u}}
 function loTick(final,wkEnd){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=wkEnd?WK()*6/WPM():final?6:moU(),du=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
-  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-L.arr),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
+  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-(L.arr-(L.fs||0))),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
   if(add>0&&!final){const n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(P,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
     if(!S.flags.firstO){S.flags.firstO=1;if(!G.hist.length)setTimeout(()=>{toast(w.first);sfx('great')},500)}}
   if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
   if(!L.picked&&du>=4){L.picked=1;const cu=Math.min(L.u,cutU()),a4=(final||wkEnd)&&u>cu?Math.round(P.sold*lcumM(cu)):L.arr,p4=Math.min(a4,packedAt(L,cu)),B=Math.max(0,a4-p4),sh0=L.ship||0;
-    L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
+    L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B+(L.lwX||0);L.lwX=0;L.late1=(L.late1||0)+Math.max(0,B-Math.max(0,(L.bPrev||0)-L.sw));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
     if(!final&&!wkEnd&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4w,L.lw),'p');toast(w.pickDone(p4w,L.lw));sfx('honk')}}
   if(!final)spawnEx(L,u0,u,add);expireEx(L,final&&!wkEnd)}
 setInterval(()=>{try{if(S&&G&&S.stage==='day')loTick(false)}catch(e){}},600);

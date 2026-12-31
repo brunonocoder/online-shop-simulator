@@ -26,7 +26,7 @@ function adNext(name,go){let fired=false;const fin=()=>{if(fired)return;fired=tr
   const ok=S&&G&&G.mode==='story'&&G.month>=ADS.firstMonth&&(!S.adM||G.month-S.adM>=ADS.gapMonths);if(!ok)return go();
   if(ADTEST){S.adM=G.month;return adFake(AT().int,3000,fin)}if(!ADLIVE)return go();
   if(!window.ADS_READY)return go();S.adM=G.month;try{adConfig({sound:SND.on.music||SND.on.sfx?'on':'off'});adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
-{const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADON())return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
+{const _a=afterClose;afterClose=function(){const a=arguments,self=this;if(!ADON())return _a.apply(self,a);adNext('month-'+(G?G.month:0),()=>_a.apply(self,a))}}
 // rewarded: opt-in only, offered when the day's slots run out, once per day
 function rewardOffer(){const t=AT();if(!S||!G||S.stage!=='day'||UI||(S.d.adRw||0)>=ADS.rewardPerDay)return;
   const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=(S.maxS||6)+1;hud();save();toast(t.rwOk);sfx('good')};

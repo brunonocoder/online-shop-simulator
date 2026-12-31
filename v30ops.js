@@ -26,7 +26,7 @@ function PP(){const q=Math.floor((G.month-1)/3);if(!S.pp||S.pp.q!==q){const had=
 const ppPts=(st)=>PP().log.filter(e=>(st||['active','grace','lost','locked']).includes(e.st)).reduce((a,e)=>a+e.n,0);
 const ppActive=()=>ppPts(['active','lost','locked']);
 const tierOfPts=p=>PPTH.filter(t=>p>=t).length;
-const wkIdx=()=>(G.month-1)*WPM()+WK(); // game-day counter
+const wkIdx=()=>S.wkN!=null?S.wkN:(G.month-1)*WPM()+WK(); // game-day counter
 function ppAdd(k,n,o){const P=PP(),e=Object.assign({id:++P.id,k,n,w:wkIdx(),st:'grace',ap:0,m:G.month},o||{});P.log.push(e);tick&&tick(PX().post(n,PX().k[k]),'w');try{sfx('lose')}catch(x){}return e}
 // evidence the player has this week/month
 function evHave(){const e=S.evd||(S.evd={});const out=[];if(S.flags.packVid||(e.vid&&e.vid>=wkIdx()-8))out.push('vid');if(e.hand&&e.hand>=wkIdx()-2||S.d.ship)out.push('hand');if(e.call&&e.call>=wkIdx()-2)out.push('call');if(e.notice&&e.notice>=wkIdx()-3)out.push('notice');if(e.inv)out.push('inv');return out}
@@ -35,7 +35,7 @@ function evGet(k){const e=S.evd||(S.evd={});e[k]=k==='inv'?1:wkIdx()}
 function ppWeek(prev){const P=PP(),t=PX(),w=wkIdx();
   // grace → active for entries posted last week
   for(const e of P.log)if((e.st==='grace')&&e.w<w)e.st='active';
-  if(prev&&prev.arr>=8){const r=prev.miss/Math.max(1,prev.arr);if(r>=.1){const n=prev.arr>=30?2:1,k=prev.storm?'lateW':prev.noPick?'lateC':'late';if(!(prev.storm&&prev.waived))ppAdd(k,n)}}
+  if(prev&&prev.arr>=8){const r=prev.miss/Math.max(1,prev.arr);if(r>=.1){const n=prev.arr>=30?2:1,k=prev.storm?'lateW':prev.noPick?'lateC':'late';if(!prev.waived)ppAdd(k,n)}}
   for(const q of (S.ppQ||[]))ppAdd(q.k,q.n);S.ppQ=[];
   // tiers: crossing a threshold starts that tier for its duration
   const tr=tierOfPts(ppActive());if(P.tier&&w>=P.tierW){P.tier=0;P.tierW=0}
@@ -46,8 +46,8 @@ function ppApplyWeek(){const P=PP(),n=WPM(),f=x=>1-(1-x)/n;if(!P.tier)return;con
 const ppNoCamp=()=>S&&G&&S.pp&&S.pp.q===Math.floor((G.month-1)/3)&&S.pp.tier>=1;
 // appeal: evidence must match, a short factual log beats an emotional story
 function ppAppeal(id,ev,how){const P=PP(),e=P.log.find(x=>x.id===id),t=PX();if(!e||!['grace','active','lost'].includes(e.st)||e.ap>=2)return'';
-  const ok=PPEV[e.k]||[];let why='';if(!ok.length)why='shop';else if(!ev||ev==='none')why='none';else if(!ok.includes(ev))why='wrong';else if(how==='story'&&hsh('ap'+e.id,e.ap)<.6)why='story';
-  if(!why&&hsh('ap2'+e.id,e.ap)<.12)why='story';
+  const ok=PPEV[e.k]||[];let why='';if(!ok.length)why='shop';else if(!ev||ev==='none')why='none';else if(!ok.includes(ev))why='wrong';else if(how==='story'&&hsh('ap'+P.q+'.'+e.id,e.ap)<.6)why='story';
+  if(!why&&hsh('ap2'+P.q+'.'+e.id,e.ap)<.12)why='story';
   if(!why){e.st='won';sfx('great');return t.win}e.ap++;e.st=e.ap>=2?'locked':'lost';sfx('lose');return t.lose(e.ap>=2)+' '+t.why[why]}
 // quiet traffic drop: high cancellations squeeze organic views before any points
 function quietCheck(){const L=LOs();if(!L||WK()<2||!L.arr)return;const cr=(L.can+L.bcan)/Math.max(1,L.arr);if(cr>.03&&S.quietM!==G.month){S.quietM=G.month;G.mods.push({until:G.month,org:1-.4/WPM(),quiet:1});setTimeout(()=>{tick(PX().quiet,'w')},1800);

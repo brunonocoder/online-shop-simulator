@@ -39,16 +39,16 @@ function saFlash(){const t=FX3(),f=FSF,pi=Math.min(f.pi,G.prods.length-1),p=G.pr
    <div class="ln ${per>=0?'pos':'neg'}"><span>${t.per}</span><b>${per>=0?'+':'−'}${money(Math.abs(per))}</b></div>${per<0?`<p class="news">${t.loss}</p>`:''}
    <div class="btns"><button class="go" id="fsreg">${t.reg}</button></div></div>${list}`}
 function fsRegister(){const t=FX3(),f=FSF,pi=Math.min(f.pi,G.prods.length-1),p=G.prods[pi],base=(D.prods[pi]||{}).price||0,price=Math.round(base*(1-FDISC[f.d])/1000)*1000;const o=[1,2][f.w]||1,n=WPM(),a=(WK()-1+o),m=G.month+Math.floor(a/n),w=a%n+1;
-  FS().push({id:Date.now()%1e7,key:p.key,pi,price,disc:FDISC[f.d],q:FQTY[f.q],slot:FSLOTS[f.s],m,w,st:'pending',regW:wkIdx(),low:prLow(p.key)});sfx('click');save()}
+  FS().push({id:Date.now()%1e7,at:wkIdx()+o,key:p.key,pi,price,disc:FDISC[f.d],q:FQTY[f.q],slot:FSLOTS[f.s],m,w,st:'pending',regW:wkIdx(),low:prLow(p.key)});sfx('click');save()}
 // review happens at the start of the week before the sale week (or right away if registered for next week)
-function fsReview(){const t=FX3();for(const r of FS()){if(r.st!=='pending')continue;const target=(r.m-1)*WPM()+r.w;if(wkIdx()<target-1&&wkIdx()<=r.regW)continue;
+function fsReview(){const t=FX3();for(const r of FS()){if(r.st!=='pending')continue;const target=r.at??(r.m-1)*WPM()+r.w;if(wkIdx()<target-1&&wkIdx()<=r.regW)continue;
   const p=G.prods.find(x=>x.key===r.key);let why='';if(ppNoCamp())why='pp';else if(S.vacW===wkIdx())why='vac';else if(r.price>Math.round(prLow(r.key)*.9))why='price';else if(G.rating<75)why='rate';else if(!p||p.stock<r.q)why='stock';
   else if(hsh('fq'+r.id,1)<(CAMP[moy(r.m)]?.35:.15)*(tierOf()?.5:1))why='quota';
   if(why){r.st='rej';r.why=why}else{const prime=FSPRIME.includes(r.slot),big=tierOf()>=1||G.mall||G.rating>=95&&!ppPts();if(prime&&!big&&hsh('fm'+r.id,2)<.7){r.slot=hsh('fs'+r.id,3)<.5?2:15;r.st='moved'}else r.st='ok'}
   setTimeout(()=>tick(t.rev(pn(r.key)+' · '+t[r.st]+(r.why?' · '+t.why[r.why]:'')),r.st==='rej'?'w':'p'),2000)}}
 // on the day: a live countdown once the player has used ~2 slots
 let FSRUN=null;
-setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||FSRUN)return;const now=wkIdx();const r=FS().find(r=>(r.st==='ok'||r.st==='moved')&&(r.m-1)*WPM()+r.w===now);if(!r||dayUsed()<2)return;fsRun(r)}catch(e){console.error(e)}},1000);
+setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||FSRUN)return;const now=wkIdx();const r=FS().find(r=>(r.st==='ok'||r.st==='moved'||r.st==='live')&&(r.at??(r.m-1)*WPM()+r.w)===now);if(!r||dayUsed()<2)return;fsRun(r)}catch(e){console.error(e)}},1000);
 function fsRun(r){const t=FX3(),p=G.prods.find(x=>x.key===r.key);if(!p){r.st='rej';r.why='stock';return}FSRUN=r;r.st='live';
   const rank=typeof rankNow==='function'?rankNow():8,prime=FSPRIME.includes(r.slot),newP=(G.hist.length<2)||G.rating<85,discF=.5+r.disc*2.2,base=Math.max(40,lastSold()*.5),
    traffic=Math.round(base*(prime?1:.35)*Math.max(.3,Math.min(1.6,6/Math.max(1,rank)))*discF*(newP?.5:1)*(CAMP[cal()]?1.3:1)),sold=Math.max(0,Math.min(r.q,p.stock,traffic));
@@ -56,7 +56,7 @@ function fsRun(r){const t=FX3(),p=G.prods.find(x=>x.key===r.key);if(!p){r.st='re
   let k=0;const N=24,iv=setInterval(()=>{k++;const n=Math.round(sold*Math.min(1,(k/N)**.7));$('fsc').textContent='00:'+String(Math.max(0,59-Math.round(k*59/N))).padStart(2,'0');$('fsi').style.width=Math.round(n/r.q*100)+'%';$('fss').textContent=t.sold(n,r.q);if(k%4===0)sfx('coin');
    if(k>=N){clearInterval(iv);el.remove();FSRUN=null;const per=fsUnit(G.prods.indexOf(p),r.price),prof=per*sold;p.stock-=sold;G.cash+=sold*(per+p.cost);S.fsP=(S.fsP||0)+prof;r.sold=sold;r.st='done';prLog(r.key,r.price);
     const L=LOs();if(L){L.arr+=sold;L.fs=(L.fs||0)+sold}if(sold>=r.q*.6)G.mods.push({until:G.month,org:1+.1/WPM(),fs:1});
-    const notes=[t.res(sold,r.q,prof)];if(newP&&sold<r.q*.5)notes.push(t.buried);if(!prime&&sold<r.q*.5)notes.push(t.dead);if(per<0)notes.push(t.loss);say(null,[notes.join('<br>')]);hud();save()}},250)}
+    const notes=[t.res(sold,r.q,prof)];if(newP&&sold<r.q*.5)notes.push(t.buried);if(!prime&&sold<r.q*.5)notes.push(t.dead);if(per<0)notes.push(t.loss);const show=()=>{if(!S||UI||$('mg')||S.stage!=='day')return setTimeout(show,1000);say(null,[notes.join('<br>')])};show();hud();save()}},250)}
 // Seller Hub gets a Flash sale tab
 for(const l of ['vi','en'])if(W21&&W21[l]&&W21[l].sTabs)W21[l].sTabs.f=FST[l].tab;
 {const _sa=sellerApp;sellerApp=function(tab){const r=_sa.apply(this,arguments);

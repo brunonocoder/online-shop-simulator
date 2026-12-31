@@ -23,7 +23,7 @@ function wxWeekEnd(){const L=LOs();if(!L||WPM()===1)return;const a0=S.wA0||{arr:
   if(S.floodC==='pre'||S.floodC==='vac')S.waivedW=1;
   if(miss){L.lw=(L.lw||0)+miss;L.late1=(L.late1||0)+miss}}
 weekEndHooks.push(wxWeekEnd);
-{const _c=closeMonthR;closeMonthR=function(){if(WPM()>1&&WK()>=WPM()&&S.stage!=='closed'&&S.wxEndM!==G.month){S.wxEndM=G.month;try{loTick(true);wxWeekEnd()}catch(e){console.error(e)}}return _c.apply(this,arguments)}}
+{const _c=closeMonthR;closeMonthR=function(){if(S.stage==='closed')return afterClose(S.closedM||G.month-1);if(WPM()>1&&WK()>=WPM()&&S.stage!=='closed'&&S.wxEndM!==G.month){S.wxEndM=G.month;try{loTick(true);wxWeekEnd()}catch(e){console.error(e)}}return _c.apply(this,arguments)}}
 // start of each week: storm bulletin, backlog after a storm, flood decision
 function wxWeekStart(){const t=WX3(),x=wkWx();S.floodC='';S.floodAsk=0;
   if(x.storm)setTimeout(()=>tick(wkDeclared()?t.bulletin:t.noBull,'w'),3000);

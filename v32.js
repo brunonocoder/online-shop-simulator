@@ -23,28 +23,33 @@ function phNotify(){const b=$('phoneb');if(!b||!S||!G)return;const c=phCounts(),
 setInterval(()=>{try{phNotify()}catch(e){}},1200);
 // ---------- 3. mini-games: skip once you know it, or hire someone ----------
 // "Làm nhanh" unlocks after 3 plays of a game and gives 90% of your recent average; "Thuê người" costs money and gives a fixed, decent result.
-const MGK={pack:{fn:'rhythmGame',hire:120000,hs:.74,who:{vi:'Thuê bạn sinh viên gói phụ',en:'Hire a student to pack'}},run:{fn:'runGame',hire:60000,hs:.7,who:{vi:'Thuê xe ôm giao giúp',en:'Pay a bike taxi to deliver'}},
- stack:{fn:'stackGame',hire:80000,hs:.74,who:{vi:'Thuê người xếp kho',en:'Hire someone to stack the stock'}},flap:{fn:'flapGame',hire:50000,hs:.6,who:{vi:'Nhờ người chạy giúp',en:'Pay someone to run it'}},
- photo:{fn:'photoGame',hire:350000,hs:.82,who:{vi:'Thuê thợ chụp ở Studio Ảnh',en:'Hire the photographer at the studio'}},seo:{fn:'seoGame',hire:200000,hs:.74,who:{vi:'Thuê dịch vụ viết tiêu đề',en:'Pay a listing copywriter'}},
- live:{fn:'liveGame',hire:800000,hs:.7,who:{vi:'Thuê host livestream',en:'Hire a livestream host'}},qc:{fn:'qcGame',hire:150000,hs:.8,who:{vi:'Nhờ chị Út kiểm hàng',en:'Ask Út to check the stock'}}};
-const MGT={vi:{skip:(s)=>`⏩ Làm nhanh (khoảng ${s} điểm)`,skipN:'Theo kết quả trung bình 3 lần gần nhất của bạn, trừ 10%.',lock:n=>`⏩ Làm nhanh: chơi thêm ${n} lần để mở`,hire:(w,c,s)=>`👤 ${w}: ${c} (khoảng ${s} điểm)`,hireN:'Không cần chơi. Tốn tiền, kết quả ổn định.',done:(s)=>`Xong! Kết quả: ${s} điểm.`,noCash:'Không đủ tiền để thuê.'},
- en:{skip:(s)=>`⏩ Quick finish (about ${s} pts)`,skipN:'Based on your last 3 results, minus 10%.',lock:n=>`⏩ Quick finish: play ${n} more time${n>1?'s':''} to unlock`,hire:(w,c,s)=>`👤 ${w}: ${c} (about ${s} pts)`,hireN:'No playing needed. Costs money, steady result.',done:(s)=>`Done! Result: ${s} pts.`,noCash:'Not enough cash to hire.'}};
+// Balance (Gemini review, 1 Jan 2027): hiring buys back your TIME (the slot is refunded; a host saves 1 of the 2 live slots),
+// once per task per week; quick finish is 80% of your last 3, capped at 75, and never earns the manual-play bonuses. Prices scale with shop tier.
+const MGK={pack:{fn:'rhythmGame',hire:180000,hs:.78,slot:1,who:{vi:'Gọi bạn sinh viên gói phụ 1 ca',en:'Call in a student packer for a shift'}},run:{fn:'runGame',hire:120000,hs:.76,slot:1,who:{vi:'Thuê xe chạy gom hàng',en:'Book a batch delivery runner'}},
+ stack:{fn:'stackGame',hire:100000,hs:.76,slot:1,who:{vi:'Thuê người xếp kho',en:'Hire someone to stack the stock'}},flap:{fn:'flapGame',hire:80000,hs:.55,slot:1,who:{vi:'Nhờ người chạy giúp',en:'Pay someone to run it'}},
+ photo:{fn:'photoGame',hire:600000,hs:.84,slot:1,who:{vi:'Gửi mẫu cho thợ ở Studio Ảnh (mai lấy ảnh)',en:'Send a sample to the studio photographer (photos tomorrow)'}},seo:{fn:'seoGame',hire:300000,hs:.8,slot:1,who:{vi:'Thuê người viết tiêu đề chuẩn, không dính từ cấm',en:'Pay a copywriter for a safe, clean title'}},
+ live:{fn:'liveGame',hire:750000,hs:.78,slot:1,who:{vi:'Thuê host lên sóng (bạn vẫn lo hàng, mã giảm)',en:'Hire a host (you still prep stock and vouchers)'}},qc:{fn:'qcGame',hire:160000,hs:.82,slot:1,who:{vi:'Nhờ chị Út kiểm hàng',en:'Ask Út to check the stock'}}};
+const MGT={vi:{skip:(s)=>`⏩ Tự làm nhanh (khoảng ${s} điểm)`,skipN:'80% kết quả trung bình 3 lần gần nhất, tối đa 75. Không có thưởng như khi tự chơi.',lock:n=>`⏩ Tự làm nhanh: chơi thêm ${n} lần để mở`,hire:(w,c,s)=>`👤 ${w}: ${c} (khoảng ${s} điểm)`,hireN:'Không tốn thời gian của bạn (hoàn lại ô thời gian). Mỗi việc thuê 1 lần/tuần.',hireUsed:'👤 Tuần này đã thuê người cho việc này rồi.',done:(s)=>`Xong! Kết quả: ${s} điểm.`,doneH:(s)=>`Đã thuê xong, bạn được trả lại thời gian. Kết quả: ${s} điểm.`,noCash:'Không đủ tiền để thuê.'},
+ en:{skip:(s)=>`⏩ Quick finish (about ${s} pts)`,skipN:'80% of your last-3 average, max 75. No manual-play bonuses.',lock:n=>`⏩ Quick finish: play ${n} more time${n>1?'s':''} to unlock`,hire:(w,c,s)=>`👤 ${w}: ${c} (about ${s} pts)`,hireN:'Saves your time (the slot is refunded). One hire per task per week.',hireUsed:'👤 You already hired help for this task this week.',done:(s)=>`Done! Result: ${s} pts.`,doneH:(s)=>`Hired help finished it and you got your time back. Result: ${s} pts.`,noCash:'Not enough cash to hire.'}};
+const hireCost=k=>Math.round(MGK[k].hire*[1,2.2,4.5][Math.min(2,typeof tierOf==='function'?tierOf():0)]/10000)*10000;
 let CURG=null;
+{const _u=use;use=function(n){const r=_u.apply(this,arguments);if(r)window.LASTUSE={t:performance.now(),n:n||1};return r}}
 function mgHist(k){const h=S.mgH||(S.mgH={});return h[k]||(h[k]=[])}
-function mgSkipScore(k){const h=mgHist(k).slice(-3);if(h.length<3)return null;return Math.max(0,Math.min(1,h.reduce((a,b)=>a+b,0)/h.length*.9))}
+function mgSkipScore(k){const h=mgHist(k).slice(-3);if(h.length<3)return null;return Math.max(0,Math.min(.75,h.reduce((a,b)=>a+b,0)/h.length*.8))}
 // apply a game's own effects for a given score (the games that change state inside before calling done)
 const MGFX={photo:(sc,a)=>{const p=G.prods[a[0]]||P0();p.photo=Math.max(p.photo||0,Math.round(sc*2*100)/100);S.d.photo=(S.d.photo||0)+1},
  seo:(sc,a)=>{const p=G.prods[a[0]]||P0();p.seo=Math.max(p.seo||0,.6+.6*sc);S.d.list=(S.d.list||0)+1;if(!D.focus.list)D.focus.list=1;if(S.q==='list')S.q='pack'},
  live:(sc)=>{D.acts.live=1;S.d.live=(S.d.live||0)+1;G.mods.push({until:G.month,org:.9+.18*sc});if(S.q==='b99')S.q='free'},
- qc:(sc)=>{S.d.qc=1;G.mods.push({until:G.month,rr:1-.45*sc});if(sc>=.75)G.rating=Math.min(100,G.rating+1)}};
-const MGDONE={run:(sc,done)=>done(sc,Math.round(sc*18),0),flap:(sc,done)=>done(sc,Math.round(sc*22))};
+ qc:(sc)=>{S.d.qc=1;G.mods.push({until:G.month,rr:1-.45*sc})}};
+const MGDONE={run:(sc,done)=>done(sc,Math.round(sc*18),0),flap:(sc,done,paid)=>done(sc,paid?0:Math.round(sc*22))};
 for(const k in MGK){const name=MGK[k].fn,orig=window[name];if(typeof orig!=='function')continue;
   window[name]=function(){const a=[...arguments],di=a.length-1,done=a[di];a[di]=function(sc){try{if(typeof sc==='number')mgHist(k).push(Math.round(sc*100)/100)}catch(e){}return done&&done.apply(this,arguments)};CURG={k,args:a.slice(0,di),done};return orig.apply(this,a)}}
 {const _ms=mgShell;mgShell=function(){const o=_ms.apply(this,arguments),g=CURG;CURG=null;if(!g||!S||!G)return o;try{const t=MGT[LANG]||MGT.vi,m=MGK[g.k],sk=mgSkipScore(g.k),left=3-mgHist(g.k).length,hs=Math.round(m.hs*100);
    const box=document.createElement('div');box.className='mgalt';
-   box.innerHTML=(sk!==null?`<button id="mgSkip">${t.skip(Math.round(sk*100))}<small>${t.skipN}</small></button>`:`<button disabled>${t.lock(Math.max(1,left))}</button>`)+`<button id="mgHire" ${G.cash-estBuy()<m.hire?'disabled':''}>${t.hire(m.who[LANG]||m.who.vi,money(m.hire),hs)}<small>${t.hireN}</small></button>`;
+   const hk=(S.mgHireW||(S.mgHireW={})),hired=hk[g.k]===wkIdx(),cost=hireCost(g.k);
+   box.innerHTML=(sk!==null?`<button id="mgSkip">${t.skip(Math.round(sk*100))}<small>${t.skipN}</small></button>`:`<button disabled>${t.lock(Math.max(1,left))}</button>`)+(hired?`<button disabled>${t.hireUsed}</button>`:`<button id="mgHire" ${G.cash-estBuy()<cost?'disabled':''}>${t.hire(m.who[LANG]||m.who.vi,money(cost),hs)}<small>${t.hireN}</small></button>`);
    const go=o.querySelector('#mgGo');go.after(box);
-   const finish=(sc,paid)=>{o.remove();UI=false;if(paid)G.cash-=paid;if(MGFX[g.k])MGFX[g.k](sc,g.args);if(!paid)mgHist(g.k).push(Math.round(sc*100)/100);sfx(sc>=.7?'win':'good');toast(t.done(Math.round(sc*100)));const d=g.done||(()=>{});if(MGDONE[g.k])MGDONE[g.k](sc,d);else d(sc);hud();save()};
+   const finish=(sc,paid)=>{o.remove();UI=false;if(paid){G.cash-=paid;hk[g.k]=wkIdx();const lu=window.LASTUSE;if(lu&&performance.now()-lu.t<4000)S.slots=Math.min((S.maxS||6),S.slots+Math.min(m.slot||1,lu.n))}if(MGFX[g.k])MGFX[g.k](sc,g.args);sfx(sc>=.7?'win':'good');toast(paid?t.doneH(Math.round(sc*100)):t.done(Math.round(sc*100)));const d=g.done||(()=>{});if(MGDONE[g.k])MGDONE[g.k](sc,d,paid);else d(sc);hud();save()};
    const s=box.querySelector('#mgSkip');if(s)s.onclick=()=>finish(sk,0);
-   box.querySelector('#mgHire').onclick=()=>{if(G.cash-estBuy()<m.hire){toast(t.noCash);return}finish(m.hs,m.hire)};
+   const hb=box.querySelector('#mgHire');if(hb)hb.onclick=()=>{if(G.cash-estBuy()<cost){toast(t.noCash);return}finish(m.hs,cost)};
    go.addEventListener('click',()=>box.remove())}catch(e){console.error(e)}return o}}

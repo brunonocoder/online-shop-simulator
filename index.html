@@ -3489,14 +3489,14 @@ function mkOrder(P,L){const w=W(),rows=P.rows.filter(r=>r.sold>0),tot=rows.reduc
   const q=Math.random()<.72?1:Math.random()<.8?2:3,pr=Math.random(),pay=pr<.55?'cod':pr<.85?'vi':'card',sr=Math.random(),ship=sr<.7?'f':sr<.93?'s':'x';L.n++;
   return{id:'#'+(24000+G.month*317+L.n),u:rnd(USERS),c:rnd(CITIES[LANG]),q,key,pay,ship,st:'q',t:L.u}}
 function loTick(final,wkEnd){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=wkEnd?WK()*6/WPM():final?6:moU(),du=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
-  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-L.arr),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
+  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-(L.arr-(L.fs||0))),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
   if(add>0&&!final){const n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(P,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
     if(!S.flags.firstO){S.flags.firstO=1;if(!G.hist.length)setTimeout(()=>{toast(w.first);sfx('great')},500)}}
   if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
   if(!L.picked&&du>=4){L.picked=1;const cu=Math.min(L.u,cutU()),a4=(final||wkEnd)&&u>cu?Math.round(P.sold*lcumM(cu)):L.arr,p4=Math.min(a4,packedAt(L,cu)),B=Math.max(0,a4-p4),sh0=L.ship||0;
-    L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
+    L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B+(L.lwX||0);L.lwX=0;L.late1=(L.late1||0)+Math.max(0,B-Math.max(0,(L.bPrev||0)-L.sw));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
     if(!final&&!wkEnd&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4w,L.lw),'p');toast(w.pickDone(p4w,L.lw));sfx('honk')}}
   if(!final)spawnEx(L,u0,u,add);expireEx(L,final&&!wkEnd)}
 setInterval(()=>{try{if(S&&G&&S.stage==='day')loTick(false)}catch(e){}},600);
@@ -3836,7 +3836,7 @@ function adNext(name,go){let fired=false;const fin=()=>{if(fired)return;fired=tr
   const ok=S&&G&&G.mode==='story'&&G.month>=ADS.firstMonth&&(!S.adM||G.month-S.adM>=ADS.gapMonths);if(!ok)return go();
   if(ADTEST){S.adM=G.month;return adFake(AT().int,3000,fin)}if(!ADLIVE)return go();
   if(!window.ADS_READY)return go();S.adM=G.month;try{adConfig({sound:SND.on.music||SND.on.sfx?'on':'off'});adBreak({type:'next',name,beforeAd:adPause,afterAd:adResume,adBreakDone:fin});setTimeout(fin,12000)}catch(e){fin()}}
-{const _n=nextMonth;nextMonth=function(){const a=arguments,self=this;if(!ADON())return _n.apply(self,a);adNext('month-'+(G?G.month:0),()=>_n.apply(self,a))}}
+{const _a=afterClose;afterClose=function(){const a=arguments,self=this;if(!ADON())return _a.apply(self,a);adNext('month-'+(G?G.month:0),()=>_a.apply(self,a))}}
 // rewarded: opt-in only, offered when the day's slots run out, once per day
 function rewardOffer(){const t=AT();if(!S||!G||S.stage!=='day'||UI||(S.d.adRw||0)>=ADS.rewardPerDay)return;
   const grant=()=>{S.d.adRw=(S.d.adRw||0)+1;S.slots+=1;S.maxS=(S.maxS||6)+1;hud();save();toast(t.rwOk);sfx('good')};
@@ -4114,7 +4114,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape'||$('adfake')||$('mg'))return;
 // orders, pickups, exceptions and weather; growth actions stay once a month, chores (packing, restock, people) are weekly.
 const PACE_KEY='oss1-pace';
 function paceDefault(){try{const v=+localStorage.getItem(PACE_KEY);if([1,2,4].includes(v))return v}catch(e){}return 4}
-function WPM(){if(!S)return 1;if(![1,2,4].includes(S.wpm))S.wpm=paceDefault();return S.wpm}
+function WPM(){if(!S)return 1;if(![1,2,4].includes(S.wpm)){const old=G&&G.hist&&G.hist.length&&S.wk==null;S.wpm=old?1:paceDefault();if(old&&S.wpm!==paceDefault())S.wpmNext=paceDefault()}return S.wpm}
 const WK=()=>Math.min(WPM(),Math.max(1,S&&S.wk||1));
 const WKT={vi:{wk:n=>'Tuần '+n,wkOf:(n,m)=>`Tuần ${n}/${m}`,bed:(n)=>`Đi ngủ, sang tuần ${n}?`,bedLast:'Đi ngủ và chốt tháng?',noTimeW:'Hết giờ tuần này rồi. Về giường ngủ để sang tuần mới.',
    mornT:(w,m)=>`Tuần ${w} · ${m}`,last:'Tuần trước',arr:'Đơn mới',ship:'Đã giao shipper',miss:'Lỡ chuyến lấy hàng',cash:'Tiền mặt',thisW:'Tuần này',go:'Bắt đầu tuần',
@@ -4159,9 +4159,9 @@ const weekEndHooks=[];
 function endWeek(){const L=LOs();try{loTick(true,true)}catch(e){console.error(e)}for(const f of weekEndHooks){try{f()}catch(e){console.error(e)}}
   const w=S.wkLog||(S.wkLog={}),k=G.month+'.'+WK(),a0=S.wA0||{arr:0,ship:0,cash:L?L.c0:G.cash};
   w[k]={arr:L?L.arr-(a0.arr||0):0,ship:L?L.ship-(a0.ship||0):0,miss:L?L.lw||0:0,cash:G.cash-(a0.cash||G.cash),ex:L?L.ex.length:0,storm:wkWx().storm,noPick:!!S.noPickW,waived:!!S.waivedW};S.noPickW=0;S.waivedW=0;
-  S.wk=WK()+1;startWeek(w[k])}
+  S.wkN=wkIdx()+1;S.wk=WK()+1;startWeek(w[k])}
 function startWeek(prev){const L=LOs();S.slots=6;S.maxS=6;S.d.boost={n:0,w:WK()};if(L){L.picked=0;L.sw=0;L.lw=0}S.wA0={arr:L?L.arr:0,ship:L?L.ship:0,cash:G.cash};
-  try{if(typeof weekHooks!=='undefined')for(const f of weekHooks)f()}catch(e){console.error(e)}
+  for(const f of weekHooks){try{f()}catch(e){console.error(e)}}
   setMap('room',2,4,0);S.stage='wkm';hud();save();weekMorning(prev)}
 const weekHooks=[];
 function weekNotes(){const t=WKX(),out=[],c=cal(),sd=saleDay(c),n=WPM(),wk=WK();
@@ -4175,11 +4175,11 @@ function weekMorning(prev){const t=WKX(),ln=(a,b,c)=>`<div class="ln ${c||''}"><
   $('wkgo').onclick=()=>{sfx('click');closeSheet();S.stage='day';hud();save();try{if(typeof weekGoHooks!=='undefined')for(const f of weekGoHooks)f()}catch(e){console.error(e)}}}
 const weekGoHooks=[];
 // month start: week 1 (the month plan screen is the morning of week 1)
-{const _n=nextMonth;nextMonth=function(){S.wk=1;S.wA0=null;if(S.wpmNext){S.wpm=S.wpmNext;S.wpmNext=0}const r=_n.apply(this,arguments);const L=LOs();S.wA0={arr:L?L.arr:0,ship:0,cash:G.cash};return r}}
+{const _n=nextMonth;nextMonth=function(){S.wkN=S.wkN!=null?S.wkN+1:(G.month-1)*WPM()+1;S.wk=1;S.wA0=null;S.noPickW=0;S.waivedW=0;if(S.wpmNext){S.wpm=S.wpmNext;S.wpmNext=0}const r=_n.apply(this,arguments);const L=LOs();S.wA0={arr:L?L.arr:0,ship:0,cash:G.cash};return r}}
 // a save that was in the week-morning card resumes there
 {const _r=typeof resumeGame==='function'?resumeGame:null}
 // pace setting (title settings sheet)
-function paceSet(v){try{localStorage.setItem(PACE_KEY,String(v))}catch(e){}if(S&&G&&G.hist&&G.hist.length+((S.wk||1)>1?1:0)>0&&v!==WPM()){S.wpmNext=v;toast(WKX().paceNote)}else if(S)S.wpm=v}
+function paceSet(v){try{localStorage.setItem(PACE_KEY,String(v))}catch(e){}if(S&&G&&G.hist&&G.hist.length+((S.wk||1)>1?1:0)>0&&v!==WPM()){S.wpmNext=v;toast(WKX().paceNote)}else if(S){S.wpm=v;S.wpmNext=0}}
 document.head.insertAdjacentHTML('beforeend',`<style>.wkdots{display:flex;gap:6px;margin:2px 0 8px}.wkdots i{width:22px;height:8px;border:2px solid var(--riso-ink,#2b1d16);background:transparent}.wkdots i.d{background:var(--riso-teal,#3f8f8a)}.wkdots i.c{background:var(--riso-red,#d8342c)}</style>`);
 {const _gs=gameSettings;gameSettings=function(){_gs.apply(this,arguments);const box=document.querySelector('#ui .tv-set');if(!box)return;const t=WKX(),cur=S&&S.wpmNext||(S?WPM():paceDefault());
   box.insertAdjacentHTML('beforeend',`<p>${t.pace}</p><div class="tv-tg tv-pace">${[4,2,1].map(v=>`<button data-pace="${v}" aria-pressed="${v===cur}">${t.paceO[v]}</button>`).join('')}</div>`);
@@ -4215,7 +4215,7 @@ function PP(){const q=Math.floor((G.month-1)/3);if(!S.pp||S.pp.q!==q){const had=
 const ppPts=(st)=>PP().log.filter(e=>(st||['active','grace','lost','locked']).includes(e.st)).reduce((a,e)=>a+e.n,0);
 const ppActive=()=>ppPts(['active','lost','locked']);
 const tierOfPts=p=>PPTH.filter(t=>p>=t).length;
-const wkIdx=()=>(G.month-1)*WPM()+WK(); // game-day counter
+const wkIdx=()=>S.wkN!=null?S.wkN:(G.month-1)*WPM()+WK(); // game-day counter
 function ppAdd(k,n,o){const P=PP(),e=Object.assign({id:++P.id,k,n,w:wkIdx(),st:'grace',ap:0,m:G.month},o||{});P.log.push(e);tick&&tick(PX().post(n,PX().k[k]),'w');try{sfx('lose')}catch(x){}return e}
 // evidence the player has this week/month
 function evHave(){const e=S.evd||(S.evd={});const out=[];if(S.flags.packVid||(e.vid&&e.vid>=wkIdx()-8))out.push('vid');if(e.hand&&e.hand>=wkIdx()-2||S.d.ship)out.push('hand');if(e.call&&e.call>=wkIdx()-2)out.push('call');if(e.notice&&e.notice>=wkIdx()-3)out.push('notice');if(e.inv)out.push('inv');return out}
@@ -4224,7 +4224,7 @@ function evGet(k){const e=S.evd||(S.evd={});e[k]=k==='inv'?1:wkIdx()}
 function ppWeek(prev){const P=PP(),t=PX(),w=wkIdx();
   // grace → active for entries posted last week
   for(const e of P.log)if((e.st==='grace')&&e.w<w)e.st='active';
-  if(prev&&prev.arr>=8){const r=prev.miss/Math.max(1,prev.arr);if(r>=.1){const n=prev.arr>=30?2:1,k=prev.storm?'lateW':prev.noPick?'lateC':'late';if(!(prev.storm&&prev.waived))ppAdd(k,n)}}
+  if(prev&&prev.arr>=8){const r=prev.miss/Math.max(1,prev.arr);if(r>=.1){const n=prev.arr>=30?2:1,k=prev.storm?'lateW':prev.noPick?'lateC':'late';if(!prev.waived)ppAdd(k,n)}}
   for(const q of (S.ppQ||[]))ppAdd(q.k,q.n);S.ppQ=[];
   // tiers: crossing a threshold starts that tier for its duration
   const tr=tierOfPts(ppActive());if(P.tier&&w>=P.tierW){P.tier=0;P.tierW=0}
@@ -4235,8 +4235,8 @@ function ppApplyWeek(){const P=PP(),n=WPM(),f=x=>1-(1-x)/n;if(!P.tier)return;con
 const ppNoCamp=()=>S&&G&&S.pp&&S.pp.q===Math.floor((G.month-1)/3)&&S.pp.tier>=1;
 // appeal: evidence must match, a short factual log beats an emotional story
 function ppAppeal(id,ev,how){const P=PP(),e=P.log.find(x=>x.id===id),t=PX();if(!e||!['grace','active','lost'].includes(e.st)||e.ap>=2)return'';
-  const ok=PPEV[e.k]||[];let why='';if(!ok.length)why='shop';else if(!ev||ev==='none')why='none';else if(!ok.includes(ev))why='wrong';else if(how==='story'&&hsh('ap'+e.id,e.ap)<.6)why='story';
-  if(!why&&hsh('ap2'+e.id,e.ap)<.12)why='story';
+  const ok=PPEV[e.k]||[];let why='';if(!ok.length)why='shop';else if(!ev||ev==='none')why='none';else if(!ok.includes(ev))why='wrong';else if(how==='story'&&hsh('ap'+P.q+'.'+e.id,e.ap)<.6)why='story';
+  if(!why&&hsh('ap2'+P.q+'.'+e.id,e.ap)<.12)why='story';
   if(!why){e.st='won';sfx('great');return t.win}e.ap++;e.st=e.ap>=2?'locked':'lost';sfx('lose');return t.lose(e.ap>=2)+' '+t.why[why]}
 // quiet traffic drop: high cancellations squeeze organic views before any points
 function quietCheck(){const L=LOs();if(!L||WK()<2||!L.arr)return;const cr=(L.can+L.bcan)/Math.max(1,L.arr);if(cr>.03&&S.quietM!==G.month){S.quietM=G.month;G.mods.push({until:G.month,org:1-.4/WPM(),quiet:1});setTimeout(()=>{tick(PX().quiet,'w')},1800);
@@ -4515,24 +4515,24 @@ const PM=[
 // ---------- engine ----------
 function pmCtx(){return typeof W==='function'?W():null}
 function pmName(w){return T.names[w]||(PMN[w]&&PMN[w][LANG])||w}
-function pmCan(c){const f=c.fx||{};if(f.slot&&S.slots<f.slot)return false;const need=-(f.cash||0)+(f.buy?f.buy*(P0().cost||50000)*(1-(f.credit||0)):0);if(need>0&&G.cash-estBuy()<need)return false;if(f.stock&&f.stock<0&&stockNow()<-f.stock)return false;return true}
+function pmCan(c){const f=c.fx||{},n=WPM(),pc=P0().cost||50000;if(f.slot&&S.slots<f.slot)return false;const need=-(f.cash||0)+(f.buy?f.buy*pc*(1+(f.costUp||0))*(1-(f.credit||0)):0)-(f.cashPerOrder||0)*Math.max(10,lastSold()/n)+(!f.buy&&f.costUp>0?f.costUp*Math.max(60,lastSold())*pc/n*(f.costUp>=.1?Math.min(n,4):1):0)+(f.payDebt&&!f.early?Math.min(f.payDebt[1],owed(f.payDebt[0])):0);if(need>0&&G.cash-estBuy()<need)return false;if(f.stock&&f.stock<0&&P0().stock<-f.stock)return false;return true}
 function pmApply(f,silent){const n=WPM(),wk=f.wks||1,m=G.month,share=Math.min(1,wk/n);
   if(f.slot)use(f.slot);if(f.cash)G.cash+=f.cash;if(f.h)for(const k in f.h){if(k==='tu'||k==='duy'){S.hearts[k]=Math.max(0,Math.min(5,(S.hearts[k]||2)+f.h[k]))}else heart(k,f.h[k])}
   if(f.rating)G.rating=Math.max(0,Math.min(100,G.rating+f.rating));
-  if(f.org)G.mods.push({until:m+(wk>n?Math.ceil(wk/n)-1:0),org:1+f.org*share,pm:1});
+  if(f.org)G.mods.push({until:m+(wk>4?Math.ceil(wk/4)-1:0),org:1+f.org*share,pm:1});
   if(f.rr)G.mods.push({until:m,rr:1+f.rr*4/n,pm:1});
   if(f.marginHit)G.mods.push({until:m,org:1+f.marginHit*.5/n,pm:1}),G.cash-=Math.round(f.marginHit*lastSold()*((D.prods[0]||{}).price||150000)*.25/n);
   if(f.pp){const [k,pts,p]=f.pp;if(Math.random()<(p===undefined?1:p))(S.ppQ||(S.ppQ=[])).push({k,n:pts})}
   if(f.ev)evGet(f.ev);if(f.flag)S.flags[f.flag]=G.month;
   if(f.cap)S.d.packBonus=(S.d.packBonus||0)+f.cap;
-  if(f.stock){const p=P0();p.stock=Math.max(0,p.stock+f.stock);if(f.sellAt&&f.stock<0)G.cash+=Math.round(-f.stock*p.cost*f.sellAt)}
+  if(f.stock){const p=P0(),q=f.stock<0?Math.min(p.stock,-f.stock):0;p.stock=f.stock<0?p.stock-q:p.stock+f.stock;if(f.sellAt&&q)G.cash+=Math.round(q*p.cost*f.sellAt)}
   if(f.buy){const p=P0(),q=f.buy,uc=Math.round(p.cost*(1+(f.costUp||0)));G.cash-=Math.round(q*uc*(1-(f.credit||0)));if(f.credit)(S.pmDebt||(S.pmDebt=[])).push({amt:Math.round(q*uc*f.credit),due:wkIdx()+1});const tot=p.stock*p.cost+q*uc;p.stock+=q;p.cost=Math.round(tot/Math.max(1,p.stock))}
   else if(f.costUp){if(f.costUp<0)S.flags.costDown=G.month;else G.cash-=Math.round(f.costUp*Math.max(60,lastSold())*(P0().cost||50000)/n*(f.costUp>=.1?Math.min(n,4):1))}
   if(f.cancel){const L=LOs();if(L)L.can+=f.cancel}
-  if(f.miss){const L=LOs();if(L){const add=Math.round(Math.max(3,L.arr*f.miss/n));L.late1=(L.late1||0)+add;L.lw=(L.lw||0)+add}}
+  if(f.miss){const L=LOs();if(L){const add=Math.round(Math.max(3,L.arr*f.miss/n));L.late1=(L.late1||0)+add;if(L.picked)L.lw=(L.lw||0)+add;else L.lwX=(L.lwX||0)+add}}
   if(f.noPick)S.noPickW=1;if(f.waive)S.waivedW=1;
   if(f.cashPerOrder)G.cash+=Math.round(f.cashPerOrder*Math.max(10,lastSold()/n));
-  if(f.payDebt){const [k,a]=f.payDebt;try{const v=Math.min(a,owed(k));if(f.early)G.cash-=Math.round(v*.02);payDebt(k,v)}catch(e){}}
+  if(f.payDebt){const [k,a]=f.payDebt;try{const v=Math.min(a,owed(k));if(f.early&&G.cash<v&&G.pending>0){const x=Math.min(G.pending,Math.ceil((v-G.cash)/.98));G.pending-=x;G.cash+=Math.round(x*.98)}payDebt(k,v)}catch(e){}}
   if(f.up)for(const u of f.up){G.up=G.up||{};G.up[u]=1}
   if(f.skill)try{const x=G.xp||(G.xp={});x[f.skill]=(x[f.skill]||0)+2}catch(e){}
   if(f.ifH){const [k,lv]=f.ifH;if(pmH(k)<lv&&!silent)setTimeout(()=>toast(LANG==='vi'?'Không kịp rồi…':'Too late…'),400)}
@@ -4541,15 +4541,16 @@ function pmApply(f,silent){const n=WPM(),wk=f.wks||1,m=G.month,share=Math.min(1,
 function pmEligible(){const done=S.pmDone||(S.pmDone={}),yr0=Math.floor((G.month-1)/12);return PM.filter(p=>{if(done[p.id]!==undefined&&Math.floor((done[p.id]-1)/12)===yr0)return false;if(p.who==='minh'&&!minhOn())return false;try{return!!p.when()}catch(e){return false}})}
 function pmShow(p){const L=LANG==='vi'?'vi':'en',who=['tung','sau','minh','linh','tu'].includes(p.who)&&T.names[p.who]?p.who:null;(S.pmDone||(S.pmDone={}))[p.id]=G.month;S.pmW=wkIdx();sfx('chime');
   const lines=p[L].map(x=>who?x:`<b>${pmName(p.who)}</b>: ${x}`);
-  say(who,lines,p.ch.map((c,i)=>({t:c[L],dis:!pmCan(c),fn:()=>{pmApply(c.fx||{});const msg=c.after?c.after[L]:'';if(c.next)(S.pmNext||(S.pmNext=[])).push({at:wkIdx()+1,msg:c.next[L],fx:c.next.fx||{}});(S.pmLog||(S.pmLog=[])).push({id:p.id,c:i,m:G.month,w:WK()});if(msg)setTimeout(()=>say(null,[msg]),250);save()}})))}
+  say(who,lines,p.ch.map((c,i)=>({t:c[L],dis:!pmCan(c),fn:()=>{pmApply(c.fx||{});const msg=c.after?c.after[L]:'';if(c.next)(S.pmNext||(S.pmNext=[])).push({at:wkIdx()+1,msg:c.next[L],fx:c.next.fx||{}});(S.pmLog||(S.pmLog=[])).push({id:p.id,c:i,m:G.month,w:WK()});save();if(msg)say(null,[msg])}})))}
 // one moment per game day, once the player has used a slot; and none in the first month's tutorial
 setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||AP||CUR==='island')return;if(!S.flags.khai1||G.month<2)return;if(S.pmW===wkIdx()||dayUsed()<1)return;if(S.pmTry===wkIdx())return;S.pmTry=wkIdx();
   if(Math.random()>(WPM()===1?.9:.6))return;const el=pmEligible();if(!el.length)return;pmShow(el[Math.floor(Math.random()*el.length)])}catch(e){console.error(e)}},1500);
 // consequences next week + credit owed to Bà Sáu
-weekHooks.push(()=>{const now=wkIdx(),q=S.pmNext||[];S.pmNext=q.filter(x=>x.at>now);for(const x of q.filter(x=>x.at<=now)){pmApply(x.fx,true);setTimeout(()=>tick('💬 '+x.msg,'w'),2600)}
-  for(const d of (S.pmDebt||[]).filter(d=>d.due<=now)){G.cash-=d.amt;heart('sau',1);setTimeout(()=>toast(LANG==='vi'?`Trả bà Sáu tiền gối đầu: −${money(d.amt)}`:`Paid Mrs Sáu the credit: −${money(d.amt)}`),3200)}S.pmDebt=(S.pmDebt||[]).filter(d=>d.due>now)});
+function pmWeek(){const now=wkIdx(),q=S.pmNext||[];S.pmNext=q.filter(x=>x.at>now);for(const x of q.filter(x=>x.at<=now)){pmApply(x.fx,true);setTimeout(()=>tick('💬 '+x.msg,'w'),2600)}
+  for(const d of (S.pmDebt||[]).filter(d=>d.due<=now)){const v=Math.min(d.amt,Math.max(0,G.cash));G.cash-=v;d.amt-=v;if(d.amt>0)d.due=now+1;else heart('sau',1);setTimeout(()=>toast(LANG==='vi'?`Trả bà Sáu tiền gối đầu: −${money(v)}`:`Paid Mrs Sáu the credit: −${money(v)}`),3200)}S.pmDebt=(S.pmDebt||[]).filter(d=>d.amt>0&&d.due>now)}
+weekHooks.push(pmWeek);
 // lasting perks
-{const _n=nextMonth;nextMonth=function(){const r=_n.apply(this,arguments);try{if(S.flags.tungLoyal)S.d.packBonus=(S.d.packBonus||0)+40*WPM();if(S.flags.minhPiece)S.d.packBonus=(S.d.packBonus||0)+130;if(S.flags.listFix)G.mods.push({until:G.month,org:1.04,pm:1});
+{const _n=nextMonth;nextMonth=function(){const r=_n.apply(this,arguments);try{pmWeek()}catch(e){console.error(e)}try{if(S.flags.tungLoyal)S.d.packBonus=(S.d.packBonus||0)+40*WPM();if(S.flags.minhPiece)S.d.packBonus=(S.d.packBonus||0)+130;if(S.flags.listFix)G.mods.push({until:G.month,org:1.04,pm:1});
   if(S.flags.bulkPack&&G.month-S.flags.bulkPack<=2)G.cash+=Math.round(900*lastSold());if(S.flags.costDown&&G.month-S.flags.costDown<=6)G.cash+=Math.round(.03*Math.max(60,lastSold())*(P0().cost||50000))}catch(e){}return r}}
 for(const l of ['vi','en']){const lb=TX[l].lab||(TX[l].lab={});if(!lb.tu)lb.tu=l==='vi'?'Cô Tư':'Aunt Tư';if(!lb.duy)lb.duy='Duy'}
 
@@ -4578,7 +4579,7 @@ function wxWeekEnd(){const L=LOs();if(!L||WPM()===1)return;const a0=S.wA0||{arr:
   if(S.floodC==='pre'||S.floodC==='vac')S.waivedW=1;
   if(miss){L.lw=(L.lw||0)+miss;L.late1=(L.late1||0)+miss}}
 weekEndHooks.push(wxWeekEnd);
-{const _c=closeMonthR;closeMonthR=function(){if(WPM()>1&&WK()>=WPM()&&S.stage!=='closed'&&S.wxEndM!==G.month){S.wxEndM=G.month;try{loTick(true);wxWeekEnd()}catch(e){console.error(e)}}return _c.apply(this,arguments)}}
+{const _c=closeMonthR;closeMonthR=function(){if(S.stage==='closed')return afterClose(S.closedM||G.month-1);if(WPM()>1&&WK()>=WPM()&&S.stage!=='closed'&&S.wxEndM!==G.month){S.wxEndM=G.month;try{loTick(true);wxWeekEnd()}catch(e){console.error(e)}}return _c.apply(this,arguments)}}
 // start of each week: storm bulletin, backlog after a storm, flood decision
 function wxWeekStart(){const t=WX3(),x=wkWx();S.floodC='';S.floodAsk=0;
   if(x.storm)setTimeout(()=>tick(wkDeclared()?t.bulletin:t.noBull,'w'),3000);
@@ -4650,16 +4651,16 @@ function saFlash(){const t=FX3(),f=FSF,pi=Math.min(f.pi,G.prods.length-1),p=G.pr
    <div class="ln ${per>=0?'pos':'neg'}"><span>${t.per}</span><b>${per>=0?'+':'−'}${money(Math.abs(per))}</b></div>${per<0?`<p class="news">${t.loss}</p>`:''}
    <div class="btns"><button class="go" id="fsreg">${t.reg}</button></div></div>${list}`}
 function fsRegister(){const t=FX3(),f=FSF,pi=Math.min(f.pi,G.prods.length-1),p=G.prods[pi],base=(D.prods[pi]||{}).price||0,price=Math.round(base*(1-FDISC[f.d])/1000)*1000;const o=[1,2][f.w]||1,n=WPM(),a=(WK()-1+o),m=G.month+Math.floor(a/n),w=a%n+1;
-  FS().push({id:Date.now()%1e7,key:p.key,pi,price,disc:FDISC[f.d],q:FQTY[f.q],slot:FSLOTS[f.s],m,w,st:'pending',regW:wkIdx(),low:prLow(p.key)});sfx('click');save()}
+  FS().push({id:Date.now()%1e7,at:wkIdx()+o,key:p.key,pi,price,disc:FDISC[f.d],q:FQTY[f.q],slot:FSLOTS[f.s],m,w,st:'pending',regW:wkIdx(),low:prLow(p.key)});sfx('click');save()}
 // review happens at the start of the week before the sale week (or right away if registered for next week)
-function fsReview(){const t=FX3();for(const r of FS()){if(r.st!=='pending')continue;const target=(r.m-1)*WPM()+r.w;if(wkIdx()<target-1&&wkIdx()<=r.regW)continue;
+function fsReview(){const t=FX3();for(const r of FS()){if(r.st!=='pending')continue;const target=r.at??(r.m-1)*WPM()+r.w;if(wkIdx()<target-1&&wkIdx()<=r.regW)continue;
   const p=G.prods.find(x=>x.key===r.key);let why='';if(ppNoCamp())why='pp';else if(S.vacW===wkIdx())why='vac';else if(r.price>Math.round(prLow(r.key)*.9))why='price';else if(G.rating<75)why='rate';else if(!p||p.stock<r.q)why='stock';
   else if(hsh('fq'+r.id,1)<(CAMP[moy(r.m)]?.35:.15)*(tierOf()?.5:1))why='quota';
   if(why){r.st='rej';r.why=why}else{const prime=FSPRIME.includes(r.slot),big=tierOf()>=1||G.mall||G.rating>=95&&!ppPts();if(prime&&!big&&hsh('fm'+r.id,2)<.7){r.slot=hsh('fs'+r.id,3)<.5?2:15;r.st='moved'}else r.st='ok'}
   setTimeout(()=>tick(t.rev(pn(r.key)+' · '+t[r.st]+(r.why?' · '+t.why[r.why]:'')),r.st==='rej'?'w':'p'),2000)}}
 // on the day: a live countdown once the player has used ~2 slots
 let FSRUN=null;
-setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||FSRUN)return;const now=wkIdx();const r=FS().find(r=>(r.st==='ok'||r.st==='moved')&&(r.m-1)*WPM()+r.w===now);if(!r||dayUsed()<2)return;fsRun(r)}catch(e){console.error(e)}},1000);
+setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||FSRUN)return;const now=wkIdx();const r=FS().find(r=>(r.st==='ok'||r.st==='moved'||r.st==='live')&&(r.at??(r.m-1)*WPM()+r.w)===now);if(!r||dayUsed()<2)return;fsRun(r)}catch(e){console.error(e)}},1000);
 function fsRun(r){const t=FX3(),p=G.prods.find(x=>x.key===r.key);if(!p){r.st='rej';r.why='stock';return}FSRUN=r;r.st='live';
   const rank=typeof rankNow==='function'?rankNow():8,prime=FSPRIME.includes(r.slot),newP=(G.hist.length<2)||G.rating<85,discF=.5+r.disc*2.2,base=Math.max(40,lastSold()*.5),
    traffic=Math.round(base*(prime?1:.35)*Math.max(.3,Math.min(1.6,6/Math.max(1,rank)))*discF*(newP?.5:1)*(CAMP[cal()]?1.3:1)),sold=Math.max(0,Math.min(r.q,p.stock,traffic));
@@ -4667,7 +4668,7 @@ function fsRun(r){const t=FX3(),p=G.prods.find(x=>x.key===r.key);if(!p){r.st='re
   let k=0;const N=24,iv=setInterval(()=>{k++;const n=Math.round(sold*Math.min(1,(k/N)**.7));$('fsc').textContent='00:'+String(Math.max(0,59-Math.round(k*59/N))).padStart(2,'0');$('fsi').style.width=Math.round(n/r.q*100)+'%';$('fss').textContent=t.sold(n,r.q);if(k%4===0)sfx('coin');
    if(k>=N){clearInterval(iv);el.remove();FSRUN=null;const per=fsUnit(G.prods.indexOf(p),r.price),prof=per*sold;p.stock-=sold;G.cash+=sold*(per+p.cost);S.fsP=(S.fsP||0)+prof;r.sold=sold;r.st='done';prLog(r.key,r.price);
     const L=LOs();if(L){L.arr+=sold;L.fs=(L.fs||0)+sold}if(sold>=r.q*.6)G.mods.push({until:G.month,org:1+.1/WPM(),fs:1});
-    const notes=[t.res(sold,r.q,prof)];if(newP&&sold<r.q*.5)notes.push(t.buried);if(!prime&&sold<r.q*.5)notes.push(t.dead);if(per<0)notes.push(t.loss);say(null,[notes.join('<br>')]);hud();save()}},250)}
+    const notes=[t.res(sold,r.q,prof)];if(newP&&sold<r.q*.5)notes.push(t.buried);if(!prime&&sold<r.q*.5)notes.push(t.dead);if(per<0)notes.push(t.loss);const show=()=>{if(!S||UI||$('mg')||S.stage!=='day')return setTimeout(show,1000);say(null,[notes.join('<br>')])};show();hud();save()}},250)}
 // Seller Hub gets a Flash sale tab
 for(const l of ['vi','en'])if(W21&&W21[l]&&W21[l].sTabs)W21[l].sTabs.f=FST[l].tab;
 {const _sa=sellerApp;sellerApp=function(tab){const r=_sa.apply(this,arguments);
@@ -4901,31 +4902,889 @@ function phNotify(){const b=$('phoneb');if(!b||!S||!G)return;const c=phCounts(),
 setInterval(()=>{try{phNotify()}catch(e){}},1200);
 // ---------- 3. mini-games: skip once you know it, or hire someone ----------
 // "Làm nhanh" unlocks after 3 plays of a game and gives 90% of your recent average; "Thuê người" costs money and gives a fixed, decent result.
-const MGK={pack:{fn:'rhythmGame',hire:120000,hs:.74,who:{vi:'Thuê bạn sinh viên gói phụ',en:'Hire a student to pack'}},run:{fn:'runGame',hire:60000,hs:.7,who:{vi:'Thuê xe ôm giao giúp',en:'Pay a bike taxi to deliver'}},
- stack:{fn:'stackGame',hire:80000,hs:.74,who:{vi:'Thuê người xếp kho',en:'Hire someone to stack the stock'}},flap:{fn:'flapGame',hire:50000,hs:.6,who:{vi:'Nhờ người chạy giúp',en:'Pay someone to run it'}},
- photo:{fn:'photoGame',hire:350000,hs:.82,who:{vi:'Thuê thợ chụp ở Studio Ảnh',en:'Hire the photographer at the studio'}},seo:{fn:'seoGame',hire:200000,hs:.74,who:{vi:'Thuê dịch vụ viết tiêu đề',en:'Pay a listing copywriter'}},
- live:{fn:'liveGame',hire:800000,hs:.7,who:{vi:'Thuê host livestream',en:'Hire a livestream host'}},qc:{fn:'qcGame',hire:150000,hs:.8,who:{vi:'Nhờ chị Út kiểm hàng',en:'Ask Út to check the stock'}}};
-const MGT={vi:{skip:(s)=>`⏩ Làm nhanh (khoảng ${s} điểm)`,skipN:'Theo kết quả trung bình 3 lần gần nhất của bạn, trừ 10%.',lock:n=>`⏩ Làm nhanh: chơi thêm ${n} lần để mở`,hire:(w,c,s)=>`👤 ${w}: ${c} (khoảng ${s} điểm)`,hireN:'Không cần chơi. Tốn tiền, kết quả ổn định.',done:(s)=>`Xong! Kết quả: ${s} điểm.`,noCash:'Không đủ tiền để thuê.'},
- en:{skip:(s)=>`⏩ Quick finish (about ${s} pts)`,skipN:'Based on your last 3 results, minus 10%.',lock:n=>`⏩ Quick finish: play ${n} more time${n>1?'s':''} to unlock`,hire:(w,c,s)=>`👤 ${w}: ${c} (about ${s} pts)`,hireN:'No playing needed. Costs money, steady result.',done:(s)=>`Done! Result: ${s} pts.`,noCash:'Not enough cash to hire.'}};
+// Balance (Gemini review, 1 Jan 2027): hiring buys back your TIME (the slot is refunded; a host saves 1 of the 2 live slots),
+// once per task per week; quick finish is 80% of your last 3, capped at 75, and never earns the manual-play bonuses. Prices scale with shop tier.
+const MGK={pack:{fn:'rhythmGame',hire:180000,hs:.78,slot:1,who:{vi:'Gọi bạn sinh viên gói phụ 1 ca',en:'Call in a student packer for a shift'}},run:{fn:'runGame',hire:120000,hs:.76,slot:1,who:{vi:'Thuê xe chạy gom hàng',en:'Book a batch delivery runner'}},
+ stack:{fn:'stackGame',hire:100000,hs:.76,slot:1,who:{vi:'Thuê người xếp kho',en:'Hire someone to stack the stock'}},flap:{fn:'flapGame',hire:80000,hs:.55,slot:1,who:{vi:'Nhờ người chạy giúp',en:'Pay someone to run it'}},
+ photo:{fn:'photoGame',hire:600000,hs:.84,slot:1,who:{vi:'Gửi mẫu cho thợ ở Studio Ảnh (mai lấy ảnh)',en:'Send a sample to the studio photographer (photos tomorrow)'}},seo:{fn:'seoGame',hire:300000,hs:.8,slot:1,who:{vi:'Thuê người viết tiêu đề chuẩn, không dính từ cấm',en:'Pay a copywriter for a safe, clean title'}},
+ live:{fn:'liveGame',hire:750000,hs:.78,slot:1,who:{vi:'Thuê host lên sóng (bạn vẫn lo hàng, mã giảm)',en:'Hire a host (you still prep stock and vouchers)'}},qc:{fn:'qcGame',hire:160000,hs:.82,slot:1,who:{vi:'Nhờ chị Út kiểm hàng',en:'Ask Út to check the stock'}}};
+const MGT={vi:{skip:(s)=>`⏩ Tự làm nhanh (khoảng ${s} điểm)`,skipN:'80% kết quả trung bình 3 lần gần nhất, tối đa 75. Không có thưởng như khi tự chơi.',lock:n=>`⏩ Tự làm nhanh: chơi thêm ${n} lần để mở`,hire:(w,c,s)=>`👤 ${w}: ${c} (khoảng ${s} điểm)`,hireN:'Không tốn thời gian của bạn (hoàn lại ô thời gian). Mỗi việc thuê 1 lần/tuần.',hireUsed:'👤 Tuần này đã thuê người cho việc này rồi.',done:(s)=>`Xong! Kết quả: ${s} điểm.`,doneH:(s)=>`Đã thuê xong, bạn được trả lại thời gian. Kết quả: ${s} điểm.`,noCash:'Không đủ tiền để thuê.'},
+ en:{skip:(s)=>`⏩ Quick finish (about ${s} pts)`,skipN:'80% of your last-3 average, max 75. No manual-play bonuses.',lock:n=>`⏩ Quick finish: play ${n} more time${n>1?'s':''} to unlock`,hire:(w,c,s)=>`👤 ${w}: ${c} (about ${s} pts)`,hireN:'Saves your time (the slot is refunded). One hire per task per week.',hireUsed:'👤 You already hired help for this task this week.',done:(s)=>`Done! Result: ${s} pts.`,doneH:(s)=>`Hired help finished it and you got your time back. Result: ${s} pts.`,noCash:'Not enough cash to hire.'}};
+const hireCost=k=>Math.round(MGK[k].hire*[1,2.2,4.5][Math.min(2,typeof tierOf==='function'?tierOf():0)]/10000)*10000;
 let CURG=null;
+{const _u=use;use=function(n){const r=_u.apply(this,arguments);if(r)window.LASTUSE={t:performance.now(),n:n||1};return r}}
 function mgHist(k){const h=S.mgH||(S.mgH={});return h[k]||(h[k]=[])}
-function mgSkipScore(k){const h=mgHist(k).slice(-3);if(h.length<3)return null;return Math.max(0,Math.min(1,h.reduce((a,b)=>a+b,0)/h.length*.9))}
+function mgSkipScore(k){const h=mgHist(k).slice(-3);if(h.length<3)return null;return Math.max(0,Math.min(.75,h.reduce((a,b)=>a+b,0)/h.length*.8))}
 // apply a game's own effects for a given score (the games that change state inside before calling done)
 const MGFX={photo:(sc,a)=>{const p=G.prods[a[0]]||P0();p.photo=Math.max(p.photo||0,Math.round(sc*2*100)/100);S.d.photo=(S.d.photo||0)+1},
  seo:(sc,a)=>{const p=G.prods[a[0]]||P0();p.seo=Math.max(p.seo||0,.6+.6*sc);S.d.list=(S.d.list||0)+1;if(!D.focus.list)D.focus.list=1;if(S.q==='list')S.q='pack'},
  live:(sc)=>{D.acts.live=1;S.d.live=(S.d.live||0)+1;G.mods.push({until:G.month,org:.9+.18*sc});if(S.q==='b99')S.q='free'},
- qc:(sc)=>{S.d.qc=1;G.mods.push({until:G.month,rr:1-.45*sc});if(sc>=.75)G.rating=Math.min(100,G.rating+1)}};
-const MGDONE={run:(sc,done)=>done(sc,Math.round(sc*18),0),flap:(sc,done)=>done(sc,Math.round(sc*22))};
+ qc:(sc)=>{S.d.qc=1;G.mods.push({until:G.month,rr:1-.45*sc})}};
+const MGDONE={run:(sc,done)=>done(sc,Math.round(sc*18),0),flap:(sc,done,paid)=>done(sc,paid?0:Math.round(sc*22))};
 for(const k in MGK){const name=MGK[k].fn,orig=window[name];if(typeof orig!=='function')continue;
   window[name]=function(){const a=[...arguments],di=a.length-1,done=a[di];a[di]=function(sc){try{if(typeof sc==='number')mgHist(k).push(Math.round(sc*100)/100)}catch(e){}return done&&done.apply(this,arguments)};CURG={k,args:a.slice(0,di),done};return orig.apply(this,a)}}
 {const _ms=mgShell;mgShell=function(){const o=_ms.apply(this,arguments),g=CURG;CURG=null;if(!g||!S||!G)return o;try{const t=MGT[LANG]||MGT.vi,m=MGK[g.k],sk=mgSkipScore(g.k),left=3-mgHist(g.k).length,hs=Math.round(m.hs*100);
    const box=document.createElement('div');box.className='mgalt';
-   box.innerHTML=(sk!==null?`<button id="mgSkip">${t.skip(Math.round(sk*100))}<small>${t.skipN}</small></button>`:`<button disabled>${t.lock(Math.max(1,left))}</button>`)+`<button id="mgHire" ${G.cash-estBuy()<m.hire?'disabled':''}>${t.hire(m.who[LANG]||m.who.vi,money(m.hire),hs)}<small>${t.hireN}</small></button>`;
+   const hk=(S.mgHireW||(S.mgHireW={})),hired=hk[g.k]===wkIdx(),cost=hireCost(g.k);
+   box.innerHTML=(sk!==null?`<button id="mgSkip">${t.skip(Math.round(sk*100))}<small>${t.skipN}</small></button>`:`<button disabled>${t.lock(Math.max(1,left))}</button>`)+(hired?`<button disabled>${t.hireUsed}</button>`:`<button id="mgHire" ${G.cash-estBuy()<cost?'disabled':''}>${t.hire(m.who[LANG]||m.who.vi,money(cost),hs)}<small>${t.hireN}</small></button>`);
    const go=o.querySelector('#mgGo');go.after(box);
-   const finish=(sc,paid)=>{o.remove();UI=false;if(paid)G.cash-=paid;if(MGFX[g.k])MGFX[g.k](sc,g.args);if(!paid)mgHist(g.k).push(Math.round(sc*100)/100);sfx(sc>=.7?'win':'good');toast(t.done(Math.round(sc*100)));const d=g.done||(()=>{});if(MGDONE[g.k])MGDONE[g.k](sc,d);else d(sc);hud();save()};
+   const finish=(sc,paid)=>{o.remove();UI=false;if(paid){G.cash-=paid;hk[g.k]=wkIdx();const lu=window.LASTUSE;if(lu&&performance.now()-lu.t<4000)S.slots=Math.min((S.maxS||6),S.slots+Math.min(m.slot||1,lu.n))}if(MGFX[g.k])MGFX[g.k](sc,g.args);sfx(sc>=.7?'win':'good');toast(paid?t.doneH(Math.round(sc*100)):t.done(Math.round(sc*100)));const d=g.done||(()=>{});if(MGDONE[g.k])MGDONE[g.k](sc,d,paid);else d(sc);hud();save()};
    const s=box.querySelector('#mgSkip');if(s)s.onclick=()=>finish(sk,0);
-   box.querySelector('#mgHire').onclick=()=>{if(G.cash-estBuy()<m.hire){toast(t.noCash);return}finish(m.hs,m.hire)};
+   const hb=box.querySelector('#mgHire');if(hb)hb.onclick=()=>{if(G.cash-estBuy()<cost){toast(t.noCash);return}finish(m.hs,cost)};
    go.addEventListener('click',()=>box.remove())}catch(e){console.error(e)}return o}}
+
+// ===== v3.3 words for Phố Mới and a bigger newspaper (owner: content writer agent) =====
+// phoMoiChat(id) -> [lines] in the current LANG, a random variant per call ([] for an unknown id).
+// Ids: clerk, atm, phone, cashier, pump, security, express_ask ({p} product, {t} seconds), express_ok, express_fail, street.
+// Function declarations only: the data is built on first call, so load order never matters.
+function _pmcData(){return{
+ clerk:{vi:[
+  ['Em gửi hàng hả? Để lên cân đây chị dán mã cho.','Nay vắng khách, chị làm lẹ cho em.'],
+  ['Ủa, nay tự mang ra luôn hả? Siêng dữ ha.','Gói kỹ vầy chị khỏi lo bể.'],
+  ['Băng keo dán thẳng băng, chị chấm em mười điểm.','Mà ghi số điện thoại người nhận rõ rõ giùm chị nha.'],
+  ['Mưa vầy đơn đi tỉnh chậm á em.','Chị bọc thêm lớp ni lông cho chắc nghen.'],
+  ['Cuối tháng đông quá trời, em đứng đợi chị xíu nha.','Ông kia gửi một lần ba chục kiện lận.']],
+ en:[
+  ['Sending parcels? Pop them on the scale and I\'ll label them.','Quiet day, so I\'ll be quick.'],
+  ['Bringing them in yourself today? Look at you.','Packed like this, nothing\'s breaking.'],
+  ['That tape is dead straight. Ten out of ten.','Just write the buyer\'s number nice and clear for me.'],
+  ['Parcels to the provinces crawl in this rain.','I\'ll add a plastic layer, just in case.'],
+  ['End of the month is chaos. Give me a sec.','That man over there brought thirty boxes at once.']]},
+ atm:{vi:[
+  ['Rút tiền thì vô trong nha con, máy bên trái chạy ngon hơn.','Nhớ rút thẻ ra rồi hẵng đi á.'],
+  ['Máy mới nạp tiền hồi sáng, rút thoải mái.','Xe dựng sát lề giùm chú nghen.'],
+  ['Bíp bíp... Vui lòng nhập mã PIN.','(Chú bảo vệ quay mặt chỗ khác cho lịch sự.)'],
+  ['Đầu tháng người ta xếp hàng rút lương dài thòng.','Nay vắng, con vô lẹ đi.'],
+  ['Tiền hàng về chưa con? Thấy mặt tươi rói vầy chắc về rồi ha.']],
+ en:[
+  ['The cash machine\'s inside. The left one behaves better.','Don\'t walk off without your card.'],
+  ['They refilled it this morning, so you\'re fine.','Park the bike by the kerb for me, would you?'],
+  ['Beep beep... Please enter your PIN.','(The guard politely looks the other way.)'],
+  ['Start of the month, the payday queue goes round the block.','It\'s quiet now. In you go.'],
+  ['Has your shop money come in? You look happy, so I\'m guessing yes.']]},
+ phone:{vi:[
+  ['Chụp hình bán hàng hả em? Gắn cái ống kính này vô là nét căng.','Anh xài nó chụp đồ cho mấy shop quen hoài.'],
+  ['Màn hình bể vầy mà vẫn chạy, điện thoại em lì ghê.','Bữa nào rảnh ghé anh dán cường lực cho.'],
+  ['Pin chai rồi đó em, live một tiếng là sập nguồn.','Mang theo cục sạc dự phòng cho chắc.'],
+  ['Ánh sáng là số một nha, đứng gần cửa sổ chụp là đẹp liền.','Đừng bật flash, đồ bóng lên nhìn kỳ lắm.'],
+  ['Ngồi chơi uống miếng trà đá nè, anh đang ráp máy cho khách.','Xong cái này là tới em liền.']],
+ en:[
+  ['Shooting product photos? Clip this lens on and it\'s razor sharp.','I use it for my regular shops all the time.'],
+  ['Cracked screen and still going. Tough little phone.','Drop by sometime and I\'ll put a screen protector on.'],
+  ['Your battery\'s tired. One hour of live and it\'ll die on you.','Carry a power bank, to be safe.'],
+  ['Light is everything. Stand by a window and it looks great.','Skip the flash, shiny things look weird.'],
+  ['Have a seat, there\'s iced tea. I\'m fixing a customer\'s phone.','You\'re next once this is done.']]},
+ cashier:{vi:[
+  ['Dạ chào mừng ghé Tiện Lợi 24h! Cà phê đá mới pha nè.','Bánh bông lan cũng mới về luôn đó.'],
+  ['Ca đêm mà gặp khách quen là vui liền á.','Bữa nay mình lấy như cũ hông?'],
+  ['Dạ của mình hết nhiêu đây, quét mã hay tiền mặt ạ?','Mình có lấy bịch hông?'],
+  ['Trời nóng vầy ai vô cũng hỏi nước đá trước tiên.','Tủ mát mới nhập nước sâm đó, ngon lắm.'],
+  ['Hồi tối có anh shipper ngủ gục ngay quầy luôn.','Nghề giao hàng cực thiệt chớ.']],
+ en:[
+  ['Hi, welcome to the 24h mart! Fresh iced coffee\'s just made.','The sponge cakes came in fresh too.'],
+  ['Night shift is nicer when a regular walks in.','The usual today?'],
+  ['Here\'s your total. QR code or cash?','Need a bag?'],
+  ['In this heat, everyone asks for ice before anything else.','We just stocked herbal tea in the fridge. It\'s good.'],
+  ['Last night a courier fell asleep right on the counter.','Delivery is hard work, honestly.']]},
+ pump:{vi:[
+  ['Đổ nhiêu em? Đầy bình luôn hông?','Tắt máy giùm anh nha.'],
+  ['Chạy giao hàng suốt vầy là hao xăng dữ lắm à.','Đổ đầy cho yên tâm, kẹt giữa đường là mệt.'],
+  ['Xe này nghe máy êm ru, chăm kỹ ghê.','Bữa nào nhớ thay nhớt nghen.'],
+  ['Trưa nắng chang chang mà còn chạy đơn, phục em thiệt.','Uống miếng nước rồi hẵng đi.'],
+  ['Dạo này giá xăng lên xuống hoài, anh cũng hổng biết đường nào lần.','Thôi cần nhiêu đổ nhiêu.']],
+ en:[
+  ['How much? Fill it up?','Engine off for me, please.'],
+  ['Running deliveries all day really eats fuel.','Fill up. Running dry halfway is no fun.'],
+  ['Engine sounds smooth. You look after it.','Don\'t forget an oil change soon.'],
+  ['Out on deliveries in this midday sun? Respect.','Have some water before you go.'],
+  ['Fuel prices keep bouncing around. I\'ve given up guessing.','Just put in what you need.']]},
+ security:{vi:[
+  ['Giao hàng hả con? Ghi tên vô sổ giùm chú.','Đi thang máy bên trái nha, bên phải đang sửa.'],
+  ['Con lại tới nữa hả? Riết rồi chú nhớ mặt luôn.','Lên lẹ đi, khách đợi kìa.'],
+  ['Xe dựng ngay vạch vàng nha con, đừng chắn lối đi.','Chú canh cho, khỏi lo.'],
+  ['Mấy cô lầu mười đặt hàng quá trời, ngày nào cũng có kiện.','Chú nhận giùm muốn hết chỗ để luôn.'],
+  ['Mưa thì vô đây trú nè con, ướt hết hàng bây giờ.','Chú mới pha bình trà nóng đó.']],
+ en:[
+  ['Delivery, kid? Sign the book for me.','Take the left lift, the right one\'s being fixed.'],
+  ['You again? I know your face by now.','Go on up, they\'re waiting.'],
+  ['Park on the yellow line, don\'t block the walkway.','I\'ll keep an eye on it.'],
+  ['The ladies on the tenth floor order something every single day.','I\'m running out of room for their parcels.'],
+  ['If it rains, shelter in here. You\'ll soak the parcels.','I\'ve just made a pot of hot tea.']]},
+ express_ask:{vi:[
+  ['Shop ơi! Em ở Chung cư Phố Mới, cần gấp một {p}.','Giao trong {t} giây được hông? Em bo thêm!'],
+  ['Alo shop hả? Tối nay nhà có tiệc mà em quên mua {p}.','Chạy qua chung cư giùm em trong {t} giây nha, em đợi dưới sảnh.'],
+  ['Shop còn {p} hông? Em lấy liền một cái.','Em sắp đi làm rồi, {t} giây nữa là em phải ra xe á.'],
+  ['Cứu em với shop ơi, mai sinh nhật mẹ mà chưa có quà!','Một {p} lên chung cư trong {t} giây nha. Gửi chú bảo vệ cũng được.'],
+  ['Shop ơi, hồi tối em coi live, ưng cái {p} quá trời.','Nhà em ở chung cư đầu đại lộ, {t} giây tới kịp hông shop?']],
+ en:[
+  ['Hi shop! I\'m at Phố Mới Apartments and I need a {p}, fast.','Can you get it here in {t} seconds? I\'ll tip!'],
+  ['Hello, is this the shop? We\'ve got a party tonight and I forgot the {p}.','Could you ride over in {t} seconds? I\'ll wait in the lobby.'],
+  ['Do you still have the {p}? I\'ll take one.','I leave for work in {t} seconds, so it\'s tight.'],
+  ['Help! It\'s my mum\'s birthday tomorrow and I\'ve got nothing.','One {p} to the apartments in {t} seconds? Leave it with the guard if you like.'],
+  ['Hi shop, I watched your live last night and loved the {p}.','I\'m in the block by the avenue. {t} seconds, doable?']]},
+ express_ok:{vi:[
+  ['Trời ơi lẹ dữ vậy! Cảm ơn shop nhiều nha.','Tiền bo nè, uống ly cà phê cho mát.'],
+  ['Kịp rồi kịp rồi! Shop dễ thương quá trời.','Lần sau em ủng hộ tiếp nha.'],
+  ['Hàng đẹp y hình luôn. Để em đánh giá năm sao liền.'],
+  ['Ui, chạy xe mồ hôi nhễ nhại vầy. Cầm chai nước nè shop.','Cảm ơn nhiều nghen!'],
+  ['Mẹ em chắc vui lắm. Em giới thiệu shop cho cả tầng luôn á.']],
+ en:[
+  ['Wow, that was quick! Thank you so much.','Here\'s a tip, grab yourself an iced coffee.'],
+  ['Just in time! You\'re a lifesaver.','I\'ll be back for more.'],
+  ['Looks exactly like the photos. Five stars, right now.'],
+  ['You\'re soaked in sweat from the ride. Take this water.','Thanks a lot!'],
+  ['My mum\'s going to love it. I\'m telling the whole floor about you.']]},
+ express_fail:{vi:[
+  ['Thôi shop ơi, em phải đi rồi...','Để lần sau vậy nha.'],
+  ['Em đợi dưới sảnh nãy giờ mà hổng thấy shop đâu.','Thôi để em ra tiệm mua đỡ.'],
+  ['Tiệc bắt đầu rồi shop ơi. Hông sao, lần sau lẹ hơn xíu nha.'],
+  ['Ui, trễ mất rồi. Em hơi buồn á, mà hông trách shop đâu.'],
+  ['Chú bảo vệ nói nãy giờ hổng ai tới hết. Tiếc ghê.']],
+ en:[
+  ['Sorry, I have to go now...','Maybe next time.'],
+  ['I waited in the lobby all this time and you never came.','I\'ll just pick one up down the road.'],
+  ['The party\'s started. It\'s okay, just a bit quicker next time?'],
+  ['Oh, too late. I\'m a bit sad, but I don\'t blame you.'],
+  ['The guard says nobody came by. Such a shame.']]},
+ street:{vi:[
+  ['Ê, nghe nói chung cư mới còn trống mấy căn đó.','Giá thuê chắc hổng rẻ đâu.'],
+  ['Giờ tan tầm đại lộ kẹt cứng, đi đường ven biển cho lẹ.'],
+  ['Bánh tráng trộn đầu hẻm nay có thêm trứng cút, ngon bá cháy.'],
+  ['Ông bơm xăng bên kia làm lẹ lắm, khỏi đợi.'],
+  ['Chiều nay bưu cục đông ghê, toàn mấy shop online đi gửi hàng.'],
+  ['Trời sắp mưa rồi, ai phơi đồ lấy vô lẹ nha!']],
+ en:[
+  ['Apparently the new apartment block still has a few units free.','Can\'t be cheap, though.'],
+  ['The avenue\'s jammed at rush hour. Take the coast road.'],
+  ['The rice-paper salad cart added quail eggs. So good.'],
+  ['The guy at the petrol station is quick, you never wait long.'],
+  ['The post office is packed this afternoon. All online sellers.'],
+  ['Rain\'s coming! Get your washing in!']]}
+}}
+function phoMoiChat(id){const D=phoMoiChat.D||(phoMoiChat.D=_pmcData()),e=D[id];if(!e)return[];
+  const L=e[typeof LANG!=='undefined'&&LANG==='en'?'en':'vi'];return L[Math.floor(Math.random()*L.length)%L.length].slice()}
+
+// ---------- Báo Chợ Phiên: bigger pools, mixed in per month (all fictional, in-game only) ----------
+// Each item is [vi, en] or [vi, en, [calendar months]] for seasonal items.
+function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
+ mk:[
+  ['Sàn thử nút hỏi shop bằng giọng nói; người bán nhận cả chục tin "alo alo" mỗi ngày.','The platform tests voice questions; sellers now get a dozen "hello? hello?" clips a day.'],
+  ['Khảo sát vui: 7/10 người mua đọc đánh giá 1 sao trước tiên.','Fun poll: 7 in 10 buyers read the one-star reviews first.'],
+  ['Mã freeship cuối tháng hết sạch trong 4 phút, người mua than "chưa kịp bấm".','End-of-month free-shipping codes gone in 4 minutes. Buyers: "I didn\'t even get to tap."'],
+  ['Một nhóm người bán tự đếm: live sau 9 giờ tối đông người xem nhất.','A sellers\' group did the counting: lives after 9 pm draw the biggest crowds.'],
+  ['Sàn nhắc: ảnh bìa không được ghi chữ "RẺ NHẤT" to hơn cả sản phẩm.','Reminder: cover photos may not show "CHEAPEST" bigger than the product itself.'],
+  ['Đơn huỷ vì "đặt nhầm màu" tăng; người bán xin thêm nút "chắc chưa?".','Cancellations for "wrong colour" are up; sellers ask for an "Are you sure?" button.'],
+  ['Giá quảng cáo từ khoá "quà tặng" tăng gần gấp đôi mùa lễ.','Ads on the keyword "gift" nearly double in price over the holidays.',[11,12,1,2]],
+  ['Người bán nhỏ chia sẻ: trả lời tin nhắn trong 5 phút là chốt đơn nhiều hơn hẳn.','Small sellers say replying within 5 minutes closes noticeably more orders.'],
+  ['Hàng hoàn vì "không giống hình" vẫn đứng đầu danh sách khiếu nại.','Returns for "not as pictured" still top the complaints list.'],
+  ['Sàn ra huy hiệu "Shop giao nhanh" cho người bán đóng gói trong 24 giờ.','A new "Fast Shipper" badge for shops that pack within 24 hours.'],
+  ['Mùa tựu trường: balo, bút màu, bình nước bán chạy gấp ba.','Back to school: backpacks, crayons and water bottles sell three times faster.',[8,9]],
+  ['Combo "mua 2 tặng 1" kéo giá trị đơn lên, nhưng tính sai phí là lãi bay.','"Buy 2 get 1" lifts basket size, but get the fees wrong and the margin vanishes.'],
+  ['Người mua ngày càng hỏi "có video thật hông shop?" trước khi đặt.','More buyers ask "got a real video?" before they order.'],
+  ['Sàn tính ẩn đánh giá chỉ có sao không có chữ; người bán chia hai phe.','The platform may hide star-only reviews with no text; sellers are split.'],
+  ['Một shop gốm tăng 30% đơn chỉ nhờ chụp lại ảnh dưới nắng sớm.','A pottery shop gets 30% more orders just by reshooting in morning light.'],
+  ['Đơn vị vận chuyển hứa giao trong ngày nội thành, trừ khi mưa, kẹt xe hoặc thứ hai.','Couriers promise same-day in the city, except in rain, traffic, or on Mondays.'],
+  ['Khảo sát: voucher shop dưới 10% bị người mua chê "không đủ hấp dẫn".','Survey: buyers call shop vouchers under 10% "not exciting".'],
+  ['Mô tả phải ghi kích thước rõ: "vừa tay" không còn được tính là số đo.','Listings need real sizes: "fits in your hand" no longer counts as a measurement.'],
+  ['Giờ vàng 12 giờ trưa: dân văn phòng chốt đơn giờ nghỉ, sếp hổng hay biết.','Noon flash hour: office workers check out on lunch break, the boss none the wiser.'],
+  ['Nhiều shop đổi xốp hơi sang giấy chống sốc để bớt rác nhựa.','Many shops swap bubble wrap for paper padding to cut plastic.'],
+  ['Khách quay lại nhiều nhất ở các shop gửi kèm thiệp viết tay.','Repeat buyers are highest at shops that tuck in a handwritten note.'],
+  ['Sàn cảnh báo chiêu "5 sao đổi quà": phát hiện là gỡ đánh giá, trừ điểm.','Warning: "5 stars for a gift" schemes get reviews removed and points added.'],
+  ['Bạn đọc nói hàng đặt trước vẫn ổn, miễn ghi rõ ngày giao.','Readers say pre-orders are fine, as long as the ship date is clear.'],
+  ['Hộp carton cỡ nhỏ lên giá thêm vài trăm đồng mỗi cái.','Small cardboard boxes now cost a few hundred dong more each.'],
+  ['Live có người thử đồ thật giữ chân người xem lâu gấp đôi live chỉ đọc giá.','Lives where someone actually tries the product hold viewers twice as long.'],
+  ['Sàn thêm bộ lọc "shop gần bạn", hàng xóm bắt đầu mua của nhau.','A new "shops near you" filter: neighbours start buying from each other.'],
+  ['Từ khoá "rẻ" chen chúc, còn "bền" thì ít ai giành, người bán mách nhau.','"Cheap" is a crowded keyword, sellers whisper; "durable" is wide open.'],
+  ['Shop mới được ưu tiên hiển thị 2 tuần đầu: tranh thủ đăng đủ ảnh, mô tả.','New shops get a 2-week visibility boost: use it with full photos and text.'],
+  ['Giao ra đảo và vùng xa vẫn mất 5–7 ngày; người bán nên báo khách trước.','Island and remote deliveries still take 5–7 days; tell buyers up front.'],
+  ['Người mua lớn tuổi đặt online ngày càng nhiều, và thích gọi điện hỏi trước.','More older buyers shop online, and they like to phone first.'],
+  ['Mẹo cũ vẫn ăn: tên sản phẩm ngắn, rõ, có chất liệu và kích cỡ.','The old trick still works: short titles with material and size.'],
+  ['Trào lưu quay clip mở hàng: shop nào gói đẹp được khen lây.','The unboxing-video trend: shops that pack neatly get praised along the way.'],
+  ['Sàn nhắc: trả lời đánh giá xấu lịch sự giữ khách hơn là cãi tay đôi.','Reminder: a polite reply to a bad review keeps more buyers than an argument.'],
+  ['Mùa mưa: áo mưa, ủng, túi chống nước bán vọt lên sau 3 giờ chiều.','Rainy season: raincoats, boots and dry bags spike after 3 pm.',RAIN],
+  ['Phí thu hộ khi nhận hàng giữ nguyên; người bán vẫn khuyên khách chuyển khoản.','Cash-on-delivery fees unchanged; sellers still nudge buyers to pay by transfer.'],
+  ['Người bán lập "hội gói hàng khuya", chia nhau mẹo dán băng keo một đường.','Sellers form a "late-night packers club" to swap one-stroke taping tips.'],
+  ['Sàn thử giao lại miễn phí nếu lần đầu người mua vắng nhà.','Trial: free redelivery when the buyer is out the first time.'],
+  ['Ảnh có bàn tay cầm sản phẩm giúp khách hình dung kích cỡ, lượt bấm tăng rõ.','Photos with a hand holding the product help buyers judge size; clicks go up.'],
+  ['Dân săn deal nửa đêm than buồn ngủ, nhưng vẫn canh.','Midnight deal hunters say they\'re sleepy. They\'re still watching.'],
+  ['Shop có chính sách đổi trả rõ ràng lại bị hoàn ít hơn. Nghe ngược mà đúng.','Shops with clear return policies get fewer returns. Odd, but true.']],
+ hood:[
+  ['Chị Thu ở bưu cục treo bảng "Gói kỹ – gửi lẹ – cười nhiều". Khách cười thiệt.','Chị Thu at the post office put up a sign: "Pack well, send fast, smile lots." People do smile.'],
+  ['Bưu cục Phố Mới mở thêm quầy chiều thứ bảy, shop online trong xóm mừng ra mặt.','The Phố Mới post office opens on Saturday afternoons now. Local sellers are thrilled.'],
+  ['Tiện Lợi 24h hết sạch cà phê đá lúc 2 giờ sáng. Thu ngân nói: "Toàn dân gói hàng."','The 24h mart sold out of iced coffee at 2 am. The cashier: "All packers."'],
+  ['Cô thu ngân Tiện Lợi 24h nhớ tên gần hết khách quen trong xóm.','The 24h mart cashier knows nearly every regular by name.'],
+  ['Cây xăng Phố Mới làm thêm mái che, shipper ghé trú mưa đông như họp chợ.','The petrol station adds a roof; couriers shelter there like it\'s market day.',RAIN],
+  ['Anh bơm xăng khoe mới học vá ruột xe trong năm phút.','The pump attendant can now patch an inner tube in five minutes, he says.'],
+  ['Giờ tan tầm đại lộ kẹt tới đầu hẻm, bà con rủ nhau chạy đường ven biển.','The avenue jams back to the alley at rush hour; everyone takes the coast road.'],
+  ['Đèn đỏ ngã tư đại lộ được chỉnh dài thêm 10 giây, cánh xe ôm lắc đầu.','The avenue lights now run 10 seconds longer. The bike-taxi drivers shake their heads.'],
+  ['Chú Hai bảo vệ chung cư nhận giùm 47 kiện hàng trong một ngày. Kỷ lục mới.','Chú Hai, the apartment guard, signed for 47 parcels in one day. A new record.'],
+  ['Chung cư Phố Mới làm trung thu cho con nít, lồng đèn giăng kín sảnh.','Phố Mới Apartments throws a mid-autumn party; lanterns fill the lobby.',[9]],
+  ['Cư dân chung cư lập nhóm chat "mua chung", shop trong xóm bị réo tên hoài.','Apartment residents start a "group buy" chat; local shops get tagged constantly.'],
+  ['Ngân hàng đầu phố thay ATM mới, chú bảo vệ đứng chỉ từng người.','The bank gets a new ATM; the guard walks everyone through it.'],
+  ['Anh Tuấn tiệm điện thoại dán cường lực miễn phí cho ông Bảy; ông khen nguyên tuần.','Anh Tuấn at the phone shop gave Ông Bảy a free screen protector. He praised it all week.'],
+  ['Tiệm điện thoại Phố Mới mở lớp "chụp ảnh sản phẩm bằng điện thoại" tối thứ năm.','The phone shop runs a Thursday night class: product photos on your phone.'],
+  ['Công viên nhỏ cạnh đường phía nam có thêm hai băng ghế, các cụ ra ngồi hóng gió.','The pocket park by the south road gets two benches; the old folks love them.'],
+  ['Con nít đạp xe vòng vòng công viên, chú Hai phải thổi còi nhắc chạy chậm.','Kids race bikes round the pocket park; Chú Hai blows his whistle.'],
+  ['Anh Khải bán thử bánh flan ăn kèm cà phê, hết veo trước 10 giờ.','Khải\'s café tries flan with coffee. Gone before 10.'],
+  ['Xe bánh mì dời qua góc đại lộ, khách quen vẫn lần ra.','The bánh mì cart moved to the avenue corner. Regulars still found it.'],
+  ['Bà Tám tập dưỡng sinh ngoài bãi biển mỗi sáng, rủ thêm được năm người.','Bà Tám does morning exercises on the beach and has recruited five more.'],
+  ['Chó Đốm phát hiện ở cây xăng có người cho ăn, giờ ngày nào cũng ghé.','Đốm the dog found someone at the petrol station who feeds him. Daily visits now.'],
+  ['Con mèo nhà bên ngủ trên nóc cây ATM, chú bảo vệ hổng nỡ đuổi.','The neighbour\'s cat naps on top of the ATM; the guard can\'t bring himself to shoo it.'],
+  ['Ông Bảy đề nghị bưu cục bán thêm báo. Chị Thu: "Để chị tính."','Ông Bảy asks the post office to sell newspapers. Chị Thu: "I\'ll think about it."'],
+  ['Một shipper rớt kiện hàng giữa đại lộ, ba người dừng xe lượm giùm.','A courier dropped a parcel on the avenue; three riders stopped to pick it up.'],
+  ['Tiện Lợi 24h đặt thùng gom ve chai, tiền bán góp vô quỹ khuyến học của xóm.','The 24h mart puts out a recycling bin; the money goes to the local study fund.'],
+  ['Chung cư cúp nước nửa ngày, nguyên tầng mười xuống cây xăng xin nước rửa mặt.','The apartments lost water for half a day; the tenth floor washed up at the petrol station.'],
+  ['Cuối tuần bãi biển đông vui, mấy chị bán ốc luộc hết hàng trước 6 giờ chiều.','Busy beach weekend: the boiled-snail sellers were sold out before 6.'],
+  ['Chị Út mở lớp gói quà miễn phí ở sảnh chung cư, ai cũng ôm hộp về tập.','Chị Út teaches gift-wrapping for free in the apartment lobby. Everyone takes a box home to practise.'],
+  ['Đường phía nam mới trải nhựa lại, xe chạy êm ru.','The south road is freshly paved. Bikes glide.'],
+  ['Đèn đường Phố Mới giờ sáng tới sáng, đi bộ ban đêm an tâm hơn.','Phố Mới\'s streetlights now stay on till dawn; night walks feel safer.'],
+  ['Hai bà hàng xóm cãi nhau ai nhận nhầm kiện hàng. Mở ra thì là của người thứ ba.','Two neighbours argued over a misdelivered parcel. It belonged to a third.']],
+ ask:[
+  [['Hỏi: Khách đòi "bớt chút xíu" khi giá đã sát?','Đáp: Tặng món quà nhỏ thay vì giảm giá. Giá giữ được, khách vẫn vui.'],['Q: Buyers want "a little off" when the price is already rock bottom?','A: Add a small gift instead. The price holds and the buyer\'s still happy.']],
+  [['Hỏi: Nên đăng nhiều sản phẩm hay ít mà kỹ?','Đáp: Ít mà kỹ. Mười trang đủ ảnh, size, chất liệu hơn năm chục trang sơ sài.'],['Q: Many listings, or a few good ones?','A: A few good ones. Ten pages with photos, sizes and materials beat fifty thin ones.']],
+  [['Hỏi: Hàng bị hoàn vì khách không nghe máy?','Đáp: Hỏi giờ nhận, nhắn trước khi giao. Đơn thu hộ giá trị lớn thì xin cọc.'],['Q: Parcels come back because buyers don\'t pick up the phone?','A: Ask for a delivery time and message before it goes out. Take a deposit on big COD orders.']],
+  [['Hỏi: Chạy quảng cáo bao nhiêu là đủ?','Đáp: Bắt đầu nhỏ, xem lãi sau phí từng tuần. Có lãi thì tăng dần, lỗ thì sửa trang trước.'],['Q: How much should I spend on ads?','A: Start small and check profit after fees weekly. Scale up when it pays; fix the listing when it doesn\'t.']],
+  [['Hỏi: Bị đánh giá 1 sao vô lý?','Đáp: Trả lời lịch sự, nói đúng sự thật, mời khách nhắn riêng. Người đọc sau tự hiểu.'],['Q: An unfair one-star review?','A: Reply politely, stick to the facts, invite them to message you. Later readers will get it.']],
+  [['Hỏi: Có nên live khi chưa ai coi?','Đáp: Nên. Mười người coi đều mỗi tối quý hơn trăm người ghé một lần.'],['Q: Is it worth going live with no viewers?','A: Yes. Ten regulars every night beat a hundred who drop in once.']],
+  [['Hỏi: Mùa mưa gói sao cho khỏi ướt?','Đáp: Túi ni lông bên trong, hộp bên ngoài, dán kín mép. Ghi "tránh nước" cho shipper.'],['Q: How do I keep parcels dry in the rainy season?','A: Plastic bag inside, box outside, tape every edge. Write "keep dry" for the courier.'],RAIN],
+  [['Hỏi: Nhập nhiều cho được giá sỉ tốt hơn?','Đáp: Chỉ khi chắc bán được. Hàng tồn là tiền nằm ngủ, còn chật nhà.'],['Q: Should I buy more stock for a better wholesale price?','A: Only if you\'re sure it sells. Unsold stock is money asleep, and it takes up room.']],
+  [['Hỏi: Khách hỏi một câu tới ba lần?','Đáp: Đưa câu trả lời vô mô tả và ảnh. Khách hỏi nhiều là trang đang thiếu.'],['Q: Buyers keep asking the same question?','A: Put the answer in the listing and the photos. Repeat questions mean the page is missing something.']],
+  [['Hỏi: Khách gần nhà cần giao gấp, có nên chạy?','Đáp: Kịp thì nên. Khách gần mà vui sẽ kể cho cả chung cư nghe.'],['Q: A buyer nearby needs it urgently. Should I ride over?','A: If you can make it, yes. A happy neighbour tells the whole building.']],
+  [['Hỏi: Tự mang hàng ra bưu cục được lợi gì?','Đáp: Hàng đi sớm, khỏi lo shipper tới trễ, lại có biên nhận làm bằng chứng.'],['Q: Why take parcels to the post office myself?','A: They leave sooner, you don\'t wait on a late courier, and you get a receipt as proof.']],
+  [['Hỏi: Đặt tên shop sao cho dễ nhớ?','Đáp: Ngắn, đọc to lên không vấp, và đừng na ná tên shop lớn.'],['Q: How do I pick a shop name people remember?','A: Short, easy to say out loud, and not a near-copy of a big shop.']],
+  [['Hỏi: Giảm sâu để có đánh giá đầu tiên?','Đáp: Giảm vừa phải và gói thật kỹ. Đánh giá thật từ trải nghiệm tốt bền hơn.'],['Q: Should I slash prices to get my first reviews?','A: A modest discount and great packing. Honest reviews from a good experience last longer.']],
+  [['Hỏi: Một mình ôm hết, mệt quá?','Đáp: Giao bớt một việc trước, thường là gói hàng. Phần chăm khách thì giữ cho mình.'],['Q: Doing everything alone is exhausting. Help?','A: Hand off one job first, usually packing. Keep looking after buyers for yourself.']],
+  [['Hỏi: Đang giao thì xe hết xăng?','Đáp: Đầu tuần đổ đầy bình. Cây xăng Phố Mới mở cả ngày, ghé tiện đường.'],['Q: Ran out of fuel mid-delivery?','A: Fill up at the start of the week. The Phố Mới station is open all day and on the way.']]],
+ ads:[
+  ['CẦN: người mẫu tay cầm sản phẩm, móng gọn gàng. Trả bằng trà sữa. Gặp Linh.','WANTED: hand model to hold products, tidy nails. Paid in milk tea. Ask Linh.'],
+  ['BÁN: thùng carton cũ còn tốt, lấy nhiều bớt giá. Hỏi chị Thu ở bưu cục.','FOR SALE: used boxes in good shape, cheaper in bulk. Ask Chị Thu at the post office.'],
+  ['NHẬN: sửa xe máy tận nơi trong xóm, gọi là tới. Anh Lâm.','SERVICE: motorbike repairs in the neighbourhood, I come to you. Ask Lâm.'],
+  ['TÌM: bạn live chung, nói nhiều không ngại, chia tiền bo.','LOOKING FOR: a live co-host. Chatty, not shy. Tips shared.'],
+  ['CHO THUÊ: góc kệ trưng bày ở Tiện Lợi 24h, hợp đồ handmade.','FOR RENT: a shelf corner at the 24h mart, perfect for handmade goods.'],
+  ['MẤT: một chiếc dép xanh ở bãi biển. Ai thấy cho bé Na xin lại.','LOST: one blue flip-flop at the beach. Little Na would like it back.'],
+  ['CẦN: shipper chạy giờ tan tầm, rành đường tắt quanh đại lộ.','WANTED: rush-hour rider who knows the shortcuts round the avenue.'],
+  ['DẠY: tiếng Anh cho người bán hàng, tối thứ ba ở sảnh chung cư.','LESSONS: English for sellers, Tuesday nights in the apartment lobby.'],
+  ['BÁN: đèn ring live, mới xài 3 lần, chủ đổi nghề.','FOR SALE: ring light for lives, used 3 times, owner changed careers.'],
+  ['TÌM: người nhận giùm hàng ban ngày. Chú Hai bảo vệ nói "hết chỗ rồi".','WANTED: someone to take in parcels by day. Chú Hai the guard says he\'s full.'],
+  ['NHẬN: viết mô tả sản phẩm song ngữ Việt–Anh, giá mềm.','SERVICE: bilingual product descriptions, Vietnamese–English, fair rates.'],
+  ['CHO: mèo con ba tháng, đi vệ sinh đúng chỗ, mê hộp carton.','FREE: three-month-old kitten, litter-trained, obsessed with boxes.'],
+  ['CẦN: người gói quà Tết, tay khéo, chịu ngồi lâu.','WANTED: gift-wrappers for Tết. Neat hands, patient.',[12,1,2]],
+  ['BÁN: xe đạp cũ có giỏ, chở hàng ra bưu cục ngon lành.','FOR SALE: old bicycle with a basket, great for post office runs.'],
+  ['NHẶT ĐƯỢC: cuộn băng keo bỏ quên ở quầy Tiện Lợi 24h. Minh phải hông?','FOUND: a roll of tape left at the 24h mart counter. Minh, is it yours?'],
+  ['NHẬN: chụp ảnh sản phẩm ngoài trời ở công viên nhỏ, nắng sớm đẹp nhất.','SERVICE: outdoor product photos in the pocket park. Best in morning sun.'],
+  ['CẦN: bạn tập thể dục sáng với bà Tám. Hổng cần giỏi, chỉ cần dậy sớm.','WANTED: morning exercise buddies for Bà Tám. No skill needed, just get up early.'],
+  ['BÁN: cân điện tử nhỏ, chính xác tới từng gram. Hỏi ở tiệm điện thoại.','FOR SALE: small digital scale, accurate to the gram. Ask at the phone shop.'],
+  ['TÌM: thủ môn cho đội banh chiều chủ nhật ngoài bãi biển.','WANTED: a goalkeeper for Sunday afternoon beach football.'],
+  ['CHO THUÊ: chỗ gửi xe máy qua đêm gần chung cư, có mái che.','FOR RENT: covered overnight motorbike parking near the apartments.']]
+}}
+// Lead-story templates: {ok(c)} says when it fits this month, {f(c,vi)} returns [headline, sub].
+function _bcpLeads(){const M=v=>money(Math.abs(v)),N=v=>fmtN(v);return[
+ {ok:c=>c.good,f:(c,vi)=>vi?[`${c.shop} lãi ${M(c.p)}, hàng xóm bắt đầu hỏi bí quyết`,`${N(c.s)} đơn trong tháng. Chủ shop chỉ cười: "Gói kỹ thôi mà."`]:[`${c.shop} makes ${M(c.p)}; the neighbours want the secret`,`${N(c.s)} orders this month. The owner just smiles: "I pack carefully, that's all."`]},
+ {ok:c=>c.good&&c.streak>=3,f:(c,vi)=>vi?[`${c.shop} có lãi ${c.streak} tháng liền`,`Dân bán hàng trong hẻm gọi là "shop hổng biết lỗ". Chủ shop gõ gỗ ba cái.`]:[`${c.shop}: ${c.streak} profitable months in a row`,`Alley sellers call it "the shop that can't lose". The owner knocks on wood three times.`]},
+ {ok:c=>c.rank>0&&c.rank<=10,f:(c,vi)=>vi?[`${c.shop} lọt top ${c.rank} ngành hàng`,`${N(c.s)} đơn, ${c.good?'lãi '+M(c.p):'dù chưa có lãi'}. Bà con nói: "Thấy chưa, shop nhỏ cũng lên được."`]:[`${c.shop} breaks into the category top ${c.rank}`,`${N(c.s)} orders${c.good?', '+M(c.p)+' profit':', not yet in profit'}. The lane says: "See? Small shops can do it."`]},
+ {ok:c=>c.rank>10,f:(c,vi)=>vi?[`${c.shop} đứng hạng #${c.rank}: đường còn dài nhưng đang đi`,`${N(c.s)} đơn tháng qua. Chuyên gia quán cà phê khuyên: ảnh đẹp, trả lời lẹ, đừng nóng.`]:[`${c.shop} at #${c.rank}: a long road, but moving`,`${N(c.s)} orders last month. Café-table experts advise: good photos, quick replies, stay calm.`]},
+ {ok:c=>c.prev&&c.prev.sold>0&&c.s>=c.prev.sold*1.1,f:(c,vi)=>{const u=Math.round((c.s/c.prev.sold-1)*100);return vi?[`Đơn của ${c.shop} tăng ${u}% so với tháng trước`,`Từ ${N(c.prev.sold)} lên ${N(c.s)} đơn. Chú Hai bảo vệ chung cư xác nhận: "Kiện hàng nhiều thấy rõ."`]:[`${c.shop} orders up ${u}% on last month`,`From ${N(c.prev.sold)} to ${N(c.s)}. Chú Hai, the apartment guard, confirms: "Way more parcels."`]}},
+ {ok:c=>c.prev&&c.prev.sold>0&&c.s>0&&c.s<c.prev.sold*.9,f:(c,vi)=>vi?[`${c.shop} chậm lại: ${N(c.s)} đơn, ít hơn tháng trước`,`Chủ shop nói tháng này sẽ khác. Cả xóm tin vậy, ít nhất là ông Bảy.`]:[`${c.shop} slows down: ${N(c.s)} orders, fewer than last month`,`The owner says this month will be different. The lane believes it. Ông Bảy does, anyway.`]},
+ {ok:c=>!c.good&&c.s>0,f:(c,vi)=>vi?[`Lỗ ${M(c.p)}, ${c.shop} quyết không bỏ cuộc`,`${N(c.s)} đơn mà lãi chưa về. Hàng xóm mang cơm qua, khuyên xem lại phí và quảng cáo.`]:[`Down ${M(c.p)}, ${c.shop} refuses to quit`,`${N(c.s)} orders and no profit yet. Neighbours bring dinner and say: check fees and ads.`]},
+ {ok:c=>c.s===0,f:(c,vi)=>vi?[`${c.shop} vắng đơn, chủ shop ngồi lau kệ`,`Tháng qua chưa có đơn nào. Báo gửi lời động viên: ai cũng có tháng đầu tiên.`]:[`A quiet month at ${c.shop}; the owner dusts the shelves`,`No orders last month. The paper sends its support: everyone has a first month.`]},
+ {ok:c=>!!c.camp,f:(c,vi)=>vi?[`Sale ${c.camp} tới rồi, ${c.shop} xắn tay áo`,`Tháng trước ${N(c.s)} đơn. Chị Thu ở bưu cục dặn: "Xếp hộp sẵn đi, đừng để dồn."`]:[`The ${c.camp} sale is here; ${c.shop} rolls up its sleeves`,`${N(c.s)} orders last month. Chị Thu at the post office says: "Fold your boxes now, don't leave it."`]},
+ {ok:c=>c.good&&c.wins===1,f:(c,vi)=>vi?[`${c.shop} có lãi lần đầu tiên!`,`Lãi ${M(c.p)} từ ${N(c.s)} đơn. Cả xóm hay tin, Tiện Lợi 24h hết sạch cà phê đá.`]:[`${c.shop} makes its first profit!`,`${M(c.p)} from ${N(c.s)} orders. Word spreads and the 24h mart runs out of iced coffee.`]},
+ {ok:c=>c.good&&c.s>0,f:(c,vi)=>vi?[`Phố Mới xôn xao: ${c.shop} bán ${N(c.s)} đơn`,`Từ bưu cục tới cây xăng ai cũng biết shop nhỏ này. Lãi ${M(c.p)}, chưa giàu mà vui.`]:[`Phố Mới is talking: ${c.shop} sells ${N(c.s)} orders`,`From the post office to the petrol station, everyone knows this little shop. ${M(c.p)} profit: not rich, but happy.`]},
+ {ok:()=>true,f:(c,vi)=>vi?[`${c.shop}: nhìn lại một tháng`,`${N(c.s)} đơn, ${c.good?'lãi':'lỗ'} ${M(c.p)}. Ông Bảy chấm điểm: "Tạm được, ráng thêm."`]:[`${c.shop}: a month in review`,`${N(c.s)} orders, ${c.good?'profit':'loss'} ${M(c.p)}. Ông Bảy's verdict: "Not bad. Keep at it."`]}]}
+{const _pd=paperData;paperData=function(){const d=_pd.apply(this,arguments);try{
+  const vi=LANG==='vi',L=vi?0:1,m=G.month,nc=cal(),B=paperData.B||(paperData.B=_bcpData()),
+   fit=a=>a.filter(x=>!x[2]||x[2].includes(nc)),
+   pick=(a,k)=>a[Math.floor(hsh('bcp'+k,m)*a.length)%a.length],
+   pick2=(a,k)=>{const n=a.length,i=Math.floor(hsh('bcp'+k+'1',m)*n)%n;if(n<2)return[a[i],a[i]];const j=(i+1+Math.floor(hsh('bcp'+k+'2',m)*(n-1))%(n-1))%n;return[a[i],a[j]]};
+  // platform news: keep the sale notice when there is one
+  const mk=fit(B.mk).map(x=>x[L]).concat(CAMP[nc]?d.mk.slice(1):d.mk);
+  if(CAMP[nc])d.mk=[d.mk[0],pick(mk,'mk')];else d.mk=pick2(mk,'mk');
+  // neighbourhood: keep a story from last month's people events, if any
+  const hood=fit(B.hood).map(x=>x[L]).concat(d.hood);let story=null;
+  if(S.pmLog){const last=S.pmLog.filter(x=>x.m===m-1).slice(-1)[0];if(last&&['T7','F5','S8','K1'].includes(last.id))story=d.hood[0]}
+  if(story)d.hood=[story,pick(hood.filter(x=>x!==story),'hd')];else d.hood=pick2(hood,'hd');
+  // seller Q&A and classifieds
+  d.ask=pick(fit(B.ask).map(x=>x[L]).concat([d.ask]),'ask');
+  d.ads=pick2(fit(B.ads).map(x=>x[L]).concat(d.ads),'ads');
+  // lead story: react to last month
+  const hs=G.hist||[],h=hs[hs.length-1]||{sold:0,profit:0};let streak=0;for(let i=hs.length-1;i>=0&&hs[i].profit>0;i--)streak++;
+  const c={shop:S.name||(vi?'Shop của bạn':'Your shop'),s:h.sold||0,p:h.profit||0,good:(h.profit||0)>=0,prev:hs[hs.length-2]||null,
+   rank:((S.perfH||{})[m-1]||{}).rank||0,wins:hs.filter(x=>x.profit>0).length,streak,camp:CAMP[nc]?CAMP[nc][0]:''};
+  const ls=_bcpLeads().filter(t=>t.ok(c)),k=Math.floor(hsh('bcplead',m)*(ls.length+1))%(ls.length+1);
+  if(k<ls.length)d.lead=ls[k].f(c,vi); // k===ls.length keeps the original lead
+ }catch(e){console.error(e)}return d}}
+
+// ===== v3.3 Phố Mới: the town grows east (owner: map engineer) =====
+// Widens MAPS.town from 46 to 80 tiles (layout contract in team/AGENTS.md). Everything here is a wrapper:
+// buildTown (tiles, solids, lamps, coast, art hooks), trafficUpdate (spawns across the width), drawFlood (whole view),
+// lifeUpdate/lifeEnts/near/tap (Phố Mới pedestrians). v33z.js rebuilds and bakes the town once; nothing here bakes.
+// Only function declarations and `var` at top level, so a buildTown call from a later file is always safe.
+var MAP33={W0:46,W:80};
+function m33Tiles(m){const W0=m.W,W=MAP33.W;if(W0>=W)return;m.W0=W0;m.W=W;
+  for(let y=0;y<m.H;y++){for(let x=W0;x<W;x++){m.g[y].push('g');m.solid[y].push(false)}}
+  const F=(a,b,c,d,t)=>fillT(m,a,b,c,d,t),S=(a,b,c,d)=>solidR(m,a,b,c,d),U=(a,b,c,d)=>{for(let y=b;y<=d;y++)for(let x=a;x<=c;x++)m.solid[y][x]=false},S1=(a,b)=>{m.solid[b][a]=true};
+  S(W0,0,W-1,1);                                   // top tree line (art.js paints the canopy for every column)
+  F(W0,8,W-1,9,'c');F(W0,10,W-1,11,'c');F(W0,12,W-1,12,'c');   // north sidewalk, main road, south sidewalk
+  // shop row: post office, bank, phone shop, 24h mart (doors are not interior maps; the tile below each stays walkable)
+  S(47,2,53,7);S(55,2,60,7);S(64,2,69,7);S(71,2,78,7);S(54,2,54,7);S(70,2,70,7);
+  // petrol station: forecourt, two pumps, kiosk; interaction tile (51,16) stays walkable
+  F(47,12,55,17,'c');S1(49,15);S1(53,15);S(54,13,55,14);
+  F(62,12,63,24,'c');                              // avenue
+  S(65,13,78,18);F(65,19,78,20,'d');               // Chung cư Phố Mới + front path, entrance (71,19)
+  F(42,21,W-1,22,'c');U(42,21,W-1,22);             // south road (clears the old edge blocker at 45,22)
+  F(39,22,41,22,'d');m.g[21][41]='d';U(39,22,41,22);m.solid[23][44]=false; // joins the dirt path at x 38
+  F(W0,25,W-1,28,'s');F(W0,29,W-1,33,'w');         // coast
+  S1(45,9);                                        // signpost
+  // props: when the artist's v33art.js is loaded it owns the prop layout (phoMoiSolid/phoMoiLamps, it draws trees,
+  // palms, lamps, benches and parked bikes itself); otherwise the fallback layout below is used and drawn here.
+  const keep=(a,b)=>(b===10||b===11)||(a>=62&&a<=63&&b>=12&&b<=24)||(b>=21&&b<=22&&a>=42)||[[50,8],[57,8],[66,8],[74,8],[51,16],[71,19]].some(([x,y])=>x===a&&y===b);
+  m.pmArt=typeof phoMoiSolid==='function';
+  if(m.pmArt){try{for(const[a,b]of phoMoiSolid())if(a>=W0-1&&a<W&&b>=0&&b<m.H&&!keep(a,b))S1(a,b)}catch(e){console.error(e)}
+    try{const L=typeof phoMoiLamps==='function'?phoMoiLamps():[];for(const[a,b]of L){m.lamps.push([a,b]);if(!keep(a,b))S1(a,b)}}catch(e){}}
+  else{
+  [[47,20],[50,19],[55,20],[59,19],[49,23],[52,24],[57,23],[61,24],[46,24],[60,20],[66,23],[70,24],[77,23],[64,15],[79,17]].forEach(([a,b])=>m.g[b][a]='f');
+  const tr=[[48,19,0],[53,23,'fruit'],[58,19,0],[46,23,0],[60,23,0],[57,16,0],[60,13,'fruit'],[46,15,0],[62,4,0],[79,4,0],[65,24,0],[73,23,'fruit'],[79,20,0],[46,4,0]];
+  tr.forEach(([a,b])=>S1(a,b));m.trees.push(...tr);
+  MAP33.benches=[[50,20],[55,24],[58,13]];MAP33.benches.forEach(([a,b])=>{S1(a,b);S1(a+1,b)});
+  MAP33.bushes=[[56,19],[48,24],[61,19],[64,23],[78,24],[69,23],[56,17]];MAP33.bushes.forEach(([a,b])=>S1(a,b));
+  // parked motorbikes on the pavement (two tiles each)
+  MAP33.motos=[[47,9,'#2f6fb5'],[59,9,'#e8443a'],[67,9,'#f4efe4'],[76,9,'#3f9a5a'],[66,20,'#8a46c2'],[76,20,'#e8b04a'],[57,18,'#d9443a']];MAP33.motos.forEach(([a,b])=>{S1(a,b);S1(a+1,b)});
+  // lamps (pushed to m.lamps and painted after the placeholder, see m33Paint)
+  MAP33.lamps=[[52,9],[61,9],[69,9],[78,9],[46,12],[59,12],[65,12],[77,12]];MAP33.lamps.forEach(([a,b])=>S1(a,b));
+  // beach: more palms, umbrellas and boats (v19 coastSetup paints m.palms/m.umbr/m.boats: same arrays)
+  const palms=[[49,26],[58,25],[67,27],[75,25]],umbr=[[54,27],[71,26]],boats=[[62,28],[77,28]];
+  palms.forEach(([a,b])=>S1(a,b));umbr.forEach(([a,b])=>S1(a,b));boats.forEach(([a,b])=>{S1(a,b);S1(a+1,b)});
+  if(m.palms)m.palms.push(...palms);if(m.umbr)m.umbr.push(...umbr);if(m.boats)m.boats.push(...boats)}
+  // the old wire from the last power pole runs to the map edge: keep it at its old length
+  m.front=m.front.map(fn=>{try{if(String(fn).includes('tangle of wires'))return f=>{const w=m.W;m.W=W0;try{fn(f)}finally{m.W=w}}}catch(e){}return fn});
+  m.paint.push(x=>m33Paint(x,m));m.front.push(f=>m33Front(f,m))}
+// ---------- painting (bake time) ----------
+function m33SignBoard(x,X,Y,W,t,bg,fg){R(x,'#2b1d16',X,Y,W,11);R(x,bg,X+1,Y+1,W-2,9);R(x,'#ffffff55',X+1,Y+1,W-2,1);if(typeof signText==='function'){const tw=signW(t);signText(x,X+Math.max(2,Math.floor((W-tw)/2)),Y+3,t,fg,'#2b1d16')}}
+function m33Placeholder(x,m){const B=(o,t,bg,fg)=>{try{building(x,o)}catch(e){R(x,'#c9b4dc',o.x*TS,o.y*TS,o.w*TS,6*TS)}m33SignBoard(x,o.x*TS+2,o.y*TS+57,o.w*TS-4,t,bg,fg)};
+  B({x:47,y:2,w:7,win:[1,4],door:50,awn:'#e8b04a'},'BƯU CỤC','#e8b04a','#2b1d16');
+  B({x:55,y:2,w:6,win:[1,4],door:57,awn:'#2f6fb5'},'NGÂN HÀNG','#2f5fa8','#faf6ec');
+  B({x:64,y:2,w:6,win:[1,4],door:66,awn:'#3f8f8a'},'ĐIỆN THOẠI','#faf6ec','#ce3a30');
+  B({x:71,y:2,w:8,win:[1,5],door:74,awn:'#3f9a5a'},'TIỆN LỢI 24H','#3f9a5a','#faf6ec');
+  // narrow alleys between shops
+  for(const a of[54,70]){R(x,'#4a3f5c',a*TS,2*TS+14,TS,4*TS+18);R(x,'#34282a',a*TS+3,2*TS+14,TS-6,4*TS+18)}
+  // petrol station: forecourt markings, pumps, kiosk (canopy is in m33Front)
+  const X0=47*TS,Y0=12*TS;R(x,'#00000018',X0,Y0,9*TS,6*TS);for(let i=0;i<9;i++)R(x,'#f6ce4a',X0+i*TS+4,17*TS+12,8,2);
+  for(const a of[49,53]){const X=a*TS,Y=15*TS;R(x,'#00000030',X+1,Y+13,15,3);R(x,'#c0392b',X+3,Y-6,10,19);R(x,'#e8443a',X+3,Y-6,10,3);R(x,'#cfe8f0',X+5,Y-1,6,4);R(x,'#2b1d16',X+12,Y+2,2,7);R(x,'#3a3a44',X+1,Y+12,14,2)}
+  {const X=54*TS,Y=13*TS;R(x,'#00000030',X+2,Y+28,30,4);R(x,'#efe2c6',X,Y-4,32,32);R(x,'#cebc98',X,Y+26,32,2);R(x,'#3f8f8a',X+3,Y+4,12,10);R(x,'#cfe8f0',X+4,Y+5,10,8);R(x,'#8a5a3a',X+19,Y+8,9,20);R(x,'#ce3a30',X,Y-6,32,4)}
+  // Chung cư Phố Mới: a wide block, rows 13..18
+  {const X=65*TS,Y=13*TS,Wp=14*TS;R(x,'#00000025',X+3,Y+6*TS-2,Wp,4);R(x,'#c9b4dc',X,Y,Wp,6*TS);R(x,'#9d86b8',X,Y,Wp,4);R(x,'#9d86b8',X+Wp-4,Y,4,6*TS);
+    for(let r=0;r<3;r++)for(let c=0;c<13;c++){const wx=X+6+c*17,wy=Y+8+r*20;R(x,'#2b1d16',wx,wy,11,12);R(x,(r+c)%3?'#8fc0d8':'#f6ce4a',wx+1,wy+1,9,10);R(x,'#faf6ec',wx,wy+12,11,2)}
+    R(x,'#2b1d16',71*TS-6,Y+5*TS-4,28,20);R(x,'#34282a',71*TS-5,Y+5*TS-3,26,19);R(x,'#cfe8f0',71*TS-3,Y+5*TS-1,10,16);R(x,'#cfe8f0',71*TS+9,Y+5*TS-1,10,16);
+    m33SignBoard(x,68*TS,Y+3*TS+12,8*TS,'CHUNG CƯ PHỐ MỚI','#faf6ec','#2f5fa8')}}
+function m33Paint(x,m){
+  if(m.pmArt&&typeof drawPhoMoi==='function'){try{drawPhoMoi(x,m)}catch(e){console.error(e)}return}
+  // ground details first: dropped kerbs at the forecourt and the avenue, extra road cracks and beach shells
+  for(const[a,b]of[[47,55],[62,63]])R(x,'#8f8a80',a*TS,12*TS,(b-a+1)*TS,2);
+  for(let i=0;i<24;i++){const px=Math.floor((MAP33.W0+hash(i,1,91)*(MAP33.W-MAP33.W0))*TS),py=10*TS+2+Math.floor(hash(i,2,91)*28);R(x,'#7d776d',px,py,3,1);R(x,'#7d776d',px+2,py+1,2,1)}
+  for(let i=0;i<50;i++){const px=Math.floor((MAP33.W0+hash(i,3,92)*(MAP33.W-MAP33.W0))*TS),py=25*TS+3+Math.floor(hash(i,4,92)*(3.6*TS)),k=hash(i,5,92);if(k<.3){R(x,'#f6e0e8',px,py,2,2);R(x,'#d9a6b8',px,py+1,1,1)}else if(k<.45)R(x,'#d2b47c',px,py,2,1)}
+  // the art hook (artist); placeholder blocks only while it does not exist
+  if(typeof drawPhoMoi==='function'){try{drawPhoMoi(x,m)}catch(e){console.error(e)}}else m33Placeholder(x,m);
+  // furniture that owns solid tiles: drawn after the art so it sits in front of the facades
+  for(const[a,b]of MAP33.benches||[])bench(x,a,b);for(const[a,b]of MAP33.bushes||[])bush(x,a,b);
+  for(const[a,b,c]of MAP33.motos||[]){try{moto(x,a+.5,b,c)}catch(e){}}
+  if(!m._pmLamps&&MAP33.lamps){m._pmLamps=1;m.lamps.push(...MAP33.lamps)}for(const[a,b]of MAP33.lamps||[])lamp(x,a,b);
+  // signpost "PHỐ MỚI →" at (45,9)
+  {const X=45*TS+7,Y=9*TS+15,t='PHỐ MỚI',tw=typeof signW==='function'?signW(t):30,bw=tw+14,bx=X-Math.floor(bw/2);
+    disc(x,X+1,Y,4,'#00000030');R(x,'#5e3a22',X-1,Y-22,3,22);R(x,'#7a4b2e',X,Y-22,1,22);
+    R(x,'#2b1d16',bx-1,Y-31,bw+2,11);R(x,'#3f8f8a',bx,Y-30,bw,9);R(x,'#ffffff40',bx,Y-30,bw,1);
+    if(typeof signText==='function')signText(x,bx+2,Y-28,t,'#faf6ec','#266260');
+    const ax=bx+bw-9,ay=Y-26;R(x,'#f6ce4a',ax,ay,5,1);R(x,'#f6ce4a',ax+3,ay-1,1,3);R(x,'#f6ce4a',ax+4,ay,1,1);R(x,'#f6ce4a',ax+2,ay-2,1,1);R(x,'#f6ce4a',ax+2,ay+2,1,1)}}
+function m33Front(f,m){
+  if(m.pmArt&&typeof drawPhoMoiFront==='function'){try{drawPhoMoiFront(f,m)}catch(e){console.error(e)}return}
+  // festoon lights between the new lamps on the north pavement
+  for(const[a,b]of[[52,61],[61,69],[69,78]])lights(f,a*TS+9,9*TS-10,b*TS+9,9*TS-10);
+  if(typeof drawPhoMoiFront==='function'){try{drawPhoMoiFront(f,m)}catch(e){console.error(e)}return}
+  // placeholder petrol canopy over the pumps
+  const X=47*TS+6,Y=12*TS+10,Wp=7*TS;R(f,'#00000020',X+4,Y+14,Wp,4);for(const px of[X+8,X+Wp-12])R(f,'#d8d2c4',px,Y+14,4,2*TS+8);
+  R(f,'#faf6ec',X,Y,Wp,12);R(f,'#ce3a30',X,Y+9,Wp,4);R(f,'#2b1d16',X,Y+13,Wp,1);if(typeof signText==='function'){const t='CÂY XĂNG',tw=signW(t);signText(f,X+Math.floor((Wp-tw)/2),Y+2,t,'#ce3a30','#962622')}}
+// ---------- the wider town ----------
+{const _bt=buildTown;buildTown=function(t){const m=_bt.apply(this,arguments);try{m33Tiles(m)}catch(e){console.error(e)}return m}}
+// ---------- traffic: spawn across the whole road, and a few more vehicles for the longer road ----------
+var mVT33=3;
+{const _tu=trafficUpdate;trafficUpdate=function(dt){for(const v of VEH)v._pm=1;_tu(dt);if(CUR!=='town'||!S)return;try{
+  const mw=MP().W*TS,free=(x,dir)=>!VEH.some(o=>o.dir===dir&&Math.abs(o.x-x)<90),here=dir=>dir>0?camX-34:camX+VW+34,ok=x=>x>40&&x<mw-40;
+  // a vehicle that just entered at a map edge far from the camera starts just outside the view instead
+  for(const v of VEH){if(v._pm)continue;v._pm=1;const x0=here(v.dir),far=Math.abs(v.x-(camX+VW/2))>VW;if(far&&ok(x0)&&Math.random()<.7&&free(x0,v.dir))v.x=x0}
+  // the longer road gets a few more vehicles, spawned just outside the view when the view is quiet
+  mVT33-=dt;if(mVT33<=0){mVT33=4+Math.random()*4;const cap=Math.min(6,Math.round(4*MP().W/MAP33.W0)),inView=VEH.filter(v=>v.x>camX-160&&v.x<camX+VW+160).length;if(VEH.length<cap&&inView<2){const dir=Math.random()<.5?1:-1,x0=here(dir);
+    if(ok(x0)&&free(x0,dir)){const r=Math.random(),kind=r<.1?'van':r<.32?'cargo':'moto',L=LOOKS[['p1','p2','p3','p4','minh','tung','hang'][Math.floor(Math.random()*7)]];
+      VEH.push({kind,dir,x:x0,y:LANE[dir],v:0,off:0,side:0,wait:0,max:kind==='van'?44+Math.random()*10:56+Math.random()*24,col:VCOL[Math.floor(Math.random()*VCOL.length)],top:L.top,helm:VCOL[Math.floor(Math.random()*VCOL.length)],stop:0,honk:0,_pm:1})}}}}catch(e){}}}
+// ---------- flood: v30wx sizes the water by innerWidth/SC, which is half the view on a 2× screen; fill the rest ----------
+if(typeof drawFlood==='function'){const _df=drawFlood;drawFlood=function(ts){_df(ts);try{if(!S||!G||CUR!=='town'||!wkFlood())return;const m=MAPS.town,R2=v=>Math.round(v*SC),t=ts/1000;
+  const xa=Math.min(m.W,Math.ceil((camX+innerWidth/SC)/TS)+1),xb=Math.min(m.W-1,Math.ceil((camX+VW)/TS));
+  for(let y=10;y<=11;y++)for(let x=Math.max(0,xa);x<=xb;x++){const px=x*TS-camX,py=y*TS-camY;cx.fillStyle='rgba(104,124,112,.72)';cx.fillRect(R2(px),R2(py),R2(TS)+1,R2(TS)+1);const w=(Math.sin(t*1.6+x*.9+y*1.7)+1)/2;cx.fillStyle=`rgba(210,232,238,${.18+.25*w})`;cx.fillRect(R2(px+((x*7+Math.floor(t*6))%12)),R2(py+4+((y*5)%8)),R2(4),R2(1))}
+  for(const dx of[49,56,65,73]){const px=dx*TS-camX,py=9*TS+11-camY;if(px<-20||px>VW)continue;for(let k=0;k<3;k++){cx.fillStyle=k%2?'#bfa26a':'#cdb27a';cx.fillRect(R2(px+k*5),R2(py),R2(6),R2(4));cx.fillStyle='#8a7444';cx.fillRect(R2(px+k*5),R2(py+3),R2(6),R2(1))}}}catch(e){}}}
+// ---------- Phố Mới pedestrians: four locals with their own beats (they never step onto the main road) ----------
+var MLOOK33={pm1:{skin:'#f3cba6',hair:'#2a1810',style:'long',top:'#faf6ec',bot:'#2b2f5a',shoe:'#1a1a1a',blush:1,skirt:1,pst:'pony',outfit:'blouse',collar:'#ffffff',sst:'pony'},
+ pm2:{skin:'#e0aa80',hair:'#d9d9d9',style:'short',top:'#7fb069',bot:'#4a4a4a',shoe:'#2a2522',pst:'short',outfit:'tee',old:1},
+ pm3:{skin:'#d9a37c',hair:'#1c1410',style:'short',top:'#e8443a',bot:'#2a2a34',shoe:'#f4f4f4',pst:'spiky',outfit:'tee',sst:'spiky'},
+ pm4:{skin:'#efc19a',hair:'#3b2a22',style:'bun',top:'#e3ac45',bot:'#5a3a32',shoe:'#3a2a22',pst:'bunO',outfit:'aoba',cheek:1}};
+var MNAME33={vi:{pm1:'Chị Thảo',pm2:'Chú Năm',pm3:'Anh Khoa',pm4:'Cô Lan'},en:{pm1:'Thảo',pm2:'Uncle Năm',pm3:'Khoa',pm4:'Cô Lan'}};
+var MTXT33={vi:{pm1:['Chị Thảo đi vội, tay cầm ly trà sữa.','"Phố Mới giờ cái gì cũng có: bưu cục, ngân hàng, tiệm điện thoại. Khỏi chạy xa nữa em ơi."'],
+  pm2:['Chú Năm đi bộ thể dục quanh công viên.','"Hồi xưa khúc này toàn ruộng rau muống đó con. Giờ lên chung cư hết trơn."'],
+  pm3:['Anh Khoa chạy bộ, mồ hôi nhễ nhại.','"Đại lộ mới rộng re, chạy xe máy đã lắm. Nhớ ghé cây xăng đầu đường đổ xăng nha!"'],
+  pm4:['Cô Lan xách túi đồ từ tiệm tiện lợi về.','"Cô ở chung cư Phố Mới. Hàng xóm cô đặt hàng online hoài, giao lẹ là tụi nó mê lắm."']},
+ en:{pm1:['Thảo hurries past, bubble tea in hand.','"New Town has everything now: post office, bank, phone shop. No more long trips."'],
+  pm2:['Uncle Năm takes his walk around the park.','"This used to be water-spinach fields, you know. Now it\'s apartments everywhere."'],
+  pm3:['Khoa is out jogging, drenched in sweat.','"The new avenue is so wide, great for riding. Fill up at the petrol station by the road!"'],
+  pm4:['Cô Lan carries a bag home from the mart.','"I live in the Phố Mới apartments. My neighbours order online all the time, and they love fast delivery."']}};
+var PEDS33=[{k:'pm1',spd:30,wp:[[46,8],[50,9],[55,8],[57,9],[62,8],[66,9],[72,8],[74,9],[79,8]]},
+ {k:'pm2',spd:22,wp:[[47,19],[52,20],[56,20],[60,19],[48,24],[54,23],[59,24],[46,18],[58,17],[61,21]]},
+ {k:'pm3',spd:46,wp:[[64,13],[64,20],[62,24],[70,22],[78,21],[50,22],[44,21],[56,12],[64,12],[79,14]]},
+ {k:'pm4',spd:26,wp:[[71,20],[66,19],[77,19],[79,15],[64,16],[71,23],[75,24],[67,24],[63,20]]}].map((p,i)=>Object.assign(p,{x:0,y:0,path:[],wait:1+i*1.5,dir:0,t:0,init:false,walking:false}));
+for(const k in MLOOK33){LOOKS[k]=MLOOK33[k];try{FR[k]=frames19(MLOOK33[k])}catch(e){}}
+function m33OK(tx,ty){const m=MAPS.town;return m.W>=MAP33.W&&tx>=40&&ty>=2&&tx<m.W&&ty<m.H&&ty!==10&&ty!==11&&!m.solid[ty][tx]&&m.g[ty][tx]!=='w'&&!m.doors.some(d=>d.x===tx&&d.y===ty)}
+function m33Route(sx,sy,gx,gy){const m=MAPS.town,W=m.W,prev=new Int16Array(W*m.H).fill(-2),s=sy*W+sx,g=gy*W+gx,q=[s];prev[s]=-1;
+  for(let h=0;h<q.length;h++){const c=q[h];if(c===g)break;const x=c%W,y=(c/W)|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,n=ny*W+nx;if(!m33OK(nx,ny)||prev[n]!==-2)continue;prev[n]=c;q.push(n)}}
+  if(prev[g]===-2)return[];const out=[];let c=g;while(c!==s&&c>=0){out.unshift([c%W,(c/W)|0]);c=prev[c]}return out}
+function m33Straight(p,path){const out=[];for(const q of path){const l=out[out.length-1],ll=out[out.length-2];if(l&&ll&&((l[0]===ll[0]&&q[0]===l[0])||(l[1]===ll[1]&&q[1]===l[1])))out[out.length-1]=q;else out.push(q)}return out}
+function m33PedsUpdate(dt){if(CUR!=='town'||!S||UI||MAPS.town.W<MAP33.W)return;
+  for(const p of PEDS33){const ok=p.wp.filter(([a,b])=>m33OK(a,b));if(!ok.length)continue;
+    if(!p.init){const q=ok[Math.floor(Math.random()*ok.length)];placeOn(p,q[0],q[1]);p.init=true}
+    if(p.wait>0){p.wait-=dt;p.walking=false;continue}
+    if(!p.path.length){const q=ok[Math.floor(Math.random()*ok.length)];p.path=m33Straight(p,m33Route(Math.floor(p.x/TS),Math.floor(p.y/TS),q[0],q[1]).slice(0,40));p.wait=1.5+Math.random()*4;p.walking=false;continue}
+    if(Math.hypot(PL.x-p.x,PL.y-p.y)<13){p.walking=false;p.v=0;p.blk=(p.blk||0)+dt;if(p.blk>1.5){p.blk=0;p.path=[]}continue}p.blk=0;stepTo(p,p.spd,dt)}}
+function m33Chat(k){let L=null;try{if(typeof phoMoiChat==='function')L=phoMoiChat('ped'+k.slice(2))}catch(e){}return L&&L.length?L:(MTXT33[LANG]||MTXT33.vi)[k]}
+function m33Item(p){return{id:'life',lab:(MNAME33[LANG]||MNAME33.vi)[p.k],map:'town',tiles:[[Math.floor(p.x/TS),Math.floor(p.y/TS)]],cx:p.x,cy:p.y-8,r:24,fn:()=>{p.wait=Math.max(p.wait,4);p.path=[];p.dir=face(p);sfx('tick');say(null,m33Chat(p.k))}}}
+{const _l=lifeUpdate;lifeUpdate=function(dt){_l(dt);try{m33PedsUpdate(dt)}catch(e){}}}
+{const _le=lifeEnts;lifeEnts=function(){const o=_le();if(CUR!=='town'||MAPS.town.W<MAP33.W)return o;for(const p of PEDS33)if(p.init)o.push({k:p.k,x:p.x,y:p.y,dir:p.dir,mv:p.walking,f:p.walking?[1,0,2,0][Math.floor(p.t*6.5)%4]:0});return o}}
+{const _n=near;near=function(){const it=_n();if(CUR!=='town'||(it&&it.id!=='life'))return it;let best=null,bd=22;for(const p of PEDS33){if(!p.init)continue;const d=Math.hypot(p.x-PL.x,p.y-PL.y);if(d<=bd){bd=d;best=p}}return best?m33Item(best):it}}
+{const _tap=tap;tap=function(sx,sy){try{if(CUR==='town'&&S&&!UI){const wx=sx*DPR/SC+camX,wy=sy*DPR/SC+camY,p=PEDS33.find(p=>p.init&&Math.abs(wx-p.x)<=9&&wy>=p.y-32&&wy<=p.y+3);if(p){if(typeof AP!=='undefined'&&AP)apEnd(true);p.wait=Math.max(p.wait,5);p.path=[];const it=m33Item(p);mark={x:it.cx,y:it.cy,t:.5};goTo(it);return}}}catch(e){}return _tap(sx,sy)}}
+// a cat that lives by the apartments
+try{if(typeof PETS!=='undefined'&&!PETS.some(p=>p.k==='bong'))PETS.push({k:'bong',kind:'cat',a:'#9a9aa2',b:'#f4f1ea',home:[72,23],r:4,name:'Bông',map:'town',x:0,y:0,path:[],wait:2,dir:2,t:0,mode:'idle',init:false,mt:0})}catch(e){}
+
+// ===== v3.3 Phố Mới gameplay: post office, ATM, mart, petrol, bike fuel, express deliveries (owner: mechanics agent) =====
+// Spots (layout contract): post (50,8) · ATM (57,8) · phone shop (66,8) · mart (74,8) · pump (51,16) · apartments (71,19).
+// New save fields (all optional, old saves default safely): S.fuel 0..100, S.lens 0/1, S.pmExD (day of the last express ask), S.pmSnack (day of the last snack).
+const PMT={
+vi:{post:'📮 Bưu cục: tự gửi hàng',atm:'🏧 ATM ngân hàng',phone:'📱 Tiệm điện thoại',mart:'🏪 Tiện lợi 24h',pump:'⛽ Cây xăng',apt:'🏢 Chung cư Phố Mới',aptEx:'📦 Giao đơn gấp ở đây',
+ chat:{clerk:['Bưu cục đây em. Hàng gói sẵn thì đem ra đây gửi luôn, khỏi chờ shipper.'],atm:['Cây ATM kêu bíp bíp. Màn hình hiện số dư tài khoản shop.'],phone:['Tiệm điện thoại nè em. Ống kính gắn điện thoại chụp hàng nét căng, bán chạy lắm.'],
+  cashier:['Tiện lợi 24h xin chào! Cà phê đá pha sẵn, bánh trái đủ hết nha.'],pump:['Đổ bao nhiêu em? Bên chị bơm đủ, không thiếu giọt nào.'],security:['Chú bảo vệ: "Giao hàng thì để ở sảnh nha con, chú ký nhận giùm."'],
+  express_ask:['📱 Tin nhắn mới: "Shop ơi, chị ở Chung cư Phố Mới. Em giao gấp giùm chị một {p} trong {t} giây được hông?"'],express_ok:['Chị khách chạy xuống sảnh: "Trời, nhanh dữ vậy! Cảm ơn em nha, chị gửi thêm tiền cà phê."'],express_fail:['📱 "Thôi em ơi, chị phải đi rồi. Để bữa khác nha." Tiếc ghê.']},
+ poHave:(n,pk)=>`Bạn có <b>${n}</b> đơn đã gói mà chưa gửi.${pk?'':' Shipper tuần này chưa tới lấy, gửi ở đây thì tính là đợt lấy hàng tuần này luôn.'} Mất 1 ô thời gian.`,
+ poNone:'Không có đơn nào đã gói mà chưa gửi. Gói hàng trước rồi quay lại nha.',poGo:n=>`📮 Gửi ${n} đơn (1 ô)`,poEx:(n,c)=>`🚀 Gửi hỏa tốc ${n} đơn (1 ô, ${c})`,
+ poDone:n=>`📮 Đã gửi ${n} đơn ở bưu cục. Có biên nhận làm bằng chứng nếu bị phạt giao trễ.`,poExDone:'🚀 Đơn hỏa tốc đi rồi, khách sẽ vui lắm.',
+ atmBal:(c,p)=>`Số dư dùng được: <b>${c}</b><br>Sàn đang giữ (trả cuối tháng sau): <b>${p}</b>`,atmEarly:'Rút sớm 40% tiền tháng này, phí 2%.',atmOff:'Đã tắt rút sớm.',atmApp:'📊 Mở ví Seller Hub',
+ lensPitch:c=>`Ống kính kẹp điện thoại: ảnh sản phẩm nét hơn, sáng hơn. Giá ${c}, mua một lần xài hoài.`,lensBuy:c=>`📷 Mua ống kính · ${c}`,lensHave:'Bạn đã có ống kính rồi. Mỗi lần chụp hàng ảnh đẹp hơn chút xíu.',lensDone:'📷 Đã gắn ống kính! Các buổi chụp sau ảnh sẽ đẹp hơn.',lensTip:'📷 Ống kính giúp ảnh đẹp hơn một chút.',
+ coffee:c=>`☕ Cà phê đá · ${c} (+1 ô)`,snack:c=>`🍪 Mua bánh cho Minh · ${c}`,snackNo:'🍪 Bánh cho Minh (chưa quen Minh)',snackDone:'Minh: "Ủa mua cho em hả? Cảm ơn anh chị nha!" (♥)',snackWk:'Tuần này bạn mua bánh cho Minh rồi.',
+ fuelL:f=>`Xăng còn <b>${f}%</b>.`,fuel25:c=>`⛽ Đổ thêm 25% · ${c}`,fuelFull:c=>`⛽ Đổ đầy bình · ${c}`,fuelOk:'Bình còn đầy mà.',fuelDone:f=>`⛽ Đổ xăng xong, bình còn ${f}%.`,fuelBike:'Dắt xe máy tới cây xăng mới đổ được nha.',
+ fuelLow:'⛽ Xe sắp hết xăng! Ghé cây xăng Phố Mới đổ thêm nha.',fuelOut:'⛽ Hết xăng rồi! Xe chỉ chạy được nửa tốc độ, ghé cây xăng đổ nha.',
+ exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + bo ${tip} · giao tới sảnh Chung cư Phố Mới</small>`,exYes:'🛵 Nhận đơn, đi liền!',exNo:'Thôi, hôm nay bận rồi',exNoT:'Bạn từ chối đơn giao gấp.',
+ exHud:'Giao gấp → Chung cư',exOut:'ra phố đi!',exOk:(m)=>`Nhận ${m} (giá bán + tiền bo), ⭐ +1.`,exFail:'Không kịp giao. Không mất gì, nhưng tiếc ghê.',exNoStock:'Hết hàng để giao rồi, đành báo khách.'},
+en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Phone shop',mart:'🏪 24h mart',pump:'⛽ Petrol station',apt:'🏢 Phố Mới Apartments',aptEx:'📦 Deliver the rush order here',
+ chat:{clerk:['Post office. Bring your packed parcels here and send them right away, no waiting for the courier.'],atm:['The ATM beeps. The screen shows your shop account balance.'],phone:['Phone shop! A clip-on lens makes product photos crisp. They sell fast.'],
+  cashier:['Welcome to the 24h mart! Ready-made iced coffee and snacks.'],pump:['How much? We fill it right, not a drop short.'],security:['The guard: "Leave deliveries in the lobby, I\'ll sign for them."'],
+  express_ask:['📱 New message: "Hi shop, I\'m in Phố Mới Apartments. Can you rush me a {p} in {t} seconds?"'],express_ok:['The buyer runs down to the lobby: "Wow, that was fast! Thanks, here\'s a little extra for coffee."'],express_fail:['📱 "Sorry, I have to go now. Maybe next time." What a pity.']},
+ poHave:(n,pk)=>`You have <b>${n}</b> packed orders not sent yet.${pk?'':' The courier hasn\'t come this week, so this counts as this week\'s pickup.'} Takes 1 time slot.`,
+ poNone:'No packed orders waiting to be sent. Pack first, then come back.',poGo:n=>`📮 Send ${n} orders (1 slot)`,poEx:(n,c)=>`🚀 Send ${n} orders express (1 slot, ${c})`,
+ poDone:n=>`📮 Sent ${n} orders at the post office. The receipt is proof if you get a late-shipping penalty.`,poExDone:'🚀 Express parcels are off. Buyers will be happy.',
+ atmBal:(c,p)=>`Available balance: <b>${c}</b><br>Held by the platform (paid end of next month): <b>${p}</b>`,atmEarly:'Get 40% of this month early, 2% fee.',atmOff:'Early payout turned off.',atmApp:'📊 Open the Seller Hub wallet',
+ lensPitch:c=>`Clip-on phone lens: sharper, brighter product photos. ${c}, buy once and keep it.`,lensBuy:c=>`📷 Buy the lens · ${c}`,lensHave:'You already have the lens. Every photo shoot comes out a bit better.',lensDone:'📷 Lens fitted! Your next photo shoots will look better.',lensTip:'📷 The lens made the photos a bit better.',
+ coffee:c=>`☕ Iced coffee · ${c} (+1 slot)`,snack:c=>`🍪 Buy a snack for Minh · ${c}`,snackNo:'🍪 Snack for Minh (you haven\'t met Minh)',snackDone:'Minh: "For me? Thank you!" (♥)',snackWk:'You already bought Minh a snack this week.',
+ fuelL:f=>`Fuel: <b>${f}%</b>.`,fuel25:c=>`⛽ Add 25% · ${c}`,fuelFull:c=>`⛽ Fill the tank · ${c}`,fuelOk:'The tank is already full.',fuelDone:f=>`⛽ Refuelled, tank at ${f}%.`,fuelBike:'Bring your motorbike to the pump first.',
+ fuelLow:'⛽ Low on fuel! Stop at the Phố Mới petrol station.',fuelOut:'⛽ Out of fuel! The bike runs at half speed until you refuel.',
+ exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + ${tip} tip · deliver to the Phố Mới Apartments lobby</small>`,exYes:'🛵 Take it, go now!',exNo:'Not today, too busy',exNoT:'You turned down the rush order.',
+ exHud:'Rush → Apartments',exOut:'get outside!',exOk:(m)=>`You got ${m} (price + tip), ⭐ +1.`,exFail:'Too late. Nothing lost, but what a pity.',exNoStock:'Out of stock, so you had to tell the buyer.'}};
+const pmt=()=>PMT[LANG]||PMT.vi;
+const PM_SPOT={post:[50,8],atm:[57,8],phone:[66,8],mart:[74,8],pump:[51,16],apt:[71,19]};
+const PM_LENS=1500000,PM_COFFEE=25000,PM_SNACK=40000,PM_FUEL=20000,PM_EXP=15000,PM_EXT=75;
+const pmOn=()=>!!(MAPS.town&&MAPS.town.W>=80);
+// lines from the content writer (phoMoiChat, one random exchange) or our fallback; {p} product and {t} seconds are filled in
+function pmChat(id,v){let l=null;try{if(typeof phoMoiChat==='function'){const r=phoMoiChat(id);if(Array.isArray(r)&&r.length)l=r.filter(x=>typeof x==='string'&&x)}}catch(e){}if(!l||!l.length)l=(pmt().chat[id]||[]).slice();
+  v=v||{};return l.map(x=>x.replace(/\{(\w)\}/g,(m,k)=>v[k]!=null?v[k]:k==='t'?PM_EXT:k==='p'?(LANG==='vi'?'món hàng':'item'):m))}
+// one page per visit: the chat exchange, then the action line, so repeat visits are one tap
+const pmSay=(id,last,choices,v)=>{const l=pmChat(id,v);if(last)l.push(last);say(null,[l.join('<br>')||'…'],choices)};
+const pmCash=()=>G.cash-estBuy();
+function pmFuel(){if(!S)return 100;if(typeof S.fuel!=='number'||!isFinite(S.fuel))S.fuel=100;return S.fuel}
+// ---------- 1. post office: self drop-off ----------
+function pmPostN(){const L=LIVEON()?LOs():null;if(!L)return 0;return Math.max(0,packedAt(L,L.u)-(L.ship||0))}
+function pmPost(){const t=pmt();if(LIVEON())try{loTick(false)}catch(e){}const n=pmPostN(),L=LIVEON()?LOs():null,fee=PM_EXP*n;
+  if(!n)return pmSay('clerk',t.poNone);
+  pmSay('clerk',t.poHave(n,!!L.picked),[{t:t.poGo(n),dis:S.slots<1,fn:()=>pmDrop(false)},{t:t.poEx(n,money(fee)),dis:S.slots<1||pmCash()<fee,fn:()=>pmDrop(true)},{t:T.close,fn:()=>{}}])}
+function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPostN();if(!n)return toast(t.poNone);if(ex&&pmCash()<PM_EXP*n)return toast(T.noCash);if(!use(1))return;
+  n=pmPostN();const pk=(L.ship||0)+n;
+  if(!L.picked){// counts as this week's pickup; only orders that were due by the courier's cut-off and still unpacked count as missed
+    L.picked=1;L.sw=n;const B=Math.max(0,L.arr-pk);if(L.u>=cutU()-1e-6){L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B}else L.lw=0}
+  else{// after the courier: what you carry yourself is no longer missed
+    const m=Math.min(n,L.lw||0);L.lw=(L.lw||0)-m;L.late1=Math.max(0,(L.late1||0)-m);L.sw=(L.sw||0)+n}
+  L.ship=pk;(L.feed||[]).forEach(o=>{if(o.st==='pk')o.st='sh'});
+  S.noPickW=0;try{if(typeof wkFlood==='function'&&wkFlood()&&S.floodC==='open')S.floodC='carry'}catch(e){}
+  try{evGet('hand')}catch(e){}
+  let msg=t.poDone(n);
+  if(ex){G.cash-=PM_EXP*n;L.fx.rt+=.5;L.fx.conv+=.001;const xs=L.ex.filter(e=>e.k==='express');for(const e of xs){e.done=1;try{e.res=W().ex.express.r.ok}catch(_){}L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e)}L.done=L.done.slice(0,6);msg+=' '+t.poExDone}
+  tick(msg,'p');toast(msg);sfx(ex?'tape':'good');hud();save()}
+// ---------- 2. bank ATM: balance and early payout ----------
+function pmAtm(){const t=pmt();let w=null;try{w=W().wal}catch(e){}
+  const ch=[];if(w&&LIVEON())ch.push({t:D.early?w.earlyOff:w.early,fn:()=>{D.early=!D.early;sfx('tick');toast(D.early?w.earlyOn:t.atmOff);hud();save()}});
+  if(typeof sellerApp==='function'&&LIVEON())ch.push({t:t.atmApp,fn:()=>sellerApp('w')});ch.push({t:T.close,fn:()=>{}});
+  sfx('click');pmSay('atm',t.atmBal(money(pmCash()),money(G.pending||0))+(w&&LIVEON()?`<br><small>${t.atmEarly}</small>`:''),ch)}
+// ---------- 3. phone shop: clip-on lens ----------
+function pmPhone(){const t=pmt();if(S.lens)return pmSay('phone',t.lensHave);
+  pmSay('phone',t.lensPitch(money(PM_LENS)),[{t:t.lensBuy(money(PM_LENS)),dis:pmCash()<PM_LENS,fn:()=>{if(pmCash()<PM_LENS)return toast(T.noCash);G.cash-=PM_LENS;S.lens=1;sfx('cash');toast(t.lensDone);hud();save()}},{t:T.close,fn:()=>{}}])}
+{const _pg=photoGame;photoGame=function(i){const a=[...arguments],di=a.length-1,d=a[di];
+  if(typeof d==='function')a[di]=function(sc){try{if(S&&S.lens&&typeof sc==='number'){const p=G.prods[i];if(p){const v=Math.min(2,Math.round((Math.min(1,sc)*2+.08)*100)/100);if(v>(p.photo||0)){p.photo=v;setTimeout(()=>toast(pmt().lensTip),600)}}}}catch(e){}return d.apply(this,arguments)};
+  return _pg.apply(this,a)}}
+// ---------- 4. mart: iced coffee (+1 slot) and a snack for Minh (♥, once a week) ----------
+LX.vi.src.mart='ly cà phê tiện lợi';LX.en.src.mart='a mart coffee';
+const pmMinh=()=>!!(S&&((typeof minhOn==='function'&&minhOn())||(S.hearts&&(S.hearts.minh||0)>0)));
+function pmMart(){const t=pmt(),b=boostOf(),capped=!!b.mart||b.n>=BOOST_MAX,wk=S.pmSnack===wkIdx();
+  pmSay('cashier',capped?lx().boostCap:'',[{t:t.coffee(money(PM_COFFEE)),dis:capped||pmCash()<PM_COFFEE,fn:()=>{G.cash-=PM_COFFEE;sfx('cash');boost('mart');hud();save()}},
+    {t:pmMinh()?t.snack(money(PM_SNACK)):t.snackNo,dis:!pmMinh()||wk||pmCash()<PM_SNACK,fn:()=>{if(S.pmSnack===wkIdx())return toast(t.snackWk);G.cash-=PM_SNACK;S.pmSnack=wkIdx();heart('minh',1);sfx('cash');toast(t.snackDone);hud();save()}},{t:T.close,fn:()=>{}}])}
+// ---------- 5. petrol station and bike fuel ----------
+let PMD=0,PMWARN=0;
+const pmBikeNear=()=>{if(PL.ride)return true;const b=S.bikeP;if(!b)return false;const[x,y]=PM_SPOT.pump;return Math.hypot(b.x-(x*TS+8),b.y-(y*TS+8))<5*TS};
+function pmPump(){const t=pmt(),f=Math.round(pmFuel()),need=100-f,steps=Math.ceil(need/25),full=steps*PM_FUEL;
+  if(!pmBikeNear())return pmSay('pump',t.fuelL(f)+' '+t.fuelBike);if(need<=0)return pmSay('pump',t.fuelL(f)+' '+t.fuelOk);
+  const add=k=>{const c=k*PM_FUEL;if(pmCash()<c)return toast(T.noCash);G.cash-=c;S.fuel=Math.min(100,pmFuel()+25*k);if(S.fuel>=15)PMWARN=0;sfx('cash');toast(t.fuelDone(Math.round(S.fuel)));hud();save()};
+  pmSay('pump',t.fuelL(f),[{t:t.fuel25(money(PM_FUEL)),dis:pmCash()<PM_FUEL,fn:()=>add(1)},...(steps>1?[{t:t.fuelFull(money(full)),dis:pmCash()<full,fn:()=>add(steps)}]:[]),{t:T.close,fn:()=>{}}])}
+function pmFuelUse(px){if(px<=0||px>40)return;PMD+=px;if(PMD<48)return;const k=Math.floor(PMD/48);PMD-=k*48;const f0=pmFuel();S.fuel=Math.max(0,f0-k);const t=pmt();
+  if(f0>=15&&S.fuel<15&&S.fuel>0&&!PMWARN){PMWARN=1;toast(t.fuelLow);sfx('tick')}if(f0>0&&S.fuel<=0){toast(t.fuelOut);sfx('miss')}}
+// ---------- 6. express deliveries ("giao gấp") ----------
+let PMEX=null,PMWAIT=0,PMNEXT=30+Math.random()*30;
+const pmTgt=()=>{const[x,y]=PM_SPOT.apt;return{x:x*TS+8,y:y*TS+12}};
+function pmExOK(){if(!S||!G||!pmOn()||!LIVEON()||S.stage!=='day'||CUR!=='town'||UI||$('mg')||PL.sleeping||FADE>0)return false;
+  if(G.month<2||!(G.hist&&G.hist.length))return false;if(S.pmExD===wkIdx())return false;if(!G.prods.some(p=>p.live<=G.month&&p.stock>0))return false;
+  const T0=pmTgt();return Math.hypot(PL.x-T0.x,PL.y-T0.y)>12*TS}
+function pmExAsk(){const t=pmt(),live=G.prods.map((p,i)=>[p,i]).filter(([p])=>p.live<=G.month&&p.stock>0);if(!live.length)return;
+  const i=live[Math.floor(Math.random()*live.length)][1],price=priceOf(i).pr,tip=[10000,15000,20000][Math.floor(Math.random()*3)];S.pmExD=wkIdx();sfx('ring');
+  pmSay('express_ask',t.exAsk(pn(G.prods[i].key),money(price),money(tip)),[{t:t.exYes,fn:()=>{PMEX={s:S,i,price,tip,t:PM_EXT};sfx('engine');pmHud()}},{t:t.exNo,fn:()=>toast(t.exNoT)}],{p:pn(G.prods[i].key),t:PM_EXT});save()}
+function pmExDone(){const t=pmt(),e=PMEX;PMEX=null;pmHud();let p=G.prods[e.i];if(!p||p.stock<=0){const j=G.prods.findIndex(q=>q.live<=G.month&&q.stock>0);p=j>=0?G.prods[j]:null}
+  if(!p){sfx('miss');return pmSay('express_fail',t.exNoStock)}
+  p.stock-=1;const rev=e.price+e.tip;G.cash+=rev;G.rating=Math.min(100,(G.rating||0)+1);const L=LIVEON()?LOs():null;if(L){L.off=(L.off||0)+rev;L.offP=(L.offP||0)+rev-(p.cost||0)}
+  sfx('great');try{floatNum('+'+money(rev),$('hud'),'pos')}catch(_){}hud();save();pmSay('express_ok',t.exOk(money(rev)))}
+function pmExFail(){PMEX=null;pmHud();sfx('miss');pmSay('express_fail',pmt().exFail)}
+function pmExTick(dt){if(PMEX&&PMEX.s!==S)PMEX=null;
+  if(PMEX){if(S.stage!=='day'){PMEX=null;pmHud();return}if(UI||$('mg'))return;
+    if(CUR==='town'){const T0=pmTgt();if(Math.hypot(PL.x-T0.x,PL.y-T0.y)<22)return pmExDone()}
+    PMEX.t-=dt;if(PMEX.t<=0)return pmExFail();return}
+  if(pmExOK()){PMWAIT+=dt;if(PMWAIT>=PMNEXT){PMWAIT=0;PMNEXT=30+Math.random()*30;pmExAsk()}}}
+// HUD: timer chip under the quest box, plus a fuel readout while riding
+function pmHud(){let el=$('pmhud');if(!el){document.body.insertAdjacentHTML('beforeend','<div id="pmhud"></div>');el=$('pmhud')}
+  const t=pmt(),show=S&&G&&S.stage==='day'&&!UI;let h='';
+  if(show&&PMEX){const s=Math.max(0,Math.ceil(PMEX.t));h+=`<span class="pmx${s<=15?' hot':''}">🛵 ${t.exHud} <b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b>${CUR!=='town'?' · '+t.exOut:''}</span>`}
+  if(show&&CUR==='town'&&(PL.ride||pmFuel()<15)){const f=Math.round(pmFuel());h+=`<span class="pmf${f<15?' low':''}">⛽ ${f}%</span>`}
+  if(el.dataset.h!==h){el.dataset.h=h;el.innerHTML=h}el.style.display=h?'flex':'none';
+  if(h){let y=2;for(const id of['quest','ops','hud']){const q=$(id);if(q&&getComputedStyle(q).display!=='none'){const r=q.getBoundingClientRect();if(r.height&&r.left<Math.min(innerWidth/2,250))y=Math.max(y,r.bottom)}}el.style.top=Math.round(y+6)+'px'}}
+document.head.insertAdjacentHTML('beforeend',`<style>#pmhud{position:fixed;left:8px;top:56px;z-index:4;display:none;gap:6px;flex-wrap:wrap;pointer-events:none;max-width:min(60vw,360px)}
+#pmhud span{background:#fbe8c0;border:3px solid #3a2a1e;border-radius:8px;box-shadow:2px 2px 0 #0004;color:#3a2a1e;padding:4px 9px;font:15px "Pixel","Body",system-ui;white-space:nowrap}
+#pmhud .pmx{background:#ffd35c}#pmhud .pmx.hot{background:#ff8a5c;animation:ordP 1s infinite}#pmhud .pmf.low{background:#ffb4a0}
+@media(max-width:600px){#pmhud span{font-size:13px;padding:3px 7px}}</style>`);
+// arrow from the player to the apartments, and a bouncing marker over the lobby
+function pmArrow(ts){if(!PMEX||CUR!=='town'||!S)return;const R2=v=>Math.round(v*SC),T0=pmTgt(),px=PL.x,py=PL.y-12,dx=T0.x-px,dy=T0.y-py,d=Math.hypot(dx,dy);
+  const by=T0.y-30+Math.sin(ts/180)*2;cx.fillStyle='#3a2a1e';cx.beginPath();cx.moveTo(R2(T0.x-6-camX),R2(by-8-camY));cx.lineTo(R2(T0.x+6-camX),R2(by-8-camY));cx.lineTo(R2(T0.x-camX),R2(by+1-camY));cx.closePath();cx.fill();
+  cx.fillStyle='#ffd35c';cx.beginPath();cx.moveTo(R2(T0.x-4-camX),R2(by-7-camY));cx.lineTo(R2(T0.x+4-camX),R2(by-7-camY));cx.lineTo(R2(T0.x-camX),R2(by-1.5-camY));cx.closePath();cx.fill();
+  if(d<36)return;const ux=dx/d,uy=dy/d,r=20+Math.sin(ts/150),ax=px+ux*r,ay=py+uy*r,tri=(s,c)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(R2(ax+ux*s*1.3-camX),R2(ay+uy*s*1.3-camY));cx.lineTo(R2(ax-uy*s-ux*s*.6-camX),R2(ay+ux*s-uy*s*.6-camY));cx.lineTo(R2(ax+uy*s-ux*s*.6-camX),R2(ay-ux*s-uy*s*.6-camY));cx.closePath();cx.fill()};
+  tri(7.5,'#3a2a1e');tri(5.5,PMEX.t<=15?'#ff6a3c':'#ffd35c')}
+{const _d=drawFX18;drawFX18=function(ts){_d(ts);try{pmArrow(ts)}catch(e){}}}
+// ---------- the frame hook: fuel, half speed when empty, express timer ----------
+{const _up=update;update=function(dt){const rid=!!(S&&PL.ride&&CUR==='town'),ox=PL.x,oy=PL.y;
+  if(rid&&!UI&&pmFuel()<=0)PL.rv=Math.min(PL.rv||60,165-dt*560);// update() adds dt*560 and caps at 330: this holds the top speed at half
+  const r=_up.apply(this,arguments);
+  try{if(rid&&PL.ride&&CUR==='town')pmFuelUse(Math.hypot(PL.x-ox,PL.y-oy));pmExTick(dt);pmHud()}catch(e){console.error(e)}return r}}
+// ---------- interaction spots ----------
+const pmLab=k=>{const t=pmt();return k==='apt'&&PMEX?t.aptEx:t[k]};
+for(const[k,fn]of[['post',()=>pmPost()],['atm',()=>pmAtm()],['phone',()=>pmPhone()],['mart',()=>pmMart()],['pump',()=>pmPump()],['apt',()=>{if(PMEX)return pmExDone();pmSay('security','')}]]){const[x,y]=PM_SPOT[k];
+  ITEMS.push({id:'pm_'+k,map:'town',tiles:[[x,y]],r:24,cx:x*TS+8,cy:y*TS+6,when:pmOn,get lab(){return pmLab(k)},fn:()=>{if(!S||!G)return;sfx('click');fn()}})}
+
+// ===== v3.3 Phố Mới artwork (owner: art agent) =====
+// drawPhoMoi(x,m): ground/back layer for the new district (x 46..79), drawn into the baked ground canvas.
+// drawPhoMoiFront(f,m): canopy roof, tree crowns, palm fronds, power wires, sign boards — drawn in front of characters.
+// phoMoiSolid(): tiles that look solid (props). phoMoiLamps(): suggested street lamp tiles (for m.lamps → night glow).
+// Function declarations only, no top-level data: bake may run before this file has finished loading.
+function phoMoiLamps(){return [[54,9],[70,9],[59,12],[68,12],[77,12],[46,20],[57,20],[54,24],[67,20],[76,23]]}
+function phoMoiTrees(){return [[62,4,0],[61,14,0],[61,17,0],[64,16,0],[58,16,'fruit'],[47,19,'fruit'],[51,19,0],[60,19,0],[47,23,0],[55,23,0],[61,23,0],[66,23,0],[73,24,'fruit'],[78,23,0]]}
+function phoMoiPalms(){return [[48,26],[56,25],[67,26],[75,25],[79,27]]}
+// every prop tile this file draws (lamps are listed by phoMoiLamps); the six interaction tiles are never in here
+function phoMoiSolid(){const s=[[45,9],[46,9],[63,9],[78,9],[47,9],[48,9],[59,9],[60,9],[68,9],[72,9],[73,9],[52,8],[56,8],[69,8],[46,8],[79,8],[61,8],[62,8],[71,8],[72,8],
+  [61,6],[62,6],[63,6],[46,13],[61,12],[64,12],[48,15],[50,15],[52,15],[54,15],[56,18],[57,18],[58,18],[56,17],[59,14],[60,14],
+  [49,20],[50,20],[52,24],[53,24],[56,24],[57,24],[53,19],[54,19],[55,19],[58,19],[59,19],[49,24],[50,24],[58,23],[59,23],[69,24],[70,24],
+  [66,19],[78,19],[69,20],[75,20],[76,20],[77,20],[52,27],[71,27],[60,28],[64,28],[64,25],[65,25],[59,26]];
+  for(const a of [61,62,63])for(let b=2;b<=5;b++)s.push([a,b]);for(const a of [46,54,70,79])for(let b=2;b<=7;b++)s.push([a,b]);
+  for(const[a,b]of phoMoiTrees())s.push([a,b]);for(const[a,b]of phoMoiPalms())s.push([a,b]);return s}
+// ---------- small helpers ----------
+// the map engineer (v33map.js) owns lamps, benches, bushes, motorbikes, trees, palms, umbrellas and boats; my versions are a fallback only
+function pwMap(){return typeof MAP33==='object'&&MAP33&&MAP33.lamps?MAP33:null}
+function pwH(a,b,s){return hash(a,b,900+(s||0))}
+function pwAsph(x,X,Y,W,H){R(x,'#5b5c63',X,Y,W,H);const n=Math.floor(W*H/9);for(let i=0;i<n;i++){const a=X+Math.floor(pwH(i,X+Y,1)*W),b=Y+Math.floor(pwH(i,X-Y,2)*H),k=pwH(i,W,3);R(x,k<.45?'#50515a':k<.85?'#666770':'#74757c',a,b,1,1)}
+  for(let i=0;i<Math.floor(W*H/2600);i++){const a=X+Math.floor(pwH(i,Y,4)*(W-8)),b=Y+3+Math.floor(pwH(i,X,5)*(H-6));x.fillStyle='rgba(20,20,28,.22)';x.beginPath();x.ellipse(a+4,b,4,2,0,0,7);x.fill()}}
+function pwSlabs(x,X,Y,W,H,c,j,sz){R(x,c,X,Y,W,H);for(let a=X;a<X+W;a+=sz)R(x,j,a,Y,1,H);for(let b=Y;b<Y+H;b+=sz)R(x,j,X,b,W,1);
+  for(let i=0;i<Math.floor(W*H/60);i++){const a=X+Math.floor(pwH(i,X*3+Y,6)*W),b=Y+Math.floor(pwH(i,Y*3+X,7)*H);R(x,pwH(i,1,8)<.5?shade(c,.94):shade(c,1.08),a,b,1,1)}}
+// tiny 3×5 digits for price boards and the "24"
+function pwDigits(x,X,Y,s,col){const D={'0':'111101101101111','1':'010110010010111','2':'111001111100111','3':'111001111001111','4':'101101111001001','5':'111100111001111','6':'111100111101111','7':'111001010010010','8':'111101111101111','9':'111101111001111'};
+  let cx0=X;for(const ch of s){if(ch==='.'){R(x,col,cx0,Y+4,1,1);cx0+=2;continue}const g=D[ch];if(!g){cx0+=2;continue}for(let j=0;j<5;j++)for(let i=0;i<3;i++)if(g[j*3+i]==='1')R(x,col,cx0+i,Y+j,1,1);cx0+=4}return cx0-X}
+function pwFonts(){try{if(typeof BF7==='object'&&!BF7['2']){BF7['2']='01110100010000100010001000100011111';BF7['4']='00010001100101010010111110001000010'}}catch(e){}
+  try{if(typeof SICON==='object'&&!SICON.env){Object.assign(SICON,{env:['.......','1111111','11...11','1.1.1.1','1..1..1','1111111','.......'],bank:['...1...','..111..','1111111','.1.1.1.','.1.1.1.','.1.1.1.','1111111'],
+    phone:['.11111.','.1...1.','.1...1.','.1...1.','.1...1.','.11111.','.11.11.'],clk:['.11111.','1..1..1','1..1..1','1..111.','1.....1','1.....1','.11111.']})}}catch(e){}}
+function pwMoto(x,tx,ty,c,flip,extra){const X=tx*TS,Y=ty*TS;x.save();if(flip){x.translate(2*X+16,0);x.scale(-1,1)}moto(x,tx,ty,c);
+  if(extra==='box'){R(x,'#2b1d16',X+1,Y-2,9,8);R(x,'#c9935a',X+2,Y-1,7,6);R(x,'#efc98f',X+5,Y-1,1,6)}
+  else if(extra==='helm'){disc(x,X+12,Y+1,3,'#e8443a');R(x,'#ffffff88',X+11,Y-1,2,1)}
+  else if(extra==='bag'){R(x,'#f4efe4',X+4,Y-1,5,5);R(x,'#3f9a5a',X+4,Y-1,5,1)}x.restore()}
+function pwStool(x,X,Y,c){R(x,'#00000025',X,Y+6,7,2);R(x,c,X,Y,7,2);R(x,shade(c,.75),X+1,Y+2,1,5);R(x,shade(c,.75),X+5,Y+2,1,5);R(x,shade(c,1.15),X,Y,7,1)}
+function pwTxt(x,X,Y,t,col,sh,big){const w=big?sign7W(t):signW(t);if(big)sign7(x,X,Y,t,col,sh);else signText(x,X,Y,t,col,sh);return w}
+function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t={hu:'HỦ TIẾU',mia:'NƯỚC MÍA',bm:'BÁNH MÌ'}[kind]||'',ww=signW(t),CW=Math.max(W,ww+8);
+  R(x,'#00000030',X,Y+14,CW,3);disc(x,X+6,Y+13,3,'#2a2a30');disc(x,X+CW-6,Y+13,3,'#2a2a30');disc(x,X+6,Y+13,1,'#9a9aa4');disc(x,X+CW-6,Y+13,1,'#9a9aa4');
+  const body=kind==='mia'?'#3f9a5a':kind==='bm'?'#d9443a':'#2f6fb5';R(x,shade(body,.7),X+1,Y+2,CW-2,10);R(x,body,X+1,Y+2,CW-2,8);R(x,shade(body,1.25),X+1,Y+2,CW-2,1);
+  // glass case / machine on top
+  if(kind==='mia'){R(x,'#c9ccd4',X+4,Y-9,12,11);R(x,'#9a9ea8',X+5,Y-8,10,3);disc(x,X+10,Y-3,3,'#6a6e78');for(let i=0;i<5;i++)R(x,i%2?'#a8c060':'#7a9a3a',X+19+i*2,Y-14,2,16);R(x,'#e8e8c0',X+28,Y-6,5,7);R(x,'#c8d890',X+29,Y-4,3,4)}
+  else{R(x,'#2b1d16',X+3,Y-9,CW-6,11);R(x,'#d8eef5',X+4,Y-8,CW-8,9);R(x,'#ffffff88',X+5,Y-7,4,2);
+    if(kind==='bm')for(let i=0;i<4;i++){R(x,'#d99a4a',X+7+i*6,Y-4+(i%2),5,3);R(x,'#f0c070',X+8+i*6,Y-4+(i%2),3,1)}
+    else{disc(x,X+CW-10,Y-3,4,'#8a8e98');disc(x,X+CW-10,Y-5,3,'#b8bcc6');for(let i=0;i<3;i++)R(x,'#f4efe4',X+7+i*4,Y-4,3,4);for(let k=0;k<3;k++)R(x,'#ffffff99',X+CW-12+k*2,Y-12-k*2,1,3)}}
+  // painted name board on a frame above the cart
+  R(x,'#5e3a22',X+2,Y-16,2,8);R(x,'#5e3a22',X+CW-4,Y-16,2,8);R(x,'#2b1d16',X+1,Y-26,CW-2,12);R(x,'#faf6ec',X+2,Y-25,CW-4,10);signText(x,X+Math.floor((CW-ww)/2),Y-21,t,body,null)}
+function pwPole(f,px,base){const py=base-46;R(f,'#6e6a62',px-2,py,4,46);R(f,'#8a867c',px-2,py,1,46);R(f,'#4a4740',px-9,py+5,18,2);R(f,'#4a4740',px-7,py+12,14,2);R(f,'#c9c4b8',px-8,py+3,2,2);R(f,'#c9c4b8',px+6,py+3,2,2);return[px,py]}
+function pwWire(f,ax,ay,bx,by,sag,col){const n=Math.max(2,Math.round(Math.abs(bx-ax)/3));for(let i=0;i<=n;i++){const t=i/n;R(f,col,Math.round(ax+(bx-ax)*t),Math.round(ay+(by-ay)*t+Math.sin(t*Math.PI)*sag),2,1)}}
+function pwTreeBase(x,a,b,v){const stub={fillRect(){},set fillStyle(c){},get fillStyle(){return''}};tree(x,stub,a,b,v)}
+function pwTreeTop(f,a,b,v){const stub={fillRect(){},set fillStyle(c){},get fillStyle(){return''}};tree(stub,f,a,b,v)}
+function pwPalmBase(x,a,b){const X=a*TS+8,Y=b*TS+14;disc(x,X+4,Y,7,'#00000028');for(let k=0;k<30;k++){const bend=Math.round(Math.sin(k/30*1.6)*5);R(x,k%4<2?'#8a6a42':'#a88456',X-2+bend,Y-k,5,1)}}
+function pwPalmTop(f,a,b){const px=a*TS+8+5,py=b*TS+14-30;for(const[dx,dy]of[[-1,-.2],[1,-.2],[-.8,.5],[.8,.5],[-.3,-1],[.4,-.9],[0,.9]]){for(let k=0;k<16;k++){const t=k/16,X=px+dx*k*1.1,Y=py+dy*k*.8+t*t*8;R(f,k%3?'#3f8a42':'#2f6e36',X,Y,3,2);if(k%2)R(f,'#58a64c',X+(dx>0?1:-1),Y+2,2,1)}}disc(f,px,py+2,3,'#7a5a32');disc(f,px+3,py+3,2,'#6b4a28')}
+// ---------- the shops on the main road ----------
+function pwShops(x){pwFonts();
+  try{Object.assign(SGCOL,{'47,2':'must','55,2':'blue','64,2':'lilac','71,2':'mint'});
+    Object.assign(SG2,{'47,2':{t:'BƯU CỤC',bg:'white',fg:'red',sh:'redD',ic:'env'},'55,2':{t:'NGÂN HÀNG',bg:'white',fg:'cob',sh:'ink',ic:'bank'},
+      '64,2':{t:'ĐIỆN THOẠI',bg:'yel',fg:'ink',sh:'mustd',ic:'phone'},'71,2':{t:'TIỆN LỢI 24H',bg:'red',fg:'yel',sh:'redD',ic:'clk'}})}catch(e){}
+  building(x,{x:47,y:2,w:7,win:[1,4],door:50,awn:'#ce3a30'});
+  building(x,{x:55,y:2,w:6,win:[1,3],door:59,awn:'#2f5fa8'});
+  building(x,{x:64,y:2,w:6,win:[1,3],door:66,awn:'#7a5aa8'});
+  building(x,{x:71,y:2,w:8,win:[1,5],door:74,awn:'#3f9a5a'});
+  const oy=2*TS+74,gb=8*TS; // ground-floor opening: oy..gb
+  // post office: parcels piled inside, a counter, scales; red post box outside
+  {const X=47*TS;for(let k=0;k<3;k++){const bx=X+6+k*9;R(x,'#c9935a',bx,gb-9-(k%2)*3,8,9+(k%2)*3);R(x,'#efc98f',bx+3,gb-9-(k%2)*3,2,9+(k%2)*3)}
+    R(x,'#faf6ec',X+Wd(7)-30,oy+9,22,6);R(x,'#ce3a30',X+Wd(7)-30,oy+9,22,1);pwDigits(x,X+Wd(7)-28,oy+10,'',SG.ink)}
+  // bank: glass front, an ATM booth at tile 57 with a lit screen
+  {const X=55*TS,W=6*TS;R(x,SG.ink,X+2,oy,W-4,gb-oy);R(x,'#9fc4d8',X+3,oy+1,W-6,gb-oy-1);for(let a=X+3;a<X+W-3;a+=12)R(x,'#cfe8f5',a+2,oy+2,2,gb-oy-4);for(let a=X+14;a<X+W-3;a+=16)R(x,'#55606e',a,oy+1,1,gb-oy-1);
+    R(x,'#3a4a5a',X+3,oy+1,W-6,2);R(x,'#2b3a4a',X+4,gb-3,W-8,2);
+    const ax=57*TS;R(x,SG.ink,ax-1,oy-1,TS+2,gb-oy+1);R(x,'#2f5fa8',ax,oy,TS,gb-oy);R(x,'#c9ccd4',ax+2,oy+3,12,gb-oy-3);R(x,'#2b1d16',ax+4,oy+5,8,6);R(x,'#7fe0f0',ax+5,oy+6,6,4);R(x,'#ffffff',ax+6,oy+7,2,1);
+    for(let i=0;i<3;i++)for(let j=0;j<2;j++)R(x,'#6a6e78',ax+5+i*2,oy+13+j*2,1,1);R(x,'#2b1d16',ax+11,oy+13,2,1);R(x,'#3f9a5a',ax+11,oy+15,2,1);
+    R(x,SG.yel,ax+1,oy-6,TS-2,6);R(x,SG.ink,ax+1,oy-1,TS-2,1);sign7(x,ax+1,oy-7,'',SG.cob);signText(x,ax+3,oy-6,'ATM',SG.cob,null);
+    const dx=59*TS;R(x,'#2b3a4a',dx+1,oy+1,TS-2,gb-oy-1);R(x,'#b8dcec',dx+2,oy+2,5,gb-oy-3);R(x,'#b8dcec',dx+9,oy+2,5,gb-oy-3);R(x,'#c9c4b8',dx+6,oy+9,1,3);R(x,'#c9c4b8',dx+9,oy+9,1,3)}
+  // phone shop: display case with phones, a poster
+  {const X=64*TS,W=6*TS;R(x,SG.ink,X+2,oy,W-4,gb-oy);R(x,'#f4f1ea',X+3,oy+1,W-6,gb-oy-1);R(x,'#e8e0f0',X+3,oy+1,W-6,4);
+    for(let k=0;k<2;k++){const sx=k?X+W-36:X+4;R(x,'#2b1d16',sx,oy+8,32,gb-oy-9);R(x,'#cfe8f5',sx+1,oy+9,30,gb-oy-11);R(x,'#c9ccd4',sx+1,oy+15,30,1);
+      for(let i=0;i<5;i++){const c=['#2b1d16','#7a5aa8','#e7a0a6','#3f8f8a','#e3ac45'][(i+k)%5];R(x,c,sx+3+i*6,oy+10,4,5);R(x,'#7fe0f0',sx+4+i*6,oy+11,2,3)}}
+    const dx=66*TS;R(x,'#1e1618',dx+1,oy+1,TS-2,gb-oy-1);R(x,'#ffecaa66',dx+2,oy+3,TS-4,gb-oy-4)}
+  // mart: glass front, shelves, fridge glow, open 24h
+  {const X=71*TS,W=8*TS;R(x,SG.ink,X+2,oy,W-4,gb-oy);R(x,'#e8f4f0',X+3,oy+1,W-6,gb-oy-1);for(let a=X+3;a<X+W-3;a+=16)R(x,'#6a6e78',a,oy+1,1,gb-oy-1);
+    for(let r=0;r<2;r++)for(let a=X+5;a<X+W-6;a+=3){if(Math.abs(a-(74*TS+8))<10)continue;R(x,['#e8443a','#f6ce4a','#3f9a5a','#2f6fb5','#e7a0a6','#faf6ec'][Math.floor(pwH(a,r,9)*6)],a,oy+4+r*7,2,4);R(x,'#9a9ea8',a,oy+8+r*7,3,1)}
+    R(x,'#bfe8ff',X+W-24,oy+2,18,gb-oy-3);R(x,'#2b1d16',X+W-16,oy+2,1,gb-oy-3);
+    const dx=74*TS;R(x,'#6a6e78',dx,oy,TS,gb-oy);R(x,'#d6f0ff',dx+1,oy+1,6,gb-oy-1);R(x,'#d6f0ff',dx+9,oy+1,6,gb-oy-1);R(x,'#ffffff',dx+2,oy+2,1,gb-oy-4)}
+  // gaps between shops: narrow alleys with a back wall, a hanging lamp, clutter
+  for(const ax of [46,54,70,79]){const X=ax*TS,Y=2*TS;R(x,'#7a6f66',X,Y+10,TS,6*TS-10);R(x,'#5e554e',X,Y+10,TS,3);for(let j=Y+18;j<gb;j+=8)R(x,'#6e645c',X,j,TS,1);R(x,'#3a302c',X+4,Y+60,8,36);R(x,'#4a3f3a',X+5,Y+61,6,35);
+    R(x,'#2b1d16',X+7,Y+40,1,8);R(x,'#ffe08a',X+5,Y+48,5,3);if(ax!==79){R(x,'#2f6fb5',X+3,gb-10,7,8);R(x,'#255a96',X+3,gb-10,7,1)}}
+}
+function Wd(n){return n*TS}
+// ---------- the north corner at the avenue: a sidewalk iced-tea stall under a tree ----------
+function pwCorner(x,m){const X=61*TS,Y=2*TS,W=3*TS;R(x,'#5f9e3a',X,Y,W,6*TS);
+  // low back wall with a mural strip, a gate post each side
+  R(x,'#cfc9bc',X,Y+40,W,20);R(x,'#b6b0a3',X,Y+40,W,2);R(x,'#9a958c',X,Y+58,W,2);for(let i=0;i<W;i+=8)R(x,['#e7a0a6','#8fc0d8','#e3ac45','#8ec5ae'][(i/8)%4],X+i+1,Y+45,6,9);
+  R(x,'#9a958c',X,Y+34,4,26);R(x,'#9a958c',X+W-4,Y+34,4,26);
+  // tiled ground under the tree, a cooler, low table and stools
+  pwSlabs(x,X,Y+60,W,36,'#d2ccbf','#b6b0a3',8);
+  const ty=Y+78;R(x,'#2f6fb5',X+8,ty-10,12,12);R(x,'#faf6ec',X+8,ty-10,12,3);R(x,'#255a96',X+8,ty+1,12,1);
+  R(x,'#2b1d16',X+24,ty-2,18,2);R(x,'#7a4b2e',X+26,ty,1,6);R(x,'#7a4b2e',X+39,ty,1,6);R(x,'#cfe8f5',X+27,ty-5,3,3);R(x,'#d99a4a',X+28,ty-4,1,2);R(x,'#cfe8f5',X+35,ty-5,3,3);R(x,'#d99a4a',X+36,ty-4,1,2);
+  pwStool(x,X+22,ty+8,'#e8443a');pwStool(x,X+38,ty+9,'#2f6fb5');pwStool(x,X+30,ty+12,'#f6ce4a');
+  // the hand-painted board on the wall
+  const t='TRÀ ĐÁ',tw=signW(t);R(x,SG.ink,X+4,Y+44,tw+8,12);R(x,'#f6ce4a',X+5,Y+45,tw+6,10);signText(x,X+8,Y+49,t,SG.redD,null)}
+// ---------- sidewalks and roads ----------
+function pwStreets(x,m){const x0=46*TS,x1=80*TS;
+  // north sidewalk rows 8..9: cement slabs, curb
+  pwSlabs(x,x0,8*TS,x1-x0,2*TS,'#d2ccbf','#b6b0a3',16);R(x,'#a8a39a',x0,10*TS-2,x1-x0,2);R(x,'#d0ccc2',x0,10*TS-2,x1-x0,1);
+  // main road (new asphalt) rows 10..11
+  pwAsph(x,x0,10*TS,x1-x0,2*TS);R(x,'#3f4046',x0,10*TS,2,2*TS);
+  for(let px=x0+4;px<x1;px+=14)if(px<60*TS||px>65*TS)R(x,'#ecebe4',px,11*TS-1,8,2);
+  R(x,'#d8d6cc',x0,10*TS+2,x1-x0,1);for(let px=x0;px<x1;px++){if((px>=47*TS&&px<56*TS)||(px>=62*TS&&px<64*TS))continue;if(px%2===0)R(x,'#d8d6cc',px,12*TS-3,2,1)}
+  // zebra across the main road, east of the avenue mouth
+  for(let i=0;i<7;i++)R(x,'#efeadf',64*TS+4+i*6,10*TS+3,4,2*TS-6);
+  // south sidewalk of the main road (row 12) from the petrol station to the east edge
+  pwSlabs(x,56*TS,12*TS,6*TS,TS,'#d2ccbf','#b6b0a3',16);pwSlabs(x,64*TS,12*TS,16*TS,TS,'#d2ccbf','#b6b0a3',16);pwSlabs(x,46*TS,12*TS,TS,TS,'#d2ccbf','#b6b0a3',16);
+  R(x,'#a8a39a',46*TS,12*TS,TS,2);R(x,'#a8a39a',56*TS,12*TS,6*TS,2);R(x,'#a8a39a',64*TS,12*TS,16*TS,2);R(x,'#bdb8ac',47*TS,12*TS,9*TS,2);
+  // the avenue x 62..63, rows 12..24
+  const ax=62*TS,aw=2*TS;pwAsph(x,ax,12*TS,aw,13*TS);
+  for(let py=14*TS;py<25*TS;py+=14)if(py<19*TS||py>23*TS)R(x,'#f6ce4a',ax+15,py,2,8);
+  R(x,'#d8d6cc',ax+2,13*TS,1,8*TS-4);R(x,'#d8d6cc',ax+aw-3,13*TS,1,8*TS-4);R(x,'#d8d6cc',ax+2,23*TS,1,2*TS);R(x,'#d8d6cc',ax+aw-3,23*TS,1,2*TS);
+  for(const[a,b,c]of[[13,21,0],[23,25,0]]){R(x,'#a8a39a',ax-2,a*TS,2,(b-a)*TS);R(x,'#a8a39a',ax+aw,a*TS,2,(b-a)*TS)}R(x,'#a8a39a',ax-2,12*TS,2,TS);R(x,'#a8a39a',ax+aw,12*TS,2,TS);
+  for(let i=0;i<4;i++)R(x,'#efeadf',ax+3,12*TS+6+i*6,aw-6,4);         // zebra at the avenue mouth
+  for(let i=0;i<4;i++)R(x,'#efeadf',ax+3,19*TS+8+i*6,aw-6,4);         // zebra before the south road
+  R(x,'#efeadf',ax+3,14*TS+4,aw-6,2);
+  // south road rows 21..22, x 42..79
+  const sx=42*TS;pwAsph(x,sx,21*TS,x1-sx,2*TS);for(let j=0;j<2*TS;j++)for(let i=0;i<6;i++)if(pwH(i,j,11)<.5-i*.08)R(x,PAL.dirt[(i+j)%3],sx+i,21*TS+j,1,1);
+  for(let px=sx+10;px<x1;px+=14)if(px<61*TS||px>65*TS)R(x,'#ecebe4',px,22*TS-1,8,2);
+  for(const[a,b]of[[sx+8,ax-2],[ax+aw+2,x1]]){R(x,'#a8a39a',a,21*TS-2,b-a,2);R(x,'#d0ccc2',a,21*TS-2,b-a,1);R(x,'#a8a39a',a,23*TS,b-a,2)}
+  for(let i=0;i<7;i++)R(x,'#efeadf',64*TS+4+i*6,21*TS+3,4,2*TS-6);   // zebra across the south road
+  // avenue ends at the beach: steps down to the sand
+  for(let k=0;k<3;k++){R(x,shade('#c9c4b8',1-k*.08),ax-4,25*TS-2+k*4,aw+8,4);R(x,'#9a958c',ax-4,25*TS+1+k*4,aw+8,1)}
+  for(const bx of [ax+2,ax+14,ax+26]){R(x,'#2b1d16',bx,24*TS+6,4,8);R(x,'#f6ce4a',bx,24*TS+6,4,2);R(x,'#2b1d16',bx,24*TS+9,4,1)}}
+// ---------- petrol station ----------
+function pwPetrol(x){const X=47*TS,Y=12*TS,W=9*TS,H=6*TS;
+  pwSlabs(x,X,Y+2,W,H-2,'#cdc9bf','#aea99e',32);
+  for(let i=0;i<9;i++){const a=X+8+Math.floor(pwH(i,1,20)*(W-20)),b=Y+20+Math.floor(pwH(i,2,20)*(H-30));x.fillStyle='rgba(40,40,50,.14)';x.beginPath();x.ellipse(a,b,5,2.5,0,0,7);x.fill()}
+  // painted arrows and the edge kerb
+  for(const[a,b]of[[X+14,Y+82],[X+W-30,Y+82]]){R(x,'#faf6ec',a,b,12,2);R(x,'#faf6ec',a+10,b-2,1,6);R(x,'#faf6ec',a+11,b-1,1,4)}
+  R(x,'#f6ce4a',X,Y+H-3,W,3);for(let a=X;a<X+W;a+=8)R(x,'#2b1d16',a,Y+H-3,4,3);
+  // shadow of the canopy
+  x.fillStyle='rgba(30,30,50,.16)';x.fillRect(X+14,Y+24,6.25*TS,46);
+  // pump islands, columns, pumps
+  for(const tx of [49,53]){const cx0=tx*TS+8,iy=15*TS;R(x,'#00000025',cx0-15,iy+12,32,4);R(x,'#9a958c',cx0-15,iy+3,30,11);R(x,'#c9c4b8',cx0-15,iy+3,30,3);
+    for(const bx of [cx0-15,cx0+11]){R(x,'#2b1d16',bx,iy-4,4,9);R(x,'#f6ce4a',bx,iy-4,4,2);R(x,'#f6ce4a',bx,iy,4,2)}
+    R(x,'#6e6a62',cx0-11,Y+36,4,iy-Y-30);R(x,'#8a867c',cx0-11,Y+36,1,iy-Y-30);
+    const px=cx0-6,py=iy-21;R(x,SG.ink,px-1,py-1,14,27);R(x,'#ece8de',px,py,12,25);R(x,'#ce3a30',px,py,12,5);R(x,'#f6ce4a',px,py+5,12,1);
+    R(x,'#2b1d16',px+2,py+8,8,5);pwDigits(x,px+3,py+8,'',SG.yel);R(x,'#7cf08a',px+3,py+9,5,1);R(x,'#7cf08a',px+3,py+11,3,1);
+    R(x,'#3f9a5a',px+2,py+15,3,3);R(x,'#f6ce4a',px+7,py+15,3,3);R(x,'#2b1d16',px+12,py+8,2,6);R(x,'#2b1d16',px+13,py+13,1,8);R(x,'#2b1d16',px+11,py+20,3,1);R(x,'#9a958c',px,py+22,12,3)}
+  // kiosk (oil, drinks, cashier)
+  {const kx=54*TS+2,ky=13*TS-6,kw=28;R(x,'#00000028',kx,ky+42,kw+2,4);R(x,'#ece8de',kx,ky+8,kw,36);R(x,'#cfc9bc',kx+kw-3,ky+8,3,36);R(x,'#ce3a30',kx-1,ky,kw+2,9);R(x,'#f6ce4a',kx-1,ky+9,kw+2,2);signText(x,kx+3,ky+2,'NHỚT',SG.white,SG.redD);
+    R(x,SG.ink,kx+3,ky+14,14,12);R(x,'#9fc4d8',kx+4,ky+15,12,10);R(x,'#cfe8f5',kx+5,ky+16,3,3);R(x,'#2b1d16',kx+19,ky+18,7,26);R(x,'#4a3f3a',kx+20,ky+19,5,25);
+    for(let i=0;i<4;i++){R(x,['#f6ce4a','#2f6fb5','#3f9a5a','#ce3a30'][i],kx+3+i*3,ky+33,2,7);R(x,'#2b1d16',kx+3+i*3,ky+33,2,1)}}
+  // price board on a pole at (46,13)
+  {const px=46*TS+8;R(x,'#00000025',px-4,13*TS+13,9,3);R(x,'#6e6a62',px-1,12*TS+4,3,TS+10)}}
+function pwPetrolFront(f){const X=47*TS+14,W=6.25*TS,Y=12*TS+2;
+  R(f,'#00000022',X+2,Y+30,W,3);R(f,'#bfbab0',X,Y,W,4);R(f,'#e9e6de',X,Y+1,W,14);for(let a=X+12;a<X+W;a+=16)R(f,'#d8d4ca',a,Y+1,1,14);R(f,'#faf8f2',X,Y+1,W,1);
+  R(f,'#faf6ec',X,Y+15,W,1);R(f,'#ce3a30',X,Y+16,W,10);R(f,'#f6ce4a',X,Y+26,W,3);R(f,'#962622',X,Y+29,W,1);
+  const t='XĂNG DẦU PHỐ MỚI',w=signW(t);signText(f,X+Math.floor((W-w)/2),Y+19,t,'#faf6ec','#962622');
+  // price board
+  const px=46*TS+8,bx=px-20,by=12*TS-26,bt='GIÁ XĂNG',bw=Math.max(34,signW(bt)+6);R(f,SG.ink,bx,by,bw,32);R(f,'#ce3a30',bx+1,by+1,bw-2,10);signText(f,bx+3,by+4,bt,SG.white,null);R(f,'#2b1d16',bx+1,by+11,bw-2,20);
+  R(f,'#3f9a5a',bx+2,by+13,8,7);pwDigits(f,bx+3,by+14,'95',SG.white);pwDigits(f,bx+13,by+14,'24.150',SG.yel);R(f,'#2f5fa8',bx+2,by+22,8,7);pwDigits(f,bx+3,by+23,'92',SG.white);pwDigits(f,bx+13,by+23,'22.870',SG.yel)}
+// ---------- the lot between the petrol station and the avenue ----------
+function pwLot(x,m){const Y=18*TS;for(let i=0;i<5;i++)R(x,'#efeadf',56*TS+i*16,Y+1,1,14);R(x,'#efeadf',56*TS,Y+14,4*TS,1);
+  if(!pwMap())[['#d9443a','helm'],['#2f6fb5',''],['#2b2b30','box']].forEach(([c,e],i)=>pwMoto(x,56+i,18,c,0,e));
+  if(!pwMap())bench(x,59,14);R(x,'#5e3a22',56*TS+6,Y-14,2,14);R(x,SG.ink,56*TS-3,Y-24,22,12);R(x,'#f6ce4a',56*TS-2,Y-23,20,10);signText(x,56*TS,Y-19,'GIỮ XE',SG.ink,null)}
+// ---------- Chung cư Phố Mới ----------
+function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wallD='#cdb98e',slab='#b9a57c';
+  R(x,'#00000028',X+3,bot-2,W,5);
+  // roof: tanks, antenna, sign board
+  R(x,'#9a958c',X,top-3,W,10);R(x,'#c9c4b8',X,top-3,W,2);
+  for(const t of [X+10,X+W-34]){R(x,'#9a958c',t,top-16,22,14);R(x,'#d9dcde',t+1,top-16,20,12);R(x,'#ffffff',t+3,top-15,3,10);R(x,'#9a958c',t+1,top-10,20,1)}
+  R(x,'#4a4740',X+W-50,top-26,1,24);R(x,'#4a4740',X+W-56,top-22,13,1);R(x,'#4a4740',X+W-54,top-18,9,1);
+  const t='CHUNG CƯ PHỐ MỚI',tw=sign7W(t),bw=tw+12,bx=X+Math.floor((W-bw)/2),by=top-17;R(x,'#4a4740',bx+8,by+12,2,6);R(x,'#4a4740',bx+bw-10,by+12,2,6);R(x,SG.ink,bx,by,bw,14);R(x,SG.cob,bx+1,by+1,bw-2,12);R(x,'#faf6ec',bx+2,by+1,bw-4,1);sign7(x,bx+6,by+4,t,'#faf6ec',SG.ink);
+  // walls
+  R(x,wall,X,top+7,W,bot-top-7);R(x,wallD,X+W-4,top+7,4,bot-top-7);R(x,wallD,X,top+7,W,1);
+  // stair core with breeze blocks (gạch bông gió) above the entrance
+  const cx0=71*TS-2;R(x,'#d8c8a4',cx0,top+7,20,bot-top-27);for(let j=top+9;j<bot-22;j+=4)for(let i=cx0+2;i<cx0+18;i+=4){R(x,'#8a7a5a',i,j,2,2);R(x,'#f4e8cc',i+2,j+2,1,1)}
+  // five upper floors of flats, 14 px each
+  const LC=['#e8443a','#2f6fb5','#faf6ec','#f6ce4a','#e7a0a6','#3f9a5a','#c9b4dc'];
+  for(let fl=0;fl<5;fl++){const fy=top+8+fl*14;R(x,slab,X,fy+13,W,1);
+    for(let u=0;u<6;u++){const ux=X+(u<3?2+u*31:118+(u-3)*33);const h=pwH(u,fl,30),h2=pwH(fl,u,31);
+      R(x,SG.ink,ux+3,fy+1,10,8);R(x,h>.55?'#ffe9a0':'#5a6e8a',ux+4,fy+2,8,6);R(x,'#ffffff55',ux+4,fy+2,3,1);R(x,SG.ink,ux+8,fy+2,1,6);
+      R(x,'#7a6f66',ux+15,fy+1,10,9);R(x,'#3a302c',ux+16,fy+2,8,8);
+      if(h2>.45){R(x,'#faf6ec',ux+3,fy-1,7,4);R(x,'#cfc9bc',ux+3,fy+2,7,1);for(let k=0;k<3;k++)R(x,'#9a958c',ux+4+k*2,fy,1,2)} // AC unit
+      // balcony: rail, maybe a grille cage, laundry or plants
+      R(x,'#8a8e98',ux+13,fy+9,15,1);R(x,'#8a8e98',ux+13,fy+12,15,1);for(let k=ux+14;k<ux+28;k+=2)R(x,'#8a8e98',k,fy+9,1,4);
+      if(h>.7){for(let k=ux+13;k<ux+29;k+=3)R(x,'#6a6e78',k,fy,1,10);R(x,'#6a6e78',ux+13,fy,16,1)}
+      if(h2<.5){R(x,'#c9c4b8',ux+14,fy+2,13,1);for(let k=0;k<3;k++)if(pwH(u+k,fl,32)>.25)R(x,LC[Math.floor(pwH(u*3+k,fl,33)*LC.length)],ux+15+k*4,fy+3,3,4+(k%2))}
+      if(h>.3&&h<.8){disc(x,ux+25,fy+8,2,'#3f8a42');R(x,'#58a64c',ux+24,fy+6,2,1);R(x,'#b85a32',ux+24,fy+9,3,2)}}}
+  // ground floor: bike park, lobby, guard booth, small pharmacy
+  const gy=bot-20;R(x,'#d8c8a4',X,gy,W,20);R(x,slab,X,gy,W,2);
+  R(x,SG.ink,X+6,gy+4,52,16);R(x,'#2a2226',X+7,gy+5,50,15);for(let i=0;i<4;i++){disc(x,X+12+i*12,gy+17,2,'#55555f');R(x,['#d9443a','#2f6fb5','#3f9a5a','#e3ac45'][i],X+11+i*12,gy+12,8,3)}
+  for(let i=X+6;i<X+58;i+=8){R(x,'#f6ce4a',i,gy+4,4,2);R(x,SG.ink,i+4,gy+4,4,2)}
+  const lx=71*TS-6;R(x,SG.ink,lx,gy+2,28,18);R(x,'#9fc4d8',lx+1,gy+3,26,17);R(x,'#cfe8f5',lx+3,gy+4,3,14);R(x,'#55606e',lx+13,gy+3,2,17);R(x,'#ffe9a066',lx+15,gy+4,10,15);
+  R(x,'#ce3a30',lx-4,gy-4,36,4);R(x,'#962622',lx-4,gy,36,1);R(x,'#c9c4b8',lx-2,bot-2,32,2);R(x,'#e8e4da',lx,bot-4,28,2);
+  // guard booth (bảo vệ) at tile 73-74
+  {const bx=73*TS;R(x,'#00000030',bx,bot,32,3);R(x,'#2f5fa8',bx-1,gy-6,34,5);R(x,'#255a96',bx-1,gy-2,34,1);R(x,'#ece8de',bx,gy-1,32,bot-gy+1);R(x,SG.ink,bx+3,gy+2,14,9);R(x,'#9fc4d8',bx+4,gy+3,12,7);R(x,'#e0aa80',bx+8,gy+6,4,3);R(x,'#2f4a7a',bx+7,gy+5,6,1);
+    R(x,'#2f5fa8',bx+1,gy+10,30,9);signText(x,bx+16-Math.ceil(signW('BẢO VỆ')/2),gy+12,'BẢO VỆ',SG.white,null);R(x,'#ce3a30',bx+32,gy+8,18,2);for(let i=0;i<18;i+=6)R(x,'#faf6ec',bx+35+i,gy+8,3,2);R(x,'#4a4740',bx+48,gy+10,2,10)}
+  // pharmacy (green cross), far right
+  {const px=X+W-44;R(x,SG.ink,px,gy+2,40,18);R(x,'#e8f4f0',px+1,gy+3,38,17);R(x,'#3f9a5a',px,gy-4,40,6);R(x,'#faf6ec',px+17,gy-3,6,4);R(x,'#3f9a5a',px+19,gy-3,2,4);R(x,'#3f9a5a',px+18,gy-2,4,2);R(x,'#faf6ec',px+19,gy-4,2,6);R(x,'#faf6ec',px+17,gy-2,6,2);
+    for(let i=0;i<10;i++)R(x,['#e8443a','#faf6ec','#2f6fb5','#f6ce4a'][i%4],px+4+i*3,gy+8,2,4);R(x,'#9a9ea8',px+3,gy+12,34,1)}
+  // forecourt pavers (rows 19..20), planters, bike rack
+  const py=19*TS;for(let j=0;j<2*TS;j+=4)for(let i=0;i<W;i+=8){const o=(j/4%2)*4;R(x,pwH(i,j,40)<.5?'#c98b62':'#b87a52',X+i+o,py+j,7,3)}R(x,'#9a6040',X,py,W,1);
+  R(x,'#e8e4da',71*TS-10,py,36,2*TS);for(let j=py;j<py+2*TS;j+=8)R(x,'#cfc9bc',71*TS-10,j,36,1);
+  for(const tx of [66,78]){const cx1=tx*TS+8;R(x,'#9a958c',cx1-7,py+4,14,10);R(x,'#c9c4b8',cx1-7,py+4,14,2);disc(x,cx1,py+2,6,'#3a7a34');disc(x,cx1-1,py+1,4,'#4f9a3f');R(x,'#ff8fb1',cx1+2,py,2,2);R(x,'#ffd35c',cx1-4,py+2,2,2)}
+  if(!pwMap()){for(let i=0;i<3;i++)pwMoto(x,75+i,20,['#2b2b30','#e8443a','#7fb069'][i],0,i===1?'helm':'')}
+  plant(x,69,20,1)}
+// ---------- pocket park ----------
+function pwPark(x,m){const mp=pwMap();
+  for(const[a,b,c]of[[46,20,61],[46,23,61]]){for(let i=a;i<=c;i++)if(pwH(i,b,50)>.6){const X=i*TS,Y=b*TS;for(let k=0;k<4;k++){const fx=X+2+Math.floor(pwH(i,k,51)*12),fy=Y+3+Math.floor(pwH(k,i,52)*10);R(x,['#ff8fb1','#ffd35c','#faf6ec','#e8443a'][k],fx,fy,2,2)}}}
+  // a gravel loop path along the strips
+  for(const b of [19,24]){const Y=b*TS+(b===19?10:2);for(let i=46*TS;i<61*TS;i+=3)if(pwH(i,b,53)<.8)R(x,pwH(i,b,54)<.5?'#d8c8a4':'#c9b890',i,Y+Math.floor(pwH(i,b,55)*3),2,2)}
+  if(!mp){bench(x,49,20);bench(x,52,24);bench(x,56,24);bench(x,69,24)}
+  {const X=58*TS,Y=19*TS;R(x,'#00000025',X,Y+13,32,3);R(x,'#9a958c',X,Y+3,32,11);R(x,'#c9c4b8',X,Y+3,32,2);R(x,'#7a4b2e',X+2,Y+5,28,4);for(let i=0;i<7;i++){disc(x,X+4+i*4,Y+3,3,i%2?'#3f8a42':'#4f9a3f');R(x,['#ff8fb1','#ffd35c','#e8443a','#faf6ec'][i%4],X+3+i*4,Y+1,2,2)}}
+  // street food cart (hủ tiếu) with stools on the park edge
+  pwCart(x,53,19,'hu');pwStool(x,53*TS+2,20*TS+5,'#e8443a');pwStool(x,54*TS+4,20*TS+7,'#2f6fb5');pwStool(x,55*TS+4,20*TS+4,'#e8443a');R(x,'#2f6fb5',54*TS-6,20*TS+1,12,2);R(x,'#255a96',54*TS-4,20*TS+3,1,6);R(x,'#255a96',54*TS+4,20*TS+3,1,6);
+  // drinks kiosk
+  {const X=49*TS,Y=24*TS;R(x,'#00000030',X,Y+14,32,4);R(x,'#3f8f8a',X+1,Y-2,30,16);R(x,'#5fb0ba',X+1,Y-2,30,2);R(x,'#faf6ec',X+4,Y+2,24,6);for(let i=0;i<6;i++)R(x,['#e8443a','#f6ce4a','#3f9a5a','#2f6fb5','#e7a0a6','#faf6ec'][i],X+5+i*4,Y+3,2,4);
+    for(let i=0;i<32;i+=6){R(x,'#e8443a',X+i,Y-12,3,7);R(x,'#faf6ec',X+i+3,Y-12,3,7)}R(x,'#5e3a22',X+1,Y-12,2,12);R(x,'#5e3a22',X+29,Y-12,2,12);
+    const t='GIẢI KHÁT',tw=signW(t);R(x,'#2b1d16',X+16-Math.ceil(tw/2)-3,Y-25,tw+6,13);R(x,'#f6ce4a',X+16-Math.ceil(tw/2)-2,Y-24,tw+4,11);signText(x,X+16-Math.ceil(tw/2),Y-20,t,SG.redD,null)}
+  // outdoor gym: a walker and a twister
+  for(const[gx,k]of[[58,0],[59,1]]){const X=gx*TS,Y=23*TS;R(x,'#00000025',X+1,Y+13,14,3);R(x,'#3f9a5a',X+7,Y-8,2,22);R(x,'#3f9a5a',X+2,Y-8,12,2);
+    if(k){disc(x,X+8,Y+11,4,'#f6ce4a');disc(x,X+8,Y+11,2,'#e3ac45')}else{R(x,'#f6ce4a',X+2,Y+2,3,10);R(x,'#f6ce4a',X+11,Y,3,10);R(x,'#2b1d16',X+1,Y+12,5,1);R(x,'#2b1d16',X+10,Y+10,5,1)}}}
+// ---------- coast ----------
+function pwCoast(x,m){const mp=pwMap();
+  for(let i=0;i<40;i++){const px=46*TS+Math.floor(pwH(i,7,60)*34*TS),py=25*TS+3+Math.floor(pwH(i,8,60)*(3.6*TS)),k=pwH(i,9,60);if(k<.3){R(x,'#e88a5a',px,py,1,3);R(x,'#e88a5a',px-1,py+1,3,1)}else if(k<.6)R(x,'#d2b47c',px,py,2,1)}
+  // a seafood grill stall on the sand by the avenue steps
+  {const X=64*TS+4,Y=25*TS+4;R(x,'#00000028',X,Y+14,30,3);R(x,'#7a4b2e',X+1,Y+2,28,11);R(x,'#a86d3c',X+1,Y+2,28,2);R(x,'#3a3a40',X+4,Y-2,14,4);for(let i=0;i<4;i++)R(x,'#e88a5a',X+5+i*3,Y-3,2,1);for(let k=0;k<3;k++)R(x,'#ffffff77',X+6+k*4,Y-8-k,1,3);
+    R(x,'#4f8fd5',X+21,Y-6,7,8);R(x,'#cfe8f5',X+22,Y-5,5,3)}
+  if(!mp){for(const[a,b]of phoMoiPalms())pwPalmBase(x,a,b);
+    for(const[a,b]of[[52,27],[71,27]]){const ux=a*TS+8,uy=b*TS+14;R(x,'#d8d2c4',ux,uy-30,1,30);R(x,'#00000020',ux-14,uy+1,28,3)}
+    for(const[a,b]of[[60,28],[64,28]]){const cx0=a*TS+8,cy=b*TS+10;disc(x,cx0,cy+4,9,'#00000025');disc(x,cx0,cy,9,'#4a3a22');disc(x,cx0,cy,8,'#7a5a32');disc(x,cx0,cy,6,'#5e4426');for(let k=-6;k<=6;k+=2)R(x,'#8a6a42',cx0+k,cy-7,1,14);disc(x,cx0,cy,4,'#4a3a22')}}
+  // deck chairs by the umbrellas
+  for(const[a,b]of(mp?[[54,27],[71,26]]:[[52,27],[71,27]])){const ux=a*TS+8,uy=b*TS+14;for(const[o,c]of[[-16,'#2f6fb5'],[9,'#e8443a']]){R(x,'#00000020',ux+o,uy+2,9,3);R(x,c,ux+o,uy-4,9,5);for(let k=0;k<9;k+=3)R(x,'#faf6ec',ux+o+k,uy-4,1,5);R(x,'#8a6a42',ux+o,uy+1,1,3);R(x,'#8a6a42',ux+o+8,uy+1,1,3)}}
+  // lifeguard chair
+  {const X=59*TS,Y=26*TS;R(x,'#00000025',X,Y+13,16,3);R(x,'#faf6ec',X+2,Y-14,2,28);R(x,'#faf6ec',X+12,Y-14,2,28);for(let j=-10;j<12;j+=6)R(x,'#faf6ec',X+2,Y+j,12,1);R(x,'#e8443a',X,Y-18,16,5);R(x,'#f6ce4a',X,Y-13,16,2);R(x,'#e8443a',X+6,Y-30,1,12);R(x,'#e8443a',X+7,Y-30,5,4)}
+  // tetrapod breakwater out in the water
+  for(let i=0;i<10;i++){const X=70*TS+i*16+Math.floor(pwH(i,1,61)*6),Y=30*TS+Math.floor(pwH(i,2,61)*8);disc(x,X+6,Y+8,6,'#2f6fa6');R(x,'#9a958c',X+2,Y+2,9,7);R(x,'#c9c4b8',X+3,Y+2,4,2);R(x,'#9a958c',X+4,Y-1,4,4);R(x,'#77726a',X+2,Y+8,9,1);for(let k=0;k<3;k++)R(x,'#a8d8f5',X+Math.floor(pwH(i,k,62)*12),Y+10,2,1)}}
+// ---------- sidewalk props ----------
+function pwPostBox(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+2,Y+13,13,3);R(x,'#2b1d16',X+2,Y-9,13,23);R(x,'#ce3a30',X+3,Y-8,11,21);R(x,'#e8483e',X+3,Y-8,2,21);R(x,'#962622',X+2,Y-11,13,3);R(x,'#ce3a30',X+3,Y-12,11,2);
+  R(x,'#2b1d16',X+5,Y-5,7,2);R(x,'#faf6ec',X+4,Y,9,8);sIcon(x,X+5,Y+1,'env','#ce3a30');R(x,'#2b1d16',X+3,Y+12,11,1)}
+function pwProps(x,m){const mp=pwMap();
+  if(!mp){pwMoto(x,47,9,'#e8443a',0,'box');pwMoto(x,48,9,'#f6ce4a',0,'box');pwMoto(x,59,9,'#2b2b30',0,'helm');pwMoto(x,60,9,'#7fb069',1,'');pwMoto(x,68,9,'#c9b4dc',0,'bag');pwMoto(x,72,9,'#2f6fb5',0,'helm');pwMoto(x,73,9,'#e3ac45',1,'bag')}
+  else{// the post office's own delivery bike, loaded with parcels
+    pwMoto(x,49,9,'#f6ce4a',0,'box')}
+  pwPostBox(x,52,8);plant(x,56,8,1);plant(x,69,8);pot(x,79,8,'#3f8a42');plant(x,46,8);
+  pwCart(x,61,8,'mia');pwStool(x,60*TS+6,8*TS+9,'#e8443a');
+  pwCart(x,71,8,'bm');
+  manhole(x,58,11);manhole(x,70,10);manhole(x,50,22);manhole(x,73,21)}
+function pwTrafficLight(x,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#3a3a40',cx0-1,by-34,3,34);R(x,'#3a3a40',cx0-3,by-2,7,2);R(x,'#f6ce4a',cx0-1,by-12,3,2);R(x,'#2b1d16',cx0-1,by-10,3,1)}
+function pwTrafficHead(f,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14,hx=cx0+(face>0?2:-9),hy=by-46;R(f,'#3a3a40',cx0-1,hy+2,3,12);R(f,'#2b1d16',hx,hy,8,22);R(f,'#3a3a40',hx+1,hy+1,6,20);
+  disc(f,hx+4,hy+4,2,'#5a2020');disc(f,hx+4,hy+10,2,'#5a4a20');disc(f,hx+4,hy+16,2,'#7cf08a');R(f,'#d8ffd8',hx+3,hy+15,1,1);R(f,'#2b1d16',hx-1,hy+1,1,20);R(f,'#2b1d16',hx+8,hy+1,1,20);
+  // a countdown box and the little pedestrian light
+  R(f,'#2b1d16',hx,hy+23,8,7);pwDigits(f,hx+1,hy+24,'25',SG.red)}
+function pwLamps(x,m){let L=(m.lamps||[]).filter(([a,b])=>a>=46);if(!L.length)L=phoMoiLamps();for(const[a,b]of L)lamp(x,a,b)}
+// ---------- signpost "PHỐ MỚI →" at (45,9) ----------
+function pwSignpost(x){const cx0=45*TS+8,by=9*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#4a4740',cx0-2,by-24,3,24);R(x,'#6e6a62',cx0-2,by-24,1,24);R(x,'#4a4740',cx0-3,by-2,7,2)}
+function pwSignpostFront(f){const cx0=45*TS+8,by=9*TS+14,t='PHỐ MỚI',tw=sign7W(t),w=tw+20,X=cx0-26,Y=by-35;
+  R(f,'#00000030',X+2,Y+2,w,14);R(f,SG.ink,X,Y,w,14);R(f,SG.ink,X+w,Y+1,1,12);R(f,SG.ink,X+w+1,Y+2,1,10);R(f,SG.ink,X+w+2,Y+3,1,8);R(f,SG.ink,X+w+3,Y+4,1,6);R(f,SG.ink,X+w+4,Y+5,1,4);
+  R(f,SG.teal,X+1,Y+1,w-1,12);for(let k=0;k<4;k++)R(f,SG.teal,X+w+k,Y+2+k,1,10-2*k);R(f,'#ffffff44',X+1,Y+1,w-1,1);
+  sign7(f,X+4,Y+4,t,SG.white,SG.tealD);const ax=X+tw+8;R(f,SG.white,ax,Y+6,8,2);R(f,SG.white,ax+6,Y+4,1,6);R(f,SG.white,ax+7,Y+5,1,4);R(f,SG.white,ax+8,Y+6,1,2)}
+// ---------- public entry points ----------
+function pwOwnTrees(m){return !(m.trees||[]).some(t=>t[0]>=46)}
+function drawPhoMoi(x,m){if(!m||m.W<80)return;const step=(n,fn)=>{try{fn()}catch(e){console.error('drawPhoMoi '+n,e)}},mp=pwMap();
+  step('streets',()=>pwStreets(x,m));step('corner',()=>pwCorner(x,m));step('shops',()=>pwShops(x));step('petrol',()=>pwPetrol(x));step('lot',()=>pwLot(x,m));
+  step('apts',()=>pwApts(x));step('park',()=>pwPark(x,m));step('coast',()=>pwCoast(x,m));step('props',()=>pwProps(x,m));
+  if(pwOwnTrees(m))step('trees',()=>{for(const[a,b,v]of phoMoiTrees())pwTreeBase(x,a,b,v)});
+  step('lights',()=>{pwTrafficLight(x,61,12,1);pwTrafficLight(x,64,12,-1)});if(!mp)step('lamps',()=>pwLamps(x,m));step('signpost',()=>pwSignpost(x))}
+function drawPhoMoiFront(f,m){if(!m||m.W<80)return;const step=(n,fn)=>{try{fn()}catch(e){console.error('drawPhoMoiFront '+n,e)}},mp=pwMap();
+  step('petrol',()=>pwPetrolFront(f));
+  if(pwOwnTrees(m))step('trees',()=>{for(const[a,b,v]of phoMoiTrees())pwTreeTop(f,a,b,v)});
+  if(!mp){step('palms',()=>{for(const[a,b]of phoMoiPalms())pwPalmTop(f,a,b)});
+    step('umbr',()=>{for(const[a,b]of[[52,27],[71,27]]){const ux=a*TS+8,uy=b*TS+14-30,cols=[a===52?'#2f6fb5':'#3f9a5a','#f4efe4'];for(let k=0;k<8;k++){f.fillStyle=cols[k%2];f.beginPath();f.moveTo(ux,uy-6);f.lineTo(ux-16+k*4,uy+3);f.lineTo(ux-12+k*4,uy+3);f.closePath();f.fill()}R(f,shade(cols[0],.7),ux-16,uy+3,32,2)}})}
+  step('lights',()=>{pwTrafficHead(f,61,12,1);pwTrafficHead(f,64,12,-1)});
+  step('wires',()=>{const base=9*TS+14,P=[46,63,78].map(t=>pwPole(f,t*TS+8,base));
+    for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1];[[0,5,6,'#2a2a30'],[2,6,9,'#3a3a40'],[-3,6,5,'#2a2a30'],[1,13,8,'#33333a'],[4,13,12,'#2a2a30']].forEach(([o,dy,s2,col])=>pwWire(f,a+o,b+dy,c+o,d+dy,s2,col))}
+    pwWire(f,P[0][0],P[0][1]+6,40*TS,P[0][1]+10,5,'#2a2a30');pwWire(f,P[2][0],P[2][1]+6,80*TS,P[2][1]+8,3,'#2a2a30');
+    for(const[p,X2,Y2]of[[0,46*TS+12,4*TS+6],[1,61*TS+6,5*TS],[1,63*TS+10,4*TS+8],[2,79*TS+6,4*TS+6]])pwWire(f,P[p][0],P[p][1]+12,X2,Y2,3,'#33333a');
+    for(const[a,b]of P){disc(f,a+5,b+16,3,'#2a2a30');R(f,'#5a5f6a',a+2,b+18,7,9);R(f,'#7a808c',a+3,b+19,5,2)}
+    const tx0=(P[1][0]+P[2][0])/2;disc(f,tx0,P[1][1]+16,4,'#2a2a30');disc(f,tx0+3,P[1][1]+14,2,'#3a3a40');R(f,'#2a2a30',tx0-1,P[1][1]+20,1,8)});
+  step('signpost',()=>pwSignpostFront(f))}
+
+// ===== v3.3: rebuild the town once every v3.3 file has loaded (owner: PM) =====
+try{MAPS.town=buildTown(MAPS.town.tier||0);bake(MAPS.town)}catch(e){console.error(e)}
+// PM integration: pixel icons for the new Phố Mới symbols, and lines for the four new locals
+try{Object.assign(PXI,{fuel:['.kkkkk....','.kRRRk.kk.','.krrrk..k.','.kwwwk..k.','.krrrk.kk.','.krrrkk...','.krrrk....','.krrrk....','kkkkkkk...','..........'],
+ post:['..........','kkkkkkkkkk','kyyyyyyyyk','kykkkkkkyk','kyyyyyyyyk','kyyyykkkyk','kyyyyyyyyk','kkkkkkkkkk','...kk.....','...kk.....'],
+ atm:['kkkkkkkkkk','kSSSSSSSSk','kSllllllSk','kSllllllSk','kSSSSSSSSk','kSkkkkkkSk','kSSSSSSSSk','kSSgggSSSk','kSSSSSSSSk','kkkkkkkkkk'],
+ cookie:['..kkkkk...','.koooook..','kooNooook.','koooooNok.','kooNooook.','kooooNook.','koNoooook.','.koooook..','..kkkkk...','..........'],
+ rocket:['....kk....','...kwwk...','...kwwk...','..kwllwk..','..kwwwwk..','..kwwwwk..','.kkwwwwkk.','.krkwwkrk.','.k.kyyk.k.','....kk....']});
+ Object.assign(EMAP,{'⛽':'fuel','📮':'post','🏧':'atm','🍪':'cookie','🚀':'rocket'})}catch(e){}
+{const _pc=typeof phoMoiChat==='function'?phoMoiChat:null;if(_pc)phoMoiChat=function(id){const L={vi:{ped1:['Chị Thảo: "Bữa nay bưu cục đông quá trời, ai cũng gửi hàng sale."','Chị Thảo: "Em bán gì trên mạng vậy? Chị đặt thử một món nha."'],ped2:['Chú Năm: "Đường mới rộng ghê, chạy xe máy đã thiệt."','Chú Năm: "Hồi đó chỗ này toàn ruộng rau muống đó con."'],ped3:['Anh Khoa (đang chạy bộ): "Sáng nào cũng chạy một vòng đại lộ!"','Anh Khoa: "Shop em có bán đồ thể thao hông?"'],ped4:['Cô Lan: "Chung cư này nhiều người đặt hàng online lắm, con chịu khó giao nhanh là có mối."','Cô Lan: "Tiệm tiện lợi kia mở 24 giờ, khuya đói thì ghé."']},
+ en:{ped1:['Thảo: "The post office is packed today, everyone\'s shipping their sale orders."','Thảo: "What do you sell online? I\'ll try ordering something."'],ped2:['Uncle Năm: "This new road is so wide, a dream on a motorbike."','Uncle Năm: "This was all water-spinach fields back in the day."'],ped3:['Khoa (jogging): "One lap of the avenue every morning!"','Khoa: "Does your shop sell sportswear?"'],ped4:['Lan: "Lots of people in these apartments order online. Deliver fast and they\'ll be regulars."','Lan: "The mart over there is open 24 hours, handy when you\'re hungry late."']}};
+ const t=(L[LANG]||L.vi)[id];if(t)return[t[Math.floor(Math.random()*t.length)]];return _pc.apply(this,arguments)}}
+// QA B1: on phones the action button sat under the bottom toolbar; lift it above
+document.head.insertAdjacentHTML('beforeend','<style>@media (max-width:620px){#act{bottom:122px!important;right:8px!important;max-width:calc(100vw - 16px);z-index:5}}</style>');
+// QA B2: keep a clear walk from the avenue to the apartment lobby along row 19
+{const _bt=buildTown;buildTown=function(){const m=_bt.apply(this,arguments);try{if(m.W>=80)for(let x=64;x<=72;x++)m.solid[19][x]=false}catch(e){}return m}}
+try{if(MAPS.town.W>=80){for(let x=64;x<=72;x++)MAPS.town.solid[19][x]=false}}catch(e){}
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};

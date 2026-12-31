@@ -250,24 +250,24 @@ const PM=[
 // ---------- engine ----------
 function pmCtx(){return typeof W==='function'?W():null}
 function pmName(w){return T.names[w]||(PMN[w]&&PMN[w][LANG])||w}
-function pmCan(c){const f=c.fx||{};if(f.slot&&S.slots<f.slot)return false;const need=-(f.cash||0)+(f.buy?f.buy*(P0().cost||50000)*(1-(f.credit||0)):0);if(need>0&&G.cash-estBuy()<need)return false;if(f.stock&&f.stock<0&&stockNow()<-f.stock)return false;return true}
+function pmCan(c){const f=c.fx||{},n=WPM(),pc=P0().cost||50000;if(f.slot&&S.slots<f.slot)return false;const need=-(f.cash||0)+(f.buy?f.buy*pc*(1+(f.costUp||0))*(1-(f.credit||0)):0)-(f.cashPerOrder||0)*Math.max(10,lastSold()/n)+(!f.buy&&f.costUp>0?f.costUp*Math.max(60,lastSold())*pc/n*(f.costUp>=.1?Math.min(n,4):1):0)+(f.payDebt&&!f.early?Math.min(f.payDebt[1],owed(f.payDebt[0])):0);if(need>0&&G.cash-estBuy()<need)return false;if(f.stock&&f.stock<0&&P0().stock<-f.stock)return false;return true}
 function pmApply(f,silent){const n=WPM(),wk=f.wks||1,m=G.month,share=Math.min(1,wk/n);
   if(f.slot)use(f.slot);if(f.cash)G.cash+=f.cash;if(f.h)for(const k in f.h){if(k==='tu'||k==='duy'){S.hearts[k]=Math.max(0,Math.min(5,(S.hearts[k]||2)+f.h[k]))}else heart(k,f.h[k])}
   if(f.rating)G.rating=Math.max(0,Math.min(100,G.rating+f.rating));
-  if(f.org)G.mods.push({until:m+(wk>n?Math.ceil(wk/n)-1:0),org:1+f.org*share,pm:1});
+  if(f.org)G.mods.push({until:m+(wk>4?Math.ceil(wk/4)-1:0),org:1+f.org*share,pm:1});
   if(f.rr)G.mods.push({until:m,rr:1+f.rr*4/n,pm:1});
   if(f.marginHit)G.mods.push({until:m,org:1+f.marginHit*.5/n,pm:1}),G.cash-=Math.round(f.marginHit*lastSold()*((D.prods[0]||{}).price||150000)*.25/n);
   if(f.pp){const [k,pts,p]=f.pp;if(Math.random()<(p===undefined?1:p))(S.ppQ||(S.ppQ=[])).push({k,n:pts})}
   if(f.ev)evGet(f.ev);if(f.flag)S.flags[f.flag]=G.month;
   if(f.cap)S.d.packBonus=(S.d.packBonus||0)+f.cap;
-  if(f.stock){const p=P0();p.stock=Math.max(0,p.stock+f.stock);if(f.sellAt&&f.stock<0)G.cash+=Math.round(-f.stock*p.cost*f.sellAt)}
+  if(f.stock){const p=P0(),q=f.stock<0?Math.min(p.stock,-f.stock):0;p.stock=f.stock<0?p.stock-q:p.stock+f.stock;if(f.sellAt&&q)G.cash+=Math.round(q*p.cost*f.sellAt)}
   if(f.buy){const p=P0(),q=f.buy,uc=Math.round(p.cost*(1+(f.costUp||0)));G.cash-=Math.round(q*uc*(1-(f.credit||0)));if(f.credit)(S.pmDebt||(S.pmDebt=[])).push({amt:Math.round(q*uc*f.credit),due:wkIdx()+1});const tot=p.stock*p.cost+q*uc;p.stock+=q;p.cost=Math.round(tot/Math.max(1,p.stock))}
   else if(f.costUp){if(f.costUp<0)S.flags.costDown=G.month;else G.cash-=Math.round(f.costUp*Math.max(60,lastSold())*(P0().cost||50000)/n*(f.costUp>=.1?Math.min(n,4):1))}
   if(f.cancel){const L=LOs();if(L)L.can+=f.cancel}
-  if(f.miss){const L=LOs();if(L){const add=Math.round(Math.max(3,L.arr*f.miss/n));L.late1=(L.late1||0)+add;L.lw=(L.lw||0)+add}}
+  if(f.miss){const L=LOs();if(L){const add=Math.round(Math.max(3,L.arr*f.miss/n));L.late1=(L.late1||0)+add;if(L.picked)L.lw=(L.lw||0)+add;else L.lwX=(L.lwX||0)+add}}
   if(f.noPick)S.noPickW=1;if(f.waive)S.waivedW=1;
   if(f.cashPerOrder)G.cash+=Math.round(f.cashPerOrder*Math.max(10,lastSold()/n));
-  if(f.payDebt){const [k,a]=f.payDebt;try{const v=Math.min(a,owed(k));if(f.early)G.cash-=Math.round(v*.02);payDebt(k,v)}catch(e){}}
+  if(f.payDebt){const [k,a]=f.payDebt;try{const v=Math.min(a,owed(k));if(f.early&&G.cash<v&&G.pending>0){const x=Math.min(G.pending,Math.ceil((v-G.cash)/.98));G.pending-=x;G.cash+=Math.round(x*.98)}payDebt(k,v)}catch(e){}}
   if(f.up)for(const u of f.up){G.up=G.up||{};G.up[u]=1}
   if(f.skill)try{const x=G.xp||(G.xp={});x[f.skill]=(x[f.skill]||0)+2}catch(e){}
   if(f.ifH){const [k,lv]=f.ifH;if(pmH(k)<lv&&!silent)setTimeout(()=>toast(LANG==='vi'?'Không kịp rồi…':'Too late…'),400)}
@@ -276,14 +276,15 @@ function pmApply(f,silent){const n=WPM(),wk=f.wks||1,m=G.month,share=Math.min(1,
 function pmEligible(){const done=S.pmDone||(S.pmDone={}),yr0=Math.floor((G.month-1)/12);return PM.filter(p=>{if(done[p.id]!==undefined&&Math.floor((done[p.id]-1)/12)===yr0)return false;if(p.who==='minh'&&!minhOn())return false;try{return!!p.when()}catch(e){return false}})}
 function pmShow(p){const L=LANG==='vi'?'vi':'en',who=['tung','sau','minh','linh','tu'].includes(p.who)&&T.names[p.who]?p.who:null;(S.pmDone||(S.pmDone={}))[p.id]=G.month;S.pmW=wkIdx();sfx('chime');
   const lines=p[L].map(x=>who?x:`<b>${pmName(p.who)}</b>: ${x}`);
-  say(who,lines,p.ch.map((c,i)=>({t:c[L],dis:!pmCan(c),fn:()=>{pmApply(c.fx||{});const msg=c.after?c.after[L]:'';if(c.next)(S.pmNext||(S.pmNext=[])).push({at:wkIdx()+1,msg:c.next[L],fx:c.next.fx||{}});(S.pmLog||(S.pmLog=[])).push({id:p.id,c:i,m:G.month,w:WK()});if(msg)setTimeout(()=>say(null,[msg]),250);save()}})))}
+  say(who,lines,p.ch.map((c,i)=>({t:c[L],dis:!pmCan(c),fn:()=>{pmApply(c.fx||{});const msg=c.after?c.after[L]:'';if(c.next)(S.pmNext||(S.pmNext=[])).push({at:wkIdx()+1,msg:c.next[L],fx:c.next.fx||{}});(S.pmLog||(S.pmLog=[])).push({id:p.id,c:i,m:G.month,w:WK()});save();if(msg)say(null,[msg])}})))}
 // one moment per game day, once the player has used a slot; and none in the first month's tutorial
 setInterval(()=>{try{if(!S||!G||S.stage!=='day'||UI||$('mg')||AP||CUR==='island')return;if(!S.flags.khai1||G.month<2)return;if(S.pmW===wkIdx()||dayUsed()<1)return;if(S.pmTry===wkIdx())return;S.pmTry=wkIdx();
   if(Math.random()>(WPM()===1?.9:.6))return;const el=pmEligible();if(!el.length)return;pmShow(el[Math.floor(Math.random()*el.length)])}catch(e){console.error(e)}},1500);
 // consequences next week + credit owed to Bà Sáu
-weekHooks.push(()=>{const now=wkIdx(),q=S.pmNext||[];S.pmNext=q.filter(x=>x.at>now);for(const x of q.filter(x=>x.at<=now)){pmApply(x.fx,true);setTimeout(()=>tick('💬 '+x.msg,'w'),2600)}
-  for(const d of (S.pmDebt||[]).filter(d=>d.due<=now)){G.cash-=d.amt;heart('sau',1);setTimeout(()=>toast(LANG==='vi'?`Trả bà Sáu tiền gối đầu: −${money(d.amt)}`:`Paid Mrs Sáu the credit: −${money(d.amt)}`),3200)}S.pmDebt=(S.pmDebt||[]).filter(d=>d.due>now)});
+function pmWeek(){const now=wkIdx(),q=S.pmNext||[];S.pmNext=q.filter(x=>x.at>now);for(const x of q.filter(x=>x.at<=now)){pmApply(x.fx,true);setTimeout(()=>tick('💬 '+x.msg,'w'),2600)}
+  for(const d of (S.pmDebt||[]).filter(d=>d.due<=now)){const v=Math.min(d.amt,Math.max(0,G.cash));G.cash-=v;d.amt-=v;if(d.amt>0)d.due=now+1;else heart('sau',1);setTimeout(()=>toast(LANG==='vi'?`Trả bà Sáu tiền gối đầu: −${money(v)}`:`Paid Mrs Sáu the credit: −${money(v)}`),3200)}S.pmDebt=(S.pmDebt||[]).filter(d=>d.amt>0&&d.due>now)}
+weekHooks.push(pmWeek);
 // lasting perks
-{const _n=nextMonth;nextMonth=function(){const r=_n.apply(this,arguments);try{if(S.flags.tungLoyal)S.d.packBonus=(S.d.packBonus||0)+40*WPM();if(S.flags.minhPiece)S.d.packBonus=(S.d.packBonus||0)+130;if(S.flags.listFix)G.mods.push({until:G.month,org:1.04,pm:1});
+{const _n=nextMonth;nextMonth=function(){const r=_n.apply(this,arguments);try{pmWeek()}catch(e){console.error(e)}try{if(S.flags.tungLoyal)S.d.packBonus=(S.d.packBonus||0)+40*WPM();if(S.flags.minhPiece)S.d.packBonus=(S.d.packBonus||0)+130;if(S.flags.listFix)G.mods.push({until:G.month,org:1.04,pm:1});
   if(S.flags.bulkPack&&G.month-S.flags.bulkPack<=2)G.cash+=Math.round(900*lastSold());if(S.flags.costDown&&G.month-S.flags.costDown<=6)G.cash+=Math.round(.03*Math.max(60,lastSold())*(P0().cost||50000))}catch(e){}return r}}
 for(const l of ['vi','en']){const lb=TX[l].lab||(TX[l].lab={});if(!lb.tu)lb.tu=l==='vi'?'Cô Tư':'Aunt Tư';if(!lb.duy)lb.duy='Duy'}
