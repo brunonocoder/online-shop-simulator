@@ -1273,7 +1273,7 @@ function closeSheet(){UI=false;$('ui').innerHTML='';hud();save()}
 function portrait(c,who,ex){if(!c||!PORT[who])return;const x=c.getContext('2d'),im=(PORTX[who]&&PORTX[who][ex||'n'])||PORT[who];x.imageSmoothingEnabled=false;x.clearRect(0,0,64,64);x.drawImage(im,0,0)}
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
 function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="64" height="64"></canvas><b>${catText(T.names[who])}</b>${hearts(who)}</div>`}
-function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===lines.length-1;
+function say(who,lines,choices,done){let i=0;if(choices&&choices.length&&choices.every(c=>c.dis))choices=[...choices,{t:T.close,fn:()=>{}}];const show=()=>{const last=i===lines.length-1;
   const ln=catText(lines[i]),body=`<div class="dtext">${/<ul>/.test(ln)?`<div class="p">${ln}</div>`:`<p>${ln}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${catText(c.t)}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
   sheet(who?`${body}<div class="dport"><canvas id="pt" width="64" height="64"></canvas><div class="nameplate">${catText(T.names[who])}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
   if(who)portrait($('pt'),who,exprOf(lines[i]));autoHook(ln,!!(last&&choices));
@@ -3877,7 +3877,7 @@ if(NATIVE){
   // 3) Android back button: close what's open, else open the menu, on the title screen leave the app
   try{const App=capPlug('App');App.addListener('backButton',()=>{if($('adfake')||$('mg')||($('cut')&&$('cut').offsetParent))return;
     for(const id of ['helpov','recov']){const o=$(id);if(o&&o.offsetParent){o.remove?o.remove():o.style.display='none';return}}
-    if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean);if(b)b.click();return}
+    if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean)||[...document.querySelectorAll('#ui button.ch:not([disabled])')].find(x=>x.textContent.trim()===T.close);if(b)b.click();return}
     if($('start')&&$('start').style.display!=='none'){if(typeof TVIEW!=='undefined'&&TVIEW!=='title'){TVIEW='title';startScreen();return}App.exitApp();return}try{showMenu20()}catch(e){}})}catch(e){}
   // 4) light haptics on good moments
   try{const H=capPlug('Haptics');let hT=0;const _s=sfx;sfx=function(k){const r=_s.apply(this,arguments);if(['cash','great','win','good'].includes(k)&&performance.now()-hT>400){hT=performance.now();H.impact({style:'LIGHT'}).catch(()=>{})}return r}}catch(e){}
@@ -4103,6 +4103,10 @@ let PXQ=false;const PXOPT={childList:true,subtree:true,characterData:true};const
 const PXON=()=>{try{return localStorage.getItem('oss1-pxi')!=='0'}catch(e){return true}};
 if(PXON()){pxSwap(document.body);pxObs.observe(document.body,PXOPT)}
 document.head.insertAdjacentHTML('beforeend',`<style>span.pxi{display:inline-block;width:1.1em;height:1.1em;line-height:1.1em;overflow:hidden;color:transparent!important;text-shadow:none!important;background:no-repeat center/100% 100%;image-rendering:pixelated;vertical-align:-.18em;margin:0 .05em;font-size:inherit}#ui .phapp small{color:var(--riso-ink,#2b1d16)!important;opacity:1;font-weight:600}.phic span.pxi{width:30px;height:30px;font-size:30px;line-height:30px;vertical-align:middle;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.25))}</style>`);
+
+// Esc on the web: leave a dialog the same way the Android back button does (never skips the month flow)
+addEventListener('keydown',e=>{if(e.key!=='Escape'||$('adfake')||$('mg'))return;for(const id of ['helpov','recov']){const o=$(id);if(o&&o.offsetParent){o.remove?o.remove():o.style.display='none';return}}
+  if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean)||[...document.querySelectorAll('#ui button.ch:not([disabled])')].find(x=>x.textContent.trim()===T.close);if(b){e.preventDefault();b.click()}}});
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};

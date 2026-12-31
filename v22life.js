@@ -118,3 +118,7 @@ let PXQ=false;const PXOPT={childList:true,subtree:true,characterData:true};const
 const PXON=()=>{try{return localStorage.getItem('oss1-pxi')!=='0'}catch(e){return true}};
 if(PXON()){pxSwap(document.body);pxObs.observe(document.body,PXOPT)}
 document.head.insertAdjacentHTML('beforeend',`<style>span.pxi{display:inline-block;width:1.1em;height:1.1em;line-height:1.1em;overflow:hidden;color:transparent!important;text-shadow:none!important;background:no-repeat center/100% 100%;image-rendering:pixelated;vertical-align:-.18em;margin:0 .05em;font-size:inherit}#ui .phapp small{color:var(--riso-ink,#2b1d16)!important;opacity:1;font-weight:600}.phic span.pxi{width:30px;height:30px;font-size:30px;line-height:30px;vertical-align:middle;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.25))}</style>`);
+
+// Esc on the web: leave a dialog the same way the Android back button does (never skips the month flow)
+addEventListener('keydown',e=>{if(e.key!=='Escape'||$('adfake')||$('mg'))return;for(const id of ['helpov','recov']){const o=$(id);if(o&&o.offsetParent){o.remove?o.remove():o.style.display='none';return}}
+  if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean)||[...document.querySelectorAll('#ui button.ch:not([disabled])')].find(x=>x.textContent.trim()===T.close);if(b){e.preventDefault();b.click()}}});

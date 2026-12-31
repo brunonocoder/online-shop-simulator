@@ -19,7 +19,7 @@ if(NATIVE){
   // 3) Android back button: close what's open, else open the menu, on the title screen leave the app
   try{const App=capPlug('App');App.addListener('backButton',()=>{if($('adfake')||$('mg')||($('cut')&&$('cut').offsetParent))return;
     for(const id of ['helpov','recov']){const o=$(id);if(o&&o.offsetParent){o.remove?o.remove():o.style.display='none';return}}
-    if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean);if(b)b.click();return}
+    if(UI&&$('ui').innerHTML){const b=['phb','pok','mx0','rx','phx','gsok'].map($).find(Boolean)||[...document.querySelectorAll('#ui button.ch:not([disabled])')].find(x=>x.textContent.trim()===T.close);if(b)b.click();return}
     if($('start')&&$('start').style.display!=='none'){if(typeof TVIEW!=='undefined'&&TVIEW!=='title'){TVIEW='title';startScreen();return}App.exitApp();return}try{showMenu20()}catch(e){}})}catch(e){}
   // 4) light haptics on good moments
   try{const H=capPlug('Haptics');let hT=0;const _s=sfx;sfx=function(k){const r=_s.apply(this,arguments);if(['cash','great','win','good'].includes(k)&&performance.now()-hT>400){hT=performance.now();H.impact({style:'LIGHT'}).catch(()=>{})}return r}}catch(e){}

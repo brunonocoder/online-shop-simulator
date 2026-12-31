@@ -49,7 +49,7 @@ function closeSheet(){UI=false;$('ui').innerHTML='';hud();save()}
 function portrait(c,who,ex){if(!c||!PORT[who])return;const x=c.getContext('2d'),im=(PORTX[who]&&PORTX[who][ex||'n'])||PORT[who];x.imageSmoothingEnabled=false;x.clearRect(0,0,64,64);x.drawImage(im,0,0)}
 function hearts(who){const h=S.hearts[who];return h!=null?`<small class="hearts">${'♥'.repeat(h)}${'♡'.repeat(Math.max(0,5-h))}</small>`:''}
 function whoLine(who){if(!who)return'';return`<div class="who"><canvas id="pt" width="64" height="64"></canvas><b>${catText(T.names[who])}</b>${hearts(who)}</div>`}
-function say(who,lines,choices,done){let i=0;const show=()=>{const last=i===lines.length-1;
+function say(who,lines,choices,done){let i=0;if(choices&&choices.length&&choices.every(c=>c.dis))choices=[...choices,{t:T.close,fn:()=>{}}];const show=()=>{const last=i===lines.length-1;
   const ln=catText(lines[i]),body=`<div class="dtext">${/<ul>/.test(ln)?`<div class="p">${ln}</div>`:`<p>${ln}</p>`}<div class="btns">${last&&choices?choices.map((c,k)=>`<button class="ch" data-k="${k}" ${c.dis?'disabled':''}>${catText(c.t)}</button>`).join(''):`<button class="go" id="nx">${last?T.ok:T.next} ▸</button>`}</div></div>`;
   sheet(who?`${body}<div class="dport"><canvas id="pt" width="64" height="64"></canvas><div class="nameplate">${catText(T.names[who])}</div>${hearts(who)}</div>`:body,'dlg'+(who?' hasP':''));
   if(who)portrait($('pt'),who,exprOf(lines[i]));autoHook(ln,!!(last&&choices));
