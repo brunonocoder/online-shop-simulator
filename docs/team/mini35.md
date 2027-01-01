@@ -1,0 +1,27 @@
+# v3.5 mini-game fixes — report (mini-game engineer)
+File: `/home/claude/v1/v35mini.js` only. No other files edited. No patches needed from the PM.
+Build `/tmp/mini.html`, syntax OK. Test `/home/claude/tests/t35_mini.py`: 36/36 pass on my build. On a build without v35mini.js (`/tmp/mini_base.html`) it fails the way Gemini described, so every item was reproduced.
+
+## Items
+| # | Item | Status | Notes |
+|---|---|---|---|
+| 1 | SEO 61/100 with no explanation | **FIXED** | Reproduced exactly: "Sunscreen authentic sensitive skin" (EN) scores 61. The formula is `min(1, got/best) − .2·spam − .3·brand`, where `best` = the 4 highest keyword values (vol × a hidden relevance) + 3. A 2-keyword title can't get near 100. The result now shows up to 2 tips: penalties (spam −20 each, brand −30), points lost by not putting the name first, "N characters still free, adding “x” + “y” would make it S/100" (the best subset that fits, found by exhaustive search), the title is full so swap “a” for “b” (S/100), or this is already the best title. Gemini's case now says: *26 characters still free. Adding “moisturising” + “long expiry” would make it 100/100.* The tip model is checked against the game's own number and the tip is hidden if they ever differ. The test checks 30 random titles: 0 mismatches. |
+| 2a | Large empty box before Start (live, photo) | **FIXED** | It was real for every canvas mini-game because mgShell shows the canvas before `build`. The `mgShell` wrapper hides `#mgcv` until Start is clicked (class `mgpre`). Skip and hire now sit right under Start. |
+| 2b | Same comment twice in a row | **FIXED** | It was real: there are 13 lines for 14 comments, picked by pure random. While `liveGame` starts, `V().lvC` is temporarily a Proxy, so no line repeats any of the last 3 comments (at most 3 are on screen at once). The table is restored right after. The test forces `Math.random` to a constant: the old build shows 3 identical comments, mine shows 3 different ones. 3,000 random streams gave 0 repeats. |
+| 2c | No highlight on the targeted comment | **FIXED (partly NOT REAL)** | A highlight already existed: a 1 px gold border on `cur()`. It was easy to miss at phone size. The target now has a lighter card (#62508c), a thicker gold ring that pulses (steady with reduced motion), and a gold ▶ at the left edge. |
+| 2d | Frozen host portrait | **FIXED** | Blink and open-mouth frames are made from the player's own `PORT.me`: a blink every 3.3 s with an occasional double blink, the mouth moves in short bursts and after each answer click. Sheet: `mini35_live_portrait_frames.png`. |
+| 3a | Home photos capped silently | **FIXED** | It was real, with one correction: the home cap is 75, or **81** with the category's matching backdrop (0.75 × 1.08). The result at home now says: *Home lighting caps photos at 75/100 (81 with the matching backdrop). The Photo Studio in town reaches 95–100, the lighthouse on the island 100.* All these numbers come from the v20 multipliers. It also tells you when another backdrop would have scored more, e.g. "Clean white suits this category better (+8%)". |
+| 3b | Focus bar far from the crosshair | **FIXED** | It was real: the bar sat at x=146–154 and the crosshair at x=80 (about 140 CSS px apart on a phone), so the player had to watch two places at once. The bar is replaced by 4 focus brackets around the crosshair. They close in as focus rises and use the same red/yellow/green zones (>.72 green, >.5 yellow), so it is a real improvement. The focus value is read from the game's own marker draw call, so timing and scoring are identical. The brackets have a dark outline, which also makes the aim point readable on the white backdrop (the white crosshair was nearly invisible there). The hint text (VI/EN) now names the focus brackets. |
+
+## How it's done (for the reviewer)
+- Wrappers: `mgShell`, `mgEnd` (adds `o.__m35.tip(html)` lines), `seoGame` (a capture-phase click on `#seook` saves the picked words before `fin`), `liveGame`, `photoGame`.
+- Canvas changes go through `m35Hook`, which overrides `fillRect`/`drawImage`/`fillText` on one game's own 2D context, matched by v20's draw coordinates. The game loop, `cur()`, `snap()` and all scoring are unchanged. **These hooks are fragile:** if someone changes the drawing coordinates in v20 `liveGame`/`photoGame`, the highlight, the portrait animation or the brackets silently stop (the games still work).
+- Everything is drawn on integer logical pixels on the 640×800 canvas with setTransform(4); `getTransform().a===4` is checked in the test.
+- Texts are in VI (Southern) and EN (`M35T`).
+
+## Regression
+- Copies of t32, t16, t17, t172, t20, t113, tv20 and t33_mech were run against `/tmp/mini.html` and against the baseline build. The results are the same or better. The remaining failures are old flaky ones that also happen on the baseline: swim boost, vehicle swerve, fuel speed and pace-1 express. Skip and hire still work (t32, plus photo hire and SEO quick finish in t35). The lens +0.08 still works (t33_mech).
+- Economy: no effect. Only feedback text and visuals changed, and `bot.py` never calls a mini-game, so I did not run a full-year bot.
+
+## Screenshots (`/home/claude/team/shots/`)
+mini35_seo_en.png, mini35_seo_vi.png, mini35_live_prestart.png, mini35_live_target.png, mini35_live_portrait_frames.png, mini35_photo_prestart.png, mini35_photo_brackets.png, mini35_photo_home_en.png, mini35_photo_home_vi.png

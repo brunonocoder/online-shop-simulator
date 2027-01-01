@@ -16,13 +16,19 @@ function mkOrder(P,L){const w=W(),rows=P.rows.filter(r=>r.sold>0),tot=rows.reduc
   const q=Math.random()<.72?1:Math.random()<.8?2:3,pr=Math.random(),pay=pr<.55?'cod':pr<.85?'vi':'card',sr=Math.random(),ship=sr<.7?'f':sr<.93?'s':'x';L.n++;
   return{id:'#'+(24000+G.month*317+L.n),u:rnd(USERS),c:rnd(CITIES[LANG]),q,key,pay,ship,st:'q',t:L.u}}
 function loTick(final,wkEnd){if(!LIVEON()||S.stage!=='day'&&!final)return;if(!final&&(UI||$('mg')))return;const L=LOs(),u=wkEnd?WK()*6/WPM():final?6:moU(),du=final?6:dayUsed();if(!final&&u<=L.u+1e-6)return;
-  const P=loProj(),u0=L.u,tgt=Math.round(P.sold*lcumM(u)),add=Math.max(0,tgt-(L.arr-(L.fs||0))),lostT=Math.round(P.lost*lcumM(u)),lostAdd=Math.max(0,lostT-L.lost);L.u=Math.max(L.u,u);L.arr+=add;L.lost+=lostAdd;const w=W();
-  if(add>0&&!final){const n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(P,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
+  const P=loProj(),u0=L.u;
+  // v3.5b: orders arrive per product along its demand curve until that product's stock is used up; only then do lost orders start (stkFlow35 in v35stock.js)
+  let F=null;try{if(typeof stkFlow35==='function')F=stkFlow35(P,L,u)}catch(e){console.error(e);F=null}
+  if(!F){const tgt=Math.round(P.sold*lcumM(u)),lostT=Math.round(P.lost*lcumM(u));F={add:Math.max(0,tgt-(L.arr-(L.fs||0))),lostAdd:Math.max(0,lostT-L.lost),addK:null,lostK:null,back:null}}
+  const add=F.add,lostAdd=F.lostAdd;L.u=Math.max(L.u,u);L.arr+=add;L.lost=Math.max(0,L.lost+lostAdd-(F.backN||0));const w=W();
+  if(add>0&&!final){const Q=F.addK?{rows:Object.keys(F.addK).map(k=>({key:k,sold:F.addK[k]}))}:P,n=Math.min(add,3+Math.floor(Math.random()*2));for(let i=0;i<n;i++){const o=mkOrder(Q,L);L.feed.unshift(o);tick(w.tkO(o.id,o.u,o.c,o.q,pn(o.key),w.pay[o.pay]),'o')}if(add>n)tick(w.tkMore(add-n),'o');L.feed=L.feed.slice(0,24);sfx('coin');
     if(!S.flags.firstO){S.flags.firstO=1;if(!G.hist.length)setTimeout(()=>{toast(w.first);sfx('great')},500)}}
-  if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
+  if(F.lostK&&!final){const hid=L.hide||{},oo=L.oosK||(L.oosK={});for(const k of Object.keys(F.lostK)){if(hid[k])continue;tick(w.tkLost(F.lostK[k],pn(k)),'w');if(!oo[k]&&!L.ex.some(e=>e.k==='oos')){oo[k]=1;L.oosT=1;addEx(L,'oos',{key:k})}}}
+  else if(lostAdd>0&&!final){const r=P.rows.find(r=>r.lost>0&&!(L.hide||{})[r.key]);if(r){tick(w.tkLost(lostAdd,pn(r.key)),'w');if(!L.oosT){L.oosT=1;addEx(L,'oos',{key:r.key})}}}
+  if(F.back&&!final&&typeof stkBackTick35==='function')stkBackTick35(F.back,F.goneK);
   // order statuses in the feed follow the packing progress
   const pk=packedAt(L,L.u);let left=pk;for(const o of [...L.feed].reverse()){if(o.st==='can')continue;if(left>0&&o.st==='q'){o.st='pk';left--}}
-  if(!L.picked&&du>=4){L.picked=1;const cu=Math.min(L.u,cutU()),a4=(final||wkEnd)&&u>cu?Math.round(P.sold*lcumM(cu)):L.arr,p4=Math.min(a4,packedAt(L,cu)),B=Math.max(0,a4-p4),sh0=L.ship||0;
+  if(!L.picked&&du>=4){L.picked=1;const cu=Math.min(L.u,cutU()),a4=(final||wkEnd)&&u>cu?(F.addK&&typeof stkArrAt35==='function'?Math.min(L.arr,stkArrAt35(P,cu)):Math.round(P.sold*lcumM(cu))):L.arr,p4=Math.min(a4,packedAt(L,cu)),B=Math.max(0,a4-p4),sh0=L.ship||0;
     L.ship=Math.max(sh0,p4);L.sw=L.ship-sh0;L.lw=B+(L.lwX||0);L.lwX=0;L.late1=(L.late1||0)+Math.max(0,B-Math.max(0,(L.bPrev||0)-L.sw));L.bPrev=B;const p4w=L.sw;L.feed.forEach(o=>{if(o.st==='pk')o.st='sh'});
     if(!final&&!wkEnd&&L.arr>0){const who=(S.hearts.tung||0)>0?w.tungN:w.xeN;tick(w.pickCourier(who,p4w,L.lw),'p');toast(w.pickDone(p4w,L.lw));sfx('honk')}}
   if(!final)spawnEx(L,u0,u,add);expireEx(L,final&&!wkEnd)}

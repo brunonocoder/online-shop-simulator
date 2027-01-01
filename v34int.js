@@ -8,8 +8,10 @@
 function i34Cache(){return i34Cache.c||(i34Cache.c={})}
 function i34Mo(){try{return(typeof G!=='undefined'&&G&&typeof cal==='function')?cal():1}catch(e){return 1}}
 function i34Tier(){try{return typeof tierOf==='function'?tierOf():0}catch(e){return 0}}
-function i34Key(){return(typeof LANG!=='undefined'?LANG:'vi')+'|'+i34Mo()+'|'+i34Tier()}
+function i34Key(){return(typeof LANG!=='undefined'?LANG:'vi')+'|'+i34Mo()+'|'+i34Tier()+'|'+i34ShopCat()}
 function i34U(){try{return(typeof S!=='undefined'&&S&&typeof G!=='undefined'&&G&&typeof dayUsed==='function')?dayUsed():1}catch(e){return 1}}
+// reduced motion: the OS setting (juice.js RM is read once at load; this one follows a live change too)
+function i34RM(){try{if(typeof RM!=='undefined'&&RM)return true;const q=i34RM.q||(i34RM.q=matchMedia('(prefers-reduced-motion: reduce)'));return !!q.matches}catch(e){return false}}
 function i34VI(){return typeof LANG==='undefined'||LANG!=='en'}
 function i34Swap(m,key,fn){const i=m.paint.findIndex(p=>String(p).indexOf(key)>=0);if(i>=0)m.paint[i]=fn;else m.paint.push(fn)}
 function i34Solid(m,list){for(let y=2;y<m.H-1;y++)for(let x=1;x<m.W-1;x++)m.solid[y][x]=false;for(const[a,b]of list)if(m.solid[b])m.solid[b][a]=true}
@@ -111,9 +113,10 @@ function i34MarketPaint(x){const W={W:12,H:8};i34WallShade(x,W);
   R(x,'#c9935a',84,86,20,12);R(x,'#b07a44',84,86,20,1);R(x,'#a8743f',90,92,8,1); // flattened carton as a floor mat
   // wall: tubes, goods rack, wall fan, price board, altar, second rack
   i34Tube(x,22,1,34);i34Tube(x,136,1,34);
-  i34MRack(x,16,3,42);i34WallFan(x,60,5);
-  R(x,'#5e3a22',75,3,46,27);R(x,'#2f3b33',76,4,44,25);R(x,'#3a4a40',76,4,44,1);i34MBoard(x,76,4);
-  i34Altar(x,123,8);i34MRack(x,138,3,38);
+  // v3.5: rack | price board | (Bà Sáu, tear-off calendar) | fan | altar | rack — nothing busy sits behind her head
+  i34MRack(x,16,3,26);
+  R(x,'#5e3a22',43,3,50,31);R(x,'#2f3b33',44,4,48,29);R(x,'#3a4a40',44,4,48,1);i34MBoard(x,44,4);
+  i34TearCal(x,98,2);i34WallFan(x,114,5);i34Altar(x,129,8);i34MRack(x,145,3,31);
   // counter with scale, baskets, calculator, notebook, price tags
   i34Sacks(x,1,2,2);i34Crates(x,2,2,2,['#3f9a5a','#e8a02a']);i34Sacks(x,9,2,2);i34Crates(x,10,2,2,['#c0392b','#2f6fb5']);i34Cartons(x,10,3,2);
   i34MCounter(x);
@@ -125,10 +128,29 @@ function i34MRack(x,X,Y,w){R(x,'#00000025',X+1,Y+28,w,2);R(x,'#6a6e78',X,Y,2,29)
       else{bw=7;R(x,'#d8c39a',X+i,yy+3,6,5);R(x,'#b8a27a',X+i,yy+3,6,1);R(x,c,X+i+2,yy+5,2,2)} // small sacks
       i+=bw}
     for(let i=4;i<w-4;i+=11){R(x,'#fffaf0',X+i,yy+8,4,2);R(x,'#c0392b',X+i+1,yy+8,2,1)}}} // price tags on the shelf lip
-function i34MBoard(x,X,Y){const vi=i34VI(),h=vi?'GIÁ SỈ':'PRICES',L=vi?[['GẠO','18'],['ĐƯỜNG','22']]:[['RICE','18'],['SUGAR','22']];
-  // PM (QA v3.4): 8 px line pitch keeps tone marks readable
-  const hw=signW(h);signText(x,X+22-Math.floor(hw/2),Y+4,h,'#ffd35c','#00000060');R(x,'#ffd35c40',X+4,Y+11,36,1);
-  for(let i=0;i<2;i++){const y=Y+15+i*8;signText(x,X+3,y,L[i][0],'#faf6ec',null);i34Dig(x,X+31,y,L[i][1],'#9fe08a');signText(x,X+39,y,'K','#9fe08a',null)}}
+// v3.5: Bà Sáu wholesales the player's own line (cosmetics by default), so the board shows carton tiers for two goods of the
+// shop's category, with the real bulk discounts (tierMult in engine1.js: 300+ units -12%, 1000+ -20%). It hangs left of her
+// spot, clear of her head and the altar.
+function i34ShopCat(){try{return typeof catOf==='function'&&typeof S!=='undefined'&&S?catOf():'beauty'}catch(e){return'beauty'}}
+function i34Sym(x,X,Y,s,col){const D={'+':['...','.1.','111','.1.','...'],'-':['...','...','111','...','...'],'%':['1..1','..1.','..1.','.1..','1..1']};let c0=X;for(const ch of s){const g=D[ch];if(g){g.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='1')R(x,col,c0+i,Y+j,1,1)}));c0+=g[0].length+1}else c0+=i34Dig(x,c0,Y,ch,col)}return c0-X}
+function i34SymW(s){let w=0;for(const ch of s)w+=ch==='%'?5:4;return w-1}
+function i34GoodIco(x,X,Y,k){const r=(c,a,b,w,h)=>R(x,c,X+a,Y+b,w,h);
+  switch(k){
+   case'sun':r('#f28a3a',1,0,3,1);r('#faf6ec',0,1,5,5);r('#f28a3a',1,3,3,2);r('#ffd35c',2,3,1,1);break;      // sunscreen bottle
+   case'lip':r('#e8443a',1,0,3,2);r('#e8c070',1,2,3,1);r('#2a2a30',1,3,3,3);r('#55555f',1,3,1,3);break;      // lipstick
+   case'tee':r('#5aa0e8',0,0,5,2);r('#5aa0e8',1,2,3,4);r('#2f6fb5',2,0,1,1);break;                          // T-shirt
+   case'hood':r('#9aa0aa',1,0,3,1);r('#9aa0aa',0,1,5,5);r('#6a6e78',2,1,1,2);break;                          // hoodie
+   case'kib':r('#c98a52',0,1,5,5);r('#a86d3c',0,1,5,1);r('#faf6ec',1,3,3,2);r('#c98a52',2,3,1,1);break;      // kibble bag
+   case'lit':r('#5aa0e8',0,0,5,6);r('#faf6ec',1,2,3,2);break;                                                 // litter box
+   case'cup':r('#9fe08a',1,0,3,1);r('#3f9a5a',1,1,3,5);r('#9fe08a',1,3,3,1);break;                          // tumbler
+   default:r('#faf6ec',1,1,3,5);r('#ffd35c',2,0,1,1);r('#e8a040',2,1,1,1)}}                                  // candle
+function i34MBoard(x,X,Y){const vi=i34VI(),h=vi?'GIÁ SỈ':'BULK',ic={beauty:['sun','lip'],fashion:['tee','hood'],pet:['kib','lit'],life:['cup','can']}[i34ShopCat()]||['sun','lip'],
+    L=[['300+','-12%'],['1000+','-20%']];
+  const hw=signW(h);signText(x,X+24-Math.floor(hw/2),Y+3,h,'#ffd35c','#00000060');R(x,'#ffd35c40',X+4,Y+10,40,1);
+  for(let i=0;i<2;i++){const y=Y+14+i*8;i34GoodIco(x,X+2,y-1,ic[i]);i34Sym(x,X+9,y,L[i][0],'#faf6ec');i34Sym(x,X+46-i34SymW(L[i][1]),y,L[i][1],'#9fe08a')}}
+// a tear-off calendar (current month) above Bà Sáu's spot (the only thing on the wall behind her head)
+function i34TearCal(x,X,Y){R(x,'#00000025',X+1,Y+1,12,11);R(x,'#c0392b',X,Y,12,3);R(x,'#faf6ec',X,Y+3,12,8);R(x,'#e8e2d0',X,Y+10,12,1);R(x,'#5e3a22',X+5,Y-1,2,1);
+  const d=String(i34Mo());i34Dig(x,X+6-Math.floor((d.length*4-1)/2),Y+4,d,'#c0392b')}
 function i34MCounter(x){const X=32,Y=48,W=128;R(x,'#00000030',X,Y+14,W,3);R(x,'#5e3a22',X,Y+2,W,13);R(x,'#a86d3c',X,Y+2,W,4);R(x,'#c48a52',X,Y+2,W,1);
   R(x,'#3a2a1e',X+2,Y+7,60,7);R(x,'#9fd3e8',X+3,Y+7,58,6);R(x,'#c9ecf8',X+3,Y+7,58,1);for(let i=5;i<58;i+=6){R(x,['#e8443a','#ffd35c','#9fe08a','#f2a0b8','#c98a52'][(i/6|0)%5],X+i,Y+9,4,4)} // glass display
   for(let i=64;i<W;i+=16)R(x,'#4a2a16',X+i,Y+6,1,9);
@@ -213,8 +235,8 @@ function i34StudioPaint(x){const W={W:10,H:8};i34WallShade(x,W);
   m.i34={kind:'room',key:i34Key(),win:[[6,2]],fans:[[80,60,15]],clock:[72,10],lamps:[[56,22,34,'255,214,120'],[75,28,20,'120,220,240']],leds:[[98,41,'#ff5a4a',0],[90,34,'#ffb04a',1]],steam:[]}}catch(e){console.error(e)}return m}}
 {const _b=buildMarket;buildMarket=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'counter(x,2,3,8',i34MarketPaint);
   i34Solid(m,[[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[9,3],[1,6],[2,6],[9,6],[10,6],[10,4],[10,5],[1,2],[2,2],[3,2],[4,2],[5,2],[7,2],[8,2],[9,2],[10,2],[10,3]]);
-  m.front.push(f=>i34MHang(f));m.i34={kind:'market',key:i34Key(),win:[],fans:[],wfan:[66,11],tubes:[[22,1,34,0],[136,1,34,1]],lamps:[[126,12,16,'255,80,60']],leds:[],steam:[]};m.i34.steam=[[123,43],[133,9]]}catch(e){console.error(e)}return m}}
-function i34MHang(f){R(f,'#3a3a3a',16,2,160,1);const items=[[20,'g'],[27,'c'],[34,'b'],[42,'s'],[50,'g'],[140,'b'],[148,'c'],[156,'s'],[164,'g'],[171,'b']];
+  m.front.push(f=>i34MHang(f));m.i34={kind:'market',key:i34Key(),win:[],fans:[],wfan:[120,11],tubes:[[22,1,34,0],[136,1,34,1]],lamps:[[132,12,16,'255,80,60']],leds:[],steam:[]};m.i34.steam=[[123,43],[139,9]]}catch(e){console.error(e)}return m}}
+function i34MHang(f){R(f,'#3a3a3a',16,2,160,1);const items=[[20,'g'],[27,'c'],[34,'b'],[148,'b'],[156,'c'],[164,'s'],[171,'g']]; // v3.5: clear of the price board
   for(const[X,k]of items){R(f,'#5e3a22',X+2,2,1,3);if(k==='g'){for(let i=0;i<3;i++){disc(f,X+2,7+i*3,2,'#f4eede');R(f,'#b89ac8',X+1,7+i*3,1,1)}}
     else if(k==='c'){for(let i=0;i<5;i++)R(f,i%2?'#e8443a':'#c0392b',X+1+(i%2),5+i*2,2,2);R(f,'#3f9a5a',X+2,4,1,1)}
     else if(k==='b'){R(f,'#ffd35c',X,5,6,8);R(f,'#e8443a',X+1,7,4,2);R(f,'#ffffff88',X,5,6,1);R(f,'#ffd35c',X+6,6,5,7);R(f,'#5aa0e8',X+7,8,3,2)}
@@ -230,7 +252,8 @@ function i34MHang(f){R(f,'#3a3a3a',16,2,160,1);const items=[[20,'g'],[27,'c'],[3
   i34Solid(m,[[4,3],[5,3],[2,2],[7,2],[1,2],[1,3],[1,4],[1,5],[1,6],[8,6],[6,5],[7,5],[8,5],[8,3],[8,2],[4,6]]);
   m.i34={kind:'studio',key:i34Key(),win:[],fans:[],clock:[23,9],soft:[[40,14],[120,14]],lamps:[],leds:[],steam:[],rec:[132,4]}}catch(e){console.error(e)}return m}}
 // talk to Bà Sáu across the counter (she used to be reachable only from behind it)
-{const it=ITEMS.find(i=>i.id==='sau');if(it)it.r=Math.max(it.r||0,38)}
+// v3.5: 50 px lets you talk to her from anywhere along the front of the counter (x ~72..136 at row 4), not only dead centre
+{const it=ITEMS.find(i=>i.id==='sau');if(it)it.r=Math.max(it.r||0,50)}
 // the store follows the shop tier; rebuild it on entry when the tier changed
 {const _s=setMap;setMap=function(k){try{if(k==='store'&&MAPS.store&&MAPS.store.i34&&MAPS.store.i34.tier!==i34Tier()){MAPS.store=buildStore();bake(MAPS.store)}}catch(e){}return _s.apply(this,arguments)}}
 
@@ -269,7 +292,7 @@ function i34Over(ts){const m=MP();if(!m||m.outdoor||!m.i34)return;const I=m.i34,
   for(const[x,y,r]of I.fans||[])i34Fan(ts,x,y,r);
   if(I.wfan){const[X,Y]=I.wfan,a=ts/1000*9,pan=Math.sin(ts/2400)*.35;for(let k=0;k<3;k++){const an=a+k*2.0944;cx.globalAlpha=.5;for(let t=1;t<=4;t++)i34P('#7fb0d8',X+Math.cos(an)*t*(1-Math.abs(pan)*.6),Y+Math.sin(an)*t,1.5,1.5)}cx.globalAlpha=1;i34P('#55555f',X-1+pan*2,Y-1,2,2)}
   for(const[x,y]of I.steam||[])for(let k=0;k<3;k++){const ph=((ts/1500)+k/3+x*.01)%1;cx.globalAlpha=(1-ph)*.45;i34P('#ffffff',x+Math.sin(ph*6+k+x)*1.6,y-ph*9,1.5,1.5)}cx.globalAlpha=1;
-  if(I.soft){const fl=(ts%5200)<110;for(const[x,y]of I.soft){i34Glow(x,y,fl?60:22,'255,250,232',fl?.5:.18)}if(fl){cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(0,0,cv.width,cv.height)}}
+  if(I.soft){const fl=!i34RM()&&(ts%5200)<110;for(const[x,y]of I.soft){i34Glow(x,y,fl?60:22,'255,250,232',fl?.5:.18)}if(fl){cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(0,0,cv.width,cv.height)}}
   if(u>=4)for(const[x,y,r,col]of I.lamps||[])i34Glow(x,y,r,col,.22)}
 {const _u=typeof drawUnder==='function'?drawUnder:null;drawUnder=function(ts){if(_u)_u(ts);try{i34Under(ts)}catch(e){}}}
 {const _d=drawFX18;drawFX18=function(ts){_d(ts);try{i34Over(ts)}catch(e){}}}

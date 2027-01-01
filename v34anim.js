@@ -165,7 +165,7 @@ function b34Fish(L,col){const key='f'+L+col;if(BSP34[key])return BSP34[key];cons
   P('#2f5fa0',at(.03),T(at(.03))-6,4,5);P('#244a80',at(.03),T(at(.03))-6,4,1);P('#e8b83a',at(.38),T(at(.38))-4,5,3);P('#c9982a',at(.38),T(at(.38))-4,5,1);
   // mast, stays and squid-fishing lamps
   const mx=at(.5);P('#6b4428',mx,-46,2,T(mx)+46);P('#6b4428',mx-6,-39,14,1);const lamp=(x1,y1)=>{const n=Math.hypot(x1-mx,y1+46);for(let i=0;i<=n;i+=1){const x=Math.round(mx+1+(x1-mx-1)*i/n),y=Math.round(-46+(y1+46)*i/n+Math.sin(Math.PI*i/n)*2);P('#4a3a2e',x,y,1,1);if(i%7===4&&i>5){P('#9aa0aa',x-1,y+1,2,1);P('#fff6cf',x-1,y+2,2,2)}}};lamp(L/2-3,T(L/2-3)-1);lamp(c0+22,cy-15);
-  outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,mx,c0,cy,fx:at(.52)-6})}
+  outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,mx,c0,cy,fx:at(.45)})}
 function b34SailSpr(L){const key='s'+L;if(BSP34[key])return BSP34[key];const K=b34Can(L+12,66,L/2+6,58),P=K.P;
   const T=b34Hull(K,L,{h:8,bow:8,st:5,deck:'#a8743f',rail:'#5a3a22',rows:(r,y,lx)=>r===0?'#3a2414':y>=-2?'#2a241e':r===1?'#c9a06a':(r%2?'#8a5a36':'#7a4a2a')});
   const at=u=>Math.round(-L/2+L*u);{const ex=at(.84),ey=T(ex)+3;P('#f4f1ea',ex,ey,3,2);P('#1a1418',ex+1,ey,2,2);P('#c63b2d',ex,ey-1,3,1)}
@@ -180,8 +180,8 @@ function b34FerrySpr(L){const key='y'+L;if(BSP34[key])return BSP34[key];const K=
   const x0=-L/2+8,x1=L/2-24,w1=x1-x0,wall='#f7f4ec';P(wall,x0,-26,w1,13);P('#e4dfd2',x0,-14,w1,1);P('#2f6fb5',x0,-26,w1,2);
   for(let i=0;i<10;i++){const wx=x0+3+i*8;if(wx+6>x1-1)break;if(i===3||i===7){P('#f4f1ea',wx+1,-22,4,4);P('#e8443a',wx+1,-22,2,2);P('#e8443a',wx+3,-20,2,2);P(wall,wx+2,-21,2,2);continue}if(i===0){P('#3a4a5a',wx,-23,5,9);P('#9aa0aa',wx+3,-19,1,1);continue}P('#24303c',wx,-23,6,6);P('#7fb9d8',wx,-23,6,5);P('#cfeaf6',wx,-23,2,1)}
   P('#d9d4c6',x0-1,-27,w1+2,1);for(let px=x0;px<=x0+54;px+=4)P('#f4f1ea',px,-31,1,4);P('#f4f1ea',x0,-31,55,1);P('#c9c4b8',x0,-29,55,1);
-  for(let i=0;i<19;i++)P(i%2?'#f4f1ea':'#2f6fb5',x0+i*3,-40,3,2);for(let i=0;i<19;i++)P(i%2?'#e4dfd2':'#24477a',x0+i*3+1,-38,1,1);for(const q of[0,27,54])P('#9aa0aa',x0+q,-38,1,8);
-  const wh=x1-20;P(wall,wh,-38,20,11);P('#24303c',wh+2,-36,16,5);for(const q of[2,8,14])P('#7fb9d8',wh+q,-36,4,4);P('#2f6fb5',wh-1,-40,22,2);P('#5a5a66',wh+10,-48,1,8);P('#5a5a66',wh+7,-46,7,1);P('#ffe7a0',wh+10,-49,1,1);
+  for(let i=0;i<19;i++)P(i%2?'#f4f1ea':'#2f6fb5',x0+i*3,-45,3,2);for(let i=0;i<19;i++)P(i%2?'#e4dfd2':'#24477a',x0+i*3+1,-43,1,1);for(const q of[0,27,54])P('#9aa0aa',x0+q,-43,1,12);
+  const wh=x1-20;P(wall,wh,-42,20,15);P('#24303c',wh+2,-40,16,6);for(const q of[2,8,14])P('#7fb9d8',wh+q,-40,4,5);P('#2f6fb5',wh-1,-44,22,2);P('#5a5a66',wh+10,-52,1,8);P('#5a5a66',wh+7,-50,7,1);P('#ffe7a0',wh+10,-53,1,1);
   P('#e8443a',wh-8,-35,4,8);P('#f4f1ea',wh-8,-32,4,2);P('#2a2a30',wh-8,-36,4,1);P('#24477a',L/2-24,-11,10,2);P('#3a3a44',L/2-13,-10,2,3);P('#9aa0aa',-L/2+3,-31,1,18);
   outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,x0,x1,wh})}
 function b34BasketSpr(ph){const key='b'+ph;if(BSP34[key])return BSP34[key];const mk=()=>b34Can(42,28,21,18),bk=mk(),fr=mk(),rx=18,ry=7,y0=-5;
@@ -194,12 +194,37 @@ function b34BeachBoat(x,cx0,cy0,v){const P=(c,a,b,w,h)=>R(x,c,cx0+a,cy0+b,w||1,h
   P('#8a6a42',-9,-1,18,2);P('#6b4a2e',-9,0,18,1);
   if(v<.5){for(let i=0;i<12;i++){const a=i/12*6.28;P(i%2?'#2e6e52':'#3f8f6a',Math.round(Math.cos(a)*4)+2,Math.round(Math.sin(a)*3)+4,2,1)}P('#f0892a',5,4,1,1)}else{P('#2f5fa0',2,2,5,4);P('#244a80',2,2,5,1)}
   P('#8a6a42',8,-11,1,1);for(let k=0;k<10;k++)P('#8a6a42',8+k,-10+Math.round(k*.9),1,1);P('#6b4a2e',16,-3,3,4)}
-// a small person for boats (side view, facing +x; y = where the visible body is cut by the bulwark)
-function b34Man(P,x,y,o,t){const sh=o.shirt||'#c0392b',sk=o.skin||'#c98a5a';P(sh,x-2,y-7,4,7);P(shade(sh,.8),x+1,y-7,1,7);P(sk,x-1,y-10,3,3);P('#2a1c14',x+1,y-9,1,1);
-  if(o.hat==='cap'){P('#2f4f8f',x-1,y-11,3,1);P('#2f4f8f',x+1,y-11,3,1)}else if(o.hat==='hair'){P(o.hair||'#2a1c14',x-1,y-11,3,2);P(o.hair||'#2a1c14',x-2,y-10,1,3)}else{P('#e9dba6',x-3,y-11,7,1);P('#dccb8e',x-2,y-12,5,1);P('#c9b87a',x-1,y-13,3,1)}
-  const arm=(ax,ay)=>{a34Line(P,x,y-6,x+ax,y-6+ay,sh);P(sk,x+ax,y-6+ay,1,1)},pose=o.pose||'stand';
-  if(pose==='cast'){const u=o.u||0;if(u<.35){arm(-3,-4);arm(-2,-5)}else if(u<.55){arm(4,-4);arm(5,-3)}else if(u<.8){arm(4,1);arm(3,2)}else{arm(3,Math.round(Math.sin(t*6)));arm(2,2)}}
-  else if(pose==='wave'){arm(2,-6+Math.round(Math.sin(t*9)));arm(1,4)}else if(pose==='helm'){arm(3,1);arm(3,2)}else if(pose==='paddle'){const a=Math.sin(t*2.2);arm(3,Math.round(a)+1);arm(4,Math.round(a))}else{arm(1,5);arm(0,5)}}
+// ---- boat crews (v3.5): small chibi figures drawn at boat scale, waist-up (the gunwale / rail / basket rim hides the legs) ----
+// One body sprite per look and view (cached), plus two live arms: the far arm behind the body, the near arm in front. 11 px waist to
+// crown (14 px with a nón lá), so a fisherman stands about as tall as the 13 px wheelhouse and ferry passengers fit under the awning.
+const CREW35={};
+function b34MiniSpr(o,view){const key=[o.shirt,o.skin,o.hair,o.hat,o.long?1:0,view].join('|');if(CREW35[key])return CREW35[key];
+  const K=b34Can(15,17,7,15),P=K.P,hr=o.hair||'#2a1c14',sk=o.skin||'#c98a5a',sh=o.shirt||'#c0392b',sd=shade(sh,.78),ck='#e98f7c',ey='#241812';
+  const C={h:hr,s:sk,e:ey,c:ck,t:sh,d:sd,n:shade(sk,.86)};
+  const F=['.hhhhh.','hhhhhhh','hhhhhhh','hsssssh','hsesesh','.csssc.','..nnn..','.ttttt.','.ttttt.','.tdttt.','.ttttd.'],
+        Sd=['.hhhh..','hhhhhh.','hhhhhhs','hhsssss','hhsssen','.hsssss','..nnn..','..tttt.','..ttttt','..tdttt','..tttt.'];
+  const G=view==='f'?F:Sd;G.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=='.')P(C[c],i-3,j-11,1,1)}));
+  if(o.long){P(hr,-4,-8,1,4);P(hr,view==='f'?3:-3,-8,1,4)}
+  if(o.hat==='cap'){P('#2f4f8f',-3,-11,7,2);P('#24406f',-3,-10,7,1);P('#2f4f8f',view==='f'?-1:3,-9,view==='f'?3:2,1)}
+  else if(o.hat!=='hair'){const H=['#c9b87a','#dccb8e','#e9dba6','#e9dba6','#d8c486'];for(let i=0;i<5;i++){const w=1+i*2+(i===4?2:0);P(H[i],-Math.floor(w/2),-15+i,w,1)}P('#a8965e',-5,-10,11,1)} // nón lá
+  outlineC(K.x,15,17,.38);return CREW35[key]=K}
+// x,y = waist (the cut line); o.pose: stand | wave | helm | cast | paddle; o.view 'f' (facing us) or 's' (profile, facing +x)
+function b34Man(P,x,y,o,t){o=o||{};const view=o.view||(o.pose==='helm'||o.pose==='cast'||o.pose==='paddle'?'s':'f'),K=b34MiniSpr(o,view),
+    sh=o.shirt||'#c0392b',sk=o.skin||'#c98a5a',pose=o.pose||'stand';
+  const arm=(sx,sy,ex,ey,far)=>{const sl=far?shade(sh,.7):shade(sh,.88),ss=far?shade(sk,.78):sk,n=Math.max(Math.abs(ex-sx),Math.abs(ey-sy)),k=n>2?1/n:.5,mx=Math.round(sx+(ex-sx)*k),my=Math.round(sy+(ey-sy)*k);
+    const D='rgba(36,20,14,.55)';a34Line(P,mx+(ex>sx?0:1)*0,my+1,ex,ey+1,D);P(D,ex+(ex>=sx?1:-1),ey,1,1);P(sl,sx,sy,1,1);a34Line(P,mx,my,ex,ey,ss);P(ss,ex,ey,1,1)}; // short sleeve, bare forearm, a shaded knuckle so the hand reads on a light shirt
+  let A;// [[sx,sy,ex,ey],[sx,sy,ex,ey]]: far arm first
+  if(view==='f'){const L=[x-3,y-4],Rr=[x+3,y-4];
+    if(pose==='wave'){const w=Math.round(Math.sin(t*9));A=[[...L,x-4,y-1],[...Rr,x+5+w,y-9]]}
+    else if(pose==='stand')A=[[...L,x-4,y-1],[...Rr,x+4,y-1]];
+    else A=[[...L,x-2,y-1],[...Rr,x+2,y-1]]}
+  else{const Sf=[x,y-4],Sn=[x+1,y-4];
+    if(pose==='cast'){const u=o.u||0;A=u<.35?[[...Sf,x-5,y-8],[...Sn,x-6,y-9]]:u<.55?[[...Sf,x+5,y-6],[...Sn,x+5,y-7]]:u<.8?[[...Sf,x+5,y-2],[...Sn,x+6,y-3]]:[[...Sf,x+5,y-3],[...Sn,x+5,y-4+Math.round(Math.sin(t*6))]]}
+    else if(pose==='helm')A=[[...Sf,x+4,y-3],[...Sn,x+4,y-2]];
+    else if(pose==='paddle'){const a=Math.round(Math.sin(t*2.2));A=[[...Sf,x+4+a,y-4],[...Sn,x+3+a,y-3]]}
+    else A=[[...Sf,x+1,y-1],[...Sn,x+2,y-1]]}
+  if(o.legs){const bt=o.bot||'#3b4260';P(bt,x-2,y,2,o.legs);P(bt,x+1,y,2,o.legs);P(shade(bt,.75),x-2,y+o.legs-1,2,1);P(shade(bt,.75),x+1,y+o.legs-1,2,1)}
+  if(view==='s')arm(...A[0],1);cx.drawImage(K.c,x-K.ox,y-K.oy);if(view==='f')arm(...A[0],0);arm(...A[1],0);return A[1]}
 const B34={town:[],island:[],init:0};
 function b34Mk(o){return Object.assign({boat34:1,x:0,dir:1,sc:1,v:0,st:'moor',T:0,ph:Math.random()*20,vmax:11,wk:0,sm:0},o)}
 function b34Init(){if(B34.init)return;B34.init=1;const TWn=(MAPS.town&&MAPS.town.W)||80;
@@ -231,7 +256,7 @@ function b34Upd(b,dt){b.ph+=dt;if(b.kind==='basket'){b.x=b.x0+Math.sin(b.ph*.11)
     if(b.kind==='fish'){b.sm-=dt;if(b.sm<=0){b.sm=.35;const s=b34Fish(b.L,b.col);a34Add({k:'smoke',x:b.x+b.dir*(s.c0+4),y:b.wl+s.cy-20,vx:-b.dir*4,vy:-5,r:1,t:1.8})}}}}
 function b34Tick(dt){if(!S)return;b34Init();for(const k of['town','island'])for(const b of B34[k])b34Upd(b,dt);
   // a swimmer is never inside a hull: slide them out to the nearer side
-  if(PL.swim&&B34[CUR])for(const b of B34[CUR]){const hw=b.kind==='basket'?13:b.L/2*Math.abs(b.sc)+2,sw=PL.y-8;if(Math.abs(PL.x-b.x)>hw)continue;const up=b.kind==='basket'?8:b.kind==='ferry'?34:12,dn=b.kind==='basket'?5:7;// the band behind a hull where a swimmer would be hidden is blocked too
+  if(PL.swim&&B34[CUR])for(const b of B34[CUR]){const hw=b.kind==='basket'?25:b.L/2*Math.abs(b.sc)+2,sw=PL.y-8;if(Math.abs(PL.x-b.x)>hw)continue;const up=b.kind==='basket'?12:b.kind==='ferry'?34:12,dn=b.kind==='basket'?18:7;// v3.5: the basket's footprint includes the sculling oar// the band behind a hull where a swimmer would be hidden is blocked too
     if(sw>b.wl-up&&sw<b.wl+dn){const a=b.wl+dn+8,c=b.wl-up+8;if(free(PL.x,a)&&(sw>=b.wl-5||!free(PL.x,c)))PL.y=a;else if(free(PL.x,c))PL.y=c}}}
 {const _l=lifeUpdate;lifeUpdate=function(dt){_l(dt);try{b34Tick(dt)}catch(e){}}}
 {const _pe=petEnts;petEnts=function(){const o=_pe();try{if(S){b34Init();const L=B34[CUR];if(L)for(const b of L)o.push({k:'pet',p:b,x:b.x,y:b.wl+(b.kind==='basket'?5:8)})}}catch(e){}return o}}
@@ -239,21 +264,32 @@ function b34Draw(b,ts){const t=ts/1000,sx=b.x-camX,sy=b.wl-camY;if(sx<-b.L-30||s
   const bob=Math.sin(b.ph*1.3)*.6,tilt=b.kind==='basket'?Math.sin(b.ph*1.1)*.025:0;
   cx.save();cx.translate(Math.round(sx*SC),Math.round(sy*SC));const P=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(x,y,w||1,h||1)};
   if(b.kind==='basket'){cx.scale(SC,SC);P('rgba(10,40,70,.22)',-17,2,34,2);cx.translate(0,Math.round(bob));cx.rotate(tilt);const s=b34BasketSpr(Math.floor(b.ph*.8)%4);cx.drawImage(s.bk.c,-21,-18);
-    const px=Math.round(Math.sin(b.ph*.15)*2),fl=Math.sin(b.ph*.05)>0?1:-1;cx.save();cx.scale(fl,1);b34Man(P,px,-4,{shirt:b.shirt,pose:'paddle'},t);const a=Math.sin(t*2.2);a34Line(P,px+6,-10+Math.round(a),20+Math.round(a*1.5),3,'#8a6a42');P('#6b4a2e',19+Math.round(a*1.5),3,4,1);cx.restore();
-    cx.drawImage(s.fr.c,-21,-18);cx.restore();if(Math.random()<.02&&CUR===b.map)a34Add({k:'ring',x:b.x+14,y:b.wl+2,r:1,t:.8});return}
+    // the fisher stands in the basket (the front rim hides the legs) and sculls one oar over the rim
+    const px=Math.round(Math.sin(b.ph*.15)*2),fl=Math.sin(b.ph*.05)>0?1:-1,a=Math.round(Math.sin(t*2.2));cx.save();cx.scale(fl,1);b34Man(P,px-2,2,{shirt:b.shirt,pose:'paddle'},t);cx.restore();
+    cx.drawImage(s.fr.c,-21,-18);cx.save();cx.scale(fl,1);a34Line(P,px+1+a,-2,px+16+a,7,'#4a3420');a34Line(P,px+1+a,-3,px+16+a,6,'#c9a266');P('#6b4a2e',px+15+a,7,4,2);P('#8a6a42',px+16+a,7,3,1);cx.restore();
+    cx.restore();if(Math.random()<.02&&CUR===b.map)a34Add({k:'ring',x:b.x+15,y:b.wl+5,r:1,t:.8});return}
   cx.scale(SC*b.sc,SC);P('rgba(10,40,70,.28)',-b.L/2+2,0,b.L-8,2);cx.translate(0,Math.round(bob*2)/2);
+  // crew are drawn unsquashed: a turning hull narrows, the people on it keep their width (and face us when the boat is end-on)
+  const ka=Math.abs(b.sc),crew=(x,y,o,after)=>{const g=b.sc<0?-1:1;cx.save();cx.scale(g/b.sc,1);const X=Math.round(x*ka);if(ka<.45&&o.pose!=='wave')o=Object.assign({},o,{view:'f'});const h=b34Man(P,X,y,o,t);if(after)after(h,ka);cx.restore()};
   if(b.kind==='ferry'){const s=b34FerrySpr(b.L);if(b.id==='ferry'){P('#a8743f',-b.L/2-4,-13,6,2);P('#7a4b2e',-b.L/2-4,-11,6,1);a34Line(P,-b.L/2-3,-12,-b.L/2+3,-12,'#4a3a2e')}cx.drawImage(s.c,-s.ox,-s.oy);
-    // passengers: heads in the windows and three on the upper deck behind the rail
-    const hairs=['#2a1c14','#3b2a20','#5a3a22','#1a1418','#8a5a3a'],sk=['#f1c49a','#d9a06a','#e8b88a'];[1,2,4,5,6,8].forEach((i,k)=>{const wx=s.x0+3+i*8+2,hb=Math.round(Math.sin(t*1.3+k)*.5);P(sk[k%3],wx,-21+hb,3,3);P(hairs[k%5],wx,-22+hb,3,1)});
-    b34Man(P,s.x0+10,-28,{shirt:'#e8443a',hat:'hair',hair:'#2a1c14',skin:'#f1c49a',pose:Math.sin(t*.4)>.6?'wave':'stand'},t);b34Man(P,s.x0+26,-28,{shirt:'#f4f1ea',hat:'cap',skin:'#d9a06a'},t);b34Man(P,s.x0+42,-28,{shirt:'#3f9a5a',hat:'hair',hair:'#5a3a22',skin:'#e8b88a'},t);
-    P('#f4f1ea',s.x0,-31,55,1);P('#2a1c14',s.wh+9,-35,2,2);
+    // passengers: faces in the windows, three standing on the upper deck under the awning (one waves)
+    const hairs=['#2a1c14','#3b2a20','#5a3a22','#1a1418','#8a5a3a'],sk=['#f1c49a','#d9a06a','#e8b88a'],tops=['#e8443a','#2f6fb5','#f4f1ea','#3f9a5a','#e8b83a','#c9b4dc'];
+    {let bits=0;for(let k=0;k<6;k++)if(Math.sin(t*1.3+k*1.7)>.6)bits|=1<<k;const key='yw'+bits;let W=BSP34[key];// the six faces, cached per bob pattern (64 variants at most)
+      if(!W){W=BSP34[key]=b34Can(80,8,0,0);[1,2,4,5,6,8].forEach((i,k)=>{const wx=3+i*8+1,y0=1+((bits>>k)&1);W.P(tops[k],wx,y0+4,4,1);W.P(hairs[k%5],wx,y0,4,1);W.P(hairs[k%5],wx,y0+1,1,2);W.P(sk[k%3],wx+1,y0+1,3,3);W.P('#241812',wx+3,y0+2,1,1)})}
+      cx.drawImage(W.c,s.x0,-24)}
+    crew(s.x0+10,-30,{shirt:'#e8443a',hat:'hair',hair:'#2a1c14',long:1,skin:'#f1c49a',legs:3,bot:'#2f3a5a',pose:Math.sin(t*.4)>.6?'wave':'stand'});crew(s.x0+26,-30,{shirt:'#f4f1ea',hat:'cap',skin:'#d9a06a',legs:3,bot:'#5a4a3a'});crew(s.x0+42,-30,{shirt:'#3f9a5a',hat:'hair',hair:'#5a3a22',skin:'#e8b88a',legs:3,bot:'#3b4260'});
+    for(const q of[8,12,24,28,40,44])P('#f4f1ea',s.x0+q,-31,1,4);P('#f4f1ea',s.x0,-31,55,1);P('#c9c4b8',s.x0,-29,55,1); // the rail in front of them (posts only where people stand)
+    {const wx=s.wh+8;P('#2f4f8f',wx,-40,4,1);P('#2a1c14',wx,-39,1,2);P('#d9a06a',wx+1,-39,3,3);P('#241812',wx+3,-38,1,1);P('#f4f1ea',wx,-36,4,1)} // the captain in the wheelhouse
     for(let i=0;i<6;i++)P('#e8443a',-b.L/2+4+i,-31+Math.round(Math.sin(t*5-i*.8)*.6),1,3)}
-  else if(b.kind==='sail'){const s=b34SailSpr(b.L);cx.drawImage(s.c,-s.ox,-s.oy);b34Man(P,s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:'helm'},t);for(let i=0;i<5;i++)P('#e8443a',s.mx+2+i,-50+Math.round(Math.sin(t*6-i*.9)*.6),1,2)}
-  else{const s=b34Fish(b.L,b.col);cx.drawImage(s.c,-s.ox,-s.oy);P('#2a1c14',s.c0+3,s.cy-9+Math.round(Math.sin(t)*.4),2,2);
+  else if(b.kind==='sail'){const s=b34SailSpr(b.L);cx.drawImage(s.c,-s.ox,-s.oy);
+    crew(s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:'helm'},(h,k)=>{const tx=Math.round((s.fx-9)*k);a34Line(P,h[0],h[1],tx,s.T(s.fx-9)-3,'#5a3a22');P('#3a2414',tx-1,s.T(s.fx-9)-3,2,2)}); // steersman at the tiller
+    for(let i=0;i<5;i++)P('#e8443a',s.mx+2+i,-50+Math.round(Math.sin(t*6-i*.9)*.6),1,2)}
+  else{const s=b34Fish(b.L,b.col);cx.drawImage(s.c,-s.ox,-s.oy);
+    {const wx=s.c0+2,wy=s.cy-10;P('#2a1c14',wx,wy,4,1);P('#2a1c14',wx,wy+1,1,1);P('#c98a5a',wx+1,wy+1,3,2);P('#241812',wx+3,wy+1,1,1);P(shade(b.shirt||'#c0392b',.8),wx,wy+3,4,1)} // the skipper in the wheelhouse window
     for(let i=0;i<7;i++)P('#d8352a',s.mx+2+i,-46+Math.round(Math.sin(t*6-i*.8)*.6),1,4);P('#ffd35c',s.mx+5,-45+Math.round(Math.sin(t*6-2.4)*.6),1,1);
-    const fishing=b.st==='fish',u=((b.ph/6)%1);b34Man(P,s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:fishing?'cast':'stand',u},t);
+    const fishing=b.st==='fish'&&ka>.95,u=((b.ph/6)%1);let hand=null;crew(s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:fishing?'cast':'stand',u},h=>{hand=h});
     if(fishing&&u>.4){const q=Math.min(1,(u-.4)/.2),nx=s.fx+4+q*8,ny=-16+q*20-Math.sin(Math.PI*q)*10,rr=1+q*7;cx.globalAlpha=u<.6?.9:Math.max(0,1-(u-.6)*3);
-      for(let i=0;i<14;i++){const a=i/14*6.28;P('#e8e2d0',Math.round(nx+Math.cos(a)*rr),Math.round(ny+Math.sin(a)*rr*.35),1,1)}cx.globalAlpha=1;if(u>.6)a34Line(P,s.fx+3,s.T(s.fx)-8,Math.round(nx),4,'rgba(232,226,208,.7)')}
+      for(let i=0;i<14;i++){const a=i/14*6.28;P('#e8e2d0',Math.round(nx+Math.cos(a)*rr),Math.round(ny+Math.sin(a)*rr*.35),1,1)}cx.globalAlpha=1;if(u>.6&&hand)a34Line(P,hand[0],hand[1],Math.round(nx),4,'rgba(232,226,208,.7)')}
     if(fishing&&Math.abs(u-.61)<.01&&CUR===b.map)a34Add({k:'ring',x:b.x+b.sc*(s.fx+12),y:b.wl+4,r:3,t:1.2})}
   // the hull sits in the water: a soft water line, plus a bow wave when moving
   cx.translate(0,-Math.round(bob*2)/2);P('rgba(70,140,200,.5)',-b.L/2+2,-1,b.L-9,1);if(b.v>1.5){const f=Math.floor(t*8)%2;P('rgba(255,255,255,.85)',b.L/2-6,-1,5+f,1);P('rgba(255,255,255,.7)',b.L/2-2+f,-2,3,1);P('rgba(255,255,255,.5)',-b.L/2,0,b.L*.7,1)}
@@ -264,17 +300,3 @@ function b34Draw(b,ts){const t=ts/1000,sx=b.x-camX,sy=b.wl-camY;if(sx<-b.L-30||s
 // island: the two old flat basket discs in the water become live baskets with a fisher (restore the water under them)
 {const _bi=buildIsland;buildIsland=function(){const m=_bi.apply(this,arguments);try{m.paint.push(x=>{let g=null;try{g=paintGround(m)}catch(e){}if(g)for(const[a,b]of[[10,19],[22,20]])x.putImageData(g,0,0,a*TS-5,b*TS-5,27,27)})}catch(e){}return m}}
 try{MAPS.island=buildIsland();bake(MAPS.island)}catch(e){console.error(e)}
-
-// PM (QA v3.4): crew, fishermen and ferry passengers were half the player's size and a different style.
-// They now use the same chibi character sprites as the player and townsfolk, cut at the waist by the gunwale.
-const CREW34={};
-function b34CrewSpr(o){const key=[o.shirt,o.skin,o.hair,o.hat].join('|');if(CREW34[key])return CREW34[key];
-  const L={skin:o.skin||'#c98a5a',hair:o.hair||'#2a1c14',style:o.hat==='hair'&&o.long?'long':'short',top:o.shirt||'#c0392b',bot:'#3b4260',shoe:'#3a2a22',outfit:'tee',pst:'swept',sst:'swept'};
-  try{return CREW34[key]=frames(L)}catch(e){return CREW34[key]=null}}
-{const _m=b34Man;b34Man=function(P,x,y,o,t){o=o||{};const fr=b34CrewSpr(o);if(!fr)return _m(P,x,y,o,t);const pose=o.pose||'stand',side=pose==='helm'||pose==='cast'||pose==='paddle';
-  const c=fr[side?2:0][0],top=y-22;cx.drawImage(c,0,0,16,22,x-8,top,16,22);
-  if(o.hat==='cap'){P('#2f4f8f',x-6,top+2,11,3);P('#24406f',x-6,top+4,11,1);P('#2f4f8f',x+4,top+4,5,1)}
-  else if(o.hat!=='hair'){const H=['#c9b87a','#dccb8e','#e9dba6','#e9dba6','#d8c486'];for(let i=0;i<5;i++){const w=3+i*4;P(H[i],x-Math.floor(w/2),top-3+i,w,1)}P('#a8965e',x-9,top+2,19,1)} // nón lá
-  if(pose==='stand')return;const sh=o.shirt||'#c0392b',sk=o.skin||'#c98a5a',k=1.6,arm=(ax,ay)=>{const ex=x+2+Math.round(ax*k),ey=y-7+Math.round(ay*k);a34Line(P,x+2,y-7,ex,ey,sh);a34Line(P,x+2,y-6,ex,ey+1,shade(sh,.8));P(sk,ex,ey,2,2)};
-  if(pose==='cast'){const u=o.u||0;if(u<.35)arm(-3,-4);else if(u<.55)arm(4,-4);else if(u<.8)arm(4,1);else arm(3,Math.round(Math.sin(t*6)))}
-  else if(pose==='wave')arm(2,-6+Math.round(Math.sin(t*9)));else if(pose==='helm')arm(3,1);else if(pose==='paddle'){const a=Math.sin(t*2.2);arm(3,Math.round(a)+1)}}}

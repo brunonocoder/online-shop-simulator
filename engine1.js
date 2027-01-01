@@ -30,7 +30,7 @@ const SETUP={
  home:{caps:[50e6,100e6,200e6,500e6],def:100e6,max:500e6,opex:4e6,slots:3,staffDays:0,own:12,reach:.36,v0:.06,pack:3000},
  shop:{caps:[200e6,500e6,1e9,2e9],def:500e6,max:2e9,opex:25e6,slots:6,staffDays:22,own:9,reach:.8,v0:.08,pack:3000},
  brand:{caps:[1e9,2e9,3e9,5e9],def:2e9,max:5e9,opex:150e6,slots:10,staffDays:70,own:11,reach:1.7,v0:.12,pack:3500}};
-const K={PAY:.06,FIX:3000,TAX:.015,CAMPFEE:.04,WO:.3,HOLD:.02,LIQ:.6,NEWPROD:5e6,R:650,VX:.055,VXCAP:50000,VXB:1.25,RI:2700,
+const K={PAY:.06,FIX:3000,TAX:.015,CAMPFEE:.04,WO:.3,HOLD:.02,LIQ:.6,NEWPROD:5e6,R:650,VX:.04,VXCAP:50000,VXB:1.15,RI:2700,
   EARLY:.02,LIFE0:18,LIFEDROP:.018,LIFEMIN:.5,DRIFT0:6,DRIFT:.004,DRIFTMIN:.85,OWNER:16,DAYRATE:450000,TAXFREE:1e9,COURSE:1e6,STUDIO:2e6};
 const SUP={local:{mult:1,lead:0,moq:5,defect:.03},factory:{mult:.88,lead:1,moq:50,defect:.015},china:{mult:.8,lead:1,moq:20,defect:.05}};
 const tierMult=q=>q<50?1.12:q<100?1.04:q<300?1:q<1000?.88:.8;
@@ -215,6 +215,20 @@ function forecast(s,p,price,disc,join,pg){
   const P=PROD[p.key],m=moy(s.month),camp=CAMP[m],j=camp&&join&&s.pen<6,eff=price*(1-(j?disc:0)),ref=P.ref*drift(s);
   return P.base*SEASON[m-1]*P.season[m-1]*(camp?(j?camp[1]:.85):1)*Math.pow(ref/eff,CATINFO[P.cat].el)*rmult(s)*vis(p,s)*mix(s,p)*life(p)*convMult(s,p)*imprMult(p)*(pg&&pg.vx?K.VXB:1)*(s.ev[s.month]&&s.ev[s.month].id==='tet'?.85:1);}
 function adFrac(roi){return Math.min(1,Math.pow(4/roi,1.3))}
+// v3.5b ads (owner: ads engineer). d.adT: missing/'auto' = target ROAS (spends only while it can hit d.roi), 'search', 'disc' = spend the whole budget.
+// Orders per product follow a smooth curve instead of the old hard cap: almost linear at small budgets, flattening as the budget grows.
+const ADK={man:4,capX:.4,k:2,learn:.15};
+function adSoft(x,C){if(!(x>0)||!(C>0))return 0;const c=C*ADK.capX;return x/Math.pow(1+Math.pow(x/c,ADK.k),1/ADK.k)}
+function adMkt(s,m){try{return typeof mktOf==='function'&&typeof G!=='undefined'&&G&&G.seed===s.seed?mktOf(m):null}catch(e){return null}}
+function adTypeK(s,d,p,camp,ev,mk){const t=d.adT;
+  if(t==='search'){let r=1.12;if(mk==='brand'||mk==='war'||(ev&&ev.id==='rival'))r*=.8;if(camp)r*=.9;if(mk==='viral'||mk==='out')r*=1.1;return{roas:r,cap:.8}}
+  if(t==='disc')return{roas:.78+.08*Math.min(2,p.photo||0)+.1*Math.min(1,(p.reviews||0)/400),cap:1.4};
+  return{roas:1,cap:1}}
+const adMan=d=>d.adT==='search'||d.adT==='disc',adStartB=d=>d.adMid?d.adMid.from:d.budget,adRateOf=d=>d.adMid?d.adMid.to:d.budget;
+// v3.5c knee: the Off..Big chips keep the pre-v3.5b linear orders (min(raw, cap)); only the part of the spend above the Big chip
+// (4× adsLv()[1], game.js:17, same rounding) gets the diminishing-returns curve. adMult is ≤1 so a chip never crosses the knee.
+// The extra spend saturates at +25% of the Big chip's orders (adSoft with C = 0.625× Big's orders): 10× spend brings ~1.25× Big's orders.
+const adKnee=(s,d,c)=>{const B=d.budget*c.adMult,K=4*Math.max(5e5,Math.round(s.opex*.25/5e5)*5e5);return B>K?K/B:1};
 // time: owner days left for actions this month (home owners also do the packing/chat themselves)
 function routineDays(s,orders){return orders/100*(skl(s,'ops')>=3?.6:skl(s,'ops')>=2?.75:1)}
 function ownerDays(s){return SETUP[s.setup].own-(SETUP[s.setup].staffDays?0:routineDays(s,s.lastSold))}
@@ -224,7 +238,7 @@ function actionParts(s,d){const a=d.acts||{},P={restock:0,grow:0,acts:0,ads:0},o
     if(o.seo)P.grow+=DAYS.seo*lf;if(o.photo==='diy')P.grow+=DAYS.photo*lf;if(o.photo==='studio')P.grow+=DAYS.studio;P.grow+=(o.video||0)*DAYS.video*cf});
   const fo=d.focus||{};for(const k in FOCUS)if(fo[k])P.grow+=focusDays(s,k);
   if(a.live)P.acts+=DAYS.live*cf;if(a.care)P.acts+=DAYS.care*(skl(s,'care')>=1?.5:1);if(a.course)P.acts+=DAYS.course;if(a.nego)P.acts+=DAYS.nego;if(a.check)P.acts+=DAYS.check;if(a.mall)P.acts+=DAYS.mall;
-  const ch=s.lastBudget>0&&(Math.abs(d.budget-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if((ch||(d.budget>0&&!s.lastBudget))&&skl(s,'ads')<1)P.ads+=DAYS.adsChange;
+  const b0=adStartB(d),ch=s.lastBudget>0&&(Math.abs(b0-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if((ch||(b0>0&&!s.lastBudget))&&skl(s,'ads')<1)P.ads+=DAYS.adsChange;
   P.ev=s.addDays||0;return P}
 function actionDays(s,d){const P=actionParts(s,d);return P.restock+P.grow+P.acts+P.ads+P.ev}
 function canMall(s){return s.setup==='brand'&&!s.mall&&s.rating>=75&&s.pen<=2&&s.prods.length>=(s.mode==='story'?4:5)}
@@ -254,7 +268,8 @@ function play(s,d){
   const fo=d.focus||{};if(fo.media)c.org*=1.15;c.org*=1+.05*skl(s,'content');if(fo.care){c.rating+=3;c.rr*=.9}
   if(a.live)c.org*=1.25;if(a.care){c.rating+=3;c.rr*=.9}
   // ad learning reset when settings change a lot
-  const adsChanged=s.lastBudget>0&&(Math.abs(d.budget-s.lastBudget)>s.lastBudget*.2||d.roi!==s.lastRoi);if(adsChanged)c.roas*=.85;
+  const adsChanged=s.lastBudget>0&&(Math.abs(adStartB(d)-s.lastBudget)>s.lastBudget*.2||(!adMan(d)&&d.roi!==s.lastRoi)||(s.lastAdT||'auto')!==(d.adT||'auto'));if(adsChanged)c.roas*=1-ADK.learn;
+  const adLrn=d.adMid&&d.adMid.lrn>0?Math.min(1,d.adMid.lrn):0;if(adLrn)c.roas*=1-ADK.learn*adLrn;// a big mid-month change restarts learning for the rest of the month
   // incoming stock arrives
   let arrived=0;s.prods.forEach(p=>{p.incoming=(p.incoming||[]).filter(o=>{if(o.at<=m){const tot=p.stock*p.cost+o.q*o.uc;p.stock+=o.q;p.cost=Math.round(tot/Math.max(1,p.stock));arrived+=o.q;return false}return true})});
   // orders to suppliers
@@ -274,7 +289,7 @@ function play(s,d){
   const season=SEASON[mo-1],mult=camp?(join?camp[1]:.85):1,share=i=>ADSHARE[(d.prods[i]||{}).ads??2];
   const livep=p=>p.live<=m;
   const wsum=s.prods.reduce((x,p,i)=>x+(p.stock>0&&livep(p)?PROD[p.key].base*(.3+vis(p,s))*share(i):0),0);
-  const spend=wsum>0?d.budget*c.adMult*adFrac(d.roi):0;
+  const spend=wsum>0?d.budget*c.adMult*(adMan(d)?1:adFrac(d.roi)):0,adR=adMan(d)?ADK.man:d.roi,mkE=d.adT==='search'?adMkt(s,m):null;
   let tot={gmv:0,netSales:0,fees:0,tax:0,cogs:0,retShip:0,spend:0,hold:0,sold:0,demand:0,lost:0,returns:0,organic:0,adOrders:0,adProfit:0,bulk:0,impr:0,clicks:0};const rows=[];
   // wrong price incident
   let wpLoss=0,wpOrders=0,wpCancel=0,wpCash=0;
@@ -290,9 +305,11 @@ function play(s,d){
     const v=vis(p,s),lf=life(p),on=livep(p)?1:0;
     const organic=(s.mode==='story'?STORYD:1)*on*P.base*season*P.season[mo-1]*mult*Math.pow(ref/u.eff,CATINFO[P.cat].el)*rmult(s)*v*noise*c.org*mix(s,p)*lf*convMult(s,p)*imprMult(p)*tagB*(pg.vx?K.VXB:1)*(1+pm*1.2);
     const sp=p.stock>0&&wsum&&on?spend*P.base*(.3+v)*share(i)/wsum:0;
-    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),roas=d.roi*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(1+.05*skl(s,'ads'))*Math.sqrt(convMult(s,p));
-    const adCap=(s.mode==='story'?STORYD:1)*P.base*season*mult*1.5*rmult(s)*tagB,adOrders=sp>0?Math.min(sp*roas/u.eff,adCap):0;
-    const demand=Math.round(organic+adOrders),sold=Math.min(demand,p.stock),lost=demand-sold,fill=demand?sold/demand:1;
+    const conv=clamp(Math.pow(ref/u.eff,.5),.7,1.3),tk=adTypeK(s,d,p,camp,ev,mkE),roas=adR*tk.roas*rn*conv*(.55+.45*v)*c.roas*(pg.vx?1.1:1)*(.7+.3*lf)*(1+.05*skl(s,'ads'))*Math.sqrt(convMult(s,p));
+    const adCap=(s.mode==='story'?STORYD:1)*P.base*season*mult*1.5*rmult(s)*tagB*tk.cap,adRaw=sp*roas/u.eff,adQ=adKnee(s,d,c),adLin=Math.min(adRaw*adQ,adCap),adOrders=sp>0?adLin+adSoft(adRaw*(1-adQ),Math.max(0,Math.min(adCap-adLin,adLin*.625))):0;
+    // v3.5c: dp.gone = buyers who missed out earlier this month and bought elsewhere (set by the live feed, v35stock.js stkFlow35)
+    // dp.pin = the orders the live feed already showed (set at the close, v35stock.js loFinish): the settlement sells exactly those
+    const dem0=Math.round(organic+adOrders),gone=Math.min(dp.gone||0,dem0),sold=Math.min(dp.pin!=null?dp.pin:dem0-gone,p.stock),demand=Math.max(dem0,sold),lost=(dp.pin!=null&&sold<p.stock)?Math.min(gone,demand-sold):demand-sold,fill=demand?sold/demand:1;
     let bulk=0;if(c.bulk&&!tot.bulk&&p.stock-sold>=c.bulk){bulk=c.bulk;tot.bulk=bulk}
     const spent=sp*fill,rr=u.rr*c.rr,returns=Math.round(sold*rr),restock=Math.round(returns*(1-K.WO));
     const dmg=c.stockSale?Math.round(p.stock*c.stockSale):0;
@@ -334,8 +351,9 @@ function play(s,d){
   const spGain=(s.sp||0)-sp0;if(a.nego)s.negoUntil=m+6;if(a.check){}
   let mallRes=null;if(a.mall&&canMall(s)){s.mall=true;mallRes='ok'}
   if(moy(m)%3===0)s.pen=Math.max(0,s.pen-3);// quarterly partial reset
-  s.lastBudget=d.budget*c.adMult;s.lastRoi=d.roi;s.lastSold=tot.sold;s.addDays=0;
-  const rec={vx:pg.vx,ri:pg.ri,early:!!d.early,m,camp:camp?camp[0]:null,join,disc:join?d.disc:0,budget:d.budget,roi:d.roi,...tot,opex,extra:c.extra+buyFee+studio+course,liqLoss,liqCash,addCost:s.addCost||0,earlyFee,freelance,overDays,needDays:need,availDays:avail,routine,
+  s.lastBudget=(d.adMid&&d.adMid.lOn&&(d.adMid.lf||0)>.5?adStartB(d):adRateOf(d))*c.adMult;// a learning phase started in the second half isn't finished: next month still compares with the old rate
+  s.lastAdT=d.adT||'auto';s.lastRoi=d.roi;s.lastSold=tot.sold;s.addDays=0;
+  const rec={vx:pg.vx,ri:pg.ri,early:!!d.early,m,camp:camp?camp[0]:null,join,disc:join?d.disc:0,budget:d.budget,roi:d.roi,adT:d.adT||'auto',...tot,opex,extra:c.extra+buyFee+studio+course,liqLoss,liqCash,addCost:s.addCost||0,earlyFee,freelance,overDays,needDays:need,availDays:avail,routine,
     spGain,wpLoss,wpOrders,wpCancel,taxRefund,adsChanged,arrived,profit,cashIn,buyCost,frozen,cash:s.cash,pending:s.pending,rating:s.rating,pen:s.pen,mall:s.mall,mallRes,drift:dr,rows,miniNote,
     event:ev?{id:ev.id,choice:ev.choice,res:ev.res,policy:ev.policy}:null,mini:mg||null};
   rec.roasAct=tot.spend?tot.adOrders*(tot.gmv/Math.max(1,tot.sold))/tot.spend:0;

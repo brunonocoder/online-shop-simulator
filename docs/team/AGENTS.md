@@ -108,3 +108,60 @@ The user's requests for this round:
 - Mechanics must not break the economy. Keep each effect small and visible to the player, and explain it in-game (a short help line).
   - The full-year bot must stay in range: normal weekly ~2,400–2,950 orders with debts on time.
   - Run `cp /home/claude/v1/index.html idx_b9.html` only if you build index.html yourself, which you should NOT do. Instead, copy your `/tmp/<role>.html` to `/home/claude/tests/idx_<role>.html` and run a bot against it by copying bot.py and changing its file name.
+
+---
+# v3.5 round: "Gemini review fixes" (brief from the PM, 1 Jan 2027)
+Gemini reviewed v3.4. Its two reports are at `/home/claude/team/gemini35/review.txt` (realism, balance, code bugs, visuals) and `/home/claude/team/gemini35/playthrough.txt` (a first-time player watching a recording of Week 1 → Week 2).
+**Gemini is not always right. For each point in your area: reproduce it first (read the code, or run a Playwright probe).**
+- Fix it only if it's real.
+- In your report, list every point as FIXED, NOT REAL (with why), or DEFERRED (with why).
+
+**Build:** two new files, already in build.py after v34global.js: `v35flow.js` and `v35mini.js`, then v34z.js.
+**Tests and reports:**
+- Tests: `/home/claude/tests/t35_<role>.py`
+- Screenshots: `/home/claude/team/shots/<role>35_*.png`
+- Report: `/home/claude/team/<role>35.md`
+- Build only to `/tmp/<role>.html`.
+
+**Economy:** changes here move the economy. Run a full-year bot on your own build:
+1. Copy `/home/claude/tests/bot.py` to `bot_<role>.py`.
+2. Point it at `/home/claude/tests/idx_<role>.html`.
+3. Run `python3 bot_<role>.py vi phone smartopsw4`.
+
+Targets: normal weekly ~2,400–2,950 orders, debts on time; classic `en desk smartops` ~2,500–3,050. If you can't stay in range, say so in your report with numbers.
+
+## Verified real-world facts (PM checked on the web; use these, not Gemini's numbers)
+- **Shopee VN:**
+  - It stopped Freeship Xtra for regular sellers on 1 Apr 2025; free shipping moved into the mandatory fixed fee and platform-wide freeship vouchers. Freeship Xtra Plus for Mall ended Sep 2025.
+  - Voucher Xtra replaced Hoàn Xu Xtra in 2023. **Voucher Xtra now costs 4% of item value, capped at ₫50,000 per item** (Gemini's 5.5% is wrong). The game has `K.VX=.055` in engine1.js; change it to 0.04.
+  - Co-funded vouchers split the cost 70% Shopee / 30% seller (from 29 Dec 2026).
+  - Infrastructure fee ₫3,000/order.
+- **Shopee SIP (cross-border):** invitation-based, no monthly subscription fee. The seller lists in VND, ships to a domestic hub and is paid in VND. The platform adds a service/logistics markup to the overseas price. Treat ~10–15% as an assumption.
+- **Vietnam-style marketplaces have separate listing pages per shop.** A shared "Buy Box" is Amazon-style. In the game it should only apply to generic catalog goods that several shops also sell, never to the player's exclusive items (island co-op `ISLP_KEYS`) or own-brand items.
+
+## Roles and files
+| Role | Files you own | Job |
+|---|---|---|
+| Promos engineer | `v34market.js`; the `K.VX` constant in engine1.js; the Voucher Xtra checkbox in game.js `showMorning` | Section A (Freeship/Xu/Voucher Xtra realism), B (market balance), C (Promos text in MKX matching MKP numbers; the "stops at month end" state for vf/vm/aff), D (market bugs: mkSetRate Off, affiliate on delivered orders only, follower voucher only for new followers, video triple count, the mkPreview cache key). Plus playthrough part 2 items 2 and 3 (Promos wording). |
+| Global engineer | `v34global.js`, `v33mech.js`. For stock checks in v21.js bulk exceptions, add a wrapper in v34global.js instead of editing v21.js. | Sections A/B/C/D for Global: Buy Box scope and price slope, SIP-style cross-border (no fixed fee, per-order fee, VND payout, a visible net-profit row), warehouse pick-and-pack, the home-pack refund, batch sizes by tier, aged stock from 3 months, fbaPull cash check, warehouse stock not sellable by offers/bulk/rush (`homeStock`), post office counts, cross-border return payout claw-back, offUnit vx, claims only on prepaid orders, Buy Box header vs "See why" sync, Top Seller naming. Playthrough part 2 items 1 and 4. |
+| Art & animation | `v34anim.js`, `v34int.js`, `v34art.js` | Section E: boat crew scale vs cabins and the ferry roof, the 3rd arm, the squash on turn (PM added chibi crews at the end of v34anim.js; rework it), studio flash with reduced motion, Bà Sáu radius, BÁNH MÌ in EN. Playthrough: market board (show cosmetics wholesale items, not rice/sugar; don't sit behind Bà Sáu), the SHOP ONLINE sign before the shop is named, the helmsman on the junk, swimmer vs basket boat. |
+| Flow engineer | `v35flow.js` (new; wrap older functions instead of editing old files; inject CSS from JS as v32.js does) | Playthrough items: sgSync on language click; sticky step bar; Week 1 plan before the shop exists; toast placement over sheets and clearing ambient toasts indoors; Mom's letter stamp and gift toast; "close the month" wording when WPM()>1 and the S.q stuck after startWeek; pack checklist pre-checked; Bà Sáu 2♥ on Day 1 for free; orders before the product is listed; in-transit defects shown too early and the arrival hint; missed pickup math, rain in dry May, the "all on time" toast; Week summary cash line split into stock bought vs the rest; night swim clock rewind. |
+| Mini-game engineer | `v35mini.js` (new; wrap mini.js / v32.js functions) | Playthrough: SEO result tip, live stream (empty box before Start, duplicate comments, a highlight on the targeted comment, portrait blink), photo (home lighting cap shown on the result, focus bar placement). |
+| Code reviewer (after the builders) | read-only | Review every v3.5 change; write `/home/claude/team/review35.md` |
+| QA (after the reviewer) | tests only | Full regression + bots + exploratory; `/home/claude/team/qa35.md` |
+
+---
+# v3.5b: requests from the user after playing (PM, 1 Jan 2027 evening)
+Two new files are in build.py after v35mini.js: `v35stock.js`, then `v35ads.js`.
+The QA pass on v3.5 is done (`/home/claude/team/qa35.md`). The PM fixed the flood penalty, the invitation month label and the toast `pointer-events`.
+
+The user's words:
+- "How can I check stock individually by product? Sometimes during the month I'm told it's out of stock, but at the wholesaler the stock isn't moving, and I have to wait until the end of the month."
+- "No gas but I can still move around."
+- "Why are the ads options so limited? What if I want to run more ads?"
+
+What the PM found in the code:
+- The live order feed (v21.js `loTick`) works from a month forecast, `loProj()`, which calls `play()` on a copy. `p.stock` only drops at month settlement.
+- Lost orders are spread evenly over the month (`P.lost*lcumM(u)`), so out-of-stock notices can fire in week 1 while stock remains.
+- Fuel at 0 only halves the top speed (v33mech.js line ~134).
+- Ads: `adsLv()` in game.js gives [0, b, 2b, 4b] with b ≈ opex×0.25. In engine1.js, `spend=d.budget*c.adMult*adFrac(d.roi)` is split per product, and `adOrders=min(sp*roas/price, adCap)` with adCap ≈ 1.5× base demand, so spend above the cap is wasted. A budget change of more than 20% cuts ROAS ×0.85 (a learning reset).

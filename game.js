@@ -155,10 +155,10 @@ function showMorning(){S.stage='morning';syncD();save();if(S.mailM!==G.month){S.
      <div class="ln"><span>${T.perOrder}</span><b class="${u.contrib>0?'pos':'neg'}">${money(u.contrib)}</b></div>${S.rlog&&S.rlog[p.key]?`<small class="rlog">${rx().rlog(money(S.rlog[p.key].p),S.rlog[p.key].d)}</small>`:''}</div>`}).join('');
   const be=beOf(P0(),D.prods[0].price);
   sheet(`${S.flags.khai1?whoLine('khai'):''}<p><b>${T.plan(cal())}</b>${S.y2?' · '+STx.y2Goal(money(y2Rev())):''}</p>${ev&&ev.policy&&T.ev[ev.id]?`<p class="news">📣 ${T.ev[ev.id]}</p>`:''}${rows}
-   <div class="lbl2">${T.ads}</div><div class="seg4">${T.adsLv.map((l,k)=>`<button data-a="${k}" aria-pressed="${D.budget===L[k]}">${l}<small>${k?money(L[k]):'—'}</small></button>`).join('')}</div>
+   <div class="lbl2">${T.ads}</div><div class="seg4">${T.adsLv.map((l,k)=>`<button data-a="${k}" aria-pressed="${D.budget===L[k]}">${l}<small>${k?money(L[k]):'—'}</small></button>`).join('')}</div>${typeof ad35Html==='function'?ad35Html():''}
    ${isFinite(be)?`<p class="small">${T.be(be.toFixed(1).replace('.0',''))}</p>`:''}
    ${c?`<label class="chk"><input type="checkbox" id="jn" ${D.join?'checked':''}> ${T.join(c[0],Math.round(D.disc*100))}</label>`:''}
-   ${S.flags.vx?`<label class="chk"><input type="checkbox" id="vx" ${D.vx?'checked':''}> ${STx.vxLine}</label>`:''}
+   ${S.flags.vx&&typeof mkVxLine==='function'?mkVxLine():''}
    <div class="btns"><button id="ap" ${planLeft()>0?'':'disabled'}>${T.autoPlan} <small>(${STx.planLeft(planLeft())})</small></button><button class="go" id="sd">${T.startDay}</button></div>${S.y2||G.month>1?`<button id="sdA" style="width:100%;margin-top:6px">${Z().autoDay}</button>`:''}`);
   portrait($('pt'),'khai');
   document.querySelectorAll('[data-pm],[data-pp]').forEach(b=>b.onclick=()=>{const i=+(b.dataset.pm??b.dataset.pp),p=G.prods[i],d=D.prods[i],lo=Math.round(p.cost*1.05/1000)*1000,hi=Math.round(PROD[p.key].ref*1.6/1000)*1000;
@@ -166,7 +166,7 @@ function showMorning(){S.stage='morning';syncD();save();if(S.mailM!==G.month){S.
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{D.budget=L[+b.dataset.a];sfx('tick');showMorning()});
   document.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pq,p=G.prods[i];D.prods[i].price=Math.max(Math.round(p.cost*1.05/1000)*1000,Math.round(refPrice(G,p)*(1+ +b.dataset.f)/1000)*1000);sfx('tick');showMorning()});
   document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{D.prods[+b.dataset.pr].promo=+b.dataset.f;sfx('tick');showMorning()});
-  if($('jn'))$('jn').onchange=e=>{D.join=e.target.checked;showMorning()};if($('vx'))$('vx').onchange=e=>{D.vx=e.target.checked;showMorning()};
+  if($('jn'))$('jn').onchange=e=>{D.join=e.target.checked;showMorning()};
   $('ap').onclick=()=>{if(planLeft()<=0)return;S.flags.plans=(S.flags.plans||0)+1;G.prods.forEach((p,i)=>D.prods[i].price=refPrice(G,p));const be=beOf(P0(),D.prods[0].price),lr=last,weak=lr&&lr.spend>0&&lr.roasAct<be;
     D.budget=!isFinite(be)||weak?0:be<6?L[1]:0;D.roi=isFinite(be)?Math.min(20,Math.ceil(be*1.3*2)/2):5;
     D.join=!!c&&unit(G,P0(),D.prods[0].price,.15,true,{}).contrib>=.5*unit(G,P0(),D.prods[0].price,0,false,{}).contrib;D.disc=.15;sfx('click');toast(STx.planSafe);showMorning()};

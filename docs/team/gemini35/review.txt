@@ -1,0 +1,292 @@
+A. Realism Check (2025–2026 Vietnam / SEA & Global Marketplaces)
+[P1] [EVIDENCE] Freeship+ & Coins+ (v34market.js) teach discontinued 2022–2024 Shopee mechanics while conflicting with D.vx (Voucher Xtra):
+
+Real platform rules (high confidence, official Shopee Vietnam notices): Shopee Vietnam discontinued the standalone Freeship Xtra package for regular sellers on April 1, 2025 (previously 6% capped at ₫50,000/item) and ended Freeship Xtra Plus for Mall sellers on September 8, 2025, folding platform-wide free shipping into mandatory category Fixed Fees (Phí cố định, roughly 1.2%–10%+ by category). Likewise, Hoàn Xu Xtra was phased out in favor of Voucher Xtra, which charges 5.50% per item (8% VAT through Dec 31, 2026) and 5.60% from Jan 1, 2027 (10% VAT), capped at ₫50,000/item, giving buyers direct checkout/Live vouchers up to 25%.
+
+What is misleading in v3.4: The game already has D.vx (Voucher Xtra, 5.5% capped at ₫50k) hidden on the Morning Plan card, while the new Promos tab introduces ultra-cheap Freeship+ (3% capped at ₫6k) and Coins+ (1.5% capped at ₫3.5k). A beginner seller learns that optional shipping/cashback packages cost ~₫3.5k–6k per order instead of the real 4%–6% (up to ₫50k/item) platform package bite.   
+oss-v34-source-for-review.txt
+
+[P1] [EVIDENCE] Buy Now Box (v34global.js) applies Amazon catalog-merging to a SEA shop-centric marketplace—even on your own exclusive products:
+
+Real platform rules (high confidence): Amazon merges identical UPC/ASIN items onto one shared detail page with a single Featured Offer ("Buy Box"). Shopee, TikTok Shop, Lazada, and eBay keep separate listing pages per shop. Even on Amazon, private-label Brand Registered SKUs and exclusive artisan goods do not share a Buy Box with random local shops unless unauthorized counterfeiters/hijackers jump on the ASIN.
+
+What is wrong in v3.4: bbCalc() attaches 2–3 co-sellers (local, dist, resell, grey) to every active SKU from Month 2, including exclusive Coconut Isle co-op products (ISLP_KEYS) and Tier 2 private-label Brand items, penalizing organic traffic when priced above discounters.   
+oss-v34-source-for-review.txt
+
+[P1] [EVIDENCE] Cross-border (v34global.js) mixes Amazon Pro monthly fees with direct FX gambling instead of how SEA cross-border (Shopee SIP) works:
+
+Real platform rules (high confidence for SIP structure; fee range typical industry figure): Under Shopee International Platform (SIP) from Vietnam to Singapore and Malaysia, participation is invitation-based with ₫0 monthly fixed subscription fee; sellers list in VND, hand packed parcels to their regular domestic courier/hub in Vietnam, receive payouts in VND without bearing direct spot-FX swings, and Shopee charges a per-order SIP service/logistics markup (typically around 10%–15% built into the overseas buyer price).
+
+What is misleading in v3.4: GLBX charges fixed monthly channel fees (₫500k SG, ₫400k MY—modeled on Amazon Global Selling's $39.99/month Pro fee) plus a tiny 3%–4% fee and direct ±5%–6% monthly FX payout swings.   
+oss-v34-source-for-review.txt
+
+[P2] [EVIDENCE] Platform Warehouse / Kho Sàn (v34global.js) charges an upfront inbound fee instead of per-order pick-and-pack fulfillment fees, and penalizes "long-term storage" far too early:
+
+Real platform rules (high confidence): Fulfilled by Shopee (Shopee Xử Lý / FBS) and Amazon FBA charge per-order pick-and-pack handling fees plus monthly volume/day storage fees. Aged-inventory surcharges on Amazon FBA historically start at 181+ days (transitioning to unified aged storage tiers in Feb 2027), and FBS surcharges apply to slow-moving stock past 30–90 days depending on tier.
+
+What is wrong in v3.4: fbaSend charges ₫3k/unit upfront on inbound and ₫5k/unit/month aged surcharge after just 2 months, while engine1.js continues charging the seller's own home box-and-tape packing cost (SETUP[s.setup].pack = ₫3,000–3,500) on warehouse-shipped orders, and inbound stock becomes sellable instantaneously with zero receiving lead time.   
+oss-v34-source-for-review.txt
+
+[P2] [EVIDENCE] Follower Voucher, Affiliate, and Money-back Claims miss key operational rules:
+
+Follower Voucher (vf): On Shopee/TikTok Shop, a Follow Prize voucher can only be claimed once per new follower. In mkCost, 22% of all orders redeem vf every month indefinitely, and each use mints 0.9 new followers even from existing buyers.
+
+Affiliate (aff): Real open-plan affiliate commission is paid only on completed, non-returned orders (and excludes VAT/shipping). mkCost charges n * pr * mk.aff on gross sold including returned orders (r.returns), whereas fs and xu correctly use del = sold - returns.
+
+Money-back Claims (claim): Item-Not-Received refund claims only apply to prepaid orders (on COD—55% of orders—an undelivered parcel simply returns to sender for shipping cost, not a ₫235k–470k cash refund from the seller's bank), and platform refunds reverse platform commission rather than charging the seller 100% of gross retail price out of pocket.
+
+Top Seller (trs): Modeled accurately on eBay Top Rated Plus (10% Final Value Fee credit, 90-day evaluation window, low defect/claim threshold), though SEA platforms instead grant Mall / Preferred (Yêu Thích / Yêu Thích+) badges without a 10% commission rebate.
+
+
+oss-v34-source-for-review.txt
+B. Balance & Formula Audit
+[P1] [EVIDENCE] Hard lift caps (+20% conv, +15% units) in mkPlan create silent negative-ROI traps when combining 3+ promos:
+
+In the patched mkPlan, conversion lift is 1 + Math.min(.20, cs) and unit lift is (1 + fol) * (1 + Math.min(.15, u)), while mkCost still charges the uncapped cost of every active program.
+
+In a joined campaign month, Freeship+ (+15%) + Coins+ (+6%) = 21% (already capped at 20%). Turning on Follower Voucher (+5%) adds 0 orders while charging ₫10k on 22% of orders. Similarly, Min-spend tier 1 (+10%) + Affiliate 10% (~+8.5%) = 18.5% (capped at 15%), so adding Buy 2 (-5%) or Add-on (-15%) yields 0 extra units while charging full bundle/add-on discounts.
+
+[P1] [EVIDENCE] Coins+ (xu) swung to "almost always join", while Min-spend ₫15k/₫199k (vmT=0) is a trap on 11 of 16 products:
+
+After the bottom-of-file patch lowered xu to 1.5% / ₫3.5k cap while keeping +6% conversion + +4% follower minting, xu gives 4% conversion per 1% fee (beating Freeship+'s 8% / 2.55% = 3.1× in non-sale months and paying off at any margin above ~18%).
+
+Conversely, for any product priced ≥ ₫199k (mkKind === 1), vmT = 0 (₫15k off ₫199k) gives only +5% lift while charging ₫15k on 45% of all orders (-₫6,750/order average cost vs +₫3,450 lift on a ₫69k-margin item).
+
+Once G.fol hits 2,400 (2400 / 40000 = 0.06 cap, typically by Month 6–7), follower growth stops increasing repeat orders altogether, making the follower bonus of xu and vf dead weight in the second half of the year.
+
+[P1] [EVIDENCE] Kho Sàn is dominated out of use at scale due to the 1 slot per ≤100 units bottleneck:
+
+Sending stock is capped at [20, 50, 100] units per action and always costs 1 time slot. A Small Business / Brand selling 400–600 units/month would burn 4–6 of its 6 monthly slots just shipping inventory to the warehouse, matching global34.md's observation that Kho Sàn barely helped the bot.
+
+[P2] [EVIDENCE] Cross-border (GLBX) is negative-EV for small shops at Month 6 unlock, then "always on" at high volume:
+
+With fix: ₫500k (SG) and ₫400k (MY), a Month 6 shop doing 220 orders/month at ₫235k gets only ~12 SG orders (220 * 0.06 / 1.11): gross price uplift ~₫590k minus 4% XB fee (~₫138k) minus return write-off (~₫70k) minus ₫500k fixed fee = net loss, before even spending 1 time slot to register. At 600+ orders/month (Brand tier), fixed fees become trivial and it stays permanently on.
+
+[P2] [EVIDENCE] Buy Now Box (bbCalc) still penalizes list-price sellers automatically (0.97–0.982×) because dist sellers (0.86–0.94× ref) anchor minP:
+
+Even with grey excluded from minP, dist (0.86–0.94× ref) and cheap local (0.94× ref) remain in el, setting minP ≈ 0.90× ref. At 1.00× ref, 1 - 4*(1/0.90 - 1) = 0.56, losing 0.176 weighted points on price alone—more than full st (0.10) + ful (0.05 advantage for FBA) combined.
+
+
+oss-v34-source-for-review.txt
+Suggested Exact Balance Numbers (v34market.js & v34global.js)
+v34market.js (MKP & mkPlan):
+
+Replace hard abrupt caps (Math.min(.2, cs) / Math.min(.15, u)) with diminishing returns so extra programs never drop to literally 0 lift: conv = 1 + 0.26 * (1 - Math.exp(-cs / 0.22)) and uLift = 0.22 * (1 - Math.exp(-u / 0.18)) [ASSUMPTION].
+
+MKP.fs: {rate: .035, cap: 8000, conv: .08, camp: .15} (requires ~26%+ margin in normal months, ~18%+ in joined campaign months).
+
+MKP.xu: {rate: .02, cap: 4500, conv: .05, fol: .03} (stops strictly dominating fs in non-sale months).
+
+MKP.fol: {per: 60000, max: .09} (prevents hitting the follower ceiling halfway through Year 1).
+
+MKP.vf: cap eligible redemptions to new buyers/followers (use: .14, amt: 10000, conv: .045, folG: 1.0 per voucher).
+
+mkCost Affiliate: base n on delivered orders del instead of sold, with MKP.aff = {k: .13, s: .08, attr: 2.2, ramp: .6, linh: .02}.
+
+v34global.js (GLBF, GLBX, GLBB):
+
+fbaSend batch sizes: scale buttons by tier (tierOf() === 0 ? [30, 75, 150] : tierOf() === 1 ? [100, 250, 500] : [250, 500, 1000]), lower GLBF.inb from 3000 → 1000 (inbound shipping), add GLBF.pick = 2500 per fbaSold unit at settlement (while refunding SETUP[s.setup].pack on fbaSold), and trigger GLBF.lt (₫4,000) at m - b.m >= 3 (90+ days) instead of 2 months.
+
+GLBX: lower monthly fixed channel fee to sg.fix = 200000, my.fix = 150000 and raise per-order cross-border fee to sg.fee = .07, my.fee = .06 so Month 6 shops (~200 orders) can profitably test 1 market without an artificial ₫500k wall.
+
+bbCalc: exclude ISLP_KEYS and Tier 2 private-label Brand SKUs (unless resell co-sellers are active), exclude dist bulk wholesalers from retail minP alongside grey, and soften price slope from 4 to 3 (cl(1 - 3*(a.price/minP - 1), 0, 1)).
+
+C. Decision Quality & First-Time Player Clarity
+[P1] [EVIDENCE] Promos tab card descriptions display the old pre-patch numbers (v34market.js lines 16–20, 37–41 vs lines 148–150):
+
+The PM updated MKP at the bottom of v34market.js without updating MKX.vi or MKX.en:
+
+Freeship+ text promises +12% (+20% sale months); actual code gives +8% (+15% only if you joined the sale).
+
+Coins+ text states 2.5% fee up to ₫5k; actual code charges 1.5% up to ₫3.5k.
+
+Follower voucher text states ~15% of orders use it; actual code charges 22%.
+
+Buy 2, save 5% text states 1/5 of buyers, +8% units; actual code charges 1/4 (25%) of units for +6% lift.
+
+[P1] [EVIDENCE] Voucher (vf, vm) and Affiliate (aff) cards hide their "Stops at month end" cancellation state (v34market.js lines 106–107, 121):
+
+In saPromo(), card() renders mkBtn(k) only when body === undefined. For vf, vm, and aff, body is passed, so the "Stops at month end · Keep" button is omitted! When a player taps Off in week 2+, mkSetQ sets m.end[k] = 1 and restores m.q[k] = q0, leaving 300 highlighted green with zero visual indication that cancellation is scheduled—tapping Off again thinking it failed toggles m.end[k] back to 0.
+
+[P2] [EVIDENCE] Cross-border and Kho Sàn give no net-profit preview before spending time slots (v34global.js lines 117–128):
+
+Unlike saPromo() (which shows Extra orders / Fees / Extra profit on every card), GLBS === 'xb' shows raw multipliers (+6%, ×1.22, +4%, ~5%) and buries the ₫500k / ₫400k fixed monthly fee in the collapsed "How it works" paragraph (t.xbHelp), never showing it in the card's .ln rows. First-time players cannot tell at a glance that turning on SG + MY costs ₫900k/month fixed overhead before a single parcel ships.
+
+[P2] [EVIDENCE] Duplicate shipping/voucher concepts confuse new players (engine1.js vs v34market.js vs v34global.js):
+
+A player now encounters two Xtra packages in different menus (Voucher Xtra checkbox on the Morning Plan card vs Freeship+ and Coins+ in Seller Hub → Promos) and two trust badges (Shop Uy Tín in Metrics vs Người bán uy tín / Top Seller in Global).
+
+
+oss-v34-source-for-review.txt
+D. Confirmed Code Bugs (With Exact Repro & Fix)
+[P1] [EVIDENCE] Tapping "Off" on Affiliate mid-month wipes m.aff = 0 immediately instead of running to month-end (v34market.js, mkSetRate, line 107):
+
+Repro: Join Affiliate at 10% in Week 1. Advance to Week 2 (same === false). Open Seller Hub → Promos → tap Off under Affiliate. m.aff is overwritten to 0 before mkLeave('aff') sets m.end.aff = 1. Both lift and commission drop to 0 mid-month, Off highlights as active while m.on.aff remains > 0, and tapping Off again clears m.end.aff into a broken 0%-rate active state.   
+oss-v34-source-for-review.txt
+
+Exact fix (v34market.js line 107):
+
+JavaScript
+function mkSetRate(r){const m=mkD(),r0=m.aff;m.aff=r;m.linh=S&&S.flags&&S.flags.linh&&(S.hearts.linh||0)>=1?1:0;if(r>0){if(!(m.on.aff>0))mkJoin('aff');m.end.aff=0}else if(m.on.aff>0){mkLeave('aff');if(!(m.on.aff>0))m.aff=0;else m.aff=r0}}
+(Also render ${body!==undefined&&(m.on[k]>0&&m.end[k])?mkBtn(k):''} inside card() so vf, vm, and aff visibly display "Stops at month end · Keep".)
+
+[P1] [EVIDENCE] Cross-border returns in glbSettle let the seller keep the full domestic payout on refunded overseas orders (v34global.js, glbSettle, lines 73–76):
+
+Repro: Activate Singapore (sg), sell 100 orders at ₫200k (u = 6 SG orders, nr = 1 returned). Because u is part of row.sold in engine1.js, play() already credited (u - domestic_ret) * row.price * (1 - feeRate) to netSales and cashIn. In glbSettle, o.up only withholds the markup (pr - row.price) on nr, never clawing back nr * row.price * (1 - feeRate) that play() already paid the seller.   
+oss-v34-source-for-review.txt
+
+Exact fix (v34global.js lines 75–76): Deduct the unreturned domestic keep nr * row.price * (1 - comOf(s, p) - K.PAY - K.TAX) in o.loss (on top of the lost unrecovered COGS share), or subtract nr * row.price * 0.8 from o.up:
+
+JavaScript
+const pObj=s.prods.find(x=>x.key===k)||{cost:0,key:k},keepD=row.price*(1-comOf(s,pObj)-K.PAY-K.TAX);
+o.up+=Math.round((u-nr)*(pr-row.price)-nr*keepD);
+o.loss+=Math.round(nr*pObj.cost*(1-K.WO));
+[P1] [EVIDENCE] Post Office self-drop (pmPost / pmDrop) counts Platform Warehouse orders as unshipped home parcels and miscalculates glbOwnN on repeat visits (v33mech.js lines 31–44 & v34global.js line 153):
+
+Repro A: Put 100% of stock in Kho Sàn (S.glb.fsh = 1), pack 0 home parcels, let 50 orders arrive (L.ship = 0). Visit Post Office: pmPostN() returns 50 (because capSplit adds glbFbaOrd to packedAt). Click "🚀 Send 50 orders express (1 slot, ₫0)" → spends 1 slot shipping warehouse orders for ₫0 express fee and clears all express exceptions.   
+oss-v34-source-for-review.txt
+
+Repro B: With fsh = 0.5, visit Post Office in Week 1 (20 home + 20 FBA → L.ship = 40). Visit again in Week 2 when L.arr = 100 (f = 50 total FBA, 50 total home → n = pmPostN() = 60, of which 30 are FBA and 30 are home). glbOwnN(60) computes left = f - L.ship = 50 - 40 = 10 instead of 30, charging Express fees on 50 orders (20 FBA orders overcharged).   
+oss-v34-source-for-review.txt
+
+Exact fix (v34global.js line 153 & v33mech.js line 31): Track cumulative FBA-shipped count L.fbaShip separately from home L.ship, or exclude glbFbaOrd(L) from pmPostN():
+
+JavaScript
+// v33mech.js:
+function pmPostN(){const L=LIVEON()?LOs():null;if(!L)return 0;const fb=typeof glbFbaOrd==='function'?glbFbaOrd(L):0;return Math.max(0,(packedAt(L,L.u)-fb)-(L.homeShip||0))}
+// In pmDrop, increment L.homeShip=(L.homeShip||0)+n and set L.ship=(L.homeShip)+(typeof glbFbaOrd==='function'?glbFbaOrd(L):0), charging PM_EXP*n directly.
+[P1] [EVIDENCE] Off-platform / Offer / Rush sales steal inventory out of Kho Sàn without removal fees (v34global.js line 99, v21.js line 77, v33mech.js line 75):
+
+Repro: Have 20 units of p.stock, send all 20 to Kho Sàn (home = 0, fbaN = 20). Trigger a Best Offer (glbSell), wholesale bulk enquiry, or Phố Mới apartment rush order (pmExDone). Each checks p.stock >= q (which is 20, ignoring that home === 0!), decrements p.stock, and fbaClamp() silently deletes q units from S.glb.fba for free.   
+oss-v34-source-for-review.txt
+
+Exact fix: Define const homeStock = p => Math.max(0, p.stock - (typeof fbaN === 'function' ? fbaN(p.key) : 0)); and check homeStock(p) >= q in glbSell, pmExOK/pmExDone, and bulk exceptions.
+
+[P2] [EVIDENCE] fbaPull lacks a cash check and can push G.cash negative mid-day (v34global.js, fbaPull, line 62):
+
+Repro: Have 100 units in Kho Sàn (fee = ₫200k) and ₫50k spare cash (G.cash - estBuy() = ₫50k). Tap "Pull all back" → G.cash -= 200000 executes unconditionally, leaving negative available cash.   
+oss-v34-source-for-review.txt
+
+Exact fix (v34global.js line 62):
+
+JavaScript
+const fee=n*GLBF.rm;if(G.cash-estBuy()<fee){toast(T.noCash);return null}G.cash-=fee;
+[P2] [EVIDENCE] mkMonthEnd triple-counts filmed videos when awarding followers (v34market.js, mkMonthEnd, line 139):
+
+Repro: Film 1 short video on the laptop (S.d.video = 1, D.focus.media = 1) or 3 videos (S.d.video = 3, D.focus.media = 1, D.prods[0].video = 2). mkMonthEnd sums d.video + 2 + D.prods[0].video, awarding followers for 3 to 7 videos instead of 1 to 3.   
+oss-v34-source-for-review.txt
+
+Exact fix (v34market.js line 139):
+
+JavaScript
+const vids=Math.max(d.video||0,(D.focus&&D.focus.media?1:0)+(D.prods||[]).reduce((a,o)=>a+((o&&o.video)||0),0));
+[P2] [EVIDENCE] glbBody Buy Box card header reads cached glb().bb while "See why" reads live bbCalc(i) (v34global.js, glbBody, lines 113–116):
+
+Repro: Start a week losing the Buy Box (s.st = 'lose'). Lower your price or add a promo in Morning/Shop, then open Seller Hub → Global → Buy Now Box. The card header still says "<Rival> holds the box · You get ~12%" (stale s), while expanding "See why" directly below shows your score beating the rival and tip "Keep your price… to keep the box" (r.weak === 'ok').   
+oss-v34-source-for-review.txt
+
+Exact fix: Call glbRefresh(true) when price/promo changes, or render both header and table from r (const s = r; glb().bb[p.key] = {m, st:r.st, share:r.share, f:r.f, hold:r.hold, w:r.w};).
+
+[P2] [EVIDENCE] mkPreview() cache key MKPVK misses p.photo, p.seo, p.vid, and p.glb.f (v34market.js, mkPreview, line 113):
+
+Repro: Open Promos tab (caches MKPV), then send stock to Kho Sàn or finish a Photo/SEO mini-game without changing p.stock or D, and reopen Promos in the same 0.1 time-unit window: MKPVK matches and shows outdated profit estimates.   
+oss-v34-source-for-review.txt
+
+Exact fix: Append G.prods.map(p=>[p.stock,p.seo||0,p.photo||0,p.glb&&p.glb.f||1].join(':')).join(',') to MKPVK.
+
+[P3] [EVIDENCE] offUnit omits {vx: !!D.vx} (v34global.js, line 95):
+
+Repro: Unlock Voucher Xtra (D.vx = true), open a Best Offer card: offUnit calculates per-unit profit without the 5.5% Voucher Xtra fee, overstating profit and over-crediting G.cash on sale.   
+oss-v34-source-for-review.txt
+
+Exact fix: return Math.round(unit(G,p,price,0,false,{vx:!!(D&&D.vx)}).contrib);
+
+E. Visuals, Animation & Small-Screen Feel (390 px Phone)
+[P1] [EVIDENCE] Chibi boat-crew override (b34Man at bottom of v34anim.js) pierces straight through the Ferry's awning roof, towers over the fishing cabin, and draws 3-armed people:
+
+Roof clipping: In b34FerrySpr, the upper-deck floor is y = -27 and the blue-and-white sun awning is at y = -40. b34Draw places three upper-deck passengers at y = -28; the new chibi override draws a 22 px sprite (top = -28 - 22 = -50), pushing all three passengers' heads 10 pixels above the solid awning roof.   
+oss-v34-source-for-review.txt
+
+Scale mismatch on fishing boats: On b34Fish, the wheelhouse cabin is 13 px tall (cy - 15 ≈ -24), while the chibi fisherman at s.fx reaches y = -33 (-36 with nón lá), towering a full head above the boat's wheelhouse.   
+oss-v34-source-for-review.txt
+
+Three arms & turn squashing: frames(L) already draws both arms at the character's sides (drawChar rows 16..22, included in the 0..22 crop), and b34Man draws an extra animated a34Line arm on top—giving every rower, fisherman, and waving passenger three arms! In addition, during b.st === 'turn', cx.scale(SC * b.sc, SC) squashes b.sc down to 0.02, flattening the chibi crew to paper-thin slivers.   
+oss-v34-source-for-review.txt
+
+Fix: Crop c above the arms or paint over the static side arm before drawing the animated arm (or scale crew at 0.72×—~15–16 px waist-up—so passengers sit cleanly under y = -40 on the ferry and below the wheelhouse roof on fishing boats).
+
+[P2] [EVIDENCE] Seller Hub now crams 8 tabs into a ~308 px phone viewport (.satabs), plus 4 nested sub-tabs under Global (v34market.js, v34global.js, v21w.js):
+
+With Orders, To handle, Metrics, Flash (v3.3), Compliance (v3.3), Promos, Wallet, AM, and Global sharing one horizontal .satabs strip (padding: 6px 8px; font-size: 14px; flex: 1 0 auto), right-hand tabs (AM, Global) overflow into hidden horizontal scroll on 390 px phones whenever badge pills (<em>2</em>) or English labels render, with no scroll fade cue. Merging Promos + Flash or grouping Seller Hub into a 2×4 pill grid / compact icon+label bar avoids hidden tabs.
+
+
+oss-v34-source-for-review.txt
+[P2] [EVIDENCE] Studio full-screen white strobe ignores prefers-reduced-motion (v34int.js, i34Over, line 224):
+
+Every 5.2 s inside the Photo Studio, cx.fillRect(0, 0, cv.width, cv.height) flashes the entire screen rgba(255,255,255,.18) without checking RM (prefers-reduced-motion: reduce). Guard the flash with const fl = !RM && (ts % 5200) < 110;.
+
+
+oss-v34-source-for-review.txt
+[P3] [EVIDENCE] Bà Sáu counter interaction sweet-spot is razor-thin (v34int.js, line 191) & BÁNH MÌ stays accented in EN (v34art.js, line 8):
+
+sau is at (6, 2) (cy = 34) behind a solid counter at y = 3; the player stands at y = 4 (PL.y - 8 = 70, vertical distance 36 px). With it.r = 38, shifting just 13 px left or right along the counter (Math.hypot(13, 36) = 38.3 > 38) drops the ▶ Bà Sáu prompt. Bump it.r to 44.
+
+In sgDict(), 'BÁNH MÌ':['BÁNH MÌ'] keeps Vietnamese diacritics in English mode while 'CHỢ SỈ BÀ SÁU' becomes unaccented 'BA SAU WHOLESALE'; use 'BANH MI' (or 'BAKERY') for consistency.
+
+
+oss-v34-source-for-review.txt
+F. Top 5 Real Seller Mechanics to Add Next (Solo-Seller Year Fit)
+Product Variants / Hero-SKU Price-Anchor Trap (Shopee / TikTok Shop / Lazada):
+
+What real sellers do: List a cheap variant (e.g., Mini 10ml / Refill — ₫59k) alongside the main full-size SKU (Full 50ml — ₫235k) so search results display "₫59k" and drive huge click-through (CTR). If the price ratio exceeds platform rules (typically > 5× between cheapest and priciest variant on Shopee/TikTok) or the cheap variant is perpetually 0 stock, the listing gets de-ranked or hit with 1–2 misleading-listing penalty points.
+
+Player decision & numbers: Toggle a Mini/Trial Variant per SKU in Morning Plan: +14% search clicks (imprMult), 25% of orders shift to the mini variant (0.35× price, 0.40× cost—thinner cash per order, same ₫3k fixed order fee!). Setting mini stock to 0 while keeping the price anchor risks a weekly bot scan (+2 penalty points). Connects directly to searchApp price rank, ORDFEE squeeze, and S.pp compliance.
+
+Shop Live Flash-Drop / Loss-Leader Pin ("Deal Mồi 1K / 9K Giờ Vàng" — TikTok Shop & Shopee Live):
+
+What real sellers do: During a livestream, pin 20–50 units of a shock loss-leader (₫9k or 50% off) for 60 seconds to spike concurrent viewers and algorithm room-weight, hoping viewers also check out full-price items—while risking "voucher hunters" (săn sale) checking out only the loss-leader and wiping out the night's profit.
+
+Player decision & numbers: Inside liveGame (or pre-live setup), commit 0 / 20 / 50 loss-leader units at 50% cost: boosts live viewer peak & full-price live conversion by +10% / +20%, costs 20–50 units at negative margin (-₫60k to -₫150k direct subsidy), and poisons your 14-day lowest reference price if you put it on your main SKU instead of a secondary SKU (connecting directly to v3.3 Flash Sale price-floor rules!).
+
+In-Search Keyword Bid vs. Discovery Ads Split ("Đấu thầu từ khóa" vs "Quảng cáo khám phá" — Shopee / Amazon PPC):
+
+What real sellers do: Split ad spend between high-intent exact keywords (expensive CPC when Mall brands run mega-sales, directly wins Sponsored #1) and cheap recommendation/feed ads (lower conversion, steadier ROAS, great when organic reviews are high).
+
+Player decision & numbers: Replace the single Off / Small / Medium / Big ad bar with a simple 2-mode toggle when ads are on: Search Bid (+Sponsored Slot #1, +25% ad volume, ROAS ×0.85 during mkt === 'brand' wars) vs Discovery Feed (ROAS ×1.12 when product photo >= 1.5 & reviews >= 100, 0.75× volume cap). Connects searchApp market events (brand, viral), photoGame, and D.budget.
+
+Automated Chat Bot + FAQ Cards vs. Manual Replies (Shopee Auto-Reply / TikTok Shop):
+
+What real sellers do: Configure FAQ cards (size chart, expiry date, shipping time) to auto-answer repetitive buyer chats instantly and protect Chat Response Rate (CRR), with the trade-off that robotic auto-replies convert worse than tailored human answers and can anger upset buyers filing return/damage complaints.
+
+Player decision & numbers: Spend 1 slot once on the laptop to set up Shop FAQ Auto-Reply: automatically answers 50% of chat exceptions at generic quality (crr floor ≥ 85%, +0.1% conv instead of +0.4% manual best reply), freeing phone inbox load in busy Tier 1/2 months without trivializing high-stakes cod, ret, or offer exceptions.
+
+Pre-Order Toggle ("Hàng đặt trước 7 ngày" — Shopee / Lazada Inventory Bridge):
+
+What real sellers do: When an online/overseas restock shipment is 1 week away and shelf stock hits zero, sellers flip a listing to Pre-Order (DTS 7 days) instead of going Out-of-Stock (which kills search rank momentum) or canceling orders—accepting a temporary conversion penalty and losing Flash Sale /Trusted Shop eligibility for that week.
+
+Player decision & numbers: When p.stock === 0 and p.incoming.length > 0, allow toggling Pre-Order Mode: captures 55% of normal demand against next week's arriving shipment (0 lost-stock cancellations, search rank preserved), at the cost of -35% conversion that week and temporary exclusion from Flash Sales / Buy Box. Connects onlineQty lead times, searchApp rank persistence, and oos exceptions.
+
+Summary Action Table
+Issue	Priority	File	Fix
+Promos descriptions show pre-patch numbers (+12%/20%, 2.5%/₫5k, 15%, +8%)	P1	v34market.js	Update MKX.vi and MKX.en (fsD, xuD, vfD, bunD) to match patched MKP (+8%/+15%, 1.5%/₫3.5k, 22%, 1/4 & +6%)
+Tapping "Off" on Affiliate mid-month zeroes m.aff immediately	P1	v34market.js	Save const r0 = m.aff in mkSetRate and restore m.aff = r0 when mkLeave('aff') schedules month-end stop (m.on.aff > 0)
+vf, vm, aff cards hide "Stops at month end · Keep" state	P1	v34market.js	Render mkBtn(k) in card() whenever m.on[k] > 0 && m.end[k] even if body is present
+Hard lift caps (+20% conv, +15% units) charge full cost for 0 marginal lift	P1	v34market.js	Replace Math.min(.2, cs) and Math.min(.15, u) in mkPlan with smooth diminishing-returns curves (or warn in UI when cap is reached)
+Cross-border returns let seller keep domestic payout on refunded orders	P1	v34global.js	In glbSettle, subtract nr * row.price * (1 - comOf(s,p) - K.PAY - K.TAX) from o.up so returned XB orders reverse the base domestic payout
+Post Office counts Kho Sàn orders as unshipped & miscalculates glbOwnN on repeat drops	P1	v33mech.js, v34global.js	Subtract glbFbaOrd(L) inside pmPostN() and track L.homeShip separately from FBA orders
+Best Offer, Wholesale bulk, and Apartment Rush sell stock locked inside Kho Sàn	P1	v34global.js, v21.js, v33mech.js	Check homeStock(p) = p.stock - fbaN(p.key) >= q instead of p.stock >= q in glbSell, bulk, and pmExOK/pmExDone
+Chibi boat crew pierces Ferry awning roof, towers over wheelhouse, and has 3 arms	P1	v34anim.js	Scale boat crew to ~0.72× (or 15–16 px height) below -40 ferry roof and mask/crop drawChar's static side arms when drawing posed arms
+Buy Now Box runs on exclusive co-op (ISLP_KEYS) & private-label Brand SKUs	P1	v34global.js	Skip bbCalc (set f = 1) for ISLP_KEYS and Tier 2 Brand SKUs without active resell co-sellers; drop dist from retail minP
+Freeship+ / Coins+ clash with 2025–2026 Shopee VN fees and existing D.vx	P1	v34market.js, game.js	Fold D.vx (Voucher Xtra, ~5.5%/₫50k cap) into the Promos tab and frame shipping/cashback add-ons clearly as fictional composite packages
+Kho Sàn 1 slot per ≤100 units bottleneck & double-charged home SETUP.pack	P1	v34global.js	Scale fbaSend batch sizes by tier (up to 500–1,000), refund SETUP[s.setup].pack on fbaSold, and trigger long-term storage at ≥3 months
+fbaPull has no spare-cash check, pushing G.cash negative mid-day	P2	v34global.js	Guard fbaPull with if (G.cash - estBuy() < fee) { toast(T.noCash); return null; }
+mkMonthEnd triple-counts filmed videos (S.d.video + D.focus.media + prods.video)	P2	v34market.js	Compute `vids = Math.max(d.video
+glbBody Buy Box header uses cached glb().bb while "See why" uses live bbCalc	P2	v34global.js	Sync glb().bb[p.key] from live r = bbCalc(i) when rendering or refresh on price/promo/stock changes
+mkPreview() cache key MKPVK omits p.photo, p.seo, and p.glb.f	P2	v34market.js	Include p.seo, p.photo, and p.glb.f in MKPVK
+Affiliate mkCost charges commission on returned orders (sold vs del)	P2	v34market.js	Replace sold with del (sold - returns) in the aff branch of mkCost
+Cross-border fixed fees (₫500k/₫400k) hidden from card rows & too high at Month 6	P2	v34global.js	Show fixed monthly fee + estimated net profit row on GLBS === 'xb' cards; retune to ₫200k/₫150k fixed + 7%/6% variable
+8 horizontal tabs in Seller Hub overflow ~308 px phone width without scroll cue	P2	v21w.js, v34market.js, v34global.js	Use a 2-row compact tab grid or scroll-fade indicator in .satabs on <390 px viewports
+Studio full-screen white flash ignores prefers-reduced-motion (RM)	P2	v34int.js	Gate fl in i34Over with !RM
+offUnit omits {vx: !!D.vx} fee when computing Best Offer profit	P3	v34global.js	Pass {vx: !!(D && D.vx)} to unit() inside offUnit
+Bà Sáu counter radius (38 px) drops prompt if player stands slightly off-center	P3	v34int.js	Increase sau it.r from 38 to 44
+'BÁNH MÌ' retains Vietnamese accents in English sgDict()	P3	v34art.js	Map 'BÁNH MÌ': ['BANH MI', 'BAKERY'] in sgDict()
