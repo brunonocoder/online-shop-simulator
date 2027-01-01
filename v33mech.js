@@ -16,10 +16,10 @@ vi:{post:'📮 Bưu cục: tự gửi hàng',atm:'🏧 ATM ngân hàng',phone:'�
  fuelLow:'⛽ Xe sắp hết xăng! Ghé cây xăng Phố Mới đổ thêm nha.',fuelOut:'⛽ Hết xăng rồi! Xe chỉ chạy được nửa tốc độ, ghé cây xăng đổ nha.',
  exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + bo ${tip} · giao tới sảnh Chung cư Phố Mới</small>`,exYes:'🛵 Nhận đơn, đi liền!',exNo:'Thôi, hôm nay bận rồi',exNoT:'Bạn từ chối đơn giao gấp.',
  exHud:'Giao gấp → Chung cư',exOut:'ra phố đi!',exOk:(m)=>`Nhận ${m} (giá bán + tiền bo), ⭐ +1.`,exFail:'Không kịp giao. Không mất gì, nhưng tiếc ghê.',exNoStock:'Hết hàng để giao rồi, đành báo khách.'},
-en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Phone shop',mart:'🏪 24h mart',pump:'⛽ Petrol station',apt:'🏢 Phố Mới Apartments',aptEx:'📦 Deliver the rush order here',
+en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Phone shop',mart:'🏪 24h mart',pump:'⛽ Petrol station',apt:'🏢 New Town Apartments',aptEx:'📦 Deliver the rush order here',
  chat:{clerk:['Post office. Bring your packed parcels here and send them right away, no waiting for the courier.'],atm:['The ATM beeps. The screen shows your shop account balance.'],phone:['Phone shop! A clip-on lens makes product photos crisp. They sell fast.'],
   cashier:['Welcome to the 24h mart! Ready-made iced coffee and snacks.'],pump:['How much? We fill it right, not a drop short.'],security:['The guard: "Leave deliveries in the lobby, I\'ll sign for them."'],
-  express_ask:['📱 New message: "Hi shop, I\'m in Phố Mới Apartments. Can you rush me a {p} in {t} seconds?"'],express_ok:['The buyer runs down to the lobby: "Wow, that was fast! Thanks, here\'s a little extra for coffee."'],express_fail:['📱 "Sorry, I have to go now. Maybe next time." What a pity.']},
+  express_ask:['📱 New message: "Hi shop, I\'m in New Town Apartments. Can you rush me a {p} in {t} seconds?"'],express_ok:['The buyer runs down to the lobby: "Wow, that was fast! Thanks, here\'s a little extra for coffee."'],express_fail:['📱 "Sorry, I have to go now. Maybe next time." What a pity.']},
  poHave:(n,pk)=>`You have <b>${n}</b> packed orders not sent yet.${pk?'':' The courier hasn\'t come this week, so this counts as this week\'s pickup.'} Takes 1 time slot.`,
  poNone:'No packed orders waiting to be sent. Pack first, then come back.',poGo:n=>`📮 Send ${n} orders (1 slot)`,poEx:(n,c)=>`🚀 Send ${n} orders express (1 slot, ${c})`,
  poDone:n=>`📮 Sent ${n} orders at the post office. The receipt is proof if you get a late-shipping penalty.`,poExDone:'🚀 Express parcels are off. Buyers will be happy.',
@@ -27,8 +27,8 @@ en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Ph
  lensPitch:c=>`Clip-on phone lens: sharper, brighter product photos. ${c}, buy once and keep it.`,lensBuy:c=>`📷 Buy the lens · ${c}`,lensHave:'You already have the lens. Every photo shoot comes out a bit better.',lensDone:'📷 Lens fitted! Your next photo shoots will look better.',lensTip:'📷 The lens made the photos a bit better.',
  coffee:c=>`☕ Iced coffee · ${c} (+1 slot)`,snack:c=>`🍪 Buy a snack for Minh · ${c}`,snackNo:'🍪 Snack for Minh (you haven\'t met Minh)',snackDone:'Minh: "For me? Thank you!" (♥)',snackWk:'You already bought Minh a snack this week.',
  fuelL:f=>`Fuel: <b>${f}%</b>.`,fuel25:c=>`⛽ Add 25% · ${c}`,fuelFull:c=>`⛽ Fill the tank · ${c}`,fuelOk:'The tank is already full.',fuelDone:f=>`⛽ Refuelled, tank at ${f}%.`,fuelBike:'Bring your motorbike to the pump first.',
- fuelLow:'⛽ Low on fuel! Stop at the Phố Mới petrol station.',fuelOut:'⛽ Out of fuel! The bike runs at half speed until you refuel.',
- exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + ${tip} tip · deliver to the Phố Mới Apartments lobby</small>`,exYes:'🛵 Take it, go now!',exNo:'Not today, too busy',exNoT:'You turned down the rush order.',
+ fuelLow:'⛽ Low on fuel! Stop at the New Town petrol station.',fuelOut:'⛽ Out of fuel! The bike runs at half speed until you refuel.',
+ exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + ${tip} tip · deliver to the New Town Apartments lobby</small>`,exYes:'🛵 Take it, go now!',exNo:'Not today, too busy',exNoT:'You turned down the rush order.',
  exHud:'Rush → Apartments',exOut:'get outside!',exOk:(m)=>`You got ${m} (price + tip), ⭐ +1.`,exFail:'Too late. Nothing lost, but what a pity.',exNoStock:'Out of stock, so you had to tell the buyer.'}};
 const pmt=()=>PMT[LANG]||PMT.vi;
 const PM_SPOT={post:[50,8],atm:[57,8],phone:[66,8],mart:[74,8],pump:[51,16],apt:[71,19]};
@@ -43,10 +43,10 @@ const pmCash=()=>G.cash-estBuy();
 function pmFuel(){if(!S)return 100;if(typeof S.fuel!=='number'||!isFinite(S.fuel))S.fuel=100;return S.fuel}
 // ---------- 1. post office: self drop-off ----------
 function pmPostN(){const L=LIVEON()?LOs():null;if(!L)return 0;return Math.max(0,packedAt(L,L.u)-(L.ship||0))}
-function pmPost(){const t=pmt();if(LIVEON())try{loTick(false)}catch(e){}const n=pmPostN(),L=LIVEON()?LOs():null,fee=PM_EXP*n;
+function pmPost(){const t=pmt();if(LIVEON())try{loTick(false)}catch(e){}const n=pmPostN(),L=LIVEON()?LOs():null,fee=PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n);
   if(!n)return pmSay('clerk',t.poNone);
   pmSay('clerk',t.poHave(n,!!L.picked),[{t:t.poGo(n),dis:S.slots<1,fn:()=>pmDrop(false)},{t:t.poEx(n,money(fee)),dis:S.slots<1||pmCash()<fee,fn:()=>pmDrop(true)},{t:T.close,fn:()=>{}}])}
-function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPostN();if(!n)return toast(t.poNone);if(ex&&pmCash()<PM_EXP*n)return toast(T.noCash);if(!use(1))return;
+function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPostN();if(!n)return toast(t.poNone);if(ex&&pmCash()<PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n))return toast(T.noCash);if(!use(1))return;
   n=pmPostN();const pk=(L.ship||0)+n;
   if(!L.picked){// counts as this week's pickup; only orders that were due by the courier's cut-off and still unpacked count as missed
     L.picked=1;L.sw=n;const B=Math.max(0,L.arr-pk);if(L.u>=cutU()-1e-6){L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B}else L.lw=0}
@@ -56,7 +56,7 @@ function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPos
   S.noPickW=0;try{if(typeof wkFlood==='function'&&wkFlood()&&S.floodC==='open')S.floodC='carry'}catch(e){}
   try{evGet('hand')}catch(e){}
   let msg=t.poDone(n);
-  if(ex){G.cash-=PM_EXP*n;L.fx.rt+=.5;L.fx.conv+=.001;const xs=L.ex.filter(e=>e.k==='express');for(const e of xs){e.done=1;try{e.res=W().ex.express.r.ok}catch(_){}L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e)}L.done=L.done.slice(0,6);msg+=' '+t.poExDone}
+  if(ex){G.cash-=PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n);L.fx.rt+=.5;L.fx.conv+=.001;const xs=L.ex.filter(e=>e.k==='express');for(const e of xs){e.done=1;try{e.res=W().ex.express.r.ok}catch(_){}L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e)}L.done=L.done.slice(0,6);msg+=' '+t.poExDone}
   tick(msg,'p');toast(msg);sfx(ex?'tape':'good');hud();save()}
 // ---------- 2. bank ATM: balance and early payout ----------
 function pmAtm(){const t=pmt();let w=null;try{w=W().wal}catch(e){}

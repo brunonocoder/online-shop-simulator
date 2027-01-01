@@ -33,7 +33,7 @@ function pwMoto(x,tx,ty,c,flip,extra){const X=tx*TS,Y=ty*TS;x.save();if(flip){x.
   else if(extra==='bag'){R(x,'#f4efe4',X+4,Y-1,5,5);R(x,'#3f9a5a',X+4,Y-1,5,1)}x.restore()}
 function pwStool(x,X,Y,c){R(x,'#00000025',X,Y+6,7,2);R(x,c,X,Y,7,2);R(x,shade(c,.75),X+1,Y+2,1,5);R(x,shade(c,.75),X+5,Y+2,1,5);R(x,shade(c,1.15),X,Y,7,1)}
 function pwTxt(x,X,Y,t,col,sh,big){const w=big?sign7W(t):signW(t);if(big)sign7(x,X,Y,t,col,sh);else signText(x,X,Y,t,col,sh);return w}
-function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t={hu:'HỦ TIẾU',mia:'NƯỚC MÍA',bm:'BÁNH MÌ'}[kind]||'',ww=signW(t),CW=Math.max(W,ww+8);
+function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t=pwL({hu:'HỦ TIẾU',mia:'NƯỚC MÍA',bm:'BÁNH MÌ'}[kind]||'',44),ww=signW(t),CW=W,BW=Math.max(CW-2,ww+6),BX=X+1+Math.floor((CW-2-BW)/2);
   R(x,'#00000030',X,Y+14,CW,3);disc(x,X+6,Y+13,3,'#2a2a30');disc(x,X+CW-6,Y+13,3,'#2a2a30');disc(x,X+6,Y+13,1,'#9a9aa4');disc(x,X+CW-6,Y+13,1,'#9a9aa4');
   const body=kind==='mia'?'#3f9a5a':kind==='bm'?'#d9443a':'#2f6fb5';R(x,shade(body,.7),X+1,Y+2,CW-2,10);R(x,body,X+1,Y+2,CW-2,8);R(x,shade(body,1.25),X+1,Y+2,CW-2,1);
   // glass case / machine on top
@@ -42,7 +42,7 @@ function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t={hu:'HỦ TIẾU',mia
     if(kind==='bm')for(let i=0;i<4;i++){R(x,'#d99a4a',X+7+i*6,Y-4+(i%2),5,3);R(x,'#f0c070',X+8+i*6,Y-4+(i%2),3,1)}
     else{disc(x,X+CW-10,Y-3,4,'#8a8e98');disc(x,X+CW-10,Y-5,3,'#b8bcc6');for(let i=0;i<3;i++)R(x,'#f4efe4',X+7+i*4,Y-4,3,4);for(let k=0;k<3;k++)R(x,'#ffffff99',X+CW-12+k*2,Y-12-k*2,1,3)}}
   // painted name board on a frame above the cart
-  R(x,'#5e3a22',X+2,Y-16,2,8);R(x,'#5e3a22',X+CW-4,Y-16,2,8);R(x,'#2b1d16',X+1,Y-26,CW-2,12);R(x,'#faf6ec',X+2,Y-25,CW-4,10);signText(x,X+Math.floor((CW-ww)/2),Y-21,t,body,null)}
+  R(x,'#5e3a22',X+2,Y-16,2,8);R(x,'#5e3a22',X+CW-4,Y-16,2,8);pwZone(BX,Y-26,BX+BW,Y-14);R(x,'#2b1d16',BX,Y-26,BW,12);R(x,'#faf6ec',BX+1,Y-25,BW-2,10);signText(x,BX+Math.floor((BW-ww)/2),Y-21,t,body,null)}
 function pwPole(f,px,base){const py=base-46;R(f,'#6e6a62',px-2,py,4,46);R(f,'#8a867c',px-2,py,1,46);R(f,'#4a4740',px-9,py+5,18,2);R(f,'#4a4740',px-7,py+12,14,2);R(f,'#c9c4b8',px-8,py+3,2,2);R(f,'#c9c4b8',px+6,py+3,2,2);return[px,py]}
 function pwWire(f,ax,ay,bx,by,sag,col){const n=Math.max(2,Math.round(Math.abs(bx-ax)/3));for(let i=0;i<=n;i++){const t=i/n;R(f,col,Math.round(ax+(bx-ax)*t),Math.round(ay+(by-ay)*t+Math.sin(t*Math.PI)*sag),2,1)}}
 function pwTreeBase(x,a,b,v){const stub={fillRect(){},set fillStyle(c){},get fillStyle(){return''}};tree(x,stub,a,b,v)}
@@ -84,6 +84,10 @@ function pwShops(x){pwFonts();
     R(x,'#2b1d16',X+7,Y+40,1,8);R(x,'#ffe08a',X+5,Y+48,5,3);if(ax!==79){R(x,'#2f6fb5',X+3,gb-10,7,8);R(x,'#255a96',X+3,gb-10,7,1)}}
 }
 function Wd(n){return n*TS}
+// v3.4: mark a painted board so front-layer wires pass behind it (see sgWireSafe in v34art.js)
+function pwZone(a,b,c,d){try{if(typeof sgZones==='function'&&sgZones.cur)sgZones.cur.push([a,b,c,d])}catch(e){}}
+// v3.4: sign text in the current language, fitted to max px (sgFit lives in v34art.js)
+function pwL(t,max,big){if(typeof sgFit!=='function')return t;return max?sgFit(t,max,big?sign7W:signW):sgL(t)}
 // ---------- the north corner at the avenue: a sidewalk iced-tea stall under a tree ----------
 function pwCorner(x,m){const X=61*TS,Y=2*TS,W=3*TS;R(x,'#5f9e3a',X,Y,W,6*TS);
   // low back wall with a mural strip, a gate post each side
@@ -95,7 +99,7 @@ function pwCorner(x,m){const X=61*TS,Y=2*TS,W=3*TS;R(x,'#5f9e3a',X,Y,W,6*TS);
   R(x,'#2b1d16',X+24,ty-2,18,2);R(x,'#7a4b2e',X+26,ty,1,6);R(x,'#7a4b2e',X+39,ty,1,6);R(x,'#cfe8f5',X+27,ty-5,3,3);R(x,'#d99a4a',X+28,ty-4,1,2);R(x,'#cfe8f5',X+35,ty-5,3,3);R(x,'#d99a4a',X+36,ty-4,1,2);
   pwStool(x,X+22,ty+8,'#e8443a');pwStool(x,X+38,ty+9,'#2f6fb5');pwStool(x,X+30,ty+12,'#f6ce4a');
   // the hand-painted board on the wall
-  const t='TRÀ ĐÁ',tw=signW(t);R(x,SG.ink,X+4,Y+44,tw+8,12);R(x,'#f6ce4a',X+5,Y+45,tw+6,10);signText(x,X+8,Y+49,t,SG.redD,null)}
+  const t=pwL('TRÀ ĐÁ',W-10),tw=signW(t),bx=X+Math.max(1,Math.floor((W-tw-8)/2));pwZone(bx,Y+44,bx+tw+8,Y+56);R(x,SG.ink,bx,Y+44,tw+8,12);R(x,'#f6ce4a',bx+1,Y+45,tw+6,10);signText(x,bx+4,Y+49,t,SG.redD,null)}
 // ---------- sidewalks and roads ----------
 function pwStreets(x,m){const x0=46*TS,x1=80*TS;
   // north sidewalk rows 8..9: cement slabs, curb
@@ -142,7 +146,7 @@ function pwPetrol(x){const X=47*TS,Y=12*TS,W=9*TS,H=6*TS;
     R(x,'#2b1d16',px+2,py+8,8,5);pwDigits(x,px+3,py+8,'',SG.yel);R(x,'#7cf08a',px+3,py+9,5,1);R(x,'#7cf08a',px+3,py+11,3,1);
     R(x,'#3f9a5a',px+2,py+15,3,3);R(x,'#f6ce4a',px+7,py+15,3,3);R(x,'#2b1d16',px+12,py+8,2,6);R(x,'#2b1d16',px+13,py+13,1,8);R(x,'#2b1d16',px+11,py+20,3,1);R(x,'#9a958c',px,py+22,12,3)}
   // kiosk (oil, drinks, cashier)
-  {const kx=54*TS+2,ky=13*TS-6,kw=28;R(x,'#00000028',kx,ky+42,kw+2,4);R(x,'#ece8de',kx,ky+8,kw,36);R(x,'#cfc9bc',kx+kw-3,ky+8,3,36);R(x,'#ce3a30',kx-1,ky,kw+2,9);R(x,'#f6ce4a',kx-1,ky+9,kw+2,2);signText(x,kx+3,ky+2,'NHỚT',SG.white,SG.redD);
+  {const kx=54*TS+2,ky=13*TS-6,kw=28;R(x,'#00000028',kx,ky+42,kw+2,4);R(x,'#ece8de',kx,ky+8,kw,36);R(x,'#cfc9bc',kx+kw-3,ky+8,3,36);R(x,'#ce3a30',kx-1,ky,kw+2,9);R(x,'#f6ce4a',kx-1,ky+9,kw+2,2);{const t=pwL('NHỚT',kw-4);signText(x,kx+1+Math.floor((kw-signW(t))/2),ky+2,t,SG.white,SG.redD)}
     R(x,SG.ink,kx+3,ky+14,14,12);R(x,'#9fc4d8',kx+4,ky+15,12,10);R(x,'#cfe8f5',kx+5,ky+16,3,3);R(x,'#2b1d16',kx+19,ky+18,7,26);R(x,'#4a3f3a',kx+20,ky+19,5,25);
     for(let i=0;i<4;i++){R(x,['#f6ce4a','#2f6fb5','#3f9a5a','#ce3a30'][i],kx+3+i*3,ky+33,2,7);R(x,'#2b1d16',kx+3+i*3,ky+33,2,1)}}
   // price board on a pole at (46,13)
@@ -150,12 +154,12 @@ function pwPetrol(x){const X=47*TS,Y=12*TS,W=9*TS,H=6*TS;
 function pwPetrolFront(f){const X=47*TS+14,W=6.25*TS,Y=12*TS+2;
   R(f,'#00000022',X+2,Y+30,W,3);R(f,'#bfbab0',X,Y,W,4);R(f,'#e9e6de',X,Y+1,W,14);for(let a=X+12;a<X+W;a+=16)R(f,'#d8d4ca',a,Y+1,1,14);R(f,'#faf8f2',X,Y+1,W,1);
   R(f,'#faf6ec',X,Y+15,W,1);R(f,'#ce3a30',X,Y+16,W,10);R(f,'#f6ce4a',X,Y+26,W,3);R(f,'#962622',X,Y+29,W,1);
-  const t='XĂNG DẦU PHỐ MỚI',w=signW(t);signText(f,X+Math.floor((W-w)/2),Y+19,t,'#faf6ec','#962622');
+  const t=pwL('XĂNG DẦU PHỐ MỚI',W-10),w=signW(t);signText(f,X+Math.floor((W-w)/2),Y+19,t,'#faf6ec','#962622');
   // price board
-  const px=46*TS+8,bx=px-20,by=12*TS-26,bt='GIÁ XĂNG',bw=Math.max(34,signW(bt)+6);R(f,SG.ink,bx,by,bw,32);R(f,'#ce3a30',bx+1,by+1,bw-2,10);signText(f,bx+3,by+4,bt,SG.white,null);R(f,'#2b1d16',bx+1,by+11,bw-2,20);
+  const px=46*TS+8,bx=px-20,by=12*TS-26,bt=pwL('GIÁ XĂNG',34),bw=Math.max(34,signW(bt)+6);R(f,SG.ink,bx,by,bw,32);R(f,'#ce3a30',bx+1,by+1,bw-2,10);signText(f,bx+Math.floor((bw-signW(bt))/2),by+4,bt,SG.white,null);R(f,'#2b1d16',bx+1,by+11,bw-2,20);
   R(f,'#3f9a5a',bx+2,by+13,8,7);pwDigits(f,bx+3,by+14,'95',SG.white);pwDigits(f,bx+13,by+14,'24.150',SG.yel);R(f,'#2f5fa8',bx+2,by+22,8,7);pwDigits(f,bx+3,by+23,'92',SG.white);pwDigits(f,bx+13,by+23,'22.870',SG.yel)}
 // ---------- the lot between the petrol station and the avenue ----------
-function pwLot(x,m){const Y=18*TS;for(let i=0;i<5;i++)R(x,'#efeadf',56*TS+i*16,Y+1,1,14);R(x,'#efeadf',56*TS,Y+14,4*TS,1);
+function pwLot(x,m){if(typeof sgLot==='function'){sgLot(x);if(!pwMap())bench(x,59,14);return}const Y=18*TS;for(let i=0;i<5;i++)R(x,'#efeadf',56*TS+i*16,Y+1,1,14);R(x,'#efeadf',56*TS,Y+14,4*TS,1);
   if(!pwMap())[['#d9443a','helm'],['#2f6fb5',''],['#2b2b30','box']].forEach(([c,e],i)=>pwMoto(x,56+i,18,c,0,e));
   if(!pwMap())bench(x,59,14);R(x,'#5e3a22',56*TS+6,Y-14,2,14);R(x,SG.ink,56*TS-3,Y-24,22,12);R(x,'#f6ce4a',56*TS-2,Y-23,20,10);signText(x,56*TS,Y-19,'GIỮ XE',SG.ink,null)}
 // ---------- Chung cư Phố Mới ----------
@@ -165,7 +169,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   R(x,'#9a958c',X,top-3,W,10);R(x,'#c9c4b8',X,top-3,W,2);
   for(const t of [X+10,X+W-34]){R(x,'#9a958c',t,top-16,22,14);R(x,'#d9dcde',t+1,top-16,20,12);R(x,'#ffffff',t+3,top-15,3,10);R(x,'#9a958c',t+1,top-10,20,1)}
   R(x,'#4a4740',X+W-50,top-26,1,24);R(x,'#4a4740',X+W-56,top-22,13,1);R(x,'#4a4740',X+W-54,top-18,9,1);
-  const t='CHUNG CƯ PHỐ MỚI',tw=sign7W(t),bw=tw+12,bx=X+Math.floor((W-bw)/2),by=top-17;R(x,'#4a4740',bx+8,by+12,2,6);R(x,'#4a4740',bx+bw-10,by+12,2,6);R(x,SG.ink,bx,by,bw,14);R(x,SG.cob,bx+1,by+1,bw-2,12);R(x,'#faf6ec',bx+2,by+1,bw-4,1);sign7(x,bx+6,by+4,t,'#faf6ec',SG.ink);
+  const t=pwL('CHUNG CƯ PHỐ MỚI',W-40,1),tw=sign7W(t),bw=tw+12,bx=X+Math.floor((W-bw)/2),by=top-17;R(x,'#4a4740',bx+8,by+12,2,6);R(x,'#4a4740',bx+bw-10,by+12,2,6);R(x,SG.ink,bx,by,bw,14);R(x,SG.cob,bx+1,by+1,bw-2,12);R(x,'#faf6ec',bx+2,by+1,bw-4,1);sign7(x,bx+6,by+4,t,'#faf6ec',SG.ink);
   // walls
   R(x,wall,X,top+7,W,bot-top-7);R(x,wallD,X+W-4,top+7,4,bot-top-7);R(x,wallD,X,top+7,W,1);
   // stair core with breeze blocks (gạch bông gió) above the entrance
@@ -190,7 +194,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   R(x,'#ce3a30',lx-4,gy-4,36,4);R(x,'#962622',lx-4,gy,36,1);R(x,'#c9c4b8',lx-2,bot-2,32,2);R(x,'#e8e4da',lx,bot-4,28,2);
   // guard booth (bảo vệ) at tile 73-74
   {const bx=73*TS;R(x,'#00000030',bx,bot,32,3);R(x,'#2f5fa8',bx-1,gy-6,34,5);R(x,'#255a96',bx-1,gy-2,34,1);R(x,'#ece8de',bx,gy-1,32,bot-gy+1);R(x,SG.ink,bx+3,gy+2,14,9);R(x,'#9fc4d8',bx+4,gy+3,12,7);R(x,'#e0aa80',bx+8,gy+6,4,3);R(x,'#2f4a7a',bx+7,gy+5,6,1);
-    R(x,'#2f5fa8',bx+1,gy+10,30,9);signText(x,bx+16-Math.ceil(signW('BẢO VỆ')/2),gy+12,'BẢO VỆ',SG.white,null);R(x,'#ce3a30',bx+32,gy+8,18,2);for(let i=0;i<18;i+=6)R(x,'#faf6ec',bx+35+i,gy+8,3,2);R(x,'#4a4740',bx+48,gy+10,2,10)}
+    R(x,'#2f5fa8',bx+1,gy+10,30,9);{const t=pwL('BẢO VỆ',28);signText(x,bx+16-Math.ceil(signW(t)/2),gy+12,t,SG.white,null)}R(x,'#ce3a30',bx+32,gy+8,18,2);for(let i=0;i<18;i+=6)R(x,'#faf6ec',bx+35+i,gy+8,3,2);R(x,'#4a4740',bx+48,gy+10,2,10)}
   // pharmacy (green cross), far right
   {const px=X+W-44;R(x,SG.ink,px,gy+2,40,18);R(x,'#e8f4f0',px+1,gy+3,38,17);R(x,'#3f9a5a',px,gy-4,40,6);R(x,'#faf6ec',px+17,gy-3,6,4);R(x,'#3f9a5a',px+19,gy-3,2,4);R(x,'#3f9a5a',px+18,gy-2,4,2);R(x,'#faf6ec',px+19,gy-4,2,6);R(x,'#faf6ec',px+17,gy-2,6,2);
     for(let i=0;i<10;i++)R(x,['#e8443a','#faf6ec','#2f6fb5','#f6ce4a'][i%4],px+4+i*3,gy+8,2,4);R(x,'#9a9ea8',px+3,gy+12,34,1)}
@@ -198,7 +202,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   const py=19*TS;for(let j=0;j<2*TS;j+=4)for(let i=0;i<W;i+=8){const o=(j/4%2)*4;R(x,pwH(i,j,40)<.5?'#c98b62':'#b87a52',X+i+o,py+j,7,3)}R(x,'#9a6040',X,py,W,1);
   R(x,'#e8e4da',71*TS-10,py,36,2*TS);for(let j=py;j<py+2*TS;j+=8)R(x,'#cfc9bc',71*TS-10,j,36,1);
   for(const tx of [66,78]){const cx1=tx*TS+8;R(x,'#9a958c',cx1-7,py+4,14,10);R(x,'#c9c4b8',cx1-7,py+4,14,2);disc(x,cx1,py+2,6,'#3a7a34');disc(x,cx1-1,py+1,4,'#4f9a3f');R(x,'#ff8fb1',cx1+2,py,2,2);R(x,'#ffd35c',cx1-4,py+2,2,2)}
-  if(!pwMap()){for(let i=0;i<3;i++)pwMoto(x,75+i,20,['#2b2b30','#e8443a','#7fb069'][i],0,i===1?'helm':'')}
+  if(!pwMap()){if(typeof sgAptBikes==='function')sgAptBikes(x);else for(let i=0;i<3;i++)pwMoto(x,75+i,20,['#2b2b30','#e8443a','#7fb069'][i],0,i===1?'helm':'')}
   plant(x,69,20,1)}
 // ---------- pocket park ----------
 function pwPark(x,m){const mp=pwMap();
@@ -212,7 +216,7 @@ function pwPark(x,m){const mp=pwMap();
   // drinks kiosk
   {const X=49*TS,Y=24*TS;R(x,'#00000030',X,Y+14,32,4);R(x,'#3f8f8a',X+1,Y-2,30,16);R(x,'#5fb0ba',X+1,Y-2,30,2);R(x,'#faf6ec',X+4,Y+2,24,6);for(let i=0;i<6;i++)R(x,['#e8443a','#f6ce4a','#3f9a5a','#2f6fb5','#e7a0a6','#faf6ec'][i],X+5+i*4,Y+3,2,4);
     for(let i=0;i<32;i+=6){R(x,'#e8443a',X+i,Y-12,3,7);R(x,'#faf6ec',X+i+3,Y-12,3,7)}R(x,'#5e3a22',X+1,Y-12,2,12);R(x,'#5e3a22',X+29,Y-12,2,12);
-    const t='GIẢI KHÁT',tw=signW(t);R(x,'#2b1d16',X+16-Math.ceil(tw/2)-3,Y-25,tw+6,13);R(x,'#f6ce4a',X+16-Math.ceil(tw/2)-2,Y-24,tw+4,11);signText(x,X+16-Math.ceil(tw/2),Y-20,t,SG.redD,null)}
+    const t=pwL('GIẢI KHÁT',40),tw=signW(t);R(x,'#2b1d16',X+16-Math.ceil(tw/2)-3,Y-25,tw+6,13);R(x,'#f6ce4a',X+16-Math.ceil(tw/2)-2,Y-24,tw+4,11);signText(x,X+16-Math.ceil(tw/2),Y-20,t,SG.redD,null)}
   // outdoor gym: a walker and a twister
   for(const[gx,k]of[[58,0],[59,1]]){const X=gx*TS,Y=23*TS;R(x,'#00000025',X+1,Y+13,14,3);R(x,'#3f9a5a',X+7,Y-8,2,22);R(x,'#3f9a5a',X+2,Y-8,12,2);
     if(k){disc(x,X+8,Y+11,4,'#f6ce4a');disc(x,X+8,Y+11,2,'#e3ac45')}else{R(x,'#f6ce4a',X+2,Y+2,3,10);R(x,'#f6ce4a',X+11,Y,3,10);R(x,'#2b1d16',X+1,Y+12,5,1);R(x,'#2b1d16',X+10,Y+10,5,1)}}}
@@ -235,13 +239,13 @@ function pwCoast(x,m){const mp=pwMap();
 function pwPostBox(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+2,Y+13,13,3);R(x,'#2b1d16',X+2,Y-9,13,23);R(x,'#ce3a30',X+3,Y-8,11,21);R(x,'#e8483e',X+3,Y-8,2,21);R(x,'#962622',X+2,Y-11,13,3);R(x,'#ce3a30',X+3,Y-12,11,2);
   R(x,'#2b1d16',X+5,Y-5,7,2);R(x,'#faf6ec',X+4,Y,9,8);sIcon(x,X+5,Y+1,'env','#ce3a30');R(x,'#2b1d16',X+3,Y+12,11,1)}
 function pwProps(x,m){const mp=pwMap();
-  if(!mp){pwMoto(x,47,9,'#e8443a',0,'box');pwMoto(x,48,9,'#f6ce4a',0,'box');pwMoto(x,59,9,'#2b2b30',0,'helm');pwMoto(x,60,9,'#7fb069',1,'');pwMoto(x,68,9,'#c9b4dc',0,'bag');pwMoto(x,72,9,'#2f6fb5',0,'helm');pwMoto(x,73,9,'#e3ac45',1,'bag')}
+  if(!mp){pwMoto(x,46.75,9,'#e8443a',0,'box');pwMoto(x,48.125,9,'#f6ce4a',0,'box');pwMoto(x,58.5,9,'#2b2b30',0,'helm');pwMoto(x,60.375,9,'#7fb069',1,'');pwMoto(x,68,9,'#c9b4dc',0,'bag');pwMoto(x,71.75,9,'#2f6fb5',0,'helm');pwMoto(x,73.125,9,'#e3ac45',1,'bag')}
   else{// the post office's own delivery bike, loaded with parcels
     pwMoto(x,49,9,'#f6ce4a',0,'box')}
   pwPostBox(x,52,8);plant(x,56,8,1);plant(x,69,8);pot(x,79,8,'#3f8a42');plant(x,46,8);
   pwCart(x,61,8,'mia');pwStool(x,60*TS+6,8*TS+9,'#e8443a');
   pwCart(x,71,8,'bm');
-  manhole(x,58,11);manhole(x,70,10);manhole(x,50,22);manhole(x,73,21)}
+  manhole(x,58,11);manhole(x,70,10);manhole(x,46,21);manhole(x,73,21)}
 function pwTrafficLight(x,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#3a3a40',cx0-1,by-34,3,34);R(x,'#3a3a40',cx0-3,by-2,7,2);R(x,'#f6ce4a',cx0-1,by-12,3,2);R(x,'#2b1d16',cx0-1,by-10,3,1)}
 function pwTrafficHead(f,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14,hx=cx0+(face>0?2:-9),hy=by-46;R(f,'#3a3a40',cx0-1,hy+2,3,12);R(f,'#2b1d16',hx,hy,8,22);R(f,'#3a3a40',hx+1,hy+1,6,20);
   disc(f,hx+4,hy+4,2,'#5a2020');disc(f,hx+4,hy+10,2,'#5a4a20');disc(f,hx+4,hy+16,2,'#7cf08a');R(f,'#d8ffd8',hx+3,hy+15,1,1);R(f,'#2b1d16',hx-1,hy+1,1,20);R(f,'#2b1d16',hx+8,hy+1,1,20);
@@ -250,7 +254,7 @@ function pwTrafficHead(f,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14,hx=cx0+(face>
 function pwLamps(x,m){let L=(m.lamps||[]).filter(([a,b])=>a>=46);if(!L.length)L=phoMoiLamps();for(const[a,b]of L)lamp(x,a,b)}
 // ---------- signpost "PHỐ MỚI →" at (45,9) ----------
 function pwSignpost(x){const cx0=45*TS+8,by=9*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#4a4740',cx0-2,by-24,3,24);R(x,'#6e6a62',cx0-2,by-24,1,24);R(x,'#4a4740',cx0-3,by-2,7,2)}
-function pwSignpostFront(f){const cx0=45*TS+8,by=9*TS+14,t='PHỐ MỚI',tw=sign7W(t),w=tw+20,X=cx0-26,Y=by-35;
+function pwSignpostFront(f){const cx0=45*TS+8,by=9*TS+14,t=pwL('PHỐ MỚI',60,1),tw=sign7W(t),w=tw+20,X=cx0-26,Y=by-35;
   R(f,'#00000030',X+2,Y+2,w,14);R(f,SG.ink,X,Y,w,14);R(f,SG.ink,X+w,Y+1,1,12);R(f,SG.ink,X+w+1,Y+2,1,10);R(f,SG.ink,X+w+2,Y+3,1,8);R(f,SG.ink,X+w+3,Y+4,1,6);R(f,SG.ink,X+w+4,Y+5,1,4);
   R(f,SG.teal,X+1,Y+1,w-1,12);for(let k=0;k<4;k++)R(f,SG.teal,X+w+k,Y+2+k,1,10-2*k);R(f,'#ffffff44',X+1,Y+1,w-1,1);
   sign7(f,X+4,Y+4,t,SG.white,SG.tealD);const ax=X+tw+8;R(f,SG.white,ax,Y+6,8,2);R(f,SG.white,ax+6,Y+4,1,6);R(f,SG.white,ax+7,Y+5,1,4);R(f,SG.white,ax+8,Y+6,1,2)}
@@ -270,7 +274,7 @@ function drawPhoMoiFront(f,m){if(!m||m.W<80)return;const step=(n,fn)=>{try{fn()}
   step('wires',()=>{const base=9*TS+14,P=[46,63,78].map(t=>pwPole(f,t*TS+8,base));
     for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1];[[0,5,6,'#2a2a30'],[2,6,9,'#3a3a40'],[-3,6,5,'#2a2a30'],[1,13,8,'#33333a'],[4,13,12,'#2a2a30']].forEach(([o,dy,s2,col])=>pwWire(f,a+o,b+dy,c+o,d+dy,s2,col))}
     pwWire(f,P[0][0],P[0][1]+6,40*TS,P[0][1]+10,5,'#2a2a30');pwWire(f,P[2][0],P[2][1]+6,80*TS,P[2][1]+8,3,'#2a2a30');
-    for(const[p,X2,Y2]of[[0,46*TS+12,4*TS+6],[1,61*TS+6,5*TS],[1,63*TS+10,4*TS+8],[2,79*TS+6,4*TS+6]])pwWire(f,P[p][0],P[p][1]+12,X2,Y2,3,'#33333a');
+    for(const[p,X2,Y2]of[[0,46*TS+12,4*TS+6],[1,60*TS+12,6*TS+4],[1,63*TS+10,4*TS+8],[2,79*TS+6,4*TS+6]])pwWire(f,P[p][0],P[p][1]+12,X2,Y2,3,'#33333a');
     for(const[a,b]of P){disc(f,a+5,b+16,3,'#2a2a30');R(f,'#5a5f6a',a+2,b+18,7,9);R(f,'#7a808c',a+3,b+19,5,2)}
     const tx0=(P[1][0]+P[2][0])/2;disc(f,tx0,P[1][1]+16,4,'#2a2a30');disc(f,tx0+3,P[1][1]+14,2,'#3a3a40');R(f,'#2a2a30',tx0-1,P[1][1]+20,1,8)});
   step('signpost',()=>pwSignpostFront(f))}

@@ -116,7 +116,7 @@ var MTXT33={vi:{pm1:['Chị Thảo đi vội, tay cầm ly trà sữa.','"Phố 
  en:{pm1:['Thảo hurries past, bubble tea in hand.','"New Town has everything now: post office, bank, phone shop. No more long trips."'],
   pm2:['Uncle Năm takes his walk around the park.','"This used to be water-spinach fields, you know. Now it\'s apartments everywhere."'],
   pm3:['Khoa is out jogging, drenched in sweat.','"The new avenue is so wide, great for riding. Fill up at the petrol station by the road!"'],
-  pm4:['Cô Lan carries a bag home from the mart.','"I live in the Phố Mới apartments. My neighbours order online all the time, and they love fast delivery."']}};
+  pm4:['Cô Lan carries a bag home from the mart.','"I live in the New Town apartments. My neighbours order online all the time, and they love fast delivery."']}};
 var PEDS33=[{k:'pm1',spd:30,wp:[[46,8],[50,9],[55,8],[57,9],[62,8],[66,9],[72,8],[74,9],[79,8]]},
  {k:'pm2',spd:22,wp:[[47,19],[52,20],[56,20],[60,19],[48,24],[54,23],[59,24],[46,18],[58,17],[61,21]]},
  {k:'pm3',spd:46,wp:[[64,13],[64,20],[62,24],[70,22],[78,21],[50,22],[44,21],[56,12],[64,12],[79,14]]},

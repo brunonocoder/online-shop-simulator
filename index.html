@@ -2575,7 +2575,7 @@ function coastSetup(m){const S_=(a,b)=>{if(m.solid[b])m.solid[b][a]=true};
     for(let i=0;i<10;i++){const px=8*TS+i*9,py=26*TS+6+(i%2)*4;R(x,'#cfae74',px,py,3,2);R(x,'#cfae74',px+1,py-2,2,1)}
     const stx=21*TS,sty=25*TS;R(x,'#00000028',stx,sty+14,48,4);R(x,'#7a4b2e',stx+2,sty-10,3,24);R(x,'#7a4b2e',stx+43,sty-10,3,24);R(x,'#a86d3c',stx,sty+2,48,12);R(x,'#c98a52',stx,sty+2,48,2);R(x,'#8a5a36',stx,sty+12,48,2);
     for(let i=0;i<6;i++){disc(x,stx+8+i*7,sty,4,'#4f9a3a');disc(x,stx+7+i*7,sty-1,2,'#7cc35e')}for(let i=0;i<4;i++){disc(x,stx+11+i*8,sty-5,4,'#5aa846');disc(x,stx+10+i*8,sty-6,2,'#8fd06a')}
-    R(x,'#f4efe4',stx+8,sty+5,32,6);x.fillStyle='#2f6e36';x.font='6px Pixel';x.textAlign='center';x.textBaseline='middle';x.fillText(typeof LANG!=='undefined'&&LANG==='en'?'COCONUT':'DỪA TƯƠI',stx+24,sty+8.5);
+    {const t=typeof LANG!=='undefined'&&LANG==='en'?'COCONUT':'DỪA TƯƠI';R(x,'#2b1d16',stx+3,sty+2,42,11);R(x,'#f4efe4',stx+4,sty+3,40,9);try{signText(x,stx+24-Math.floor(signW(t)/2),sty+6,t,'#2f6e36',null)}catch(e){x.fillStyle='#2f6e36';x.font='6px Pixel';x.textAlign='center';x.textBaseline='middle';x.fillText(t,stx+24,sty+8.5)}} // PM v3.4: crisp block letters
     for(const[a,b]of boats){const cx=a*TS+16,cy=b*TS+9;disc(x,cx,cy+5,12,'#00000025');disc(x,cx,cy,12,'#5e3a22');disc(x,cx,cy,10,'#8a5a36');disc(x,cx,cy,8,'#a8743f');for(let k=-8;k<=8;k+=3){R(x,'#7a4b2e',cx+k,cy-7,1,14)}for(let k=-6;k<=6;k+=3)R(x,'#7a4b2e',cx-8,cy+k,16,1);disc(x,cx,cy,4,'#6b4428');R(x,'#c9a06a',cx-12,cy-1,24,2)}
     const nx=29*TS,ny=27*TS;R(x,'#6b4428',nx+4,ny-16,2,30);R(x,'#6b4428',nx+36,ny-16,2,30);for(let i=0;i<34;i+=2)for(let j=0;j<20;j+=2)if((i+j)%4===0)R(x,j<10?'#3f8f9a':'#2f6e7a',nx+5+i,ny-14+j+Math.round(Math.sin(i/6)*2),1,1);
     for(const[a,b]of umbr){const ux=a*TS+8,uy=b*TS+14;R(x,'#d8d2c4',ux,uy-30,1,30);R(x,'#00000020',ux-14,uy+1,28,3);[[-10,4,'#e8443a'],[6,6,'#2f6fb5']].forEach(([o,q,c])=>{R(x,c,ux+o,uy-6,7,2);R(x,c,ux+o,uy-6,1,7);R(x,c,ux+o+6,uy-6,1,7);R(x,shade(c,.7),ux+o,uy-1,7,1)})}
@@ -5017,7 +5017,7 @@ function _pmcData(){return{
   ['Cứu em với shop ơi, mai sinh nhật mẹ mà chưa có quà!','Một {p} lên chung cư trong {t} giây nha. Gửi chú bảo vệ cũng được.'],
   ['Shop ơi, hồi tối em coi live, ưng cái {p} quá trời.','Nhà em ở chung cư đầu đại lộ, {t} giây tới kịp hông shop?']],
  en:[
-  ['Hi shop! I\'m at Phố Mới Apartments and I need a {p}, fast.','Can you get it here in {t} seconds? I\'ll tip!'],
+  ['Hi shop! I\'m at New Town Apartments and I need a {p}, fast.','Can you get it here in {t} seconds? I\'ll tip!'],
   ['Hello, is this the shop? We\'ve got a party tonight and I forgot the {p}.','Could you ride over in {t} seconds? I\'ll wait in the lobby.'],
   ['Do you still have the {p}? I\'ll take one.','I leave for work in {t} seconds, so it\'s tight.'],
   ['Help! It\'s my mum\'s birthday tomorrow and I\'ve got nothing.','One {p} to the apartments in {t} seconds? Leave it with the guard if you like.'],
@@ -5110,7 +5110,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Shop có chính sách đổi trả rõ ràng lại bị hoàn ít hơn. Nghe ngược mà đúng.','Shops with clear return policies get fewer returns. Odd, but true.']],
  hood:[
   ['Chị Thu ở bưu cục treo bảng "Gói kỹ – gửi lẹ – cười nhiều". Khách cười thiệt.','Chị Thu at the post office put up a sign: "Pack well, send fast, smile lots." People do smile.'],
-  ['Bưu cục Phố Mới mở thêm quầy chiều thứ bảy, shop online trong xóm mừng ra mặt.','The Phố Mới post office opens on Saturday afternoons now. Local sellers are thrilled.'],
+  ['Bưu cục Phố Mới mở thêm quầy chiều thứ bảy, shop online trong xóm mừng ra mặt.','The New Town post office opens on Saturday afternoons now. Local sellers are thrilled.'],
   ['Tiện Lợi 24h hết sạch cà phê đá lúc 2 giờ sáng. Thu ngân nói: "Toàn dân gói hàng."','The 24h mart sold out of iced coffee at 2 am. The cashier: "All packers."'],
   ['Cô thu ngân Tiện Lợi 24h nhớ tên gần hết khách quen trong xóm.','The 24h mart cashier knows nearly every regular by name.'],
   ['Cây xăng Phố Mới làm thêm mái che, shipper ghé trú mưa đông như họp chợ.','The petrol station adds a roof; couriers shelter there like it\'s market day.',RAIN],
@@ -5118,7 +5118,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Giờ tan tầm đại lộ kẹt tới đầu hẻm, bà con rủ nhau chạy đường ven biển.','The avenue jams back to the alley at rush hour; everyone takes the coast road.'],
   ['Đèn đỏ ngã tư đại lộ được chỉnh dài thêm 10 giây, cánh xe ôm lắc đầu.','The avenue lights now run 10 seconds longer. The bike-taxi drivers shake their heads.'],
   ['Chú Hai bảo vệ chung cư nhận giùm 47 kiện hàng trong một ngày. Kỷ lục mới.','Chú Hai, the apartment guard, signed for 47 parcels in one day. A new record.'],
-  ['Chung cư Phố Mới làm trung thu cho con nít, lồng đèn giăng kín sảnh.','Phố Mới Apartments throws a mid-autumn party; lanterns fill the lobby.',[9]],
+  ['Chung cư Phố Mới làm trung thu cho con nít, lồng đèn giăng kín sảnh.','New Town Apartments throws a mid-autumn party; lanterns fill the lobby.',[9]],
   ['Cư dân chung cư lập nhóm chat "mua chung", shop trong xóm bị réo tên hoài.','Apartment residents start a "group buy" chat; local shops get tagged constantly.'],
   ['Ngân hàng đầu phố thay ATM mới, chú bảo vệ đứng chỉ từng người.','The bank gets a new ATM; the guard walks everyone through it.'],
   ['Anh Tuấn tiệm điện thoại dán cường lực miễn phí cho ông Bảy; ông khen nguyên tuần.','Anh Tuấn at the phone shop gave Ông Bảy a free screen protector. He praised it all week.'],
@@ -5137,7 +5137,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Cuối tuần bãi biển đông vui, mấy chị bán ốc luộc hết hàng trước 6 giờ chiều.','Busy beach weekend: the boiled-snail sellers were sold out before 6.'],
   ['Chị Út mở lớp gói quà miễn phí ở sảnh chung cư, ai cũng ôm hộp về tập.','Chị Út teaches gift-wrapping for free in the apartment lobby. Everyone takes a box home to practise.'],
   ['Đường phía nam mới trải nhựa lại, xe chạy êm ru.','The south road is freshly paved. Bikes glide.'],
-  ['Đèn đường Phố Mới giờ sáng tới sáng, đi bộ ban đêm an tâm hơn.','Phố Mới\'s streetlights now stay on till dawn; night walks feel safer.'],
+  ['Đèn đường Phố Mới giờ sáng tới sáng, đi bộ ban đêm an tâm hơn.','New Town\'s streetlights now stay on till dawn; night walks feel safer.'],
   ['Hai bà hàng xóm cãi nhau ai nhận nhầm kiện hàng. Mở ra thì là của người thứ ba.','Two neighbours argued over a misdelivered parcel. It belonged to a third.']],
  ask:[
   [['Hỏi: Khách đòi "bớt chút xíu" khi giá đã sát?','Đáp: Tặng món quà nhỏ thay vì giảm giá. Giá giữ được, khách vẫn vui.'],['Q: Buyers want "a little off" when the price is already rock bottom?','A: Add a small gift instead. The price holds and the buyer\'s still happy.']],
@@ -5154,7 +5154,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   [['Hỏi: Đặt tên shop sao cho dễ nhớ?','Đáp: Ngắn, đọc to lên không vấp, và đừng na ná tên shop lớn.'],['Q: How do I pick a shop name people remember?','A: Short, easy to say out loud, and not a near-copy of a big shop.']],
   [['Hỏi: Giảm sâu để có đánh giá đầu tiên?','Đáp: Giảm vừa phải và gói thật kỹ. Đánh giá thật từ trải nghiệm tốt bền hơn.'],['Q: Should I slash prices to get my first reviews?','A: A modest discount and great packing. Honest reviews from a good experience last longer.']],
   [['Hỏi: Một mình ôm hết, mệt quá?','Đáp: Giao bớt một việc trước, thường là gói hàng. Phần chăm khách thì giữ cho mình.'],['Q: Doing everything alone is exhausting. Help?','A: Hand off one job first, usually packing. Keep looking after buyers for yourself.']],
-  [['Hỏi: Đang giao thì xe hết xăng?','Đáp: Đầu tuần đổ đầy bình. Cây xăng Phố Mới mở cả ngày, ghé tiện đường.'],['Q: Ran out of fuel mid-delivery?','A: Fill up at the start of the week. The Phố Mới station is open all day and on the way.']]],
+  [['Hỏi: Đang giao thì xe hết xăng?','Đáp: Đầu tuần đổ đầy bình. Cây xăng Phố Mới mở cả ngày, ghé tiện đường.'],['Q: Ran out of fuel mid-delivery?','A: Fill up at the start of the week. The New Town station is open all day and on the way.']]],
  ads:[
   ['CẦN: người mẫu tay cầm sản phẩm, móng gọn gàng. Trả bằng trà sữa. Gặp Linh.','WANTED: hand model to hold products, tidy nails. Paid in milk tea. Ask Linh.'],
   ['BÁN: thùng carton cũ còn tốt, lấy nhiều bớt giá. Hỏi chị Thu ở bưu cục.','FOR SALE: used boxes in good shape, cheaper in bulk. Ask Chị Thu at the post office.'],
@@ -5189,7 +5189,7 @@ function _bcpLeads(){const M=v=>money(Math.abs(v)),N=v=>fmtN(v);return[
  {ok:c=>c.s===0,f:(c,vi)=>vi?[`${c.shop} vắng đơn, chủ shop ngồi lau kệ`,`Tháng qua chưa có đơn nào. Báo gửi lời động viên: ai cũng có tháng đầu tiên.`]:[`A quiet month at ${c.shop}; the owner dusts the shelves`,`No orders last month. The paper sends its support: everyone has a first month.`]},
  {ok:c=>!!c.camp,f:(c,vi)=>vi?[`Sale ${c.camp} tới rồi, ${c.shop} xắn tay áo`,`Tháng trước ${N(c.s)} đơn. Chị Thu ở bưu cục dặn: "Xếp hộp sẵn đi, đừng để dồn."`]:[`The ${c.camp} sale is here; ${c.shop} rolls up its sleeves`,`${N(c.s)} orders last month. Chị Thu at the post office says: "Fold your boxes now, don't leave it."`]},
  {ok:c=>c.good&&c.wins===1,f:(c,vi)=>vi?[`${c.shop} có lãi lần đầu tiên!`,`Lãi ${M(c.p)} từ ${N(c.s)} đơn. Cả xóm hay tin, Tiện Lợi 24h hết sạch cà phê đá.`]:[`${c.shop} makes its first profit!`,`${M(c.p)} from ${N(c.s)} orders. Word spreads and the 24h mart runs out of iced coffee.`]},
- {ok:c=>c.good&&c.s>0,f:(c,vi)=>vi?[`Phố Mới xôn xao: ${c.shop} bán ${N(c.s)} đơn`,`Từ bưu cục tới cây xăng ai cũng biết shop nhỏ này. Lãi ${M(c.p)}, chưa giàu mà vui.`]:[`Phố Mới is talking: ${c.shop} sells ${N(c.s)} orders`,`From the post office to the petrol station, everyone knows this little shop. ${M(c.p)} profit: not rich, but happy.`]},
+ {ok:c=>c.good&&c.s>0,f:(c,vi)=>vi?[`Phố Mới xôn xao: ${c.shop} bán ${N(c.s)} đơn`,`Từ bưu cục tới cây xăng ai cũng biết shop nhỏ này. Lãi ${M(c.p)}, chưa giàu mà vui.`]:[`New Town is talking: ${c.shop} sells ${N(c.s)} orders`,`From the post office to the petrol station, everyone knows this little shop. ${M(c.p)} profit: not rich, but happy.`]},
  {ok:()=>true,f:(c,vi)=>vi?[`${c.shop}: nhìn lại một tháng`,`${N(c.s)} đơn, ${c.good?'lãi':'lỗ'} ${M(c.p)}. Ông Bảy chấm điểm: "Tạm được, ráng thêm."`]:[`${c.shop}: a month in review`,`${N(c.s)} orders, ${c.good?'profit':'loss'} ${M(c.p)}. Ông Bảy's verdict: "Not bad. Keep at it."`]}]}
 {const _pd=paperData;paperData=function(){const d=_pd.apply(this,arguments);try{
   const vi=LANG==='vi',L=vi?0:1,m=G.month,nc=cal(),B=paperData.B||(paperData.B=_bcpData()),
@@ -5332,7 +5332,7 @@ var MTXT33={vi:{pm1:['Chị Thảo đi vội, tay cầm ly trà sữa.','"Phố 
  en:{pm1:['Thảo hurries past, bubble tea in hand.','"New Town has everything now: post office, bank, phone shop. No more long trips."'],
   pm2:['Uncle Năm takes his walk around the park.','"This used to be water-spinach fields, you know. Now it\'s apartments everywhere."'],
   pm3:['Khoa is out jogging, drenched in sweat.','"The new avenue is so wide, great for riding. Fill up at the petrol station by the road!"'],
-  pm4:['Cô Lan carries a bag home from the mart.','"I live in the Phố Mới apartments. My neighbours order online all the time, and they love fast delivery."']}};
+  pm4:['Cô Lan carries a bag home from the mart.','"I live in the New Town apartments. My neighbours order online all the time, and they love fast delivery."']}};
 var PEDS33=[{k:'pm1',spd:30,wp:[[46,8],[50,9],[55,8],[57,9],[62,8],[66,9],[72,8],[74,9],[79,8]]},
  {k:'pm2',spd:22,wp:[[47,19],[52,20],[56,20],[60,19],[48,24],[54,23],[59,24],[46,18],[58,17],[61,21]]},
  {k:'pm3',spd:46,wp:[[64,13],[64,20],[62,24],[70,22],[78,21],[50,22],[44,21],[56,12],[64,12],[79,14]]},
@@ -5376,10 +5376,10 @@ vi:{post:'📮 Bưu cục: tự gửi hàng',atm:'🏧 ATM ngân hàng',phone:'�
  fuelLow:'⛽ Xe sắp hết xăng! Ghé cây xăng Phố Mới đổ thêm nha.',fuelOut:'⛽ Hết xăng rồi! Xe chỉ chạy được nửa tốc độ, ghé cây xăng đổ nha.',
  exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + bo ${tip} · giao tới sảnh Chung cư Phố Mới</small>`,exYes:'🛵 Nhận đơn, đi liền!',exNo:'Thôi, hôm nay bận rồi',exNoT:'Bạn từ chối đơn giao gấp.',
  exHud:'Giao gấp → Chung cư',exOut:'ra phố đi!',exOk:(m)=>`Nhận ${m} (giá bán + tiền bo), ⭐ +1.`,exFail:'Không kịp giao. Không mất gì, nhưng tiếc ghê.',exNoStock:'Hết hàng để giao rồi, đành báo khách.'},
-en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Phone shop',mart:'🏪 24h mart',pump:'⛽ Petrol station',apt:'🏢 Phố Mới Apartments',aptEx:'📦 Deliver the rush order here',
+en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Phone shop',mart:'🏪 24h mart',pump:'⛽ Petrol station',apt:'🏢 New Town Apartments',aptEx:'📦 Deliver the rush order here',
  chat:{clerk:['Post office. Bring your packed parcels here and send them right away, no waiting for the courier.'],atm:['The ATM beeps. The screen shows your shop account balance.'],phone:['Phone shop! A clip-on lens makes product photos crisp. They sell fast.'],
   cashier:['Welcome to the 24h mart! Ready-made iced coffee and snacks.'],pump:['How much? We fill it right, not a drop short.'],security:['The guard: "Leave deliveries in the lobby, I\'ll sign for them."'],
-  express_ask:['📱 New message: "Hi shop, I\'m in Phố Mới Apartments. Can you rush me a {p} in {t} seconds?"'],express_ok:['The buyer runs down to the lobby: "Wow, that was fast! Thanks, here\'s a little extra for coffee."'],express_fail:['📱 "Sorry, I have to go now. Maybe next time." What a pity.']},
+  express_ask:['📱 New message: "Hi shop, I\'m in New Town Apartments. Can you rush me a {p} in {t} seconds?"'],express_ok:['The buyer runs down to the lobby: "Wow, that was fast! Thanks, here\'s a little extra for coffee."'],express_fail:['📱 "Sorry, I have to go now. Maybe next time." What a pity.']},
  poHave:(n,pk)=>`You have <b>${n}</b> packed orders not sent yet.${pk?'':' The courier hasn\'t come this week, so this counts as this week\'s pickup.'} Takes 1 time slot.`,
  poNone:'No packed orders waiting to be sent. Pack first, then come back.',poGo:n=>`📮 Send ${n} orders (1 slot)`,poEx:(n,c)=>`🚀 Send ${n} orders express (1 slot, ${c})`,
  poDone:n=>`📮 Sent ${n} orders at the post office. The receipt is proof if you get a late-shipping penalty.`,poExDone:'🚀 Express parcels are off. Buyers will be happy.',
@@ -5387,8 +5387,8 @@ en:{post:'📮 Post office: drop off parcels',atm:'🏧 Bank ATM',phone:'📱 Ph
  lensPitch:c=>`Clip-on phone lens: sharper, brighter product photos. ${c}, buy once and keep it.`,lensBuy:c=>`📷 Buy the lens · ${c}`,lensHave:'You already have the lens. Every photo shoot comes out a bit better.',lensDone:'📷 Lens fitted! Your next photo shoots will look better.',lensTip:'📷 The lens made the photos a bit better.',
  coffee:c=>`☕ Iced coffee · ${c} (+1 slot)`,snack:c=>`🍪 Buy a snack for Minh · ${c}`,snackNo:'🍪 Snack for Minh (you haven\'t met Minh)',snackDone:'Minh: "For me? Thank you!" (♥)',snackWk:'You already bought Minh a snack this week.',
  fuelL:f=>`Fuel: <b>${f}%</b>.`,fuel25:c=>`⛽ Add 25% · ${c}`,fuelFull:c=>`⛽ Fill the tank · ${c}`,fuelOk:'The tank is already full.',fuelDone:f=>`⛽ Refuelled, tank at ${f}%.`,fuelBike:'Bring your motorbike to the pump first.',
- fuelLow:'⛽ Low on fuel! Stop at the Phố Mới petrol station.',fuelOut:'⛽ Out of fuel! The bike runs at half speed until you refuel.',
- exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + ${tip} tip · deliver to the Phố Mới Apartments lobby</small>`,exYes:'🛵 Take it, go now!',exNo:'Not today, too busy',exNoT:'You turned down the rush order.',
+ fuelLow:'⛽ Low on fuel! Stop at the New Town petrol station.',fuelOut:'⛽ Out of fuel! The bike runs at half speed until you refuel.',
+ exAsk:(p,pr,tip)=>`<small>🧾 1 × ${p} · ${pr} + ${tip} tip · deliver to the New Town Apartments lobby</small>`,exYes:'🛵 Take it, go now!',exNo:'Not today, too busy',exNoT:'You turned down the rush order.',
  exHud:'Rush → Apartments',exOut:'get outside!',exOk:(m)=>`You got ${m} (price + tip), ⭐ +1.`,exFail:'Too late. Nothing lost, but what a pity.',exNoStock:'Out of stock, so you had to tell the buyer.'}};
 const pmt=()=>PMT[LANG]||PMT.vi;
 const PM_SPOT={post:[50,8],atm:[57,8],phone:[66,8],mart:[74,8],pump:[51,16],apt:[71,19]};
@@ -5403,10 +5403,10 @@ const pmCash=()=>G.cash-estBuy();
 function pmFuel(){if(!S)return 100;if(typeof S.fuel!=='number'||!isFinite(S.fuel))S.fuel=100;return S.fuel}
 // ---------- 1. post office: self drop-off ----------
 function pmPostN(){const L=LIVEON()?LOs():null;if(!L)return 0;return Math.max(0,packedAt(L,L.u)-(L.ship||0))}
-function pmPost(){const t=pmt();if(LIVEON())try{loTick(false)}catch(e){}const n=pmPostN(),L=LIVEON()?LOs():null,fee=PM_EXP*n;
+function pmPost(){const t=pmt();if(LIVEON())try{loTick(false)}catch(e){}const n=pmPostN(),L=LIVEON()?LOs():null,fee=PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n);
   if(!n)return pmSay('clerk',t.poNone);
   pmSay('clerk',t.poHave(n,!!L.picked),[{t:t.poGo(n),dis:S.slots<1,fn:()=>pmDrop(false)},{t:t.poEx(n,money(fee)),dis:S.slots<1||pmCash()<fee,fn:()=>pmDrop(true)},{t:T.close,fn:()=>{}}])}
-function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPostN();if(!n)return toast(t.poNone);if(ex&&pmCash()<PM_EXP*n)return toast(T.noCash);if(!use(1))return;
+function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPostN();if(!n)return toast(t.poNone);if(ex&&pmCash()<PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n))return toast(T.noCash);if(!use(1))return;
   n=pmPostN();const pk=(L.ship||0)+n;
   if(!L.picked){// counts as this week's pickup; only orders that were due by the courier's cut-off and still unpacked count as missed
     L.picked=1;L.sw=n;const B=Math.max(0,L.arr-pk);if(L.u>=cutU()-1e-6){L.lw=B;L.late1=(L.late1||0)+Math.max(0,B-(L.bPrev||0));L.bPrev=B}else L.lw=0}
@@ -5416,7 +5416,7 @@ function pmDrop(ex){const t=pmt(),L=LIVEON()?LOs():null;if(!L)return;let n=pmPos
   S.noPickW=0;try{if(typeof wkFlood==='function'&&wkFlood()&&S.floodC==='open')S.floodC='carry'}catch(e){}
   try{evGet('hand')}catch(e){}
   let msg=t.poDone(n);
-  if(ex){G.cash-=PM_EXP*n;L.fx.rt+=.5;L.fx.conv+=.001;const xs=L.ex.filter(e=>e.k==='express');for(const e of xs){e.done=1;try{e.res=W().ex.express.r.ok}catch(_){}L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e)}L.done=L.done.slice(0,6);msg+=' '+t.poExDone}
+  if(ex){G.cash-=PM_EXP*(typeof glbOwnN==='function'?glbOwnN(n):n);L.fx.rt+=.5;L.fx.conv+=.001;const xs=L.ex.filter(e=>e.k==='express');for(const e of xs){e.done=1;try{e.res=W().ex.express.r.ok}catch(_){}L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e)}L.done=L.done.slice(0,6);msg+=' '+t.poExDone}
   tick(msg,'p');toast(msg);sfx(ex?'tape':'good');hud();save()}
 // ---------- 2. bank ATM: balance and early payout ----------
 function pmAtm(){const t=pmt();let w=null;try{w=W().wal}catch(e){}
@@ -5526,7 +5526,7 @@ function pwMoto(x,tx,ty,c,flip,extra){const X=tx*TS,Y=ty*TS;x.save();if(flip){x.
   else if(extra==='bag'){R(x,'#f4efe4',X+4,Y-1,5,5);R(x,'#3f9a5a',X+4,Y-1,5,1)}x.restore()}
 function pwStool(x,X,Y,c){R(x,'#00000025',X,Y+6,7,2);R(x,c,X,Y,7,2);R(x,shade(c,.75),X+1,Y+2,1,5);R(x,shade(c,.75),X+5,Y+2,1,5);R(x,shade(c,1.15),X,Y,7,1)}
 function pwTxt(x,X,Y,t,col,sh,big){const w=big?sign7W(t):signW(t);if(big)sign7(x,X,Y,t,col,sh);else signText(x,X,Y,t,col,sh);return w}
-function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t={hu:'HỦ TIẾU',mia:'NƯỚC MÍA',bm:'BÁNH MÌ'}[kind]||'',ww=signW(t),CW=Math.max(W,ww+8);
+function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t=pwL({hu:'HỦ TIẾU',mia:'NƯỚC MÍA',bm:'BÁNH MÌ'}[kind]||'',44),ww=signW(t),CW=W,BW=Math.max(CW-2,ww+6),BX=X+1+Math.floor((CW-2-BW)/2);
   R(x,'#00000030',X,Y+14,CW,3);disc(x,X+6,Y+13,3,'#2a2a30');disc(x,X+CW-6,Y+13,3,'#2a2a30');disc(x,X+6,Y+13,1,'#9a9aa4');disc(x,X+CW-6,Y+13,1,'#9a9aa4');
   const body=kind==='mia'?'#3f9a5a':kind==='bm'?'#d9443a':'#2f6fb5';R(x,shade(body,.7),X+1,Y+2,CW-2,10);R(x,body,X+1,Y+2,CW-2,8);R(x,shade(body,1.25),X+1,Y+2,CW-2,1);
   // glass case / machine on top
@@ -5535,7 +5535,7 @@ function pwCart(x,tx,ty,kind){const X=tx*TS,Y=ty*TS,W=36,t={hu:'HỦ TIẾU',mia
     if(kind==='bm')for(let i=0;i<4;i++){R(x,'#d99a4a',X+7+i*6,Y-4+(i%2),5,3);R(x,'#f0c070',X+8+i*6,Y-4+(i%2),3,1)}
     else{disc(x,X+CW-10,Y-3,4,'#8a8e98');disc(x,X+CW-10,Y-5,3,'#b8bcc6');for(let i=0;i<3;i++)R(x,'#f4efe4',X+7+i*4,Y-4,3,4);for(let k=0;k<3;k++)R(x,'#ffffff99',X+CW-12+k*2,Y-12-k*2,1,3)}}
   // painted name board on a frame above the cart
-  R(x,'#5e3a22',X+2,Y-16,2,8);R(x,'#5e3a22',X+CW-4,Y-16,2,8);R(x,'#2b1d16',X+1,Y-26,CW-2,12);R(x,'#faf6ec',X+2,Y-25,CW-4,10);signText(x,X+Math.floor((CW-ww)/2),Y-21,t,body,null)}
+  R(x,'#5e3a22',X+2,Y-16,2,8);R(x,'#5e3a22',X+CW-4,Y-16,2,8);pwZone(BX,Y-26,BX+BW,Y-14);R(x,'#2b1d16',BX,Y-26,BW,12);R(x,'#faf6ec',BX+1,Y-25,BW-2,10);signText(x,BX+Math.floor((BW-ww)/2),Y-21,t,body,null)}
 function pwPole(f,px,base){const py=base-46;R(f,'#6e6a62',px-2,py,4,46);R(f,'#8a867c',px-2,py,1,46);R(f,'#4a4740',px-9,py+5,18,2);R(f,'#4a4740',px-7,py+12,14,2);R(f,'#c9c4b8',px-8,py+3,2,2);R(f,'#c9c4b8',px+6,py+3,2,2);return[px,py]}
 function pwWire(f,ax,ay,bx,by,sag,col){const n=Math.max(2,Math.round(Math.abs(bx-ax)/3));for(let i=0;i<=n;i++){const t=i/n;R(f,col,Math.round(ax+(bx-ax)*t),Math.round(ay+(by-ay)*t+Math.sin(t*Math.PI)*sag),2,1)}}
 function pwTreeBase(x,a,b,v){const stub={fillRect(){},set fillStyle(c){},get fillStyle(){return''}};tree(x,stub,a,b,v)}
@@ -5577,6 +5577,10 @@ function pwShops(x){pwFonts();
     R(x,'#2b1d16',X+7,Y+40,1,8);R(x,'#ffe08a',X+5,Y+48,5,3);if(ax!==79){R(x,'#2f6fb5',X+3,gb-10,7,8);R(x,'#255a96',X+3,gb-10,7,1)}}
 }
 function Wd(n){return n*TS}
+// v3.4: mark a painted board so front-layer wires pass behind it (see sgWireSafe in v34art.js)
+function pwZone(a,b,c,d){try{if(typeof sgZones==='function'&&sgZones.cur)sgZones.cur.push([a,b,c,d])}catch(e){}}
+// v3.4: sign text in the current language, fitted to max px (sgFit lives in v34art.js)
+function pwL(t,max,big){if(typeof sgFit!=='function')return t;return max?sgFit(t,max,big?sign7W:signW):sgL(t)}
 // ---------- the north corner at the avenue: a sidewalk iced-tea stall under a tree ----------
 function pwCorner(x,m){const X=61*TS,Y=2*TS,W=3*TS;R(x,'#5f9e3a',X,Y,W,6*TS);
   // low back wall with a mural strip, a gate post each side
@@ -5588,7 +5592,7 @@ function pwCorner(x,m){const X=61*TS,Y=2*TS,W=3*TS;R(x,'#5f9e3a',X,Y,W,6*TS);
   R(x,'#2b1d16',X+24,ty-2,18,2);R(x,'#7a4b2e',X+26,ty,1,6);R(x,'#7a4b2e',X+39,ty,1,6);R(x,'#cfe8f5',X+27,ty-5,3,3);R(x,'#d99a4a',X+28,ty-4,1,2);R(x,'#cfe8f5',X+35,ty-5,3,3);R(x,'#d99a4a',X+36,ty-4,1,2);
   pwStool(x,X+22,ty+8,'#e8443a');pwStool(x,X+38,ty+9,'#2f6fb5');pwStool(x,X+30,ty+12,'#f6ce4a');
   // the hand-painted board on the wall
-  const t='TRÀ ĐÁ',tw=signW(t);R(x,SG.ink,X+4,Y+44,tw+8,12);R(x,'#f6ce4a',X+5,Y+45,tw+6,10);signText(x,X+8,Y+49,t,SG.redD,null)}
+  const t=pwL('TRÀ ĐÁ',W-10),tw=signW(t),bx=X+Math.max(1,Math.floor((W-tw-8)/2));pwZone(bx,Y+44,bx+tw+8,Y+56);R(x,SG.ink,bx,Y+44,tw+8,12);R(x,'#f6ce4a',bx+1,Y+45,tw+6,10);signText(x,bx+4,Y+49,t,SG.redD,null)}
 // ---------- sidewalks and roads ----------
 function pwStreets(x,m){const x0=46*TS,x1=80*TS;
   // north sidewalk rows 8..9: cement slabs, curb
@@ -5635,7 +5639,7 @@ function pwPetrol(x){const X=47*TS,Y=12*TS,W=9*TS,H=6*TS;
     R(x,'#2b1d16',px+2,py+8,8,5);pwDigits(x,px+3,py+8,'',SG.yel);R(x,'#7cf08a',px+3,py+9,5,1);R(x,'#7cf08a',px+3,py+11,3,1);
     R(x,'#3f9a5a',px+2,py+15,3,3);R(x,'#f6ce4a',px+7,py+15,3,3);R(x,'#2b1d16',px+12,py+8,2,6);R(x,'#2b1d16',px+13,py+13,1,8);R(x,'#2b1d16',px+11,py+20,3,1);R(x,'#9a958c',px,py+22,12,3)}
   // kiosk (oil, drinks, cashier)
-  {const kx=54*TS+2,ky=13*TS-6,kw=28;R(x,'#00000028',kx,ky+42,kw+2,4);R(x,'#ece8de',kx,ky+8,kw,36);R(x,'#cfc9bc',kx+kw-3,ky+8,3,36);R(x,'#ce3a30',kx-1,ky,kw+2,9);R(x,'#f6ce4a',kx-1,ky+9,kw+2,2);signText(x,kx+3,ky+2,'NHỚT',SG.white,SG.redD);
+  {const kx=54*TS+2,ky=13*TS-6,kw=28;R(x,'#00000028',kx,ky+42,kw+2,4);R(x,'#ece8de',kx,ky+8,kw,36);R(x,'#cfc9bc',kx+kw-3,ky+8,3,36);R(x,'#ce3a30',kx-1,ky,kw+2,9);R(x,'#f6ce4a',kx-1,ky+9,kw+2,2);{const t=pwL('NHỚT',kw-4);signText(x,kx+1+Math.floor((kw-signW(t))/2),ky+2,t,SG.white,SG.redD)}
     R(x,SG.ink,kx+3,ky+14,14,12);R(x,'#9fc4d8',kx+4,ky+15,12,10);R(x,'#cfe8f5',kx+5,ky+16,3,3);R(x,'#2b1d16',kx+19,ky+18,7,26);R(x,'#4a3f3a',kx+20,ky+19,5,25);
     for(let i=0;i<4;i++){R(x,['#f6ce4a','#2f6fb5','#3f9a5a','#ce3a30'][i],kx+3+i*3,ky+33,2,7);R(x,'#2b1d16',kx+3+i*3,ky+33,2,1)}}
   // price board on a pole at (46,13)
@@ -5643,12 +5647,12 @@ function pwPetrol(x){const X=47*TS,Y=12*TS,W=9*TS,H=6*TS;
 function pwPetrolFront(f){const X=47*TS+14,W=6.25*TS,Y=12*TS+2;
   R(f,'#00000022',X+2,Y+30,W,3);R(f,'#bfbab0',X,Y,W,4);R(f,'#e9e6de',X,Y+1,W,14);for(let a=X+12;a<X+W;a+=16)R(f,'#d8d4ca',a,Y+1,1,14);R(f,'#faf8f2',X,Y+1,W,1);
   R(f,'#faf6ec',X,Y+15,W,1);R(f,'#ce3a30',X,Y+16,W,10);R(f,'#f6ce4a',X,Y+26,W,3);R(f,'#962622',X,Y+29,W,1);
-  const t='XĂNG DẦU PHỐ MỚI',w=signW(t);signText(f,X+Math.floor((W-w)/2),Y+19,t,'#faf6ec','#962622');
+  const t=pwL('XĂNG DẦU PHỐ MỚI',W-10),w=signW(t);signText(f,X+Math.floor((W-w)/2),Y+19,t,'#faf6ec','#962622');
   // price board
-  const px=46*TS+8,bx=px-20,by=12*TS-26,bt='GIÁ XĂNG',bw=Math.max(34,signW(bt)+6);R(f,SG.ink,bx,by,bw,32);R(f,'#ce3a30',bx+1,by+1,bw-2,10);signText(f,bx+3,by+4,bt,SG.white,null);R(f,'#2b1d16',bx+1,by+11,bw-2,20);
+  const px=46*TS+8,bx=px-20,by=12*TS-26,bt=pwL('GIÁ XĂNG',34),bw=Math.max(34,signW(bt)+6);R(f,SG.ink,bx,by,bw,32);R(f,'#ce3a30',bx+1,by+1,bw-2,10);signText(f,bx+Math.floor((bw-signW(bt))/2),by+4,bt,SG.white,null);R(f,'#2b1d16',bx+1,by+11,bw-2,20);
   R(f,'#3f9a5a',bx+2,by+13,8,7);pwDigits(f,bx+3,by+14,'95',SG.white);pwDigits(f,bx+13,by+14,'24.150',SG.yel);R(f,'#2f5fa8',bx+2,by+22,8,7);pwDigits(f,bx+3,by+23,'92',SG.white);pwDigits(f,bx+13,by+23,'22.870',SG.yel)}
 // ---------- the lot between the petrol station and the avenue ----------
-function pwLot(x,m){const Y=18*TS;for(let i=0;i<5;i++)R(x,'#efeadf',56*TS+i*16,Y+1,1,14);R(x,'#efeadf',56*TS,Y+14,4*TS,1);
+function pwLot(x,m){if(typeof sgLot==='function'){sgLot(x);if(!pwMap())bench(x,59,14);return}const Y=18*TS;for(let i=0;i<5;i++)R(x,'#efeadf',56*TS+i*16,Y+1,1,14);R(x,'#efeadf',56*TS,Y+14,4*TS,1);
   if(!pwMap())[['#d9443a','helm'],['#2f6fb5',''],['#2b2b30','box']].forEach(([c,e],i)=>pwMoto(x,56+i,18,c,0,e));
   if(!pwMap())bench(x,59,14);R(x,'#5e3a22',56*TS+6,Y-14,2,14);R(x,SG.ink,56*TS-3,Y-24,22,12);R(x,'#f6ce4a',56*TS-2,Y-23,20,10);signText(x,56*TS,Y-19,'GIỮ XE',SG.ink,null)}
 // ---------- Chung cư Phố Mới ----------
@@ -5658,7 +5662,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   R(x,'#9a958c',X,top-3,W,10);R(x,'#c9c4b8',X,top-3,W,2);
   for(const t of [X+10,X+W-34]){R(x,'#9a958c',t,top-16,22,14);R(x,'#d9dcde',t+1,top-16,20,12);R(x,'#ffffff',t+3,top-15,3,10);R(x,'#9a958c',t+1,top-10,20,1)}
   R(x,'#4a4740',X+W-50,top-26,1,24);R(x,'#4a4740',X+W-56,top-22,13,1);R(x,'#4a4740',X+W-54,top-18,9,1);
-  const t='CHUNG CƯ PHỐ MỚI',tw=sign7W(t),bw=tw+12,bx=X+Math.floor((W-bw)/2),by=top-17;R(x,'#4a4740',bx+8,by+12,2,6);R(x,'#4a4740',bx+bw-10,by+12,2,6);R(x,SG.ink,bx,by,bw,14);R(x,SG.cob,bx+1,by+1,bw-2,12);R(x,'#faf6ec',bx+2,by+1,bw-4,1);sign7(x,bx+6,by+4,t,'#faf6ec',SG.ink);
+  const t=pwL('CHUNG CƯ PHỐ MỚI',W-40,1),tw=sign7W(t),bw=tw+12,bx=X+Math.floor((W-bw)/2),by=top-17;R(x,'#4a4740',bx+8,by+12,2,6);R(x,'#4a4740',bx+bw-10,by+12,2,6);R(x,SG.ink,bx,by,bw,14);R(x,SG.cob,bx+1,by+1,bw-2,12);R(x,'#faf6ec',bx+2,by+1,bw-4,1);sign7(x,bx+6,by+4,t,'#faf6ec',SG.ink);
   // walls
   R(x,wall,X,top+7,W,bot-top-7);R(x,wallD,X+W-4,top+7,4,bot-top-7);R(x,wallD,X,top+7,W,1);
   // stair core with breeze blocks (gạch bông gió) above the entrance
@@ -5683,7 +5687,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   R(x,'#ce3a30',lx-4,gy-4,36,4);R(x,'#962622',lx-4,gy,36,1);R(x,'#c9c4b8',lx-2,bot-2,32,2);R(x,'#e8e4da',lx,bot-4,28,2);
   // guard booth (bảo vệ) at tile 73-74
   {const bx=73*TS;R(x,'#00000030',bx,bot,32,3);R(x,'#2f5fa8',bx-1,gy-6,34,5);R(x,'#255a96',bx-1,gy-2,34,1);R(x,'#ece8de',bx,gy-1,32,bot-gy+1);R(x,SG.ink,bx+3,gy+2,14,9);R(x,'#9fc4d8',bx+4,gy+3,12,7);R(x,'#e0aa80',bx+8,gy+6,4,3);R(x,'#2f4a7a',bx+7,gy+5,6,1);
-    R(x,'#2f5fa8',bx+1,gy+10,30,9);signText(x,bx+16-Math.ceil(signW('BẢO VỆ')/2),gy+12,'BẢO VỆ',SG.white,null);R(x,'#ce3a30',bx+32,gy+8,18,2);for(let i=0;i<18;i+=6)R(x,'#faf6ec',bx+35+i,gy+8,3,2);R(x,'#4a4740',bx+48,gy+10,2,10)}
+    R(x,'#2f5fa8',bx+1,gy+10,30,9);{const t=pwL('BẢO VỆ',28);signText(x,bx+16-Math.ceil(signW(t)/2),gy+12,t,SG.white,null)}R(x,'#ce3a30',bx+32,gy+8,18,2);for(let i=0;i<18;i+=6)R(x,'#faf6ec',bx+35+i,gy+8,3,2);R(x,'#4a4740',bx+48,gy+10,2,10)}
   // pharmacy (green cross), far right
   {const px=X+W-44;R(x,SG.ink,px,gy+2,40,18);R(x,'#e8f4f0',px+1,gy+3,38,17);R(x,'#3f9a5a',px,gy-4,40,6);R(x,'#faf6ec',px+17,gy-3,6,4);R(x,'#3f9a5a',px+19,gy-3,2,4);R(x,'#3f9a5a',px+18,gy-2,4,2);R(x,'#faf6ec',px+19,gy-4,2,6);R(x,'#faf6ec',px+17,gy-2,6,2);
     for(let i=0;i<10;i++)R(x,['#e8443a','#faf6ec','#2f6fb5','#f6ce4a'][i%4],px+4+i*3,gy+8,2,4);R(x,'#9a9ea8',px+3,gy+12,34,1)}
@@ -5691,7 +5695,7 @@ function pwApts(x){const X=65*TS,W=14*TS,top=13*TS,bot=19*TS,wall='#ecdcb8',wall
   const py=19*TS;for(let j=0;j<2*TS;j+=4)for(let i=0;i<W;i+=8){const o=(j/4%2)*4;R(x,pwH(i,j,40)<.5?'#c98b62':'#b87a52',X+i+o,py+j,7,3)}R(x,'#9a6040',X,py,W,1);
   R(x,'#e8e4da',71*TS-10,py,36,2*TS);for(let j=py;j<py+2*TS;j+=8)R(x,'#cfc9bc',71*TS-10,j,36,1);
   for(const tx of [66,78]){const cx1=tx*TS+8;R(x,'#9a958c',cx1-7,py+4,14,10);R(x,'#c9c4b8',cx1-7,py+4,14,2);disc(x,cx1,py+2,6,'#3a7a34');disc(x,cx1-1,py+1,4,'#4f9a3f');R(x,'#ff8fb1',cx1+2,py,2,2);R(x,'#ffd35c',cx1-4,py+2,2,2)}
-  if(!pwMap()){for(let i=0;i<3;i++)pwMoto(x,75+i,20,['#2b2b30','#e8443a','#7fb069'][i],0,i===1?'helm':'')}
+  if(!pwMap()){if(typeof sgAptBikes==='function')sgAptBikes(x);else for(let i=0;i<3;i++)pwMoto(x,75+i,20,['#2b2b30','#e8443a','#7fb069'][i],0,i===1?'helm':'')}
   plant(x,69,20,1)}
 // ---------- pocket park ----------
 function pwPark(x,m){const mp=pwMap();
@@ -5705,7 +5709,7 @@ function pwPark(x,m){const mp=pwMap();
   // drinks kiosk
   {const X=49*TS,Y=24*TS;R(x,'#00000030',X,Y+14,32,4);R(x,'#3f8f8a',X+1,Y-2,30,16);R(x,'#5fb0ba',X+1,Y-2,30,2);R(x,'#faf6ec',X+4,Y+2,24,6);for(let i=0;i<6;i++)R(x,['#e8443a','#f6ce4a','#3f9a5a','#2f6fb5','#e7a0a6','#faf6ec'][i],X+5+i*4,Y+3,2,4);
     for(let i=0;i<32;i+=6){R(x,'#e8443a',X+i,Y-12,3,7);R(x,'#faf6ec',X+i+3,Y-12,3,7)}R(x,'#5e3a22',X+1,Y-12,2,12);R(x,'#5e3a22',X+29,Y-12,2,12);
-    const t='GIẢI KHÁT',tw=signW(t);R(x,'#2b1d16',X+16-Math.ceil(tw/2)-3,Y-25,tw+6,13);R(x,'#f6ce4a',X+16-Math.ceil(tw/2)-2,Y-24,tw+4,11);signText(x,X+16-Math.ceil(tw/2),Y-20,t,SG.redD,null)}
+    const t=pwL('GIẢI KHÁT',40),tw=signW(t);R(x,'#2b1d16',X+16-Math.ceil(tw/2)-3,Y-25,tw+6,13);R(x,'#f6ce4a',X+16-Math.ceil(tw/2)-2,Y-24,tw+4,11);signText(x,X+16-Math.ceil(tw/2),Y-20,t,SG.redD,null)}
   // outdoor gym: a walker and a twister
   for(const[gx,k]of[[58,0],[59,1]]){const X=gx*TS,Y=23*TS;R(x,'#00000025',X+1,Y+13,14,3);R(x,'#3f9a5a',X+7,Y-8,2,22);R(x,'#3f9a5a',X+2,Y-8,12,2);
     if(k){disc(x,X+8,Y+11,4,'#f6ce4a');disc(x,X+8,Y+11,2,'#e3ac45')}else{R(x,'#f6ce4a',X+2,Y+2,3,10);R(x,'#f6ce4a',X+11,Y,3,10);R(x,'#2b1d16',X+1,Y+12,5,1);R(x,'#2b1d16',X+10,Y+10,5,1)}}}
@@ -5728,13 +5732,13 @@ function pwCoast(x,m){const mp=pwMap();
 function pwPostBox(x,tx,ty){const X=tx*TS,Y=ty*TS;R(x,'#00000030',X+2,Y+13,13,3);R(x,'#2b1d16',X+2,Y-9,13,23);R(x,'#ce3a30',X+3,Y-8,11,21);R(x,'#e8483e',X+3,Y-8,2,21);R(x,'#962622',X+2,Y-11,13,3);R(x,'#ce3a30',X+3,Y-12,11,2);
   R(x,'#2b1d16',X+5,Y-5,7,2);R(x,'#faf6ec',X+4,Y,9,8);sIcon(x,X+5,Y+1,'env','#ce3a30');R(x,'#2b1d16',X+3,Y+12,11,1)}
 function pwProps(x,m){const mp=pwMap();
-  if(!mp){pwMoto(x,47,9,'#e8443a',0,'box');pwMoto(x,48,9,'#f6ce4a',0,'box');pwMoto(x,59,9,'#2b2b30',0,'helm');pwMoto(x,60,9,'#7fb069',1,'');pwMoto(x,68,9,'#c9b4dc',0,'bag');pwMoto(x,72,9,'#2f6fb5',0,'helm');pwMoto(x,73,9,'#e3ac45',1,'bag')}
+  if(!mp){pwMoto(x,46.75,9,'#e8443a',0,'box');pwMoto(x,48.125,9,'#f6ce4a',0,'box');pwMoto(x,58.5,9,'#2b2b30',0,'helm');pwMoto(x,60.375,9,'#7fb069',1,'');pwMoto(x,68,9,'#c9b4dc',0,'bag');pwMoto(x,71.75,9,'#2f6fb5',0,'helm');pwMoto(x,73.125,9,'#e3ac45',1,'bag')}
   else{// the post office's own delivery bike, loaded with parcels
     pwMoto(x,49,9,'#f6ce4a',0,'box')}
   pwPostBox(x,52,8);plant(x,56,8,1);plant(x,69,8);pot(x,79,8,'#3f8a42');plant(x,46,8);
   pwCart(x,61,8,'mia');pwStool(x,60*TS+6,8*TS+9,'#e8443a');
   pwCart(x,71,8,'bm');
-  manhole(x,58,11);manhole(x,70,10);manhole(x,50,22);manhole(x,73,21)}
+  manhole(x,58,11);manhole(x,70,10);manhole(x,46,21);manhole(x,73,21)}
 function pwTrafficLight(x,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#3a3a40',cx0-1,by-34,3,34);R(x,'#3a3a40',cx0-3,by-2,7,2);R(x,'#f6ce4a',cx0-1,by-12,3,2);R(x,'#2b1d16',cx0-1,by-10,3,1)}
 function pwTrafficHead(f,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14,hx=cx0+(face>0?2:-9),hy=by-46;R(f,'#3a3a40',cx0-1,hy+2,3,12);R(f,'#2b1d16',hx,hy,8,22);R(f,'#3a3a40',hx+1,hy+1,6,20);
   disc(f,hx+4,hy+4,2,'#5a2020');disc(f,hx+4,hy+10,2,'#5a4a20');disc(f,hx+4,hy+16,2,'#7cf08a');R(f,'#d8ffd8',hx+3,hy+15,1,1);R(f,'#2b1d16',hx-1,hy+1,1,20);R(f,'#2b1d16',hx+8,hy+1,1,20);
@@ -5743,7 +5747,7 @@ function pwTrafficHead(f,tx,ty,face){const cx0=tx*TS+8,by=ty*TS+14,hx=cx0+(face>
 function pwLamps(x,m){let L=(m.lamps||[]).filter(([a,b])=>a>=46);if(!L.length)L=phoMoiLamps();for(const[a,b]of L)lamp(x,a,b)}
 // ---------- signpost "PHỐ MỚI →" at (45,9) ----------
 function pwSignpost(x){const cx0=45*TS+8,by=9*TS+14;disc(x,cx0,by,4,'#00000030');R(x,'#4a4740',cx0-2,by-24,3,24);R(x,'#6e6a62',cx0-2,by-24,1,24);R(x,'#4a4740',cx0-3,by-2,7,2)}
-function pwSignpostFront(f){const cx0=45*TS+8,by=9*TS+14,t='PHỐ MỚI',tw=sign7W(t),w=tw+20,X=cx0-26,Y=by-35;
+function pwSignpostFront(f){const cx0=45*TS+8,by=9*TS+14,t=pwL('PHỐ MỚI',60,1),tw=sign7W(t),w=tw+20,X=cx0-26,Y=by-35;
   R(f,'#00000030',X+2,Y+2,w,14);R(f,SG.ink,X,Y,w,14);R(f,SG.ink,X+w,Y+1,1,12);R(f,SG.ink,X+w+1,Y+2,1,10);R(f,SG.ink,X+w+2,Y+3,1,8);R(f,SG.ink,X+w+3,Y+4,1,6);R(f,SG.ink,X+w+4,Y+5,1,4);
   R(f,SG.teal,X+1,Y+1,w-1,12);for(let k=0;k<4;k++)R(f,SG.teal,X+w+k,Y+2+k,1,10-2*k);R(f,'#ffffff44',X+1,Y+1,w-1,1);
   sign7(f,X+4,Y+4,t,SG.white,SG.tealD);const ax=X+tw+8;R(f,SG.white,ax,Y+6,8,2);R(f,SG.white,ax+6,Y+4,1,6);R(f,SG.white,ax+7,Y+5,1,4);R(f,SG.white,ax+8,Y+6,1,2)}
@@ -5763,13 +5767,13 @@ function drawPhoMoiFront(f,m){if(!m||m.W<80)return;const step=(n,fn)=>{try{fn()}
   step('wires',()=>{const base=9*TS+14,P=[46,63,78].map(t=>pwPole(f,t*TS+8,base));
     for(let i=0;i<P.length-1;i++){const[a,b]=P[i],[c,d]=P[i+1];[[0,5,6,'#2a2a30'],[2,6,9,'#3a3a40'],[-3,6,5,'#2a2a30'],[1,13,8,'#33333a'],[4,13,12,'#2a2a30']].forEach(([o,dy,s2,col])=>pwWire(f,a+o,b+dy,c+o,d+dy,s2,col))}
     pwWire(f,P[0][0],P[0][1]+6,40*TS,P[0][1]+10,5,'#2a2a30');pwWire(f,P[2][0],P[2][1]+6,80*TS,P[2][1]+8,3,'#2a2a30');
-    for(const[p,X2,Y2]of[[0,46*TS+12,4*TS+6],[1,61*TS+6,5*TS],[1,63*TS+10,4*TS+8],[2,79*TS+6,4*TS+6]])pwWire(f,P[p][0],P[p][1]+12,X2,Y2,3,'#33333a');
+    for(const[p,X2,Y2]of[[0,46*TS+12,4*TS+6],[1,60*TS+12,6*TS+4],[1,63*TS+10,4*TS+8],[2,79*TS+6,4*TS+6]])pwWire(f,P[p][0],P[p][1]+12,X2,Y2,3,'#33333a');
     for(const[a,b]of P){disc(f,a+5,b+16,3,'#2a2a30');R(f,'#5a5f6a',a+2,b+18,7,9);R(f,'#7a808c',a+3,b+19,5,2)}
     const tx0=(P[1][0]+P[2][0])/2;disc(f,tx0,P[1][1]+16,4,'#2a2a30');disc(f,tx0+3,P[1][1]+14,2,'#3a3a40');R(f,'#2a2a30',tx0-1,P[1][1]+20,1,8)});
   step('signpost',()=>pwSignpostFront(f))}
 
 // ===== v3.3: rebuild the town once every v3.3 file has loaded (owner: PM) =====
-try{MAPS.town=buildTown(MAPS.town.tier||0);bake(MAPS.town)}catch(e){console.error(e)}
+// (the one-time town rebuild moved to v34z.js, the last file)
 // PM integration: pixel icons for the new Phố Mới symbols, and lines for the four new locals
 try{Object.assign(PXI,{fuel:['.kkkkk....','.kRRRk.kk.','.krrrk..k.','.kwwwk..k.','.krrrk.kk.','.krrrkk...','.krrrk....','.krrrk....','kkkkkkk...','..........'],
  post:['..........','kkkkkkkkkk','kyyyyyyyyk','kykkkkkkyk','kyyyyyyyyk','kyyyykkkyk','kyyyyyyyyk','kkkkkkkkkk','...kk.....','...kk.....'],
@@ -5785,6 +5789,1074 @@ document.head.insertAdjacentHTML('beforeend','<style>@media (max-width:620px){#a
 // QA B2: keep a clear walk from the avenue to the apartment lobby along row 19
 {const _bt=buildTown;buildTown=function(){const m=_bt.apply(this,arguments);try{if(m.W>=80)for(let x=64;x<=72;x++)m.solid[19][x]=false}catch(e){}return m}}
 try{if(MAPS.town.W>=80){for(let x=64;x<=72;x++)MAPS.town.solid[19][x]=false}}catch(e){}
+
+// ===== v3.4 animation: butterfly swimming, realistic boats, animal fixes (owner: animator) =====
+// Everything here wraps or overrides; nothing else is edited. Town boats/baskets are (re)painted by the
+// v34z.js town rebuild; the island is rebuilt at the end of this file.
+
+// ---------- shared: world-space particles (wake, rings, bubbles, drops, smoke) ----------
+const A34={lt:0,ph:0,mv:0,px:0,py:0,P:[],wk:0,calls:0,ring:0,map:'',plt:0};
+function a34P(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(Math.round((x-camX)*SC),Math.round((y-camY)*SC),Math.max(1,Math.round(w*SC)),Math.max(1,Math.round(h*SC)))}
+function a34Add(o){if(A34.P.length<260){o.m=CUR;o.L=o.L||o.t;A34.P.push(o)}}
+function a34Drops(x,y,n,sp){for(let i=0;i<n;i++)a34Add({k:'drop',x,y,vx:(Math.random()-.5)*(sp||26),z:.5,vz:26+Math.random()*34,t:1.2})}
+function a34Tick(dt){if(A34.map!==CUR){A34.P=[];A34.map=CUR}
+  for(const p of A34.P){p.t-=dt;if(p.k==='drop'){p.x+=p.vx*dt;p.z+=p.vz*dt;p.vz-=170*dt;if(p.z<0){p.t=0;if(Math.random()<.4)a34Add({k:'ring',x:p.x,y:p.y,r:1,t:.5})}}
+    else if(p.k==='ring')p.r+=dt*9;else if(p.k==='wake'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.98;p.vy*=.98}else if(p.k==='smoke'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.r=(p.r||1)+dt*1.6}else if(p.k==='bub'){p.r=(p.r||.6)+dt*1.2}}
+  A34.P=A34.P.filter(p=>p.t>0)}
+function a34DrawUnder(){const R2=v=>Math.round(v*SC);cx.lineWidth=Math.max(1,SC*.5);
+  for(const p of A34.P){if(p.m!==CUR)continue;const a=Math.max(0,Math.min(1,p.t/p.L));
+    if(p.k==='wake'){a34P(p.x-1,p.y,p.w||2.5,1,`rgba(255,255,255,${(a*.75).toFixed(2)})`)}
+    else if(p.k==='ring'){cx.strokeStyle=`rgba(255,255,255,${(a*.7).toFixed(2)})`;cx.beginPath();cx.ellipse(R2(p.x-camX),R2(p.y-camY),R2(p.r+1),R2((p.r+1)*.38),0,0,7);cx.stroke()}
+    else if(p.k==='bub'){cx.strokeStyle=`rgba(235,248,255,${(a*.85).toFixed(2)})`;cx.beginPath();cx.arc(R2(p.x-camX),R2(p.y-camY),R2(p.r),0,7);cx.stroke()}}}
+function a34DrawOver(){for(const p of A34.P){if(p.m!==CUR)continue;const a=Math.max(0,Math.min(1,p.t/p.L));
+    if(p.k==='drop')a34P(p.x,p.y-p.z,1,1,`rgba(236,248,255,${(.6+a*.4).toFixed(2)})`);
+    else if(p.k==='smoke'){const r=p.r||1;a34P(p.x-r/2,p.y-r/2,r,r,`rgba(225,225,230,${(a*.5).toFixed(2)})`)}}}
+{const _dr=drawRipples;drawRipples=function(){try{const ts=performance.now(),dt=Math.min(.05,Math.max(0,(ts-(A34.plt||ts))/1000));A34.plt=ts;a34Tick(dt);a34DrawUnder()}catch(e){}return _dr.apply(this,arguments)}}
+{const _d=drawFX18;drawFX18=function(ts){_d(ts);try{a34DrawOver()}catch(e){}}}
+// draw a pixel line in local (already transformed) space or in world space via P
+function a34Line(P,x0,y0,x1,y1,c,w){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/.8));for(let i=0;i<=n;i++){const x=Math.round(x0+(x1-x0)*i/n),y=Math.round(y0+(y1-y0)*i/n);P(c,x,y,w||1,w||1)}}
+
+// ---------- 1. butterfly-stroke swimming ----------
+// phase 0..0.45: recovery (both arms sweep over the water together, head and shoulders rise to breathe)
+// phase 0.45: hands enter (splash), 0.45..1: underwater pull, head dips; two dolphin kicks per stroke.
+drawMeSwim=function(e,fr,R2,ts){A34.calls++;const dt=Math.min(.05,Math.max(0,(ts-(A34.lt||ts))/1000));A34.lt=ts;
+  const going=!!PL.walking&&!UI;A34.mv+=((going?1:0)-A34.mv)*Math.min(1,dt*5);
+  const prev=A34.ph,swim=A34.mv>.35;if(swim)A34.ph=(A34.ph+dt*1.15)%1;else A34.ph=0;const ph=A34.ph,t=ts/1000,d=e.dir|0;
+  const cross=a=>swim&&(prev<=ph?(prev<a&&ph>=a):(a>prev||a<=ph));
+  const L=(S&&S.look)||{},skin=L.skin||'#f1c49a',top=L.top||'#4b8fd6',bot=L.bot||'#3b4260';
+  const X=Math.round(e.x),wl=Math.round(e.y-8)+Math.sin(t*2.2)*.3,side=d===2||d===3,s=d===3?-1:1,fx=side?s:0,fy=side?0:(d===0?1:-1);
+  let lift=swim?(ph<.5?3.2*Math.sin(Math.PI*ph/.5):-4*Math.sin(Math.PI*(ph-.5)/.5)):Math.sin(t*2.6)*.8;
+  const P=(c,x,y,w,h)=>a34P(X+x,wl+y,w||1,h||1,c),under=(fn)=>{cx.save();cx.globalAlpha=.32;fn();cx.restore()},
+    clipUp=(fn)=>{cx.save();cx.beginPath();cx.rect(R2(X-24-camX),R2(wl-40-camY),R2(48),R2(40));cx.clip();fn();cx.restore()},
+    arm=(x0,y0,x1,y1,dark)=>{const sk=dark?shade(skin,.82):skin,sl=dark?shade(top,.82):top,n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/.7));
+      const pts=[];for(let i=0;i<=n;i++){const u=i/n;pts.push([Math.round(x0+(x1-x0)*u),Math.round(y0+(y1-y0)*u),u])}pts.forEach(([x,y])=>P('rgba(42,26,20,.55)',x-.5,y-.5,3,3));pts.forEach(([x,y,u])=>P(u<.3&&L.outfit!=='tank'?sl:sk,x,y,2,2));P(shade(skin,1.1),Math.round(x1),Math.round(y1),2,2)};
+  const bez=(a,b,c,u)=>[(1-u)*(1-u)*a[0]+2*(1-u)*u*b[0]+u*u*c[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*b[1]+u*u*c[1]];
+  // events: hand entry splash, kicks, bubbles, wake, idle rings
+  if(swim){
+    if(cross(.45)){if(side)a34Drops(X+s*10,wl,6);else{a34Drops(X-5,wl+(d===0?3:-10),4);a34Drops(X+5,wl+(d===0?3:-10),4)}a34Add({k:'ring',x:X+fx*9,y:wl+(d===0?3:d===1?-10:0),r:2,t:.8})}
+    for(const k of[.12,.62])if(cross(k)){if(side)a34Drops(X-s*15,wl,4,18);else a34Drops(X,wl+(d===0?-3:6),4,18)}
+    if(ph>.5&&Math.random()<dt*6)a34Add({k:'bub',x:X+(Math.random()-.5)*6,y:wl+1+Math.random()*2,r:.5,t:.6});
+    A34.wk-=dt;if(A34.wk<=0){A34.wk=.07;const rx=X-fx*12,ry=wl-fy*5;for(const q of[-1,1])a34Add({k:'wake',x:rx,y:ry,vx:-fy*q*9-fx*3,vy:fx*q*3-fy*4,t:1.1,w:side?2.5:1.5})}
+  }else{A34.ring-=dt;if(A34.ring<=0){A34.ring=1.3;a34Add({k:'ring',x:X,y:wl,r:4,t:1})}if(Math.random()<dt*.8)a34Add({k:'bub',x:X+(Math.random()-.5)*8,y:wl+2,r:.5,t:.5})}
+  // body under the surface (faint)
+  under(()=>{if(side){P(shade(top,.75),s>0?-14:2,1,12,3);P(bot,s>0?-18:12,1,6,2)}else P(shade(top,.75),-5,d===0?-3:1,10,4)});
+  const kick=swim?Math.max(0,Math.sin(ph*4*Math.PI))*2.6:0;
+  // arm paths
+  const arms=[];let before=true;
+  if(side){const sx=-s*2,sy=-2-lift*.8;
+    if(swim&&ph<.45){const rec=ph/.45,th=Math.PI*1.08-rec*Math.PI*1.2,hx=sx+s*Math.cos(th)*13,hy=sy-Math.sin(th)*17;arms.push([sx-s,sy-1,hx-s,hy-1,1,'far'],[sx,sy,hx,hy,0,'near'])}
+    else if(swim){const u=(ph-.45)/.55;under(()=>arm(sx,1,s*(9-17*u),2.5))}
+    else{under(()=>{P(skin,s*6+Math.round(Math.sin(t*3)),0,2,1);P(skin,-s*4-Math.round(Math.sin(t*3)),0,2,1)})}}
+  else{const sy=-1-lift*.8,P0=d===0?[12,1]:[12,2],P1=d===0?[19,-24]:[19,-22],P2=d===0?[5,3]:[5,-13];
+    for(const g of[-1,1]){const sh=[g*5,sy];
+      if(swim&&ph<.45){const rec=ph/.45,h=bez([g*P0[0],P0[1]],[g*P1[0],P1[1]],[g*P2[0],P2[1]],rec);arms.push([sh[0],sh[1],h[0],h[1],0,d===0?(rec<.5?'far':'near'):'near'])}
+      else if(swim){const u=(ph-.45)/.55,h=bez([g*P2[0],P2[1]],[g*(d===0?10:9),d===0?4:-3],[g*P0[0],P0[1]],u);under(()=>arm(sh[0],0,h[0],h[1]))}
+      else under(()=>P(skin,g*(7+Math.round(Math.sin(t*3+g))),0,2,1))}}
+  // the dolphin kick: feet break the surface behind
+  if(side&&kick>.4)clipUp(()=>{P(shade(skin,.9),-s*15-(s>0?2:0),-Math.round(kick),3,Math.round(kick)+1);P(bot,-s*12-(s>0?2:0),-Math.round(kick*.5),3,2)});
+  if(!side&&d===0&&kick>.4)clipUp(()=>P(shade(skin,.9),-2,-3-Math.round(kick),4,2));
+  // back hump during the pull (side view)
+  if(side&&swim&&ph>.45){const hump=Math.sin(Math.PI*Math.min(1,(ph-.45)/.5))*2;if(hump>.5)clipUp(()=>{P(top,s>0?-12:4,-Math.round(hump),8,Math.round(hump)+1);P(shade(top,1.25),s>0?-11:5,-Math.round(hump),6,1)})}
+  for(const a of arms)if(a[5]==='far')clipUp(()=>arm(a[0],a[1],a[2],a[3],1));
+  // head and shoulders, cut at the water line
+  clipUp(()=>{const sh=Math.max(0,Math.round(lift+1.5)),w=side?8:12;if(sh>0){P(top,-w/2,-sh,w,sh+1);P(shade(top,1.15),-w/2,-sh,w,1)}
+    const f=fr[d]&&fr[d][0];if(f)cx.drawImage(f,0,0,16,16,R2(X-8-camX),R2(wl-16-Math.round(lift)-camY),R2(16),R2(16))});
+  for(const a of arms)if(a[5]==='near')clipUp(()=>arm(a[0],a[1],a[2],a[3],0));
+  if(d===1&&kick>.4){P(shade(skin,.9),-3,6-Math.round(kick),2,Math.round(kick));P(shade(skin,.9),1,6-Math.round(kick),2,Math.round(kick))}
+  // surface line around the body
+  cx.strokeStyle='rgba(255,255,255,.8)';cx.lineWidth=Math.max(1,SC*.6);cx.beginPath();cx.ellipse(R2(X-camX),R2(wl-camY),R2((side?9:7.5)+Math.sin(t*3.5)*.6),R2(2.2),0,0,7);cx.stroke();
+  cx.fillStyle='rgba(80,150,210,.3)';cx.fillRect(R2(X-7-camX),R2(wl-camY),R2(14),R2(1.5))};
+
+// ---------- 2. animals: one stable look and one position each ----------
+// Bug: world.js tap() ran Object.assign(p,{k:'pet'}) on every pet on every tap in town, and petSprite()
+// caches by p.k, so after the first tap every cat and dog shared one cached sprite (wrong colours, "3 cats
+// the same", dogs drawn with cat frames). Tapping a pet also threw in lifeItem(). Fix: a read-only k,
+// a pet-aware lifeItem, a new renderer keyed by a stable id, and soft separation so animals never stack.
+const PAL34={mun:{eye:'#e8d84a'},tam:{eye:'#8fd06a'},bong:{eye:'#7fc8f0',st:'#7c7c86'}};
+const CAT34={_k34:'cam',kind:'cat',a:'#e8a35a',b:'#f4f1ea',st:'#c47a36',eye:'#e8c23a',name:'cam'};
+function pet34Fix(p){if(!p||p._k34)return;const id=(p.k&&p.k!=='pet')?p.k:('p'+(p.name||''));p._k34=id;Object.assign(p,PAL34[id]||{});
+  try{Object.defineProperty(p,'k',{get(){return this._k34},set(v){},enumerable:true,configurable:true})}catch(e){}}
+try{PETS.forEach(pet34Fix);for(const k in PSPR)delete PSPR[k]}catch(e){}
+{const _li=lifeItem;lifeItem=function(w){try{if(typeof PETS!=='undefined'&&PETS.includes(w))return petItem(w)}catch(e){}return _li.apply(this,arguments)}}
+const SPR34={};
+function pet34Spr(p,pose,f){const key=p._k34+':'+pose+':'+f;if(SPR34[key])return SPR34[key];const dog=p.kind==='dog',w=dog?27:22,h=dog?19:16,c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d'),P=(cl,a,b,ww,hh)=>{x.fillStyle=cl;x.fillRect(a,b,ww||1,hh||1)},A=p.a,B=p.b||p.a,AD=shade(A,.74),AL=shade(A,1.16),E='#1a1418',C=p.c,ST=p.st,EY=p.eye||'#8fd06a',G=h-1,blink=f===1&&pose!=='walk';
+  const belly=!C&&B!==A;
+  if(!dog){
+    if(pose==='sleep'){const br=f===1?1:0;P(A,4,G-5-br,11,5+br);P(A,3,G-4,13,4);P(AL,5,G-5-br,8,1);P(AD,3,G,13,1);if(ST)for(const q of[6,9,12])P(ST,q,G-5-br,1,2);if(C){P(C,6,G-4,3,2);P(B,10,G-4,2,2)}
+      P(A,13,G-5,5,5);P(A,13,G-6,1,1);P(A,17,G-6,1,1);if(C)P(C,13,G-5,2,2);P(AD,14,G-3,2,1);P(AD,16,G-3,1,1);P(belly?B:AL,16,G-2,2,1);P(A,5,G,8,1);P(AD,4,G-1,1,1)}
+    else if(pose==='sit'){P(A,5,G-7,7,7);P(A,6,G-8,5,1);P(AL,6,G-8,4,1);P(AD,5,G,8,1);if(belly)P(B,10,G-6,3,5);if(ST){P(ST,6,G-6,1,2);P(ST,8,G-7,1,2)}if(C){P(C,6,G-6,3,3);P(B,9,G-3,2,2)}
+      P(A,10,G-3,1,4);P(A,12,G-3,1,4);P(belly?B:AD,10,G,1,1);P(belly?B:AD,12,G,1,1);P(A,6,G,3,1);
+      P(A,9,G-13,6,6);P(A,9,G-14,1,1);P(A,14,G-14,1,1);P(AL,10,G-13,4,1);if(ST)P(ST,11,G-13,2,1);if(C)P(C,9,G-13,2,2);P(belly?B:AL,12,G-10,3,2);P('#f08a9a',14,G-10,1,1);P(blink?AD:EY,11,G-11,1,1);P(blink?AD:EY,13,G-11,1,1)}
+    else{const st=pose==='walk'?[1,0,-1,0][f]:0,lift=pose==='walk'&&(f===1||f===3)?1:0;
+      P(AD,8-st,G-3,1,4-(f===3?lift:0));P(AD,15+st,G-3,1,4-(f===1?lift:0));// far legs
+      P(A,5,G-8,11,5);P(A,4,G-7,13,3);P(AL,5,G-8,9,1);P(AD,5,G-4,11,1);if(belly)P(B,7,G-5,7,2);if(ST)for(const q of[7,10,13])P(ST,q,G-8,1,2);if(C){P(C,5,G-8,3,2);P(B,10,G-7,3,2);P(C,13,G-6,2,2)}
+      P(A,6+st,G-3,1,4-(f===1?lift:0));P(A,13-st,G-3,1,4-(f===3?lift:0));if(belly){P(B,6+st,G,1,1);P(B,13-st,G,1,1)}
+      P(A,14,G-12,6,6);P(A,14,G-13,1,1);P(A,19,G-13,1,1);P(AL,15,G-12,4,1);if(ST)P(ST,16,G-12,2,1);if(C)P(C,14,G-12,2,2);P(belly?B:AL,17,G-9,3,2);P('#f08a9a',19,G-9,1,1);P(blink?AD:EY,16,G-10,1,1);P(blink?AD:EY,18,G-10,1,1);if(belly)P(B,14,G-7,2,3)}}
+  else{const sp=p.spots,EAR=p.ear==='up';
+    if(pose==='sleep'){const br=f===1?1:0;P(A,3,G-5-br,15,6+br);P(AL,4,G-5-br,12,1);P(AD,3,G,15,1);if(sp){P(B,6,G-4,3,2);P(B,11,G-3,2,2)}P(A,15,G-5,7,6);P(A,21,G-3,3,3);P(E,23,G-3,1,1);P(AD,18,G-3,2,1);P(AD,16,G-5,2,4);if(!sp)P(B,21,G-2,2,2);P(A,1,G-2,3,2)}
+    else if(pose==='sit'){P(A,6,G-9,8,9);P(AL,7,G-9,6,1);P(AD,6,G,9,1);P(sp?A:B,12,G-8,4,6);if(sp){P(B,7,G-7,3,3);P(B,10,G-3,2,2)}P(A,13,G-4,2,5);P(A,16,G-4,2,5);P(AD,13,G,2,1);P(AD,16,G,2,1);P(A,3,G-2,4,2);
+      P(A,12,G-15,7,7);P(AL,13,G-15,5,1);P(sp?A:B,18,G-12,4,3);P(E,21,G-12,1,1);P(blink?AD:E,16,G-13,1,1);if(sp)P(B,12,G-15,2,2);if(EAR){P(A,12,G-17,2,2);P(AD,12,G-16,1,1)}else P(AD,12,G-14,2,5);if(f===2)P('#f08a9a',19,G-9,2,1)}
+    else{const st=pose==='walk'?[1,0,-1,0][f]:0,lift=pose==='walk'&&(f===1||f===3)?1:0;
+      P(AD,8-st,G-5,2,6-(f===3?lift:0));P(AD,17+st,G-5,2,6-(f===1?lift:0));
+      P(A,4,G-11,14,7);P(AL,5,G-11,12,1);P(sp?A:B,6,G-6,10,2);P(AD,4,G-5,14,1);if(sp){P(B,7,G-10,3,2);P(B,12,G-9,2,2);P(B,15,G-11,2,2)}if(p.fluff){P(AL,4,G-12,2,1);P(AL,9,G-12,2,1);P(AL,14,G-12,2,1)}
+      P(A,5+st,G-5,2,6-(f===1?lift:0));P(A,14-st,G-5,2,6-(f===3?lift:0));P(AD,5+st,G,2,1);P(AD,14-st,G,2,1);
+      P(A,16,G-16,7,7);P(AL,17,G-16,5,1);P(sp?A:B,21,G-13,5,3);P(E,25,G-13,1,1);P(blink?AD:E,19,G-14,1,1);if(sp)P(B,16,G-16,2,2);if(EAR){P(A,16,G-18,2,2);P(AD,16,G-17,1,1)}else P(AD,16,G-15,2,5);if(f===9)P('#f08a9a',22,G-10,1,2)}}
+  outlineC(x,w,h,.35);SPR34[key]=c;return c}
+function pet34Tail(P,p,pose,t,w,h,happy){const dog=p.kind==='dog',A=p.a,AD=shade(A,.74),G=h-1;let bx,by,seg=[];
+  if(!dog){const sw=Math.sin(t*(happy?6:2.2));
+    if(pose==='sleep'){P(A,2,G-1,2,1);P(p.st||AD,1+Math.round(sw*.6),G-2,1,1);return}
+    if(pose==='sit'){for(let i=0;i<5;i++)seg.push([4-i,G]);seg.push([0,G-1+Math.round(sw*.6)],[0+Math.round(sw*.5),G-2])}
+    else{bx=4;by=G-7;let a=-2.6,x=bx,y=by;for(let i=0;i<7;i++){a+=.32+sw*.08*(i/7);x+=Math.cos(a);y+=Math.sin(a);seg.push([Math.round(x),Math.round(y)])}}
+    seg.forEach(([x,y],i)=>P(i===seg.length-1&&p.st?p.st:(i<2?A:A),x,y,1,1));seg.forEach(([x,y])=>P('rgba(0,0,0,.18)',x,y+1,1,1))}
+  else{if(pose==='sleep'){P(A,1,G-3,2,2);return}const sw=Math.sin(t*(happy?16:3));bx=pose==='sit'?4:4;by=pose==='sit'?G-3:G-10;
+    const tx=bx-2-Math.round(sw*1.2),ty=by-3+Math.round(Math.abs(sw));a34Line(P,bx,by,tx,ty,A,2);P(shade(A,1.16),tx,ty,1,1)}}
+function pet34Draw(o,p,pose,ts,sc){const moved=Math.hypot(o.x-(o._lx??o.x),o.y-(o._ly??o.y));o._d=(o._d||0)+moved;if(Math.abs(o.x-(o._lx??o.x))>.12)o._fc=o.x>o._lx?1:-1;o._lx=o.x;o._ly=o.y;
+  const f=pose==='walk'?Math.floor(o._d/2.3)%4:pose==='sleep'?Math.floor(ts/1100)%2:((ts+(p._k34||'').length*977)%4200<150?1:0);
+  const sp=pet34Spr(p,pose,f),w=sp.width,h=sp.height,t=ts/1000,fl=(o.dir===3||(o.dir!==2&&o._fc<0))?-1:1,happy=p.kind==='dog'&&(o.follow>0||o.greet===(G&&G.month)&&pose!=='sleep');
+  cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(Math.round((o.x-camX)*SC),Math.round((o.y-camY)*SC),Math.round((w*sc/2-3)*SC),Math.round(2*SC),0,0,7);cx.fill();
+  cx.save();cx.translate(Math.round((o.x-camX)*SC),Math.round((o.y+1-camY)*SC));cx.scale(fl*SC*sc,SC*sc);cx.translate(-Math.floor(w/2),-h);
+  const P=(c,a,b,ww,hh)=>{cx.fillStyle=c;cx.fillRect(a,b,ww||1,hh||1)};pet34Tail(P,p,pose,t+(p._k34||'').length,w,h,happy);cx.drawImage(sp,0,0);cx.restore();
+  return{w,h}}
+function pet34Pose(o,moving){if(o===CAT)return o.nap>0?'sleep':moving?'walk':(o.wait>1.2?'sit':'stand');return o.mode==='sleep'?'sleep':o.mode==='sit'?'sit':moving?'walk':'stand'}
+drawCat=function(ts){const mv=Math.hypot(CAT.x-(CAT._lx??CAT.x),CAT.y-(CAT._ly??CAT.y))>.03||CAT.walking;const pose=pet34Pose(CAT,mv);CAT34.dir=CAT.dir;
+  pet34Draw(CAT,CAT34,pose,ts,.92);if(pose==='sleep'){const z=Math.floor(ts/600)%3;cx.fillStyle='#fff';cx.font=`${Math.round(5*SC)}px Pixel,monospace`;cx.fillText('z'.repeat(z+1),Math.round((CAT.x+6-camX)*SC),Math.round((CAT.y-10-camY)*SC))}};
+{const _dp=drawPet;drawPet=function(p,R2,ts){if(p&&p.boat34)return b34Draw(p,ts);if(!p||!p.kind)return _dp.apply(this,arguments);pet34Fix(p);
+  const mv=Math.hypot(p.x-(p._lx??p.x),p.y-(p._ly??p.y))>.03;const pose=pet34Pose(p,mv&&p.path&&p.path.length||mv&&p.mode==='walk'),r=pet34Draw(p,p,pose,ts,p.small?.82:1);
+  if(pose==='sleep'&&Math.floor(ts/900)%3===0){cx.fillStyle='#fff';cx.font=`${Math.round(6*SC)}px Pixel`;cx.fillText('z',Math.round((p.x+6-camX)*SC),Math.round((p.y-r.h-4-camY-(ts%900)/300)*SC))}}}
+// keep animals apart: two idle animals closer than 13 px drift away from each other (smoothly, on walkable tiles)
+function pet34Sep(dt){if(CUR!=='town'||!S)return;const L=PETS.filter(p=>p.init);if(CAT.init)L.push(CAT);const MIN=13;
+  for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>=MIN)continue;if(d<.01){dx=i%2?1:-1;dy=.4;d=Math.hypot(dx,dy)}
+    const push=Math.min(MIN-d,30*dt)/2,ux=dx/d,uy=dy/d,mv=(o,s)=>{if(o.path&&o.path.length)return false;const nx=o.x+ux*push*s,ny=o.y+uy*push*s;if(townOK(Math.floor(nx/TS),Math.floor((ny-2)/TS))){o.x=nx;o.y=ny;return true}return false};
+    if(!mv(b,1)||!mv(a,-1)){if(!mv(a,-2))mv(b,2)}}}
+{const _pu=petsUpdate;petsUpdate=function(dt){_pu(dt);try{PETS.forEach(pet34Fix);pet34Sep(dt)}catch(e){}}}
+
+// ---------- 3. boats: realistic sizes (a swimmer's head is ~12 px wide; a fishing boat is 64–80 px long) ----------
+try{if(typeof WL==='object'&&WL.boats)WL.boats.length=0}catch(e){}// v2.1 toy boats: replaced
+ferryDraw=function(){};// v2.0 toy ferry: replaced
+drawSea19=function(ts){if(CUR!=='town')return;const m=MP();if(m.H<30)return;const R2=v=>Math.round(v*SC),sy=29*TS,w=m.W*TS;// shore foam only (the boats moved below)
+  for(let px=Math.max(0,Math.floor((camX-6)/3)*3);px<Math.min(w,camX+VW+6);px+=3){const k=Math.sin(px/23+ts/700)*2+Math.sin(px/7+ts/400),y=sy+1+k;cx.fillStyle='rgba(255,255,255,.75)';cx.fillRect(R2(px-camX),R2(y-camY),R2(3),R2(1.2));if((px/3)%4<2){cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(R2(px-camX),R2(y+3+Math.sin(px/11+ts/500)-camY),R2(3),R2(1))}}
+  cx.fillStyle='rgba(210,185,130,.35)';for(let px=Math.max(0,Math.floor((camX-6)/4)*4);px<Math.min(w,camX+VW+6);px+=4){const y=sy-3+Math.sin(px/19+ts/700)*1.5;cx.fillRect(R2(px-camX),R2(y-camY),R2(4),R2(2))}};
+const BSP34={};
+function b34Can(W,H,ox,oy){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');return{c,x,ox,oy,P:(cl,a,b,w,h)=>{x.fillStyle=cl;x.fillRect(ox+a,oy+b,w||1,h||1)}}}
+function b34PX(pts,yy){const xs=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];if((a[1]<=yy&&b[1]>yy)||(b[1]<=yy&&a[1]>yy))xs.push(a[0]+(yy-a[1])/(b[1]-a[1])*(b[0]-a[0]))}xs.sort((a,b)=>a-b);return xs.length>=2?[xs[0],xs[xs.length-1]]:null}
+function b34Poly(P,pts,c){let y0=1e9,y1=-1e9;pts.forEach(p=>{y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});for(let y=Math.floor(y0);y<=Math.ceil(y1);y++){const xs=[],yy=y+.5;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];if((a[1]<=yy&&b[1]>yy)||(b[1]<=yy&&a[1]>yy))xs.push(a[0]+(yy-a[1])/(b[1]-a[1])*(b[0]-a[0]))}xs.sort((a,b)=>a-b);for(let i=0;i+1<xs.length;i+=2)P(c,Math.round(xs[i]),y,Math.round(xs[i+1])-Math.round(xs[i]),1)}}
+// hull profile shared by all boats: top(lx) is the gunwale height (negative = above the water)
+function b34Hull(K,L,o){const H=lx=>{const t=(lx+L/2)/L;return Math.round(-(o.h+o.bow*t*t*t+o.st*Math.pow(1-t,4)))},B=lx=>{const t=(lx+L/2)/L;return t>.84?Math.round(-((t-.84)/.16)*(o.h-1)):t<.025?-2:0};
+  for(let lx=-L/2;lx<L/2;lx++){const top=H(lx),bot=B(lx);if(bot-top<2)continue;for(let y=top;y<bot;y++){const r=y-top;let c=o.rows(r,y,lx);if(y===bot-1&&bot<0)c='#1d2a3a';K.P(c,lx,y,1,1)}
+    const t=(lx+L/2)/L;if(t>.035&&t<.88){K.P(o.deck||'#b98a58',lx,top-1,1,1);K.P(o.rail||'#6b4a2e',lx,top-2,1,1)}}return H}
+function b34Fish(L,col){const key='f'+L+col;if(BSP34[key])return BSP34[key];const K=b34Can(L+12,62,L/2+6,54),P=K.P;
+  const T=b34Hull(K,L,{h:9,bow:6,st:2,rows:(r,y)=>r===0?'#4a2e1c':r===1?'#e05a44':r===2?'#c63b2d':r===3?'#f1e6c8':y>=-2?'#1d2a3a':y===-3?shade(col,.7):r===4?shade(col,1.15):(r%3===0?shade(col,.86):col)});
+  const at=u=>Math.round(-L/2+L*u);{const ex=at(.82),ey=T(ex)+5;P('#c63b2d',ex,ey-1,4,1);P('#f4f1ea',ex,ey,4,2);P('#1a1418',ex+2,ey,2,2)}
+  for(const u of[.33,.58]){const tx=at(u);P('#262626',tx,T(tx)+4,3,3);P('#4a4a4a',tx+1,T(tx)+5,1,1)}{const px=at(.66),py=T(px)+5;P('#f4f1ea',px,py,9,3);P('#2a2a30',px+1,py+1,2,1);P('#2a2a30',px+4,py+1,2,1);P('#2a2a30',px+7,py+1,1,1)}
+  // nets and floats on the fore deck
+  {const a=at(.58),b=at(.8);for(let lx=a;lx<b;lx++){const u=(lx-a)/(b-a),hh=Math.round(4.5*Math.sin(Math.PI*u)),dy=T(lx)-1;for(let y=dy-hh;y<dy;y++)P((lx+y)%2?'#3f8f6a':'#2e6e52',lx,y,1,1);if(lx%4===1&&hh>1)P('#f0892a',lx,dy-hh,1,1)}}
+  // wheelhouse near the stern
+  const c0=at(.11),cy=T(c0+10)-1;P('#efe9dc',c0,cy-13,20,13);P('#d8d0bc',c0+17,cy-13,3,13);for(let i=0;i<3;i++){P('#2a3a48',c0+2+i*5,cy-10,4,4);P('#8fcbe3',c0+2+i*5,cy-10,4,3);P('#d8f2fb',c0+2+i*5,cy-10,1,1)}
+  P('#8a5a36',c0+17,cy-9,2,9);P('#c63b2d',c0-2,cy-15,24,2);P('#9a2c22',c0-2,cy-13,24,1);P('#3a3a44',c0+3,cy-20,2,5);P('#222',c0+3,cy-20,2,1);P('#ffe7a0',c0+19,cy-17,2,2);
+  P('#2f5fa0',at(.03),T(at(.03))-6,4,5);P('#244a80',at(.03),T(at(.03))-6,4,1);P('#e8b83a',at(.38),T(at(.38))-4,5,3);P('#c9982a',at(.38),T(at(.38))-4,5,1);
+  // mast, stays and squid-fishing lamps
+  const mx=at(.5);P('#6b4428',mx,-46,2,T(mx)+46);P('#6b4428',mx-6,-39,14,1);const lamp=(x1,y1)=>{const n=Math.hypot(x1-mx,y1+46);for(let i=0;i<=n;i+=1){const x=Math.round(mx+1+(x1-mx-1)*i/n),y=Math.round(-46+(y1+46)*i/n+Math.sin(Math.PI*i/n)*2);P('#4a3a2e',x,y,1,1);if(i%7===4&&i>5){P('#9aa0aa',x-1,y+1,2,1);P('#fff6cf',x-1,y+2,2,2)}}};lamp(L/2-3,T(L/2-3)-1);lamp(c0+22,cy-15);
+  outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,mx,c0,cy,fx:at(.52)-6})}
+function b34SailSpr(L){const key='s'+L;if(BSP34[key])return BSP34[key];const K=b34Can(L+12,66,L/2+6,58),P=K.P;
+  const T=b34Hull(K,L,{h:8,bow:8,st:5,deck:'#a8743f',rail:'#5a3a22',rows:(r,y,lx)=>r===0?'#3a2414':y>=-2?'#2a241e':r===1?'#c9a06a':(r%2?'#8a5a36':'#7a4a2a')});
+  const at=u=>Math.round(-L/2+L*u);{const ex=at(.84),ey=T(ex)+3;P('#f4f1ea',ex,ey,3,2);P('#1a1418',ex+1,ey,2,2);P('#c63b2d',ex,ey-1,3,1)}
+  const mx=at(.52);P('#5a3a22',mx,-50,2,T(mx)+50);// junk sail with battens
+  const pts=[[mx-22,-36],[mx+12,-48],[mx+17,-13],[mx-24,-12]];b34Poly(P,pts,'#b0502e');b34Poly(P,[[mx+2,-44],[mx+12,-48],[mx+17,-13],[mx+4,-13]],'#c0603a');
+  for(let y=-43;y<-13;y+=5){const xs=b34PX(pts,y+.5);if(xs)P('#6e2e18',Math.round(xs[0]),y,Math.round(xs[1])-Math.round(xs[0]),1)}
+  P('#d88a5a',mx+6,-30,4,3);P('#8a3a22',mx-14,-22,5,4);P('#4a2e1c',mx-24,-12,42,1);a34Line(P,mx+17,-13,at(.06),T(at(.06))-2,'#4a3a2e');
+  P('#e8b83a',at(.7),T(at(.7))-3,4,2);outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,mx,fx:at(.1)})}
+function b34FerrySpr(L){const key='y'+L;if(BSP34[key])return BSP34[key];const K=b34Can(L+12,66,L/2+6,56),P=K.P;
+  const T=b34Hull(K,L,{h:12,bow:4,st:1,deck:'#d9d4c6',rail:'#f4f1ea',rows:(r,y)=>r===0?'#2a3a5a':y>=-2?'#b8392e':y===-3?'#f2efe6':(y===-6||y===-5)?'#24477a':r===1?'#ffffff':'#f2efe6'});
+  for(let lx=-L/2+8;lx<L/2-16;lx+=9){P('#24477a',lx,-9,2,2);P('#9fd3e8',lx,-9,1,1)}
+  const x0=-L/2+8,x1=L/2-24,w1=x1-x0,wall='#f7f4ec';P(wall,x0,-26,w1,13);P('#e4dfd2',x0,-14,w1,1);P('#2f6fb5',x0,-26,w1,2);
+  for(let i=0;i<10;i++){const wx=x0+3+i*8;if(wx+6>x1-1)break;if(i===3||i===7){P('#f4f1ea',wx+1,-22,4,4);P('#e8443a',wx+1,-22,2,2);P('#e8443a',wx+3,-20,2,2);P(wall,wx+2,-21,2,2);continue}if(i===0){P('#3a4a5a',wx,-23,5,9);P('#9aa0aa',wx+3,-19,1,1);continue}P('#24303c',wx,-23,6,6);P('#7fb9d8',wx,-23,6,5);P('#cfeaf6',wx,-23,2,1)}
+  P('#d9d4c6',x0-1,-27,w1+2,1);for(let px=x0;px<=x0+54;px+=4)P('#f4f1ea',px,-31,1,4);P('#f4f1ea',x0,-31,55,1);P('#c9c4b8',x0,-29,55,1);
+  for(let i=0;i<19;i++)P(i%2?'#f4f1ea':'#2f6fb5',x0+i*3,-40,3,2);for(let i=0;i<19;i++)P(i%2?'#e4dfd2':'#24477a',x0+i*3+1,-38,1,1);for(const q of[0,27,54])P('#9aa0aa',x0+q,-38,1,8);
+  const wh=x1-20;P(wall,wh,-38,20,11);P('#24303c',wh+2,-36,16,5);for(const q of[2,8,14])P('#7fb9d8',wh+q,-36,4,4);P('#2f6fb5',wh-1,-40,22,2);P('#5a5a66',wh+10,-48,1,8);P('#5a5a66',wh+7,-46,7,1);P('#ffe7a0',wh+10,-49,1,1);
+  P('#e8443a',wh-8,-35,4,8);P('#f4f1ea',wh-8,-32,4,2);P('#2a2a30',wh-8,-36,4,1);P('#24477a',L/2-24,-11,10,2);P('#3a3a44',L/2-13,-10,2,3);P('#9aa0aa',-L/2+3,-31,1,18);
+  outlineC(K.x,K.c.width,K.c.height,.35);return BSP34[key]=Object.assign(K,{T,L,x0,x1,wh})}
+function b34BasketSpr(ph){const key='b'+ph;if(BSP34[key])return BSP34[key];const mk=()=>b34Can(42,28,21,18),bk=mk(),fr=mk(),rx=18,ry=7,y0=-5;
+  for(let lx=-rx;lx<=rx;lx++){const e=Math.sqrt(Math.max(0,1-(lx/(rx+.5))**2)),yt=y0-Math.round(ry*e),yf=y0+Math.round(ry*e);
+    for(let y=yt+1;y<yf;y++)bk.P(y===yt+1?'#7a5a34':((lx+y+ph)&2)?'#c9a266':'#a8824a',lx,y,1,1);bk.P('#4a3420',lx,yt,1,1);
+    fr.P('#5a3e24',lx,yf,1,1);fr.P('#3e342a',lx,yf+1,1,1);fr.P('#2a241e',lx,yf+2,1,Math.max(1,Math.round(2*e)));if((lx+ph)%3===0)fr.P('#4a3e30',lx,yf+1,1,1)}
+  bk.P('#8a6a42',-11,y0-1,22,2);outlineC(fr.x,42,28,.3);return BSP34[key]={bk,fr}}
+function b34BeachBoat(x,cx0,cy0,v){const P=(c,a,b,w,h)=>R(x,c,cx0+a,cy0+b,w||1,h||1);disc(x,cx0,cy0,12,'#2a241e');disc(x,cx0,cy0,11,'#4a3420');disc(x,cx0,cy0,10,'#a8824a');
+  for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){if(i*i+j*j>90)continue;if(((i+j)&2)===0)P('#c9a266',i,j,1,1)}for(let i=-9;i<=9;i++){if(Math.abs(i)<9)P('#7a5a34',i,-9+Math.round(Math.abs(i)*Math.abs(i)/20),1,1)}
+  P('#8a6a42',-9,-1,18,2);P('#6b4a2e',-9,0,18,1);
+  if(v<.5){for(let i=0;i<12;i++){const a=i/12*6.28;P(i%2?'#2e6e52':'#3f8f6a',Math.round(Math.cos(a)*4)+2,Math.round(Math.sin(a)*3)+4,2,1)}P('#f0892a',5,4,1,1)}else{P('#2f5fa0',2,2,5,4);P('#244a80',2,2,5,1)}
+  P('#8a6a42',8,-11,1,1);for(let k=0;k<10;k++)P('#8a6a42',8+k,-10+Math.round(k*.9),1,1);P('#6b4a2e',16,-3,3,4)}
+// a small person for boats (side view, facing +x; y = where the visible body is cut by the bulwark)
+function b34Man(P,x,y,o,t){const sh=o.shirt||'#c0392b',sk=o.skin||'#c98a5a';P(sh,x-2,y-7,4,7);P(shade(sh,.8),x+1,y-7,1,7);P(sk,x-1,y-10,3,3);P('#2a1c14',x+1,y-9,1,1);
+  if(o.hat==='cap'){P('#2f4f8f',x-1,y-11,3,1);P('#2f4f8f',x+1,y-11,3,1)}else if(o.hat==='hair'){P(o.hair||'#2a1c14',x-1,y-11,3,2);P(o.hair||'#2a1c14',x-2,y-10,1,3)}else{P('#e9dba6',x-3,y-11,7,1);P('#dccb8e',x-2,y-12,5,1);P('#c9b87a',x-1,y-13,3,1)}
+  const arm=(ax,ay)=>{a34Line(P,x,y-6,x+ax,y-6+ay,sh);P(sk,x+ax,y-6+ay,1,1)},pose=o.pose||'stand';
+  if(pose==='cast'){const u=o.u||0;if(u<.35){arm(-3,-4);arm(-2,-5)}else if(u<.55){arm(4,-4);arm(5,-3)}else if(u<.8){arm(4,1);arm(3,2)}else{arm(3,Math.round(Math.sin(t*6)));arm(2,2)}}
+  else if(pose==='wave'){arm(2,-6+Math.round(Math.sin(t*9)));arm(1,4)}else if(pose==='helm'){arm(3,1);arm(3,2)}else if(pose==='paddle'){const a=Math.sin(t*2.2);arm(3,Math.round(a)+1);arm(4,Math.round(a))}else{arm(1,5);arm(0,5)}}
+const B34={town:[],island:[],init:0};
+function b34Mk(o){return Object.assign({boat34:1,x:0,dir:1,sc:1,v:0,st:'moor',T:0,ph:Math.random()*20,vmax:11,wk:0,sm:0},o)}
+function b34Init(){if(B34.init)return;B34.init=1;const TWn=(MAPS.town&&MAPS.town.W)||80;
+  B34.town=[b34Mk({id:'w1',map:'town',kind:'fish',L:80,col:'#2f6fb5',wl:31.6*TS,edge:-1,xa:5*TS,xb:14*TS,st:'fish',T:16,shirt:'#c0392b'}),
+    b34Mk({id:'w2',map:'town',kind:'sail',L:72,wl:33.5*TS,edge:-1,xa:22*TS,xb:36*TS,st:'in',shirt:'#3f7fbf',vmax:9}),
+    b34Mk({id:'e1',map:'town',kind:'fish',L:72,col:'#2f8f6a',wl:33.5*TS,edge:1,xa:55*TS,xb:63*TS,st:'in',shirt:'#e8b83a'}),
+    b34Mk({id:'e2',map:'town',kind:'fish',L:80,col:'#2a8a9a',wl:31.3*TS,edge:0,xa:58*TS,xb:66*TS,st:'fish',T:24,shirt:'#f4f1ea',vmax:7}),// stays between the ferry and the breakwater
+    b34Mk({id:'ferry',map:'town',kind:'ferry',L:112,x:43*TS+4+56,wl:32.45*TS,dir:1}),
+    b34Mk({id:'tb1',map:'town',kind:'basket',L:38,x0:20*TS,y0:30.3*TS,shirt:'#3f7fbf'}),
+    b34Mk({id:'tb2',map:'town',kind:'basket',L:38,x0:53*TS,y0:30.4*TS,shirt:'#c0392b'})];
+  B34.island=[b34Mk({id:'yf',map:'island',kind:'ferry',L:112,x:17*TS+4+56,wl:22.55*TS,dir:1}),
+    b34Mk({id:'i1',map:'island',kind:'fish',L:64,col:'#2f6fb5',wl:22.75*TS,edge:-1,xa:2.5*TS,xb:6.5*TS,st:'fish',T:12,shirt:'#3f9a5a'}),
+    b34Mk({id:'i2',map:'island',kind:'sail',L:72,wl:23.5*TS,edge:1,xa:28.6*TS,xb:29.6*TS,st:'fish',T:10,shirt:'#c0392b',vmax:8}),
+    b34Mk({id:'ib1',map:'island',kind:'basket',L:38,x0:10*TS+8,y0:20.4*TS,shirt:'#e8b83a'}),
+    b34Mk({id:'ib2',map:'island',kind:'basket',L:38,x0:27.5*TS,y0:4.3*TS,shirt:'#3f7fbf'})];
+  for(const b of[...B34.town,...B34.island]){const mw=((MAPS[b.map]&&MAPS[b.map].W)||TWn)*TS;if(b.kind==='basket'){b.x=b.x0;b.wl=b.y0;continue}if(b.kind==='ferry')continue;
+    b.dir=-b.edge||1;b.sc=b.dir;b.spot=b.cross?(b.dir>0?mw+b.L/2+24:-b.L/2-24):b.xa+Math.random()*(b.xb-b.xa);if(b.st==='fish')b.x=b.spot;else if(!b.x)b.x=b.edge<0?-b.L/2-24:mw+b.L/2+24}}
+function b34Upd(b,dt){b.ph+=dt;if(b.kind==='basket'){b.x=b.x0+Math.sin(b.ph*.11)*5;b.wl=b.y0+Math.sin(b.ph*.07)*1.2;return}if(b.kind==='ferry'){b.sm-=dt;if(b.sm<=0&&CUR===b.map){b.sm=.5;const s=b34FerrySpr(b.L);a34Add({k:'smoke',x:b.x+s.wh-6,y:b.wl-37,vx:-3,vy:-5,r:1,t:2.4})}return}
+  const mw=MAPS[b.map].W*TS,off=b.edge<0?-b.L/2-24:mw+b.L/2+24;let tgt=0;
+  if(b.st==='in'){const d=(b.spot-b.x)*b.dir;tgt=Math.min(b.vmax,Math.sqrt(Math.max(0,d)*5));if(d<=.6){b.v=0;if(b.cross){b.st='wait2';b.T=8+Math.random()*12}else{b.st='fish';b.T=12+Math.random()*14}}}
+  else if(b.st==='fish'){b.T-=dt;if(b.T<=0){b.st='turn';b.T=2.6}}
+  else if(b.st==='turn'){b.T-=dt;const u=1-Math.max(0,b.T)/2.6,c=Math.cos(Math.PI*u);b.sc=b.dir*(c>=0?1:-1)*Math.max(.02,Math.sqrt(Math.abs(c)));if(b.T<=0){b.dir=-b.dir;b.sc=b.dir;if(b.edge===0){const a=b.dir>0?Math.min(b.xb,b.x+24):b.xa,c=b.dir>0?b.xb:Math.max(b.xa,b.x-24);b.spot=a+Math.random()*(c-a);b.st='in'}else b.st='out'}if(CUR===b.map&&Math.random()<dt*3)a34Add({k:'ring',x:b.x+(Math.random()-.5)*b.L*.6,y:b.wl+1,r:3,t:1})}
+  else if(b.st==='out'){tgt=b.vmax;if((b.x-off)*b.dir>=0){b.st='wait';b.T=6+Math.random()*14;b.v=0}}
+  else if(b.st==='wait'){b.T-=dt;if(b.T<=0){b.dir=-b.dir;b.sc=b.dir;b.spot=b.xa+Math.random()*(b.xb-b.xa);b.st='in'}}
+  else if(b.st==='wait2'){b.T-=dt;if(b.T<=0){b.dir=-b.dir;b.sc=b.dir;b.spot=b.dir>0?mw+b.L/2+24:-b.L/2-24;b.st='in'}}
+  if(tgt>0&&CUR===b.map&&PL.swim){const bow=b.x+b.dir*b.L/2,dx=(PL.x-bow)*b.dir,dy=Math.abs(PL.y-8-b.wl);if(dx>-b.L&&dx<36&&dy<15)tgt=0}// wait for a swimmer ahead
+  b.v+=(tgt-b.v)*Math.min(1,dt*.8);b.x+=b.v*b.dir*dt;
+  if(CUR===b.map&&b.v>1.5){b.wk-=dt;if(b.wk<=0){b.wk=.12;const sx=b.x-b.dir*b.L/2;a34Add({k:'wake',x:sx,y:b.wl+1+Math.random()*2,vx:-b.dir*2,vy:(Math.random()-.2)*3,t:1.8,w:3})}
+    if(b.kind==='fish'){b.sm-=dt;if(b.sm<=0){b.sm=.35;const s=b34Fish(b.L,b.col);a34Add({k:'smoke',x:b.x+b.dir*(s.c0+4),y:b.wl+s.cy-20,vx:-b.dir*4,vy:-5,r:1,t:1.8})}}}}
+function b34Tick(dt){if(!S)return;b34Init();for(const k of['town','island'])for(const b of B34[k])b34Upd(b,dt);
+  // a swimmer is never inside a hull: slide them out to the nearer side
+  if(PL.swim&&B34[CUR])for(const b of B34[CUR]){const hw=b.kind==='basket'?13:b.L/2*Math.abs(b.sc)+2,sw=PL.y-8;if(Math.abs(PL.x-b.x)>hw)continue;const up=b.kind==='basket'?8:b.kind==='ferry'?34:12,dn=b.kind==='basket'?5:7;// the band behind a hull where a swimmer would be hidden is blocked too
+    if(sw>b.wl-up&&sw<b.wl+dn){const a=b.wl+dn+8,c=b.wl-up+8;if(free(PL.x,a)&&(sw>=b.wl-5||!free(PL.x,c)))PL.y=a;else if(free(PL.x,c))PL.y=c}}}
+{const _l=lifeUpdate;lifeUpdate=function(dt){_l(dt);try{b34Tick(dt)}catch(e){}}}
+{const _pe=petEnts;petEnts=function(){const o=_pe();try{if(S){b34Init();const L=B34[CUR];if(L)for(const b of L)o.push({k:'pet',p:b,x:b.x,y:b.wl+(b.kind==='basket'?5:8)})}}catch(e){}return o}}
+function b34Draw(b,ts){const t=ts/1000,sx=b.x-camX,sy=b.wl-camY;if(sx<-b.L-30||sx>VW+b.L+30||sy<-90||sy>VH+90)return;
+  const bob=Math.sin(b.ph*1.3)*.6,tilt=b.kind==='basket'?Math.sin(b.ph*1.1)*.025:0;
+  cx.save();cx.translate(Math.round(sx*SC),Math.round(sy*SC));const P=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(x,y,w||1,h||1)};
+  if(b.kind==='basket'){cx.scale(SC,SC);P('rgba(10,40,70,.22)',-17,2,34,2);cx.translate(0,Math.round(bob));cx.rotate(tilt);const s=b34BasketSpr(Math.floor(b.ph*.8)%4);cx.drawImage(s.bk.c,-21,-18);
+    const px=Math.round(Math.sin(b.ph*.15)*2),fl=Math.sin(b.ph*.05)>0?1:-1;cx.save();cx.scale(fl,1);b34Man(P,px,-4,{shirt:b.shirt,pose:'paddle'},t);const a=Math.sin(t*2.2);a34Line(P,px+6,-10+Math.round(a),20+Math.round(a*1.5),3,'#8a6a42');P('#6b4a2e',19+Math.round(a*1.5),3,4,1);cx.restore();
+    cx.drawImage(s.fr.c,-21,-18);cx.restore();if(Math.random()<.02&&CUR===b.map)a34Add({k:'ring',x:b.x+14,y:b.wl+2,r:1,t:.8});return}
+  cx.scale(SC*b.sc,SC);P('rgba(10,40,70,.28)',-b.L/2+2,0,b.L-8,2);cx.translate(0,Math.round(bob*2)/2);
+  if(b.kind==='ferry'){const s=b34FerrySpr(b.L);if(b.id==='ferry'){P('#a8743f',-b.L/2-4,-13,6,2);P('#7a4b2e',-b.L/2-4,-11,6,1);a34Line(P,-b.L/2-3,-12,-b.L/2+3,-12,'#4a3a2e')}cx.drawImage(s.c,-s.ox,-s.oy);
+    // passengers: heads in the windows and three on the upper deck behind the rail
+    const hairs=['#2a1c14','#3b2a20','#5a3a22','#1a1418','#8a5a3a'],sk=['#f1c49a','#d9a06a','#e8b88a'];[1,2,4,5,6,8].forEach((i,k)=>{const wx=s.x0+3+i*8+2,hb=Math.round(Math.sin(t*1.3+k)*.5);P(sk[k%3],wx,-21+hb,3,3);P(hairs[k%5],wx,-22+hb,3,1)});
+    b34Man(P,s.x0+10,-28,{shirt:'#e8443a',hat:'hair',hair:'#2a1c14',skin:'#f1c49a',pose:Math.sin(t*.4)>.6?'wave':'stand'},t);b34Man(P,s.x0+26,-28,{shirt:'#f4f1ea',hat:'cap',skin:'#d9a06a'},t);b34Man(P,s.x0+42,-28,{shirt:'#3f9a5a',hat:'hair',hair:'#5a3a22',skin:'#e8b88a'},t);
+    P('#f4f1ea',s.x0,-31,55,1);P('#2a1c14',s.wh+9,-35,2,2);
+    for(let i=0;i<6;i++)P('#e8443a',-b.L/2+4+i,-31+Math.round(Math.sin(t*5-i*.8)*.6),1,3)}
+  else if(b.kind==='sail'){const s=b34SailSpr(b.L);cx.drawImage(s.c,-s.ox,-s.oy);b34Man(P,s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:'helm'},t);for(let i=0;i<5;i++)P('#e8443a',s.mx+2+i,-50+Math.round(Math.sin(t*6-i*.9)*.6),1,2)}
+  else{const s=b34Fish(b.L,b.col);cx.drawImage(s.c,-s.ox,-s.oy);P('#2a1c14',s.c0+3,s.cy-9+Math.round(Math.sin(t)*.4),2,2);
+    for(let i=0;i<7;i++)P('#d8352a',s.mx+2+i,-46+Math.round(Math.sin(t*6-i*.8)*.6),1,4);P('#ffd35c',s.mx+5,-45+Math.round(Math.sin(t*6-2.4)*.6),1,1);
+    const fishing=b.st==='fish',u=((b.ph/6)%1);b34Man(P,s.fx,s.T(s.fx)-2,{shirt:b.shirt,pose:fishing?'cast':'stand',u},t);
+    if(fishing&&u>.4){const q=Math.min(1,(u-.4)/.2),nx=s.fx+4+q*8,ny=-16+q*20-Math.sin(Math.PI*q)*10,rr=1+q*7;cx.globalAlpha=u<.6?.9:Math.max(0,1-(u-.6)*3);
+      for(let i=0;i<14;i++){const a=i/14*6.28;P('#e8e2d0',Math.round(nx+Math.cos(a)*rr),Math.round(ny+Math.sin(a)*rr*.35),1,1)}cx.globalAlpha=1;if(u>.6)a34Line(P,s.fx+3,s.T(s.fx)-8,Math.round(nx),4,'rgba(232,226,208,.7)')}
+    if(fishing&&Math.abs(u-.61)<.01&&CUR===b.map)a34Add({k:'ring',x:b.x+b.sc*(s.fx+12),y:b.wl+4,r:3,t:1.2})}
+  // the hull sits in the water: a soft water line, plus a bow wave when moving
+  cx.translate(0,-Math.round(bob*2)/2);P('rgba(70,140,200,.5)',-b.L/2+2,-1,b.L-9,1);if(b.v>1.5){const f=Math.floor(t*8)%2;P('rgba(255,255,255,.85)',b.L/2-6,-1,5+f,1);P('rgba(255,255,255,.7)',b.L/2-2+f,-2,3,1);P('rgba(255,255,255,.5)',-b.L/2,0,b.L*.7,1)}
+  cx.restore()}
+// beached basket boats on the sand (m.boats, painted once into the ground): woven, tarred, with a seat and a net
+{const _bt=buildTown;buildTown=function(){const m=_bt.apply(this,arguments);try{if(m.W>=51&&m.H>=33)for(let y=29;y<=32;y++)for(let x=43;x<=50;x++)m.solid[y][x]=true}catch(e){}// the moored ferry's footprint: swim in front of it, never hidden behind it
+  try{m.paint.push(x=>{for(const[a,b]of(m.boats||[]))b34BeachBoat(x,a*TS+16,b*TS+9,hash(a,b,3))})}catch(e){}return m}}
+// island: the two old flat basket discs in the water become live baskets with a fisher (restore the water under them)
+{const _bi=buildIsland;buildIsland=function(){const m=_bi.apply(this,arguments);try{m.paint.push(x=>{let g=null;try{g=paintGround(m)}catch(e){}if(g)for(const[a,b]of[[10,19],[22,20]])x.putImageData(g,0,0,a*TS-5,b*TS-5,27,27)})}catch(e){}return m}}
+try{MAPS.island=buildIsland();bake(MAPS.island)}catch(e){console.error(e)}
+
+// PM (QA v3.4): crew, fishermen and ferry passengers were half the player's size and a different style.
+// They now use the same chibi character sprites as the player and townsfolk, cut at the waist by the gunwale.
+const CREW34={};
+function b34CrewSpr(o){const key=[o.shirt,o.skin,o.hair,o.hat].join('|');if(CREW34[key])return CREW34[key];
+  const L={skin:o.skin||'#c98a5a',hair:o.hair||'#2a1c14',style:o.hat==='hair'&&o.long?'long':'short',top:o.shirt||'#c0392b',bot:'#3b4260',shoe:'#3a2a22',outfit:'tee',pst:'swept',sst:'swept'};
+  try{return CREW34[key]=frames(L)}catch(e){return CREW34[key]=null}}
+{const _m=b34Man;b34Man=function(P,x,y,o,t){o=o||{};const fr=b34CrewSpr(o);if(!fr)return _m(P,x,y,o,t);const pose=o.pose||'stand',side=pose==='helm'||pose==='cast'||pose==='paddle';
+  const c=fr[side?2:0][0],top=y-22;cx.drawImage(c,0,0,16,22,x-8,top,16,22);
+  if(o.hat==='cap'){P('#2f4f8f',x-6,top+2,11,3);P('#24406f',x-6,top+4,11,1);P('#2f4f8f',x+4,top+4,5,1)}
+  else if(o.hat!=='hair'){const H=['#c9b87a','#dccb8e','#e9dba6','#e9dba6','#d8c486'];for(let i=0;i<5;i++){const w=3+i*4;P(H[i],x-Math.floor(w/2),top-3+i,w,1)}P('#a8965e',x-9,top+2,19,1)} // nón lá
+  if(pose==='stand')return;const sh=o.shirt||'#c0392b',sk=o.skin||'#c98a5a',k=1.6,arm=(ax,ay)=>{const ex=x+2+Math.round(ax*k),ey=y-7+Math.round(ay*k);a34Line(P,x+2,y-7,ex,ey,sh);a34Line(P,x+2,y-6,ex,ey+1,shade(sh,.8));P(sk,ex,ey,2,2)};
+  if(pose==='cast'){const u=o.u||0;if(u<.35)arm(-3,-4);else if(u<.55)arm(4,-4);else if(u<.8)arm(4,1);else arm(3,Math.round(Math.sin(t*6)))}
+  else if(pose==='wave')arm(2,-6+Math.round(Math.sin(t*9)));else if(pose==='helm')arm(3,1);else if(pose==='paddle'){const a=Math.sin(t*2.2);arm(3,Math.round(a)+1)}}}
+
+// ===== v3.4 detailed interiors (owner: interior designer) =====
+// Wraps buildRoom / buildMarket / buildCafe / buildStore / buildStudio. Each wrapper keeps every interaction tile,
+// NPC spot and door where it was, swaps the old art.js paint for a detailed one, and keeps other files' paints
+// (e.g. the wardrobe mirror from v21ui.js). Animated touches are drawn per frame through drawUnder (under people)
+// and drawFX18 (over people). Text on boards follows LANG: a map is rebaked when the language, month or tier changes.
+
+// ---------- small helpers ----------
+function i34Cache(){return i34Cache.c||(i34Cache.c={})}
+function i34Mo(){try{return(typeof G!=='undefined'&&G&&typeof cal==='function')?cal():1}catch(e){return 1}}
+function i34Tier(){try{return typeof tierOf==='function'?tierOf():0}catch(e){return 0}}
+function i34Key(){return(typeof LANG!=='undefined'?LANG:'vi')+'|'+i34Mo()+'|'+i34Tier()}
+function i34U(){try{return(typeof S!=='undefined'&&S&&typeof G!=='undefined'&&G&&typeof dayUsed==='function')?dayUsed():1}catch(e){return 1}}
+function i34VI(){return typeof LANG==='undefined'||LANG!=='en'}
+function i34Swap(m,key,fn){const i=m.paint.findIndex(p=>String(p).indexOf(key)>=0);if(i>=0)m.paint[i]=fn;else m.paint.push(fn)}
+function i34Solid(m,list){for(let y=2;y<m.H-1;y++)for(let x=1;x<m.W-1;x++)m.solid[y][x]=false;for(const[a,b]of list)if(m.solid[b])m.solid[b][a]=true}
+function i34Txt(x,X,Y,s,col,sh){if(typeof signText==='function')signText(x,X,Y,s,col,sh)}
+function i34TW(s){return typeof signW==='function'?signW(s):s.length*4}
+function i34Dig(x,X,Y,s,col){return typeof pwDigits==='function'?pwDigits(x,X,Y,s,col):s.length*4}
+// Saigon cement tile (gạch bông) pattern, cached per palette
+function i34Pat(P){const k=P.join(),C=i34Cache();if(C[k])return C[k];const c=document.createElement('canvas');c.width=c.height=16;const g=c.getContext('2d'),[b,l,a,t]=P;R(g,b,0,0,16,16);
+  for(let j=0;j<16;j++)for(let i=0;i<16;i++){const px=i+.5,py=j+.5;let rc=99;for(const[qx,qy]of[[0,0],[16,0],[0,16],[16,16]])rc=Math.min(rc,Math.hypot(px-qx,py-qy));
+    const dm=Math.abs(px-8)+Math.abs(py-8);if(rc<2.6)R(g,t,i,j,1,1);else if(rc>=4.4&&rc<5.8)R(g,a,i,j,1,1);if(dm<=4.6&&dm>3.3)R(g,t,i,j,1,1);else if(dm<=1.5)R(g,a,i,j,1,1)}
+  R(g,l,0,0,16,1);R(g,l,0,0,1,16);C[k]=c;return c}
+function i34Floor(x,m,x0,y0,x1,y1,P){const p=i34Pat(P);for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){x.drawImage(p,tx*TS,ty*TS);const h=hash(tx,ty,31);if(h<.22)R(x,'#00000009',tx*TS,ty*TS,16,16);else if(h>.9)R(x,'#ffffff10',tx*TS,ty*TS,16,16);if(hash(tx,ty,37)<.15)R(x,P[1],tx*TS+3+Math.floor(hash(tx,ty,5)*9),tx%2?ty*TS+11:ty*TS+4,2,1)}}
+function i34WallShade(x,m){const W=m.W*TS,H=m.H*TS;for(let k=0;k<7;k++)R(x,`rgba(40,20,10,${(.26-k*.035).toFixed(3)})`,TS,2*TS+k,W-2*TS,1);for(let k=0;k<4;k++){const c=`rgba(40,20,10,${(.16-k*.04).toFixed(3)})`;R(x,c,TS+k,2*TS,1,H-3*TS);R(x,c,W-TS-1-k,2*TS,1,H-3*TS)}}
+function i34Plain(x,m,x0,y0,x1,y1,base,seam){for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++){const X=tx*TS,Y=ty*TS;R(x,base,X,Y,16,16);R(x,seam,X,Y,16,1);R(x,seam,X,Y,1,16);const h=hash(tx,ty,41);if(h<.3)R(x,'#00000010',X+1,Y+1,15,15);for(let k=0;k<3;k++)R(x,'#00000014',X+Math.floor(hash(tx,ty,k)*15),Y+Math.floor(hash(ty,tx,k)*15),1,1)}}
+function i34Shad(x,X,Y,w){R(x,'#00000030',X,Y,w,3)}
+
+// ---------- props ----------
+function i34Clock(x,cx0,cy0){disc(x,cx0,cy0+1,6,'#00000030');disc(x,cx0,cy0,6,'#4a2a16');disc(x,cx0,cy0,5,'#f4f1ea');R(x,'#3a3a3a',cx0,cy0-5,1,1);R(x,'#3a3a3a',cx0,cy0+4,1,1);R(x,'#3a3a3a',cx0-5,cy0,1,1);R(x,'#3a3a3a',cx0+4,cy0,1,1)}
+function i34Cal(x,X,Y){R(x,'#00000028',X+1,Y+1,12,17);R(x,'#b8302a',X,Y,12,5);R(x,'#e8584a',X,Y,12,1);R(x,'#3a2a1e',X+3,Y-1,1,2);R(x,'#3a2a1e',X+8,Y-1,1,2);R(x,'#faf6ec',X,Y+5,12,11);
+  const s=String(i34Mo()),w=s.length*4-1;i34Dig(x,X+6-Math.floor(w/2),Y+6,s,'#c0392b');for(let i=0;i<5;i++){R(x,'#b8ae9a',X+1+i*2,Y+12,1,1);R(x,i===4?'#c0392b':'#b8ae9a',X+1+i*2,Y+14,1,1)}R(x,'#e0d6c0',X,Y+16,12,1);R(x,'#d8cdb4',X+1,Y+17,11,1)}
+function i34Cork(x,X,Y){R(x,'#00000028',X+1,Y+1,14,12);R(x,'#6b4428',X,Y,14,12);R(x,'#c9935a',X+1,Y+1,12,10);for(let k=0;k<6;k++)R(x,'#b07a44',X+2+Math.floor(hash(k,1,7)*10),Y+2+Math.floor(hash(k,2,7)*8),1,1);
+  R(x,'#ffe27a',X+2,Y+2,4,4);R(x,'#ff9fb4',X+7,Y+3,4,3);R(x,'#fffaf0',X+3,Y+7,6,3);R(x,'#3a3a44',X+4,Y+8,4,1);R(x,'#9fd3e8',X+10,Y+7,2,3);R(x,'#c0392b',X+3,Y+2,1,1);R(x,'#2f6fb5',X+8,Y+3,1,1)}
+function i34Window(x,X,Y,curt){R(x,'#5e3a22',X-1,Y-1,34,22);R(x,'#9fd3e8',X,Y,32,20);R(x,'#c9ecf8',X+1,Y+1,14,4);R(x,'#b6e0f0',X+17,Y+1,14,3);R(x,'#7fbcd6',X,Y+14,32,6);
+  R(x,'#9aa8b0',X+2,Y+15,6,5);R(x,'#aab8c0',X+9,Y+13,7,7);R(x,'#8e9ca6',X+19,Y+16,5,4);R(x,'#a3b2ba',X+25,Y+14,6,6);for(let i=0;i<4;i++)R(x,'#d6eef6',X+10+i*2,Y+15,1,1); // rooftops outside
+  R(x,'#5e3a22',X+15,Y,2,20);R(x,'#5e3a22',X,Y+9,32,2);R(x,'#7a4b2e',X-2,Y+20,36,3);R(x,'#9a6438',X-2,Y+20,36,1);
+  if(curt){for(const cx0 of[X-3,X+28]){R(x,'#d98a94',cx0,Y-3,7,25);for(let k=1;k<7;k+=3)R(x,'#c27680',cx0+k,Y-3,1,25);R(x,'#eab0b8',cx0+1,Y-3,1,25)}R(x,'#6b4428',X-5,Y-4,42,2)}
+  else for(let i=3;i<32;i+=5)R(x,'#4a4e58',X+i,Y,1,20)}
+function i34Strip(x,X,Y){R(x,'#00000025',X,Y+3,13,2);R(x,'#e8e8ee',X,Y,13,4);R(x,'#b8bcc6',X,Y+3,13,1);for(let i=0;i<3;i++)R(x,'#3a3a44',X+3+i*3,Y+1,2,2);R(x,'#c0392b',X+1,Y+1,1,1)}
+function i34Cable(x,pts,c){for(let i=0;i+1<pts.length;i++){const[a,b]=pts[i],[e,f]=pts[i+1],n=Math.max(Math.abs(e-a),Math.abs(f-b));for(let k=0;k<=n;k++)R(x,c||'#2a2a30',Math.round(a+(e-a)*k/n),Math.round(b+(f-b)*k/n),1,1)}}
+function i34Socket(x,X,Y){R(x,'#c9c2b2',X,Y,6,5);R(x,'#f4efe4',X,Y,5,4);R(x,'#3a3a44',X+1,Y+1,1,2);R(x,'#3a3a44',X+3,Y+1,1,2)}
+function i34Fridge(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X+1,Y+13,14);R(x,'#7e8a92',X+1,Y-3,14,17);R(x,'#e6ecef',X+2,Y-2,12,15);R(x,'#ffffff',X+2,Y-2,12,1);R(x,'#c8d2d8',X+2,Y+3,12,1);R(x,'#b6c0c6',X+2,Y+12,12,1);
+  R(x,'#8a949c',X+11,Y,1,2);R(x,'#8a949c',X+11,Y+5,1,4);R(x,'#ff8fa3',X+4,Y,2,2);R(x,'#ffd35c',X+7,Y+6,2,2);R(x,'#7fd6c9',X+4,Y+8,3,2);R(x,'#fffaf0',X+6,Y-1,3,3);
+  R(x,'#3a3a44',X+3,Y-8,5,5);R(x,'#55555f',X+3,Y-8,5,1);R(x,'#3a3a44',X+8,Y-7,2,1);R(x,'#7cf08a',X+4,Y-5,1,1);R(x,'#f4efe4',X+10,Y-7,4,4);R(x,'#c0392b',X+10,Y-6,4,1);R(x,'#d9c9a2',X+10,Y-7,4,1)}
+function i34ShoeRack(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X+1,Y+13,14);R(x,'#5e3a22',X+1,Y+1,1,13);R(x,'#5e3a22',X+14,Y+1,1,13);R(x,'#9a6438',X+1,Y+1,14,2);R(x,'#9a6438',X+1,Y+8,14,2);R(x,'#7a4b2e',X+1,Y+13,14,1);
+  R(x,'#f4f4f4',X+2,Y-2,5,3);R(x,'#2f6fb5',X+2,Y,5,1);R(x,'#f4f4f4',X+8,Y-2,5,3);R(x,'#2f6fb5',X+8,Y,5,1); // foam sandals on top
+  R(x,'#3a3a44',X+2,Y+4,5,4);R(x,'#f4f4f4',X+2,Y+7,5,1);R(x,'#3a3a44',X+8,Y+4,5,4);R(x,'#f4f4f4',X+8,Y+7,5,1); // sneakers
+  R(x,'#b85a32',X+3,Y+11,4,2);R(x,'#b85a32',X+9,Y+11,4,2);R(x,'#d9774a',X+3,Y+11,4,1)}
+function i34HookStand(x,tx,ty){const X=tx*TS,Y=ty*TS;disc(x,X+8,Y+14,5,'#00000028');R(x,'#4a2a16',X+4,Y+13,9,2);R(x,'#5e3a22',X+7,Y-16,2,30);R(x,'#7a4b2e',X+7,Y-16,1,30);R(x,'#4a2a16',X+3,Y-14,10,1);
+  R(x,'#6fa8d8',X+9,Y-13,6,16);R(x,'#9fc8ea',X+10,Y-13,2,15);R(x,'#4f88b8',X+14,Y-12,1,15);R(x,'#ffffff55',X+9,Y-1,6,1); // rain poncho
+  disc(x,X+4,Y-9,4,'#d9443a');R(x,'#a8302a',X,Y-9,9,2);R(x,'#ffb0a0',X+2,Y-12,2,1);R(x,'#2a2a30',X+1,Y-7,7,1);R(x,'#3a3a3a',X+4,Y-5,1,4)} // helmet
+function i34PackCorner(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X+1,Y+13,15);for(let k=0;k<4;k++){R(x,k%2?'#b07a44':'#c9935a',X+9+k,Y-4+k,3,18-k);R(x,'#a8743f',X+9+k,Y-4+k,3,1)}
+  R(x,'#d8eef5',X+1,Y+1,7,13);R(x,'#b8d8e4',X+1,Y+1,7,1);for(let j=3;j<13;j+=3)for(let i=2;i<8;i+=3)R(x,'#ffffff',X+i,Y+j,1,1);R(x,'#9ac0ce',X+7,Y+1,1,13);
+  disc(x,X+4,Y-2,3,'#b8873e');disc(x,X+4,Y-2,1,'#6b4428');R(x,'#f2a0b8',X+11,Y+6,5,7);R(x,'#d9849c',X+11,Y+6,5,1)} // bubble wrap, tape roll, mailer bags
+function i34Tube(x,X,Y,w){R(x,'#8a8e98',X-1,Y-1,w+2,4);R(x,'#c9ccd4',X-1,Y-1,w+2,1);R(x,'#f4fbff',X,Y+1,w,2);R(x,'#d8e8f0',X,Y+2,w,1)}
+function i34WallFan(x,X,Y){R(x,'#8a8e98',X+5,Y+7,3,6);R(x,'#55555f',X+3,Y+12,7,2);disc(x,X+6,Y+6,6,'#c9ccd4');disc(x,X+6,Y+6,5,'#e8ecf0');for(let a=0;a<6.28;a+=.78)R(x,'#a8b0b8',X+6+Math.round(Math.cos(a)*4),Y+6+Math.round(Math.sin(a)*4),1,1)}
+function i34Sacks(x,tx,ty,n){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);for(let k=0;k<(n||3);k++){const yy=Y+6-k*6,xx=X+(k%2);R(x,'#b8a27a',xx+1,yy,14,8);R(x,'#e4d4ae',xx+2,yy+1,12,6);R(x,'#d2c094',xx+2,yy+6,12,1);R(x,k===1?'#2f6fb5':'#c0392b',xx+5,yy+2,6,3);R(x,'#fffaf0',xx+6,yy+3,4,1);R(x,'#a8926a',xx+1,yy,1,1);R(x,'#a8926a',xx+14,yy,1,1)}}
+function i34Crates(x,tx,ty,n,c){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);for(let k=0;k<n;k++){const yy=Y+4-k*7,col=c[k%c.length];R(x,shade(col,.7),X+1,yy,14,9);R(x,col,X+2,yy+1,12,7);for(let i=3;i<13;i+=3)R(x,shade(col,.75),X+i,yy+2,1,5);R(x,shade(col,1.3),X+2,yy+1,12,1);if(k===n-1){R(x,'#9fe08a',X+3,yy-1,3,2);R(x,'#e8443a',X+7,yy-1,3,2);R(x,'#ffd35c',X+10,yy-1,3,2)}}}
+function i34Cartons(x,tx,ty,n){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);for(let k=0;k<n;k++){const yy=Y+4-k*8,xx=X+1+(k%2?1:0);R(x,'#a8743f',xx,yy,14,10);R(x,'#c9935a',xx+1,yy+1,12,8);R(x,'#efc98f',xx+6,yy+1,2,8);R(x,'#fffaf0',xx+2,yy+5,3,2)}}
+function i34Altar(x,X,Y){R(x,'#00000028',X,Y+11,14,2);R(x,'#8a1c18',X,Y,14,11);R(x,'#c0392b',X+1,Y+1,12,9);R(x,'#ffd35c',X,Y,14,1);R(x,'#ffd35c',X,Y+10,14,1);disc(x,X+5,Y+6,2,'#f0c080');R(x,'#e8a040',X+4,Y+7,3,2);
+  R(x,'#ffe08a',X+9,Y+5,2,4);R(x,'#6b4428',X+10,Y+2,1,3);R(x,'#c0392b',X+2,Y+2,1,2);R(x,'#9fe08a',X+11,Y+7,2,2)}
+function i34Scale(x,X,Y){R(x,'#00000030',X,Y+10,12,2);R(x,'#8a8e98',X+1,Y+4,10,7);R(x,'#c9ccd4',X+1,Y+4,10,1);disc(x,X+6,Y+7,3,'#3a3a44');disc(x,X+6,Y+7,2,'#faf6ec');R(x,'#c0392b',X+6,Y+5,1,2);R(x,'#9aa0aa',X,Y,12,3);R(x,'#c9ccd4',X,Y,12,1)}
+function i34Stool(x,X,Y,col){R(x,'#00000028',X+1,Y+8,10,2);R(x,shade(col,.7),X+1,Y+3,2,6);R(x,shade(col,.7),X+9,Y+3,2,6);R(x,col,X,Y,12,4);R(x,shade(col,1.35),X,Y,12,1);R(x,shade(col,.8),X+4,Y+4,4,4)}
+function i34LowTable(x,tx,ty){const X=tx*TS,Y=ty*TS;disc(x,X+8,Y+13,7,'#00000025');R(x,'#8a8e98',X+3,Y+6,1,8);R(x,'#8a8e98',X+12,Y+6,1,8);R(x,'#aeb4be',X+1,Y+3,14,4);R(x,'#dde2e8',X+1,Y+3,14,1);R(x,'#7e848e',X+1,Y+6,14,1);
+  R(x,'#f4f8fa',X+3,Y-2,3,5);R(x,'#6b3f22',X+3,Y,3,3);R(x,'#ffffff',X+3,Y-1,1,1);R(x,'#d8eef5',X+9,Y-1,4,4);R(x,'#c9935a',X+9,Y+1,4,2);R(x,'#8a5a36',X+12,Y-2,1,1)}
+function i34Cooler(x,tx,ty){const X=tx*TS,Y=ty*TS-14;i34Shad(x,X,Y+28,16);R(x,'#2a2a30',X+1,Y,14,29);R(x,'#c0392b',X+1,Y,14,4);R(x,'#ffffff',X+6,Y+1,4,2);R(x,'#cfe8f5',X+2,Y+5,12,20);
+  const cols=['#e8443a','#ffd35c','#5aa0e8','#7fd6c9','#ff8fb1','#9fe08a'];for(let r=0;r<3;r++){R(x,'#8a9aa6',X+2,Y+11+r*6,12,1);for(let i=0;i<4;i++){const c=cols[(r*4+i)%6];R(x,c,X+3+i*3,Y+6+r*6,2,5);R(x,'#ffffff88',X+3+i*3,Y+6+r*6,1,1)}}R(x,'#ffffff44',X+3,Y+5,1,20);R(x,'#55555f',X+12,Y+12,1,5);R(x,'#3a3a44',X+1,Y+25,14,4)}
+function i34Bins(x,X,Y,w,rows){const pal=['#e86a5a','#5aa0e8','#f2c94c','#7fd6c9','#9a7ae2'];R(x,'#00000025',X+2,Y+rows*9+1,w,2);R(x,'#6a6e78',X,Y,2,rows*9+2);R(x,'#6a6e78',X+w-2,Y,2,rows*9+2);
+  for(let r=0;r<rows;r++){const yy=Y+r*9;R(x,'#8a8e98',X,yy+8,w,2);R(x,'#b8bcc6',X,yy+8,w,1);for(let i=0;i*10+2<w-9;i++){const c=pal[(r*3+i)%5],bx=X+3+i*10;R(x,shade(c,.75),bx,yy+2,9,6);R(x,c,bx,yy+2,9,1);R(x,'#fffaf0',bx+2,yy+4,5,3);R(x,'#3a3a44',bx+3,yy+5,1,1);R(x,'#3a3a44',bx+5,yy+5,1,1)}}}
+function i34Pallet(x,X,Y,w){R(x,'#00000030',X,Y+2,w,3);R(x,'#8a6a42',X,Y-1,w,3);R(x,'#b08a5a',X,Y-1,w,1);for(let i=0;i<w;i+=7)R(x,'#5e4428',X+i,Y+1,3,1)}
+function i34Wrapped(x,X,Y,w,h){for(let j=0;j<h;j+=7)for(let i=0;i<w;i+=10){R(x,'#a8743f',X+i,Y+j,10,7);R(x,'#c9935a',X+i+1,Y+j+1,8,5);R(x,'#efc98f',X+i+4,Y+j+1,2,5)}R(x,'#e8f4fa55',X,Y,w,h);for(let j=1;j<h;j+=3)R(x,'#ffffff33',X,Y+j,w,1);R(x,'#ffffff66',X+1,Y,1,h)}
+function i34Jack(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);R(x,'#d9a21a',X+2,Y+9,12,3);R(x,'#b8860b',X+2,Y+11,12,1);R(x,'#2a2a30',X+3,Y+12,2,2);R(x,'#2a2a30',X+11,Y+12,2,2);R(x,'#e8b82a',X+5,Y+1,3,9);R(x,'#c9302a',X+4,Y-6,1,8);R(x,'#c9302a',X+8,Y-6,1,8);R(x,'#2a2a30',X+3,Y-7,7,2)}
+function i34Returns(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X+1,Y+13,14);R(x,'#3f6fae',X+2,Y+1,12,13);R(x,'#5a8ad0',X+2,Y+1,12,2);R(x,'#c9935a',X+3,Y-3,6,5);R(x,'#f2a0b8',X+8,Y-2,5,4);R(x,'#fffaf0',X+5,Y+6,6,5);
+  R(x,'#c0392b',X+6,Y+8,4,1);R(x,'#c0392b',X+6,Y+7,1,1);R(x,'#c0392b',X+6,Y+9,1,1)} // returns bin with a back-arrow label
+function i34Softbox(x,tx,ty){const X=tx*TS,Y=ty*TS;disc(x,X+8,Y+14,6,'#00000028');R(x,'#2a2a30',X+7,Y-10,2,24);R(x,'#2a2a30',X+2,Y+13,12,1);R(x,'#2a2a30',X+4,Y+11,2,3);R(x,'#2a2a30',X+10,Y+11,2,3);
+  R(x,'#1c1c22',X-1,Y-26,18,16);R(x,'#2e2e36',X,Y-25,16,14);R(x,'#fffbee',X+1,Y-24,14,12);R(x,'#f0ead8',X+1,Y-14,14,2);R(x,'#ffffff',X+2,Y-23,5,3)}
+function i34Tripod(x,tx,ty){const X=tx*TS,Y=ty*TS;disc(x,X+8,Y+13,6,'#00000025');i34Cable(x,[[X+8,Y-2],[X+2,Y+13]],'#2a2a30');i34Cable(x,[[X+8,Y-2],[X+14,Y+13]],'#2a2a30');R(x,'#2a2a30',X+7,Y-2,2,14);
+  R(x,'#1c1c22',X+2,Y-11,12,9);R(x,'#3a3a44',X+3,Y-10,10,7);R(x,'#5fc7d8',X+4,Y-9,6,4);R(x,'#c9f2ec',X+4,Y-9,3,1);R(x,'#c0392b',X+11,Y-9,1,1);R(x,'#55555f',X+5,Y-13,6,2)}
+function i34Reflector(x,tx,ty){const X=tx*TS,Y=ty*TS;disc(x,X+8,Y+13,6,'#00000025');disc(x,X+8,Y+2,8,'#3a3a44');disc(x,X+8,Y+2,7,'#e8c060');for(let k=-5;k<=5;k+=2)R(x,'#f6dc8a',X+8+k,Y-4+Math.abs(k),1,1);disc(x,X+6,Y,2,'#fff2b8')}
+function i34Rail(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+29,16);R(x,'#8a8e98',X+1,Y-14,1,44);R(x,'#8a8e98',X+14,Y-14,1,44);R(x,'#b8bcc6',X+1,Y-14,14,1);const C=['#e7a0a6','#8fc0d8','#f6ce4a','#faf6ec','#3f8f8a'];
+  for(let i=0;i<5;i++){R(x,'#55555f',X+3+i*2,Y-13,1,2);R(x,C[i],X+2+i*2,Y-11,3,14+(i%2)*4);R(x,shade(C[i],.8),X+4+i*2,Y-11,1,14+(i%2)*4)}R(x,'#5e3a22',X+2,Y+26,12,2)}
+function i34Cart(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);R(x,'#3a3a44',X+2,Y-1,12,12);R(x,'#55555f',X+2,Y-1,12,1);R(x,'#2a2a30',X+3,Y+11,2,3);R(x,'#2a2a30',X+11,Y+11,2,3);
+  R(x,'#1c1c22',X+1,Y-13,14,11);R(x,'#5fc7d8',X+2,Y-12,12,8);R(x,'#ffd1e1',X+3,Y-11,5,6);R(x,'#9fe08a',X+9,Y-11,4,2);R(x,'#ffd35c',X+9,Y-8,4,1);R(x,'#c9ccd4',X+5,Y-2,6,1)}
+
+function i34IceBox(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X+1,Y+13,14);R(x,'#d8dcd8',X+1,Y+2,14,12);R(x,'#f4f6f4',X+1,Y+2,14,3);R(x,'#c0c4c0',X+1,Y+5,14,1);R(x,'#2f6fb5',X+4,Y+8,8,2);R(x,'#d8eef5',X+3,Y,4,2);R(x,'#d8eef5',X+9,Y+1,3,1)} // styrofoam ice box
+function i34Rolls(x,tx,ty){const X=tx*TS,Y=ty*TS;i34Shad(x,X,Y+13,16);const C=['#e7a0a6','#8fc0d8','#a9a39a'];for(let i=0;i<3;i++){const c=C[i];R(x,c,X+2+i*4,Y-14+i*2,4,28-i*2);R(x,shade(c,1.2),X+2+i*4,Y-14+i*2,1,28-i*2);R(x,shade(c,.75),X+5+i*4,Y-14+i*2,1,28-i*2);disc(x,X+4+i*4,Y-14+i*2,1,shade(c,.6))}} // backdrop rolls leaning in the corner
+function i34String(f,x0,x1,y){const C=['#ffd35c','#ff8fa3','#7fd6c9','#9fe08a'];for(let x=x0;x<=x1;x++){const t=((x-x0)%48)/48,yy=y+Math.round(Math.sin(t*Math.PI)*3);R(f,'#3a3a3a',x,yy,1,1);if((x-x0)%6===3){R(f,C[((x-x0)/6|0)%4],x,yy+1,2,2)}}} // café string lights
+// ---------- ROOM (player's room; upgrades from ROOMUP) ----------
+function i34RoomPaint(x){const m=MAPS.room&&MAPS.room.i34?MAPS.room:null;const W={W:10,H:8};
+  i34Floor(x,W,1,2,8,6,['#eadfc6','#cdb993','#c8775a','#5f9c8f']);i34WallShade(x,W);
+  // wall: photo, calendar, lantern, clock, cork board with order slips, window, socket
+  frame(x,1,0);i34Cal(x,36,4);lantern(x,3,0);i34Clock(x,72,10);i34Cork(x,79,5);i34Window(x,96,3,1);i34Socket(x,106,25);
+  R(x,'#3f8a42',115,17,2,2);R(x,'#58a64c',117,16,2,3);R(x,'#b85a32',114,20,6,3);R(x,'#d9774a',114,20,6,1); // windowsill cactus
+  rug2(x,3,4,4,2);paintBed2(x,1,2);nightstand(x,3,2);desk2(x,4,2);bookcase(x,8,2);
+  R(x,'#3f8a42',128,14,2,8);R(x,'#58a64c',127,17,2,2);R(x,'#58a64c',130,20,2,2); // pothos trailing from the bookcase
+  // cables: laptop and lamp to a power strip under the window, strip to the wall socket
+  i34Strip(x,97,40);i34Cable(x,[[95,41],[97,42]]);i34Cable(x,[[108,40],[108,30]],'#3a3a44');
+  if(ROOMUP.table)packTable(x,7,5);else boxes(x,7,5);
+  if(ROOMUP.table){R(x,'#b8873e',115+4,78,4,3);R(x,'#c0392b',114+4,77,6,1);R(x,'#f2a0b8',129,79,8,5);R(x,'#d9849c',129,79,8,1)}else{R(x,'#b8873e',128,84,5,3);disc(x,130,85,1,'#6b4428')}
+  plant(x,1,6,1);i34HookStand(x,2,6);i34ShoeRack(x,3,6);
+  if(ROOMUP.printer)labelPrinter(x,5,2);if(ROOMUP.ring){ringLight(x,6,2);i34Cable(x,[[104,46],[102,44]],'#2a2a30')}if(ROOMUP.shelf)shelfRack(x,1,4)}
+function i34RoomLate(x){i34Fridge(x,8,4);i34PackCorner(x,8,6)}
+
+// ---------- MARKET (Bà Sáu's wholesale) ----------
+function i34MarketPaint(x){const W={W:12,H:8};i34WallShade(x,W);
+  // worn floor: drain, wet patches, straw and spilled rice
+  for(let i=0;i<5;i++)R(x,'#8e98a4',60+i*3,104,2,6);R(x,'#6a727c',59,103,16,1);R(x,'#6a727c',59,110,16,1);
+  for(const[a,b,w]of[[40,84,10],[120,92,14],[146,74,8]]){R(x,'#8aa0b455',a,b,w,4);R(x,'#ffffff30',a+2,b+1,3,1)}
+  for(let k=0;k<26;k++){const px=20+Math.floor(hash(k,3,11)*150),py=70+Math.floor(hash(k,4,11)*40);R(x,k%3?'#f4eede':'#d8b86a',px,py,k%3?1:2,1)}
+  R(x,'#c9935a',84,86,20,12);R(x,'#b07a44',84,86,20,1);R(x,'#a8743f',90,92,8,1); // flattened carton as a floor mat
+  // wall: tubes, goods rack, wall fan, price board, altar, second rack
+  i34Tube(x,22,1,34);i34Tube(x,136,1,34);
+  i34MRack(x,16,3,42);i34WallFan(x,60,5);
+  R(x,'#5e3a22',75,3,46,27);R(x,'#2f3b33',76,4,44,25);R(x,'#3a4a40',76,4,44,1);i34MBoard(x,76,4);
+  i34Altar(x,123,8);i34MRack(x,138,3,38);
+  // counter with scale, baskets, calculator, notebook, price tags
+  i34Sacks(x,1,2,2);i34Crates(x,2,2,2,['#3f9a5a','#e8a02a']);i34Sacks(x,9,2,2);i34Crates(x,10,2,2,['#c0392b','#2f6fb5']);i34Cartons(x,10,3,2);
+  i34MCounter(x);
+  i34Crates(x,1,6,3,['#2f6fb5','#c0392b','#2f6fb5']);i34Cartons(x,2,6,2);i34Sacks(x,9,6,3);i34Sacks(x,10,6,2);i34Crates(x,10,4,2,['#e8a02a','#3f9a5a']);i34Cartons(x,10,5,2)}
+function i34MRack(x,X,Y,w){R(x,'#00000025',X+1,Y+28,w,2);R(x,'#6a6e78',X,Y,2,29);R(x,'#6a6e78',X+w-2,Y,2,29);const C=['#e8443a','#ffd35c','#5aa0e8','#f2a0b8','#9fe08a','#c98a52','#faf6ec'];
+  for(let r=0;r<3;r++){const yy=Y+r*9;R(x,'#8a8e98',X,yy+8,w,2);R(x,'#b8bcc6',X,yy+8,w,1);for(let i=3;i<w-3;){const k=Math.floor(hash(X+i,r,3)*7),c=C[k];let bw;
+      if(r===0){bw=3;R(x,c,X+i,yy+2,2,6);R(x,shade(c,.7),X+i,yy+2,2,1);R(x,'#ffffff66',X+i,yy+3,1,3)} // bottles
+      else if(r===1){bw=6;R(x,c,X+i,yy+3,5,5);R(x,'#ffffff88',X+i+1,yy+4,3,1);R(x,shade(c,.7),X+i,yy+7,5,1)} // noodle packs
+      else{bw=7;R(x,'#d8c39a',X+i,yy+3,6,5);R(x,'#b8a27a',X+i,yy+3,6,1);R(x,c,X+i+2,yy+5,2,2)} // small sacks
+      i+=bw}
+    for(let i=4;i<w-4;i+=11){R(x,'#fffaf0',X+i,yy+8,4,2);R(x,'#c0392b',X+i+1,yy+8,2,1)}}} // price tags on the shelf lip
+function i34MBoard(x,X,Y){const vi=i34VI(),h=vi?'GIÁ SỈ':'PRICES',L=vi?[['GẠO','18'],['ĐƯỜNG','22']]:[['RICE','18'],['SUGAR','22']];
+  // PM (QA v3.4): 8 px line pitch keeps tone marks readable
+  const hw=signW(h);signText(x,X+22-Math.floor(hw/2),Y+4,h,'#ffd35c','#00000060');R(x,'#ffd35c40',X+4,Y+11,36,1);
+  for(let i=0;i<2;i++){const y=Y+15+i*8;signText(x,X+3,y,L[i][0],'#faf6ec',null);i34Dig(x,X+31,y,L[i][1],'#9fe08a');signText(x,X+39,y,'K','#9fe08a',null)}}
+function i34MCounter(x){const X=32,Y=48,W=128;R(x,'#00000030',X,Y+14,W,3);R(x,'#5e3a22',X,Y+2,W,13);R(x,'#a86d3c',X,Y+2,W,4);R(x,'#c48a52',X,Y+2,W,1);
+  R(x,'#3a2a1e',X+2,Y+7,60,7);R(x,'#9fd3e8',X+3,Y+7,58,6);R(x,'#c9ecf8',X+3,Y+7,58,1);for(let i=5;i<58;i+=6){R(x,['#e8443a','#ffd35c','#9fe08a','#f2a0b8','#c98a52'][(i/6|0)%5],X+i,Y+9,4,4)} // glass display
+  for(let i=64;i<W;i+=16)R(x,'#4a2a16',X+i,Y+6,1,9);
+  i34Scale(x,X+6,Y-8);for(let i=0;i<3;i++)disc(x,X+9+i*3,Y-10,2,['#e8443a','#ffd35c','#9fe08a'][i]); // fruit on the scale
+  for(const[bx,c]of[[30,'#ffd35c'],[48,'#e8443a'],[96,'#9fe08a'],[112,'#f2a0b8']]){R(x,'#8a5a36',X+bx-1,Y-2,14,5);R(x,'#c9a46a',X+bx,Y-2,12,4);for(let i=0;i<4;i++)disc(x,X+bx+2+i*3,Y-3,2,c);R(x,'#fffaf0',X+bx+4,Y+1,5,3);R(x,'#c0392b',X+bx+5,Y+2,3,1)}
+  R(x,'#3a3a44',X+66,Y-3,8,6);R(x,'#9fe08a',X+67,Y-2,6,1);for(let i=0;i<3;i++)R(x,'#c9ccd4',X+67+i*2,Y,1,1);R(x,'#faf6ec',X+78,Y-2,10,5);R(x,'#2f6fb5',X+78,Y-2,1,5);for(let i=0;i<3;i++)R(x,'#8a8e98',X+80,Y-1+i*1.5,6,1);
+  R(x,'#f4f8fa',X+90,Y-4,3,5);R(x,'#c98a52',X+90,Y-2,3,3)} // tea glass (steam in fx)
+
+// ---------- CAFE (Khải's) ----------
+function i34CafePaint(x){const W={W:11,H:8};i34WallShade(x,W);for(let k=0;k<12;k++){const px=70+Math.floor(hash(k,1,13)*30),py=96+Math.floor(hash(k,2,13)*14);R(x,'#00000010',px,py,3,2)}
+  i34Window(x,16,3,1);
+  R(x,'#5e3a22',52,8,26,2);R(x,'#7a4b2e',52,8,26,1);for(let i=0;i<4;i++){R(x,'#d8eef5',54+i*6,3,4,5);R(x,'#ffffff',54+i*6,3,1,5)}R(x,'#6b3f22',55,5,2,3);
+  R(x,'#5e3a22',52,17,26,2);for(let i=0;i<3;i++){R(x,'#f4efe4',54+i*8,11,5,6);R(x,'#c0392b',54+i*8,13,5,2)} // shelf: glasses, condensed milk tins
+  R(x,'#5e3a22',83,2,50,30);R(x,'#2f3b33',84,3,48,28);R(x,'#3a4a40',84,3,48,1);i34CBoard(x,84,3);
+  R(x,'#1c1c22',136,3,22,14);R(x,'#2a2a30',137,4,20,12);R(x,'#55555f',145,17,4,2);R(x,'#3a3a44',134,9,2,2); // TV (screen animated)
+  i34CBar(x);
+  arcade(x,9,2);i34Cooler(x,1,4);i34IceBox(x,1,5);pot(x,1,6);
+  i34LowTable(x,8,3);i34Stool(x,146,52,'#c0392b');i34LowTable(x,3,5);i34Stool(x,66,84,'#2f6fb5');i34LowTable(x,7,6);i34Stool(x,130,100,'#c0392b');i34Stool(x,98,100,'#3f9a5a');
+  // stack of stools with the café cat asleep on top (tail in fx)
+  for(let k=0;k<4;k++)i34Stool(x,146,100-k*3,k%2?'#2f6fb5':'#c0392b');
+  i34Cat(x,146,84)}
+function i34Cat(x,X,Y){R(x,'#00000025',X+1,Y+8,12,2);R(x,'#d9822b',X+1,Y+2,11,6);R(x,'#e89a44',X+2,Y+2,9,2);for(let i=3;i<11;i+=3)R(x,'#b8641c',X+i,Y+3,1,4);R(x,'#d9822b',X+8,Y,5,5);R(x,'#e89a44',X+9,Y,3,1);R(x,'#d9822b',X+8,Y-1,1,1);R(x,'#d9822b',X+12,Y-1,1,1);R(x,'#ffb0a0',X+9,Y+3,1,1);R(x,'#3a2a1e',X+10,Y+2,2,1);R(x,'#faf6ec',X+9,Y+4,3,1)}
+function i34CBoard(x,X,Y){const vi=i34VI(),h=vi?'THỰC ĐƠN':'MENU',L=vi?[['ĐEN ĐÁ','18'],['SỮA ĐÁ','22']]:[['BLACK','18'],['MILK','22']];
+  // PM (QA v3.4): two lines at an 8 px pitch so Vietnamese tone marks stay clear; the light string skips the board
+  const hw=signW(h);signText(x,X+24-Math.floor(hw/2),Y+4,h,'#ffd35c','#00000060');R(x,'#ffd35c40',X+4,Y+11,40,1);
+  for(let i=0;i<2;i++){const y=Y+15+i*8;signText(x,X+2,y,L[i][0],'#faf6ec',null);i34Dig(x,X+35,y,L[i][1],'#9fe08a');signText(x,X+43,y,'K','#9fe08a',null)}}
+function i34CBar(x){const X=16,Y=32,W=64;R(x,'#00000030',X,Y+14,W,3);R(x,'#4a2a16',X,Y+2,W,13);R(x,'#8a5a36',X+1,Y+6,W-2,8);for(let i=3;i<W;i+=4)R(x,'#6b3f22',X+i,Y+6,1,8);R(x,'#b07a44',X,Y+2,W,4);R(x,'#d09a5e',X,Y+2,W,1);
+  R(x,'#efe2c6',X+40,Y+8,18,5);R(x,'#c0392b',X+42,Y+9,14,1);R(x,'#c0392b',X+42,Y+11,10,1); // little sign plate
+  for(let i=0;i<3;i++){const px=X+3+i*7;R(x,'#d8eef5',px,Y-1,5,4);R(x,'#6b3f22',px,Y+1,5,2);R(x,'#c9ccd4',px,Y-5,5,4);R(x,'#e8ecf0',px,Y-5,5,1);R(x,'#8a8e98',px+1,Y-6,3,1)} // phin filters on glasses
+  R(x,'#d8eef5',X+24,Y-6,6,8);R(x,'#6b3f22',X+24,Y-1,6,3);R(x,'#ffffff',X+24,Y-6,1,8);R(x,'#d8eef5',X+31,Y-4,5,6);R(x,'#c9935a',X+31,Y-1,5,3); // bean jars
+  R(x,'#3a3a44',X+44,Y-8,14,10);R(x,'#55555f',X+44,Y-8,14,1);R(x,'#9fe08a',X+46,Y-6,6,2);R(x,'#c9ccd4',X+46,Y-2,10,2);R(x,'#ffd35c',X+55,Y-6,2,2); // cash register
+  R(x,'#5aa0e8',X+59,Y-3,4,5);R(x,'#d8eef5',X+59,Y-3,4,1)} // ice bucket
+
+// ---------- STORE / WAREHOUSE (tier 1 shop, tier 2 brand) ----------
+function i34StorePaint(x){const t=Math.max(1,i34Tier()),W={W:12,H:8};
+  if(t>1){i34Plain(x,W,1,2,10,6,'#9aa89c','#8a988c');R(x,'#e8c02a',16,78,160,2);R(x,'#e8c02a',16,102,72,2);for(let i=16;i<176;i+=8)R(x,'#2a2a30',i,78,4,2)}
+  else i34Plain(x,W,1,2,10,6,'#b4aea4','#a29c92');
+  i34WallShade(x,W);
+  i34Tube(x,24,1,30);i34Tube(x,130,1,30);
+  // stock board (stockS at 1..3,1)
+  R(x,'#8a8e98',17,3,46,23);R(x,'#faf8f2',18,4,44,21);const h=i34VI()?'TỒN KHO':'STOCK';i34Txt(x,20,6,h,'#2f5fa8');
+  for(let i=0;i<5;i++){const bh=3+Math.floor(hash(i,t,9)*7);R(x,['#5aa0e8','#e86a5a','#3f9a5a','#e3ac45','#9a7ae2'][i],21+i*5,23-bh,3,bh)}R(x,'#3a3a44',20,23,26,1);
+  R(x,'#ffe27a',49,14,6,5);R(x,'#ff9fb4',56,14,5,5);R(x,'#9fe08a',49,20,5,4);R(x,'#3a3a44',50,16,4,1);R(x,'#3a3a44',57,16,3,1);R(x,'#c0392b',20,12,26,1);
+  i34Clock(x,72,10);i34Window(x,80,3,0);
+  i34Bins(x,120,2,56,3);
+  // packing line (packS at 6..9,3)
+  i34SLine(x,t);
+  // floor stock
+  if(t>1){i34Pallet(x,17,105,30);i34Wrapped(x,18,78,28,27);i34Pallet(x,145,91,30);i34Wrapped(x,146,70,28,21)}
+  else{i34Cartons(x,1,5,2);i34Cartons(x,2,5,1);i34Cartons(x,1,6,1);i34Sacks(x,2,6,2);i34Cartons(x,9,5,2);i34Cartons(x,10,5,1)}
+  i34Bins(x,16,56,16,2);i34Jack(x,10,4);i34Returns(x,10,6)}
+function i34SLine(x,t){const X=96,Y=48,W=64;R(x,'#00000030',X,Y+14,W,3);R(x,'#55555f',X+2,Y+8,2,7);R(x,'#55555f',X+W-4,Y+8,2,7);R(x,'#55555f',X+30,Y+8,2,7);
+  R(x,'#6a6e78',X,Y+2,W,7);R(x,'#8a8e98',X,Y+2,W,1);for(let i=2;i<W;i+=4)R(x,'#c9ccd4',X+i,Y+3,2,4);R(x,'#3a3a44',X,Y+8,W,1); // roller conveyor
+  R(x,'#b07a44',X+6,Y+10,20,4);R(x,'#c9935a',X+36,Y+10,20,4); // flat cartons on the shelf below
+  R(x,'#3a3a44',X+2,Y-5,10,6);R(x,'#9fe08a',X+4,Y-4,6,2);R(x,'#c9ccd4',X+2,Y,10,1); // digital scale
+  R(x,'#55555f',X+W-14,Y-6,12,7);R(x,'#e8e8ee',X+W-13,Y-5,10,5);R(x,'#fffaf0',X+W-11,Y-9,6,4);R(x,'#3a3a44',X+W-10,Y-8,4,1); // label printer
+  R(x,'#b8873e',X+16,Y-2,5,3);R(x,'#3a3a44',X+15,Y-3,7,1);R(x,'#d8eef5',X+W-24,Y-5,6,7);for(let i=0;i<3;i++)R(x,'#ffffff',X+W-23+i*2,Y-3+i,1,1); // tape gun, bubble wrap
+  if(t<2){R(x,'#c9935a',X+28,Y-6,10,8);R(x,'#a8743f',X+28,Y-6,10,1);R(x,'#efc98f',X+32,Y-6,2,8)}
+  else{R(x,'#1c1c22',X+20,Y-30,24,14);R(x,'#2a2d36',X+21,Y-29,22,12);R(x,'#55555f',X+31,Y-16,2,18)}} // order monitor (tier 2)
+
+// ---------- STUDIO ----------
+function i34StudioPaint(x){const W={W:10,H:8};i34WallShade(x,W);
+  i34Clock(x,23,9);R(x,'#1c1c22',132,4,12,8);R(x,'#3a1414',133,5,10,6);R(x,'#55555f',137,12,2,3); // on-air lamp (lit in fx)
+  // seamless paper backdrop on stands, product plinth on the set
+  R(x,'#2a2a30',58,6,2,52);R(x,'#2a2a30',100,6,2,52);R(x,'#3a3a44',56,5,48,3);R(x,'#e8e2d0',60,7,40,3);
+  for(let y=10;y<64;y++){const k=y<46?0:(y-46)/18;R(x,k?shade('#f4efe4',1+k*.1):'#f0eadb',60-Math.round(k*4),y,40+Math.round(k*8),1)}
+  R(x,'#00000020',58,64,44,2);R(x,'#faf8f2',72,48,16,12);R(x,'#e8e2d0',72,58,16,2);R(x,'#ffffff',72,48,16,1);
+  R(x,'#e7a0a6',76,40,5,8);R(x,'#c27680',76,40,5,1);R(x,'#faf6ec',77,38,3,2);R(x,'#8fc0d8',82,43,5,5);R(x,'#6898b6',82,43,5,1); // product bottle + box
+  i34Rolls(x,8,2);i34Softbox(x,2,2);i34Softbox(x,7,2);i34Rail(x,1,3);
+  R(x,'#00000030',17,93,14,3);R(x,'#7a4b2e',17,80,14,14);R(x,'#9a6438',17,80,14,2);R(x,'#9a6438',17,86,14,1);R(x,'#e8c070',19,76,3,4);R(x,'#8fc0d8',24,77,4,3);R(x,'#faf6ec',20,82,4,4);R(x,'#c46242',25,82,3,4); // prop shelf
+  plant(x,1,6,1);plant(x,8,6);
+  // sofa
+  R(x,'#00000030',97,93,46,3);R(x,'#5a4a7a',97,78,46,15);R(x,'#7a5aa8',99,80,42,8);R(x,'#9a7ac8',99,80,42,2);R(x,'#5a4a7a',119,80,1,8);R(x,'#ffd1e1',102,78,8,6);R(x,'#c9e4ff',131,78,8,6);R(x,'#4a3a6a',97,90,46,3);
+  i34Cart(x,8,3);i34Tripod(x,4,6);
+  // gaffer-taped cables and set marks
+  i34Cable(x,[[40,46],[42,62],[30,62]],'#2a2a30');i34Cable(x,[[120,46],[122,52],[130,52]],'#2a2a30');i34Cable(x,[[76,100],[76,106],[140,106]],'#2a2a30');
+  for(const[a,b]of[[41,56],[120,49],[104,105]]){R(x,'#e8c02a',a,b,5,2)}R(x,'#e8443a',78,68,1,5);R(x,'#e8443a',76,70,5,1)}
+
+// ---------- wrappers: keep tiles, swap art, rebuild ----------
+{const _b=buildRoom;buildRoom=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'paintBed2(',i34RoomPaint);m.paint.push(i34RoomLate);m.wins=[];
+  const mir=m.paint.some(p=>String(p).indexOf('mirrorPaint')>=0),L=[[1,2],[2,2],[1,3],[2,3],[3,2],[4,2],[5,2],[8,2],[7,5],[8,5],[8,6],[1,6],[2,6],[3,6],[8,4]];if(mir)L.push([8,3]);if(ROOMUP.ring)L.push([6,2]);if(ROOMUP.shelf)L.push([1,4],[1,5]);i34Solid(m,L);
+  m.i34={kind:'room',key:i34Key(),win:[[6,2]],fans:[[80,60,15]],clock:[72,10],lamps:[[56,22,34,'255,214,120'],[75,28,20,'120,220,240']],leds:[[98,41,'#ff5a4a',0],[90,34,'#ffb04a',1]],steam:[]}}catch(e){console.error(e)}return m}}
+{const _b=buildMarket;buildMarket=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'counter(x,2,3,8',i34MarketPaint);
+  i34Solid(m,[[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,3],[9,3],[1,6],[2,6],[9,6],[10,6],[10,4],[10,5],[1,2],[2,2],[3,2],[4,2],[5,2],[7,2],[8,2],[9,2],[10,2],[10,3]]);
+  m.front.push(f=>i34MHang(f));m.i34={kind:'market',key:i34Key(),win:[],fans:[],wfan:[66,11],tubes:[[22,1,34,0],[136,1,34,1]],lamps:[[126,12,16,'255,80,60']],leds:[],steam:[]};m.i34.steam=[[123,43],[133,9]]}catch(e){console.error(e)}return m}}
+function i34MHang(f){R(f,'#3a3a3a',16,2,160,1);const items=[[20,'g'],[27,'c'],[34,'b'],[42,'s'],[50,'g'],[140,'b'],[148,'c'],[156,'s'],[164,'g'],[171,'b']];
+  for(const[X,k]of items){R(f,'#5e3a22',X+2,2,1,3);if(k==='g'){for(let i=0;i<3;i++){disc(f,X+2,7+i*3,2,'#f4eede');R(f,'#b89ac8',X+1,7+i*3,1,1)}}
+    else if(k==='c'){for(let i=0;i<5;i++)R(f,i%2?'#e8443a':'#c0392b',X+1+(i%2),5+i*2,2,2);R(f,'#3f9a5a',X+2,4,1,1)}
+    else if(k==='b'){R(f,'#ffd35c',X,5,6,8);R(f,'#e8443a',X+1,7,4,2);R(f,'#ffffff88',X,5,6,1);R(f,'#ffd35c',X+6,6,5,7);R(f,'#5aa0e8',X+7,8,3,2)}
+    else{R(f,'#2f6fb5',X-1,5,8,3);R(f,'#5aa0e8',X,8,6,3);R(f,'#2f6fb5',X+1,11,4,2)}}}
+{const _b=buildCafe;buildCafe=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'chalk(x,6,0)',i34CafePaint);
+  i34Solid(m,[[1,2],[2,2],[3,2],[4,2],[9,2],[8,3],[9,3],[3,5],[4,5],[7,6],[8,6],[6,6],[1,6],[1,4],[1,5],[9,6]]);m.wins=[];
+  m.front.push(f=>{i34String(f,16,80,1);i34String(f,136,160,1)});
+  m.i34={kind:'cafe',key:i34Key(),win:[[1,2]],fans:[[72,70,14]],lamps:[[147,10,20,'140,220,140'],[24,56,18,'200,230,255']],leds:[],steam:[[20,26],[27,26],[34,26],[132,45],[52,77],[116,93]],phin:[[21,30],[28,30],[35,30]],tv:[138,5,18,10],cat:[146,84]}}catch(e){console.error(e)}return m}}
+{const _b=buildStore;buildStore=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'counter(x,6,3,4',i34StorePaint);m.wins=[];
+  i34Solid(m,[[6,3],[7,3],[8,3],[9,3],[1,4],[1,5],[2,5],[1,6],[2,6],[10,4],[9,5],[10,5],[10,6]]);
+  m.i34={kind:'store',key:i34Key(),tier:i34Tier(),win:[[5,2]],fans:[],clock:[72,10],tubes:[[24,1,30,0],[130,1,30,1]],lamps:[],leds:[[154,45,'#7cf08a',1]],steam:[],belt:[96,160,49]}}catch(e){console.error(e)}return m}}
+{const _b=buildStudio;buildStudio=function(){const m=_b.apply(this,arguments);try{i34Swap(m,'ringLight(x,2,2)',i34StudioPaint);
+  i34Solid(m,[[4,3],[5,3],[2,2],[7,2],[1,2],[1,3],[1,4],[1,5],[1,6],[8,6],[6,5],[7,5],[8,5],[8,3],[8,2],[4,6]]);
+  m.i34={kind:'studio',key:i34Key(),win:[],fans:[],clock:[23,9],soft:[[40,14],[120,14]],lamps:[],leds:[],steam:[],rec:[132,4]}}catch(e){console.error(e)}return m}}
+// talk to Bà Sáu across the counter (she used to be reachable only from behind it)
+{const it=ITEMS.find(i=>i.id==='sau');if(it)it.r=Math.max(it.r||0,38)}
+// the store follows the shop tier; rebuild it on entry when the tier changed
+{const _s=setMap;setMap=function(k){try{if(k==='store'&&MAPS.store&&MAPS.store.i34&&MAPS.store.i34.tier!==i34Tier()){MAPS.store=buildStore();bake(MAPS.store)}}catch(e){}return _s.apply(this,arguments)}}
+
+// ---------- per-frame drawing ----------
+function i34P(c,x,y,w,h){cx.fillStyle=c;const X=Math.round((x-camX)*SC),Y=Math.round((y-camY)*SC);cx.fillRect(X,Y,Math.max(1,Math.round((x+w-camX)*SC)-X),Math.max(1,Math.round((y+h-camY)*SC)-Y))}
+function i34Glow(x,y,r,col,a){const X=(x-camX)*SC,Y=(y-camY)*SC,g=cx.createRadialGradient(X,Y,0,X,Y,r*SC);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.fillRect(X-r*SC,Y-r*SC,2*r*SC,2*r*SC)}
+function i34Line(x0,y0,x1,y1,c,w){const n=Math.max(1,Math.round(Math.hypot(x1-x0,y1-y0)));for(let k=0;k<=n;k++)i34P(c,x0+(x1-x0)*k/n-(w||1)/2,y0+(y1-y0)*k/n-(w||1)/2,w||1,w||1)}
+function i34Sun(m,ts){const u=i34U(),I=m.i34;cx.save();cx.beginPath();cx.rect((TS-camX)*SC,(2*TS-camY)*SC,(m.W-2)*TS*SC,(m.H-3)*TS*SC);cx.clip();for(const[wx,ww]of I.win||[]){const x0=wx*TS+1,x1=(wx+ww)*TS-1,xm=(x0+x1)/2,y0=2*TS,ymax=(m.H-1)*TS-1;let col,al,s,L;
+    if(u<4){const t=u/4;s=(.5-t)*44;L=22+Math.abs(t-.5)*36;al=.17-Math.abs(t-.5)*.06;col=t<.62?'255,246,205':'255,190,112'}else{s=4;L=26;al=.06;col='150,170,255'}
+    const Q=(a,b,c0,d)=>{const pt=(x,y)=>[(x+s*(y-y0)/L-camX)*SC,(Math.min(y,ymax)-camY)*SC];cx.beginPath();let p=pt(a,c0);cx.moveTo(p[0],p[1]);p=pt(b,c0);cx.lineTo(p[0],p[1]);p=pt(b,d);cx.lineTo(p[0],p[1]);p=pt(a,d);cx.lineTo(p[0],p[1]);cx.closePath();cx.fill()};
+    cx.fillStyle=`rgba(${col},${al.toFixed(3)})`;const ym=y0+L*.45;Q(x0,xm-1,y0,ym-1);Q(xm+1,x1,y0,ym-1);Q(x0,xm-1,ym+1,y0+L);Q(xm+1,x1,ym+1,y0+L);
+    if(u<4)for(let i=0;i<6;i++){const yy=y0+((i*53+ts/140)%L),xx=x0+((i*37+ts/90)%(x1-x0))+s*(yy-y0)/L;cx.globalAlpha=.35+.3*Math.sin(ts/400+i);i34P('#fffbe8',xx,yy,1,1);cx.globalAlpha=1}}cx.restore()}
+function i34Fan(ts,X,Y,r){const a=ts/1000*3.6;i34P('#d8d2c4',X-2,Y-12,4,2);i34P('#8a8478',X-2,Y-10,4,1);i34P('#b8b0a0',X-.5,Y-10,1,8);
+  cx.fillStyle='rgba(255,255,255,.07)';cx.beginPath();cx.ellipse((X-camX)*SC,(Y-camY)*SC,r*SC,r*.38*SC,0,0,7);cx.fill();
+  for(let k=0;k<3;k++){const an=a+k*2.0944;for(const[off,al]of[[-.28,.2],[0,.85]]){cx.globalAlpha=al;const ex=Math.cos(an+off),ey=Math.sin(an+off)*.38;for(let t=3;t<=r;t++){const w=t<r*.5?2:3;i34P(t%5===0?'#b8b0a0':'#ece6d6',X+ex*t-w/2,Y+ey*t-1,w,2)}}}
+  cx.globalAlpha=1;i34P('#a8a090',X-3,Y-2,6,3);i34P('#ece6d6',X-2,Y-2,4,1)}
+function i34Under(ts){const m=MP();if(!m||m.outdoor||!m.i34)return;const I=m.i34,k=i34Key();
+  if(I.kind==='store'&&I.tier!==i34Tier()){MAPS.store=buildStore();bake(MAPS.store);return}
+  if(I.key!==k){I.key=k;bake(m)}
+  i34Sun(m,ts);const u=i34U();
+  for(const[wx]of I.win||[]){const X=wx*TS,Y=3;if(u<3)break;const col=u>=4?'rgba(18,26,64,.82)':`rgba(255,140,70,${((u-3)*.3).toFixed(2)})`;for(const[a,b,w,h]of[[0,0,15,9],[17,0,15,9],[0,11,15,9],[17,11,15,9]])i34P(col,X+a,Y+b,w,h);
+    if(u>=4){for(let i=0;i<7;i++){const lx=X+2+Math.floor(hash(i,wx,5)*28),ly=Y+12+Math.floor(hash(i,wx,6)*7);if(lx%17<15)i34P(hash(i,wx,7)<.5?'#ffd98a':'#fff2c0',lx,ly,1,1)}i34P('#f4f0d8',X+5,Y+2,2,2);i34P('#cfe0ff',X+24,Y+4,1,1);i34P('#cfe0ff',X+20,Y+1,1,1)}
+    if(I.kind==='store')for(let i=3;i<32;i+=5)i34P('#4a4e58',X+i,Y,1,20)}
+  if(I.clock){const[c0,c1]=I.clock,hr=7+u*2.5,mn=(hr%1)*60,ha=((hr%12)/12)*6.283-1.571,ma=(mn/60)*6.283-1.571;i34Line(c0+.5,c1+.5,c0+.5+Math.cos(ma)*4,c1+.5+Math.sin(ma)*4,'#3a3a3a');i34Line(c0+.5,c1+.5,c0+.5+Math.cos(ha)*2.6,c1+.5+Math.sin(ha)*2.6,'#c0392b')}
+  for(const[x,y,c,mode]of I.leds||[]){const on=mode?Math.sin(ts/260+x)>-.2:true;if(on)i34P(c,x,y,1,1)}
+  if(I.phin)for(const[x,y]of I.phin){const ph=((ts/700)+x*.13)%1;if(ph<.7)i34P('#4a2a16',x+1,y+ph*3,1,1)}
+  if(I.tv){const[X,Y,w,h]=I.tv,t=ts/1000;if(u>=6){i34P('#101018',X,Y,w,h)}else{i34P('#3f9a4a',X,Y,w,h);i34P('#4fae5a',X,Y,w,2);i34P('#e8f4e8',X+w/2,Y,1,h);i34P('#e8f4e8',X,Y+h/2,w,.5);
+      const bx=X+2+((Math.sin(t*.9)+1)/2)*(w-5),by=Y+2+((Math.sin(t*1.7)+1)/2)*(h-5);for(let i=0;i<3;i++){i34P('#e8443a',X+3+((Math.sin(t*.9+i*2)+1)/2)*(w-6),Y+2+i*3,1,2);i34P('#2f6fb5',X+4+((Math.sin(t*.8+i*1.5+1)+1)/2)*(w-7),Y+3+i*2.5,1,2)}i34P('#ffffff',bx,by,1,1)}}
+  if(I.cat){const[X,Y]=I.cat,w=Math.sin(ts/520);i34P('#d9822b',X,Y+4,2,1);i34P('#d9822b',X-1-Math.round(w),Y+3+Math.round(w*.6),2,1);i34P('#b8641c',X-2-Math.round(w*1.6),Y+2+Math.round(w),1,1);
+    if(Math.sin(ts/1400)>0){cx.globalAlpha=.7;cx.fillStyle='#faf6ec';cx.font=`bold ${Math.round(4*SC)}px Pixel, monospace`;cx.fillText('z',(X+13-camX)*SC,(Y-2-((ts/90)%8)-camY)*SC);cx.globalAlpha=1}}
+  if(I.belt){const[a,b,y]=I.belt;if(I.tier>1){for(let i=0;i<3;i++){const p=14+((ts/40)+i*16)%(b-a-39);i34P('#a8743f',a+p,y-6,9,7);i34P('#c9935a',a+p+1,y-5,7,5);i34P('#fffaf0',a+p+2,y-4,3,2)}
+      i34P('#2a2d36',a+21,y-29,22,12);for(let i=0;i<3;i++){const w2=6+((Math.floor(ts/900)+i*3)%9)*1.4;i34P(['#9fe08a','#ffd35c','#5fc7d8'][i],a+23,y-27+i*4,w2,2)}i34P('#ff5a4a',a+40,y-28,1,1)}}
+  if(I.rec){const on=Math.sin(ts/500)>0;if(on){i34P('#ff5a4a',I.rec[0]+1,I.rec[1]+1,10,6);i34P('#ffb0a0',I.rec[0]+2,I.rec[1]+2,3,1);i34Glow(I.rec[0]+6,I.rec[1]+4,10,'255,90,70',.25)}}}
+function i34Over(ts){const m=MP();if(!m||m.outdoor||!m.i34)return;const I=m.i34,u=i34U();
+  for(const[x,y,w,bad]of I.tubes||[]){const fl=bad&&hash(Math.floor(ts/70),3,7)<.07;if(fl){i34P('#8a9098',x,y+1,w,2);continue}i34P('#ffffff',x,y+1,w,2);cx.globalAlpha=u>=4?.16:.08;i34P('#e8f6ff',x-6,y+3,w+12,20);cx.globalAlpha=1}
+  for(const[x,y,r]of I.fans||[])i34Fan(ts,x,y,r);
+  if(I.wfan){const[X,Y]=I.wfan,a=ts/1000*9,pan=Math.sin(ts/2400)*.35;for(let k=0;k<3;k++){const an=a+k*2.0944;cx.globalAlpha=.5;for(let t=1;t<=4;t++)i34P('#7fb0d8',X+Math.cos(an)*t*(1-Math.abs(pan)*.6),Y+Math.sin(an)*t,1.5,1.5)}cx.globalAlpha=1;i34P('#55555f',X-1+pan*2,Y-1,2,2)}
+  for(const[x,y]of I.steam||[])for(let k=0;k<3;k++){const ph=((ts/1500)+k/3+x*.01)%1;cx.globalAlpha=(1-ph)*.45;i34P('#ffffff',x+Math.sin(ph*6+k+x)*1.6,y-ph*9,1.5,1.5)}cx.globalAlpha=1;
+  if(I.soft){const fl=(ts%5200)<110;for(const[x,y]of I.soft){i34Glow(x,y,fl?60:22,'255,250,232',fl?.5:.18)}if(fl){cx.fillStyle='rgba(255,255,255,.18)';cx.fillRect(0,0,cv.width,cv.height)}}
+  if(u>=4)for(const[x,y,r,col]of I.lamps||[])i34Glow(x,y,r,col,.22)}
+{const _u=typeof drawUnder==='function'?drawUnder:null;drawUnder=function(ts){if(_u)_u(ts);try{i34Under(ts)}catch(e){}}}
+{const _d=drawFX18;drawFX18=function(ts){_d(ts);try{i34Over(ts)}catch(e){}}}
+
+// rebuild every interior now that the wrappers are in place (interiors are not rebuilt by v34z.js)
+try{ROOMUP=(typeof G!=='undefined'&&G&&G.up)||ROOMUP||{};MAPS.room=buildRoom();bake(MAPS.room)}catch(e){console.error(e)}
+try{MAPS.market=buildMarket();bake(MAPS.market)}catch(e){console.error(e)}
+try{MAPS.cafe=buildCafe();bake(MAPS.cafe)}catch(e){console.error(e)}
+try{MAPS.store=buildStore();bake(MAPS.store)}catch(e){console.error(e)}
+try{MAPS.studio=buildStudio();bake(MAPS.studio)}catch(e){console.error(e)}
+
+// ===== v3.4 visual audit fixes + English storefronts (owner: art lead) =====
+// Every painted sign in the baked town/island follows LANG. Signs are baked, so a language change rebuilds both maps.
+// Only function declarations are used for the sign data (bake can run from earlier files before this one has executed).
+// ---------- sign dictionary: Vietnamese text -> English variants, longest first (the first one that fits is used) ----------
+function sgDict(){return{'SHOP ONLINE':['SHOP ONLINE'],'CHỢ SỈ BÀ SÁU':['BA SAU WHOLESALE','WHOLESALE'],'CÀ PHÊ KHẢI':["KHAI'S CAFÉ",'CAFÉ'],
+ 'KHO HÀNG':['WAREHOUSE','STORE'],'STUDIO ẢNH':['PHOTO STUDIO','STUDIO'],'HTX DỪA BIỂN':['COCONUT CO-OP','CO-OP'],
+ 'BƯU CỤC':['POST OFFICE','POST'],'NGÂN HÀNG':['BANK'],'ĐIỆN THOẠI':['PHONE SHOP','PHONES'],'TIỆN LỢI 24H':['24H MART','MART'],
+ 'GIỮ XE':['PARKING','P'],'HỦ TIẾU':['NOODLES'],'NƯỚC MÍA':['SUGARCANE','CANE'],'BÁNH MÌ':['BÁNH MÌ'],'TRÀ ĐÁ':['ICED TEA','TEA'],
+ 'GIẢI KHÁT':['DRINKS'],'GIÁ XĂNG':['FUEL PRICES','FUEL'],'BẢO VỆ':['SECURITY','GUARD'],'XĂNG DẦU PHỐ MỚI':['NEW TOWN FUEL','FUEL'],
+ 'NHỚT':['OIL'],'CHUNG CƯ PHỐ MỚI':['NEW TOWN APARTMENTS','APARTMENTS'],'PHỐ MỚI':['NEW TOWN'],'CÂY XĂNG':['FUEL'],'ATM':['ATM']}}
+// Vietnamese fallbacks when a board is too small (rare; Vietnamese boards were sized for their text)
+function sgDictVi(){return{'XĂNG DẦU PHỐ MỚI':['XĂNG DẦU'],'CHUNG CƯ PHỐ MỚI':['CHUNG CƯ'],'CHỢ SỈ BÀ SÁU':['CHỢ SỈ']}}
+function sgEN(){return typeof LANG!=='undefined'&&LANG==='en'}
+function sgVariants(vi){const d=sgEN()?sgDict()[vi]:null;return d?d.slice():[vi].concat(sgDictVi()[vi]||[])}
+// the text to paint for a sign in the current language
+function sgL(vi){return sgVariants(vi)[0]}
+// the longest variant whose width (wf: signW or sign7W) fits max px; the shortest one if none fits
+function sgFit(vi,max,wf){const v=sgVariants(vi);for(const t of v)if(wf(t)<=max)return t;return v[v.length-1]}
+// ---------- glyphs the English signs need ----------
+function sgGlyphs(){try{if(typeof BF7==='object'){const add={J:'00111000100001000010000101001001100',Z:'11111000010001000100010001000011111',
+  '0':'01110100011001110101110011000101110','1':'00100011000010000100001000010001110','2':'01110100010000100010001000100011111','3':'11110000010000101110000010000111110',
+  '4':'00010001100101010010111110001000010','5':'11111100001111000001000011000101110','6':'00110010001000011110100011000101110','7':'11111000010001000100010000100001000',
+  '8':'01110100011000101110100011000101110','9':'01110100011000101111000010001001100','\'':'1100000','.':'0000001','-':'000000000111000000000'};
+  // '-' is 3 wide (21 cells), the apostrophe and the dot are 1 wide (7 cells)
+  for(const k in add)if(!BF7[k])BF7[k]=add[k]}}catch(e){}
+ try{if(typeof BF==='object'){const add={J:'00010001000110010110',Z:'11110001011010001111','-':'00000000111100000000'};for(const k in add)if(!BF[k])BF[k]=add[k];BF.W='1000110001101011010101010'}}catch(e){}}
+sgGlyphs();
+// ---------- v31 sign boards (SG2) and v22 boards (SGSIGN): swap in the English text while the facade is painted ----------
+{const _b=building;building=function(x,o){let s=null,g=null,s0,g0;try{const key=o.x+','+o.y;sgGlyphs();
+   s=typeof SG2==='object'?SG2[key]:null;g=typeof SGSIGN==='object'?SGSIGN[key]:null;const Wp=o.w*TS;
+   if(s){s0=s.t;const room=Wp-8,v=sgVariants(s0);let t=v.find(t=>sign7W(t)<=room);if(!t)t=v.find(t=>signW(t)<=Wp-6)||v[v.length-1];s.t=t}
+   if(g){g0=g[0];g[0]=sgFit(g0,Wp-6,signW)}}catch(e){}
+  try{if(s&&sgZones.cur)sgZones.cur.push([o.x*TS+1,o.y*TS+51,o.x*TS+o.w*TS-1,o.y*TS+69])}catch(e){}
+  try{return _b.apply(this,arguments)}finally{if(s&&s0!=null)s.t=s0;if(g&&g0!=null)g[0]=g0}}}
+// power wires (front layer, 2×1 px dabs) must not run across the painted letters of a sign board
+function sgZones(){return sgZones.cur||[]}
+function sgWireSafe(fn){return f=>{const Z=sgZones(),W={'#2a2a30':1,'#3a3a40':1,'#33333a':1};if(!Z.length)return fn(f);
+  const P=new Proxy(f,{get(t,k){if(k==='fillRect')return(a,b,w,h)=>{if(w<=2&&h<=1&&W[String(t.fillStyle).toLowerCase()]&&Z.some(z=>a+w>z[0]&&a<z[2]&&b>=z[1]&&b<z[3]))return;t.fillRect(a,b,w,h)};const v=t[k];return typeof v==='function'?v.bind(t):v},
+   set(t,k,v){t[k]=v;return true}});return fn(P)}}
+// ---------- neat parking: bikes seen from behind, standing in painted bays ----------
+function sgBikeRear(x,cx,by,c,extra){R(x,'#00000030',cx-4,by-1,9,2);
+  R(x,'#3a3a40',cx-6,by-15,13,1);R(x,'#3a3a40',cx-6,by-18,1,3);R(x,'#3a3a40',cx+6,by-18,1,3);R(x,'#c0c0c8',cx-7,by-19,2,2);R(x,'#c0c0c8',cx+6,by-19,2,2); // bars, mirrors
+  R(x,'#1e1e22',cx-1,by-6,3,6);R(x,'#4a4a52',cx,by-6,1,5);                                  // rear tyre
+  R(x,shade(c,.7),cx-3,by-11,7,6);R(x,c,cx-3,by-12,7,5);R(x,shade(c,1.2),cx-3,by-12,7,1);  // body
+  R(x,'#2a2a2a',cx-2,by-14,5,3);R(x,'#444',cx-2,by-14,5,1);                                  // seat
+  R(x,'#e8443a',cx-1,by-9,3,1);R(x,'#f4efe4',cx-2,by-7,5,2);R(x,'#6a6e78',cx-1,by-7,3,1);  // tail light, plate
+  if(extra==='helm'){disc(x,cx+6,by-16,2,'#f6ce4a');R(x,'#ffffff88',cx+5,by-17,1,1)}else if(extra==='box'){R(x,'#2b1d16',cx-3,by-19,7,6);R(x,'#c9935a',cx-2,by-18,5,4);R(x,'#efc98f',cx,by-18,1,4)}}
+function sgBays(x,X,Y,n,bw,cols,extras){R(x,'#00000018',X,Y,n*bw+1,16);
+  for(let k=0;k<=n;k++)R(x,'#faf6ec',X+k*bw,Y+2,1,13);R(x,'#faf6ec',X,Y+15,n*bw+1,1);
+  for(let k=0;k<n;k++){if(!cols[k])continue;sgBikeRear(x,X+k*bw+Math.floor(bw/2),Y+14,cols[k],extras&&extras[k])}}
+// the lot between the petrol station and the avenue (row 18, x 56..59): a concrete pad, five bays, a post with a P board
+function sgLot(x){const X=56*TS,Y=18*TS;pwSlabs(x,X,Y,4*TS,TS,'#c9c4b8','#b6b0a3',16);R(x,'#a8a39a',X,Y,4*TS,1);R(x,'#00000020',X,Y+TS-1,4*TS,1);
+  sgBays(x,X+1,Y,4,12,['#d9443a','#2f6fb5','','#2b2b30'],['helm','','','box']);
+  // the board: blue P square + the name, on a short post at the left end of the lot (clear of the tree crowns above)
+  const t=sgFit('GIỮ XE',44,signW),tw=signW(t),bw=tw+17,bx=X,by=Y-18;
+  R(x,'#5e3a22',bx+4,by+10,2,9);R(x,'#00000030',bx+3,Y+1,5,1);R(x,SG.ink,bx,by,bw,11);R(x,'#f6ce4a',bx+1,by+1,bw-2,9);R(x,'#ffffff55',bx+1,by+1,bw-2,1);
+  R(x,'#2f5fa8',bx+2,by+2,9,7);signText(x,bx+4,by+3,'P',SG.white,null);signText(x,bx+13,by+3,t,SG.ink,null)}
+// the apartment forecourt bikes (x 75..77, row 20)
+function sgAptBikes(x){sgBays(x,75*TS,20*TS,4,12,['#2b2b30','#e8443a','#7fb069','#c9b4dc'],['','helm','','']);}
+// ---------- the player's bike: never left at the water line or on a basket boat ----------
+function sgNearWater(px,py){const m=MAPS.town;if(!m)return false;const tx=Math.floor(px/TS),ty=Math.floor((py-2)/TS);
+  for(let dy=0;dy<=2;dy++)for(let dx=-1;dx<=1;dx++){const r=m.g[ty+dy];if(r&&r[tx+dx]==='w')return true}
+  return (m.boats||[]).some(([a,b])=>Math.abs(a*TS+16-px)<28&&Math.abs(b*TS+8-py)<20)}
+function sgSafeBike(b){const m=MAPS.town;if(!b||!m||!sgNearWater(b.x,b.y))return b;const tx=Math.floor(b.x/TS);
+  for(let ty=Math.floor((b.y-2)/TS);ty>2;ty--){const nb={x:b.x,y:ty*TS+14};if(!m.solid[ty][tx]&&m.g[ty][tx]!=='w'&&!sgNearWater(nb.x,nb.y))return nb}return b}
+{const _d=dismount;dismount=function(){const r=_d.apply(this,arguments);try{if(S&&S.bikeP){const nb=sgSafeBike(S.bikeP);if(nb!==S.bikeP){S.bikeP=nb;toast(LANG==='vi'?'🛵 Dựng xe lên chỗ cát khô, khỏi dính nước.':'🛵 You stand the bike up on dry sand, away from the water.')}}}catch(e){}return r}}
+{const _bp=bikeP;bikeP=function(){const b=_bp.apply(this,arguments);try{if(b&&!PL.ride&&S){const nb=sgSafeBike(b);if(nb!==b)S.bikeP=nb;return S.bikeP}}catch(e){}return b}}
+// ---------- language changes rebuild the baked maps (town + island) ----------
+{const _bt=buildTown;buildTown=function(){const m=_bt.apply(this,arguments);try{m._sl=typeof LANG!=='undefined'?LANG:'vi';const Z=[];m.paint.unshift(()=>{Z.length=0;sgZones.cur=Z});m.paint.push(()=>{sgZones.cur=null});m.front=(m.front||[]).map(fn=>{const w=sgWireSafe(fn);return f=>{sgZones.cur=Z;try{w(f)}finally{sgZones.cur=null}}})}catch(e){}return m}}
+if(typeof buildIsland==='function'){const _bi=buildIsland;buildIsland=function(){const m=_bi.apply(this,arguments);try{m._sl=typeof LANG!=='undefined'?LANG:'vi'}catch(e){}return m}}
+function sgSync(){try{if(typeof MAPS!=='object')return false;let ch=false;
+  if(MAPS.town&&MAPS.town._sl!==LANG){MAPS.town=buildTown(MAPS.town.tier||0);bake(MAPS.town);ch=true}
+  if(MAPS.island&&MAPS.island._sl!==LANG&&typeof buildIsland==='function'){MAPS.island=buildIsland();bake(MAPS.island);ch=true}
+  return ch}catch(e){console.error(e);return false}}
+{const _sm=setMap;setMap=function(){try{sgSync()}catch(e){}return _sm.apply(this,arguments)}}
+setInterval(()=>{try{if(MAPS.town&&MAPS.town._sl!==LANG)sgSync()}catch(e){}},600);
+// the island is built before this file: rebuild it here once so it carries the stamp (the town is rebuilt by v34z.js)
+try{MAPS.island=buildIsland();bake(MAPS.island)}catch(e){}
+
+// ===== v3.4 marketplace programs inspired by Shopee/TikTok Shop (owner: marketplace mechanics) =====
+// Seller Hub "Promos" tab: Freeship+ and Coins+ programs, shop vouchers, bundle / add-on deals, shop followers and an open
+// affiliate plan. Everything is a monthly decision in D.mk, settled inside play() (wrapped), so previews, the live order
+// projection, replays and the month report all see the same numbers.
+// D.mk = {on:{fs,xu,vf,vm,bun,add,aff: share of the month 0..1}, end:{k:1 = stops at month end}, q:{vf,vm}, vmT:0|1, aff:rate, jw:{k:week joined}}
+const MKP={fs:{rate:.03,cap:6000,conv:.12,camp:.2},xu:{rate:.025,cap:5000,conv:.06,fol:.04},vf:{amt:10000,use:.15,conv:.05},
+  vm:[{amt:15000,min:199000},{amt:25000,min:399000}],vmK:{1:{use:.45,conv:.05,lift:0},2:{use:.12,conv:0,lift:.10},3:{use:.03,conv:0,lift:.02}},
+  bun:{disc:.05,lift:.08,share:.2},add:{disc:.15,lift:.06,cann:.3},aff:{k:.15,s:.08,attr:1.5,ramp:.6,linh:.02},
+  fol:{per:40000,max:.06},qty:[0,100,300,1000],rates:[0,.05,.08,.1,.15,.2]};
+const MKHANDLE=['@meoreview','@sandealcungtram','@nhacuabin','@tuanunbox','@ngocmakeup','@khadaphop','@bepnhaMy','@hieu.review'];
+const MKX={vi:{tab:'Khuyến mãi',title:'Kênh khuyến mãi của shop',
+  lead:'Gói nào cũng có phí, coi ước tính lãi thêm rồi hẵng tham gia. Tự gia hạn mỗi tháng tới khi bạn huỷ; vô giữa tháng thì chỉ tính phần còn lại.',
+  fol:'Người theo dõi',folD:p=>`Tăng theo đơn bán, video, livestream, voucher theo dõi và Xu. Khách theo dõi quay lại mua: +${p}% đơn.`,folLast:n=>`tháng trước ${n>=0?'+':''}${fmtN(n)}`,
+  fs:'Gói Freeship+',fsD:'Khách thấy nhãn "Miễn phí vận chuyển" nên dễ chốt hơn: chuyển đổi +12% (+20% tháng sale lớn, khách lọc Freeship nhiều). Sàn thu thêm 3% mỗi đơn, tối đa ₫6k/đơn.',
+  xu:'Hoàn Xu+',xuD:'Khách được hoàn Xu nên hay quay lại: chuyển đổi +6%, người theo dõi tăng nhanh hơn. Phí 2,5% mỗi đơn, tối đa ₫5k/đơn.',
+  vch:'Voucher của shop',vf:'Voucher theo dõi shop: giảm ₫10k',vfD:'Khách bấm theo dõi để nhận mã, khoảng 15% đơn dùng. Chuyển đổi +5% và thêm người theo dõi. Tiền giảm trừ vào lãi.',
+  vm:'Voucher đơn tối thiểu',vmD:'Đặt ngưỡng cao hơn giá 1 món thì khách mua thêm món thứ hai (+10% số món). Nếu 1 món đã đủ ngưỡng, mã chỉ là giảm giá.',
+  vmO:(a,m)=>`Giảm ${a} đơn từ ${m}`,qty:'Số mã mỗi tháng',off:'Tắt',
+  combo:'Combo',bun:'Mua 2 giảm 5%',bunD:'Khoảng 1/5 khách lấy 2 món: +8% số món bán, món trong combo giảm 5%. Bán nhiều món hơn, lãi mỗi món mỏng hơn.',
+  add:'Mua kèm deal sốc',addD:'Mua món này được mua kèm món khác giảm 15%: +6% số món. Cần ít nhất 2 sản phẩm đang bán.',addNeed:'Cần ít nhất 2 sản phẩm đang bán.',
+  aff:'Tiếp thị liên kết (hợp tác mở)',affD:'Creator tự chọn sản phẩm để gắn giỏ hàng. Hoa hồng càng cao càng nhiều creator nhận, nhưng bạn trả hoa hồng cả cho đơn qua link mà khách lẽ ra vẫn mua.',
+  affR:'Hoa hồng',affC:'Creator đang gắn sản phẩm',affRamp:'Tháng đầu creator mới bắt đầu nhận hàng, hiệu quả khoảng 60%.',linh:'Linh (KOL) cũng gắn giỏ vì quen shop: thêm đơn.',
+  join:'Tham gia',joined:'Đang tham gia ✓ · Huỷ',ending:'Ngừng cuối tháng · Giữ lại',
+  est:'Ước tính tháng này',eOrd:'Đơn thêm',eCost:'Phí / chi phí',eNet:'Lãi thêm',eNote:'Ước tính theo hàng tồn và kế hoạch hiện tại, chưa tính người theo dõi và đánh giá tăng thêm về sau.',
+  noStock:'Thiếu hàng: đơn tăng thêm sẽ thành đơn hụt. Nhập thêm hàng trước.',ok:'✅ Đã cập nhật chương trình.',
+  last:'Tháng trước',rep:'🏷️ Chương trình sàn và khuyến mãi',rFs:n=>`Gói Freeship+ · ${fmtN(n)} đơn`,rXu:n=>`Hoàn Xu+ · ${fmtN(n)} đơn`,rVf:n=>`Voucher theo dõi · ${fmtN(n)} lượt`,rVm:n=>`Voucher đơn tối thiểu · ${fmtN(n)} lượt`,
+  rBun:n=>`Mua 2 giảm 5% · ${fmtN(n)} món`,rAdd:n=>`Mua kèm deal sốc · ${fmtN(n)} món`,rAff:(r,n)=>`Hoa hồng affiliate ${r}% · ${fmtN(n)} đơn`,
+  rVs:(n,p)=>`So với không tham gia: ${n>=0?'+':''}${fmtN(n)} đơn, <span style="white-space:nowrap">lãi ${p>=0?'+':'−'}${money(Math.abs(p))}</span>`,rFol:(g,t)=>`👥 Người theo dõi ${g>=0?'+':''}${fmtN(g)} (tổng ${fmtN(t)})`,
+  tg:{fs:'🚚 Freeship+',xu:'🪙 Xu',vf:'🎟 ₫10k',vm:'🎟 Voucher',bun:'🎁 Mua 2',add:'➕ Deal sốc'},
+  chip:{fs:'🚚 Freeship+ · Miễn phí vận chuyển',xu:'🪙 Hoàn Xu khi mua',vf:'🎟 Theo dõi shop nhận ₫10k',bun:'🎁 Mua 2 giảm 5%',add:'➕ Mua kèm deal sốc'}},
+ en:{tab:'Promos',title:'Shop promotions',
+  lead:'Every program costs something, so check the estimated extra profit first. Programs renew monthly until you cancel; joining mid-month counts only the rest of it.',
+  fol:'Followers',folD:p=>`Grow with sales, videos, livestreams, follower vouchers and coins. Followers come back to buy: +${p}% orders.`,folLast:n=>`last month ${n>=0?'+':''}${fmtN(n)}`,
+  fs:'Freeship+',fsD:'Buyers see a "Free shipping" tag and check out more: conversion +12% (+20% in big sale months, when buyers filter by free shipping). The platform charges an extra 3% per order, up to ₫6k.',
+  xu:'Coins+',xuD:'Buyers get coins back and return more often: conversion +6%, followers grow faster. Fee 2.5% per order, up to ₫5k.',
+  vch:'Shop vouchers',vf:'Follower voucher: ₫10k off',vfD:'Buyers follow the shop to get the code; about 15% of orders use it. Conversion +5% and more followers. The discount comes out of your margin.',
+  vm:'Minimum-spend voucher',vmD:'Set the threshold above the price of one item and buyers add a second one (+10% units). If one item already qualifies, the code is just a discount.',
+  vmO:(a,m)=>`${a} off ${m}+`,qty:'Codes per month',off:'Off',
+  combo:'Deals',bun:'Buy 2, save 5%',bunD:'About 1 buyer in 5 takes two: +8% units sold, bundled units 5% off. More units, thinner margin per unit.',
+  add:'Add-on deal',addD:'Buyers of this item can add another product at 15% off: +6% units. Needs at least 2 products on sale.',addNeed:'Needs at least 2 products on sale.',
+  aff:'Affiliate plan (open collaboration)',affD:'Creators pick your products and tag them in their videos. A higher commission attracts more creators, but you also pay it on link orders that would have happened anyway.',
+  affR:'Commission',affC:'Creators tagging your products',affRamp:'In the first month creators are only starting to pick it up, about 60% of the effect.',linh:'Linh (KOL) tags you too because she knows the shop: a few more orders.',
+  join:'Join',joined:'Joined ✓ · Cancel',ending:'Stops at month end · Keep',
+  est:'Estimate for this month',eOrd:'Extra orders',eCost:'Fees / cost',eNet:'Extra profit',eNote:'Based on your current stock and plan. Extra followers and reviews later are not counted.',
+  noStock:'Low stock: the extra orders will be missed. Restock first.',ok:'✅ Programs updated.',
+  last:'Last month',rep:'🏷️ Platform programs and promos',rFs:n=>`Freeship+ · ${fmtN(n)} orders`,rXu:n=>`Coins+ · ${fmtN(n)} orders`,rVf:n=>`Follower voucher · ${fmtN(n)} used`,rVm:n=>`Min-spend voucher · ${fmtN(n)} used`,
+  rBun:n=>`Buy 2, save 5% · ${fmtN(n)} units`,rAdd:n=>`Add-on deal · ${fmtN(n)} units`,rAff:(r,n)=>`Affiliate commission ${r}% · ${fmtN(n)} orders`,
+  rVs:(n,p)=>`Versus not joining: ${n>=0?'+':''}${fmtN(n)} orders, <span style="white-space:nowrap">profit ${p>=0?'+':'−'}${money(Math.abs(p))}</span>`,rFol:(g,t)=>`👥 Followers ${g>=0?'+':''}${fmtN(g)} (total ${fmtN(t)})`,
+  tg:{fs:'🚚 Freeship+',xu:'🪙 Coins',vf:'🎟 ₫10k',vm:'🎟 Voucher',bun:'🎁 Buy 2',add:'➕ Add-on'},
+  chip:{fs:'🚚 Freeship+ · Free shipping',xu:'🪙 Coins back on every order',vf:'🎟 Follow the shop for ₫10k off',bun:'🎁 Buy 2, save 5%',add:'➕ Add-on deal'}}};
+const MKT=()=>MKX[LANG]||MKX.vi;
+let MKCTX=null,MKNP=false;
+function mkOf(d){return d&&d.mk&&!MKNP?d.mk:null}
+function mkS(mk,k){return mk&&mk.on?Math.max(0,Math.min(1,+mk.on[k]||0)):0}
+function mkFolInit(s){if(s.fol==null){const tot=(s.hist||[]).reduce((a,h)=>a+(h.sold||0),0);s.fol=80+Math.round(tot*.3)}return s.fol}
+function mkFolLift(s){return Math.min(MKP.fol.max,(s.fol||0)/MKP.fol.per)}
+function mkAffLift(s,mk){const r=mk&&mk.aff||0;if(!r)return 0;return(MKP.aff.k*(1-Math.exp(-r/MKP.aff.s))+(mk.linh&&r>=.1?MKP.aff.linh:0))*((s.affRun||0)>=1?1:MKP.aff.ramp)*(.6+.4*(s.rating||70)/100)}
+function mkVm(mk){return MKP.vm[mk&&mk.vmT?1:0]}
+function mkKind(pe,min){return pe>=min?1:pe*2>=min?2:3}
+function mkPrice(s,d,i){const p=s.prods[i],dp=d.prods[i]||{},mo=moy(s.month),join=!!(CAMP[mo]&&d.join&&s.pen<6);return(dp.price||PROD[p.key].ref)*(1-(dp.promo||0))*(join?1-(d.disc||0):1)}
+function mkEst(s,key){const h=s.hist[s.hist.length-1],n=Math.max(1,s.prods.length),r=h&&h.rows?h.rows.find(x=>x.key===key):null;return Math.max(20,r?r.sold:(h?h.sold/n:60))}
+// lifts applied before the settlement: shop-wide conversion (through rushC, so ads convert better too) and per-product units (through mix)
+function mkPlan(s,d){const mk=mkOf(d),mo=moy(s.month),camp=!!CAMP[mo],L={},info={};let conv=1;
+  const fol=mkFolLift(s);
+  if(mk){const fs=mkS(mk,'fs'),xu=mkS(mk,'xu'),vf=mkS(mk,'vf'),vm=mkS(mk,'vm'),q=mk.q||{};
+    conv*=1+fs*(camp?MKP.fs.camp:MKP.fs.conv);conv*=1+xu*MKP.xu.conv;
+    if(vf&&q.vf>0){const E=s.prods.reduce((a,p)=>a+mkEst(s,p.key),0)*MKP.vf.use*vf,cov=Math.min(1,q.vf/Math.max(1,E));conv*=1+MKP.vf.conv*vf*cov}
+    let vmE=0;const V=mkVm(mk);if(vm&&q.vm>0){s.prods.forEach((p,i)=>{const k=mkKind(mkPrice(s,d,i),V.min);info[p.key]={k};vmE+=mkEst(s,p.key)*MKP.vmK[k].use*vm})}
+    const vmCov=vmE?Math.min(1,q.vm/vmE):0,live=s.prods.filter(p=>p.live<=s.month&&p.stock>0).length,aff=mkAffLift(s,mk)*mkS(mk,'aff');
+    s.prods.forEach(p=>{let x=1+fol;const I=info[p.key];if(I&&vmCov){const K=MKP.vmK[I.k];x*=1+(K.lift+K.conv)*vm*vmCov}
+      x*=1+MKP.bun.lift*mkS(mk,'bun');if(live>=2)x*=1+MKP.add.lift*mkS(mk,'add');x*=1+aff;L[p.key]=x});
+    return{conv,L,live,aff,vmCov}}
+  s.prods.forEach(p=>{L[p.key]=1+fol});return{conv,L,live:0,aff:0,vmCov:0}}
+// costs charged after the settlement, from the real rows
+function mkCost(s,d,rec,P){const mk=mkOf(d),o={fs:0,fsN:0,xu:0,xuN:0,vf:0,vfN:0,vm:0,vmN:0,bun:0,bunN:0,add:0,addN:0,aff:0,affN:0,tot:0,rate:mk?mk.aff||0:0};if(!mk)return o;
+  const q=mk.q||{},V=mkVm(mk),fs=mkS(mk,'fs'),xu=mkS(mk,'xu'),vf=mkS(mk,'vf'),vm=mkS(mk,'vm'),bun=mkS(mk,'bun'),add=P.live>=2?mkS(mk,'add'):0,aff=mkS(mk,'aff');let vfU=0,vmU=0,vmC=0;
+  for(const r of rec.rows){const pr=r.price||0,sold=r.sold||0,del=Math.max(0,sold-(r.returns||0));if(!sold)continue;
+    if(fs){const n=del*fs;o.fsN+=n;o.fs+=n*Math.min(pr*MKP.fs.rate,MKP.fs.cap)}
+    if(xu){const n=del*xu;o.xuN+=n;o.xu+=n*Math.min(pr*MKP.xu.rate,MKP.xu.cap)}
+    if(vf&&q.vf>0)vfU+=sold*MKP.vf.use*vf;
+    if(vm&&q.vm>0){const k=mkKind(pr,V.min),u=sold*MKP.vmK[k].use*vm;vmU+=u}
+    if(bun){const n=sold*MKP.bun.share*bun;o.bunN+=n;o.bun+=n*pr*MKP.bun.disc}
+    if(add){const l=MKP.add.lift*add,n=sold*l/(1+l)*(1+MKP.add.cann);o.addN+=n;o.add+=n*pr*MKP.add.disc}
+    if(aff&&P.aff>0){const l=P.aff,n=sold*(l/(1+l))*MKP.aff.attr;o.affN+=n;o.aff+=n*pr*mk.aff}}
+  o.vfN=Math.min(q.vf||0,vfU);o.vf=o.vfN*MKP.vf.amt;o.vmN=Math.min(q.vm||0,vmU);o.vm=o.vmN*V.amt;
+  for(const k of ['fs','xu','vf','vm','bun','add','aff']){o[k]=Math.round(o[k]);o[k+'N']=Math.round(o[k+'N'])}
+  o.tot=o.fs+o.xu+o.vf+o.vm+o.bun+o.add+o.aff;return o}
+function mkAny(mk){return!!(mk&&mk.on&&Object.keys(mk.on).some(k=>mk.on[k]>0&&(k!=='aff'||mk.aff>0)&&(k!=='vf'||(mk.q||{}).vf>0)&&(k!=='vm'||(mk.q||{}).vm>0)))}
+function mkRun(_pl,s,d,args){mkFolInit(s);const P=mkPlan(s,d),r0=s.rushC||0,fol0=s.fol;s.rushC=(1+r0)*P.conv-1;MKCTX={s,L:P.L};let rec;
+  try{rec=_pl.apply(null,args)}finally{s.rushC=r0;MKCTX=null}
+  const o=mkCost(s,d,rec,P),mk=mkOf(d);
+  if(o.tot){s.cash-=o.tot;rec.profit-=o.tot;rec.cashIn-=o.tot;rec.cash=s.cash;if(s.cash<0&&s.over!=='bankrupt')s.over='bankrupt'}
+  s.affRun=mk&&mk.aff&&mkS(mk,'aff')?(s.affRun||0)+1:0;
+  // followers from this month's sales, follower vouchers and coins (videos / lives are added by the story layer)
+  const del=Math.max(0,rec.sold-rec.returns),g=Math.round(del*.15+o.vfN*.9+(mk?mkS(mk,'xu'):0)*rec.sold*MKP.xu.fol-fol0*.02);s.fol=Math.max(0,fol0+g);
+  o.folG=g;o.conv=P.conv;rec.mk=o;return rec}
+function mkSafe(d){return!!(d&&d.prods)}
+{const _mix=mix;mix=function(s,p){const v=_mix(s,p),c=MKCTX;return c&&c.s===s&&c.L[p.key]?v*c.L[p.key]:v}}
+{const _pl=play;play=function(s,d){if(!s||!mkSafe(d))return _pl.apply(this,arguments);
+  const args=arguments,mk=mkOf(d);let base=null;
+  if(s===G&&mkAny(mk)){try{const g=JSON.parse(JSON.stringify(s)),dd=JSON.parse(JSON.stringify(d));delete dd.mk;g.dlog=[];g.hist=g.hist.slice(-3);const b=mkRun(_pl,g,dd,[g,dd]);base={sold:b.sold,profit:b.profit,b:['netSales','fees','tax','cogs','retShip','spend','hold','freelance','extra','lost','adOrders'].map(k=>Math.round(b[k]||0))}}catch(e){console.error(e)}}
+  const rec=mkRun(_pl,s,d,args);if(base&&rec.mk){rec.mk.vsN=Math.round(rec.sold-base.sold);rec.mk.vsP=Math.round(rec.profit-base.profit);rec.mk.b=base.b}return rec}}
+{const _r=replay;replay=function(s0,v){MKNP=v==='noProg';try{return _r.apply(this,arguments)}finally{MKNP=false}}}
+// the month plan carries the programs over (vouchers keep their quantity)
+{const _f=freshD;freshD=function(prev){const r=_f.apply(this,arguments);try{const m=prev&&prev.mk;if(m){const on={},end=m.end||{};for(const k in (m.on||{}))if(m.on[k]>0&&!end[k])on[k]=1;r.mk={on,end:{},q:Object.assign({},m.q||{}),vmT:m.vmT||0,aff:on.aff?m.aff||0:0,linh:m.linh||0,jw:{}}}}catch(e){console.error(e)}return r}}
+// ---------- player actions ----------
+function mkD(){if(!D.mk)D.mk={on:{},end:{},q:{},vmT:0,aff:0,jw:{}};const m=D.mk;m.on=m.on||{};m.end=m.end||{};m.q=m.q||{};m.jw=m.jw||{};return m}
+function mkShareNow(){try{if(LIVEON()){const L=LOs();return Math.max(.05,Math.round((1-lcumM(L.u))*100)/100)}}catch(e){}return 1}
+function mkJoin(k){const m=mkD();if(m.on[k]>0){m.end[k]=0;return}m.on[k]=mkShareNow();m.end[k]=0;m.jw[k]=typeof wkIdx==='function'?wkIdx():0}
+function mkLeave(k){const m=mkD();if(!(m.on[k]>0))return;const same=m.jw[k]!=null&&typeof wkIdx==='function'&&m.jw[k]===wkIdx()&&m.on[k]>=mkShareNow()-.01;if(same){m.on[k]=0;m.end[k]=0}else m.end[k]=m.end[k]?0:1}
+function mkToggle(k){const m=mkD();if(m.on[k]>0&&!m.end[k])mkLeave(k);else mkJoin(k)}
+function mkSetQ(k,q){const m=mkD();const q0=m.q[k];m.q[k]=q;if(q>0){if(!(m.on[k]>0))mkJoin(k);m.end[k]=0}else if(m.on[k]>0){mkLeave(k);if(!(m.on[k]>0))m.q[k]=0;else m.q[k]=q0}}
+function mkSetRate(r){const m=mkD();m.aff=r;m.linh=S&&S.flags&&S.flags.linh&&(S.hearts.linh||0)>=1?1:0;if(r>0){if(!(m.on.aff>0))mkJoin('aff');m.end.aff=0}else if(m.on.aff>0){mkLeave('aff')}}
+// bot helper: join a list of programs from the start of a month
+function mkBotJoin(list){const m=mkD();for(const k of list){if(k==='vf'){m.q.vf=300;m.on.vf=1}else if(k==='vm'){m.q.vm=300;m.vmT=1;m.on.vm=1}else if(k==='aff'){m.aff=.08;m.on.aff=1}else m.on[k]=1;m.end[k]=0}}
+// ---------- previews (same engine, copies of the state) ----------
+function mkSim(mk){const g=JSON.parse(JSON.stringify(G)),d=JSON.parse(JSON.stringify(D));if(mk)d.mk=mk;else delete d.mk;g.dlog=[];g.hist=g.hist.slice(-3);const r=play(g,d);return{sold:r.sold,lost:r.lost,profit:r.profit,mk:r.mk||{}}}
+function mkVariant(fn){const m=JSON.parse(JSON.stringify(mkD()));fn(m);return m}
+let MKPV=null,MKPVK='';
+function mkPreview(){const k=G.month+'|'+JSON.stringify(D)+'|'+G.prods.map(p=>p.stock).join(',')+'|'+G.mods.length+'|'+G.rating+'|'+(S.lo?Math.round(S.lo.u*10):0);if(MKPV&&MKPVK===k)return MKPV;
+  const sh=mkShareNow(),cur=mkD(),base=mkSim(cur),out={base};
+  const one=(key,set,off)=>{try{const on=mkVariant(set),of=mkVariant(off),a=mkSim(on),b=mkSim(of);out[key]={n:a.sold-b.sold,lost:a.lost-b.lost,cost:(a.mk.tot||0)-(b.mk.tot||0),net:a.profit-b.profit}}catch(e){console.error(e);out[key]={n:0,lost:0,cost:0,net:0}}};
+  const onK=k=>m=>{if(!(m.on[k]>0))m.on[k]=sh;m.end[k]=0},offK=k=>m=>{m.on[k]=0};
+  for(const k of ['fs','xu','bun','add'])one(k,onK(k),offK(k));
+  one('vf',m=>{m.q.vf=m.q.vf||300;if(!(m.on.vf>0))m.on.vf=sh},offK('vf'));
+  one('vm',m=>{m.q.vm=m.q.vm||300;if(!(m.on.vm>0))m.on.vm=sh},offK('vm'));
+  one('aff',m=>{m.aff=m.aff||.08;if(!(m.on.aff>0))m.on.aff=sh},offK('aff'));
+  MKPV=out;MKPVK=k;return out}
+// ---------- Seller Hub tab ----------
+function mkEstBox(e){const t=MKT();if(!e)return'';const c=e.net>=0?'pos':'neg';
+  return`<div class="mk-est"><span>${t.eOrd} <b>${e.n>=0?'+':''}${fmtN(e.n)}</b></span><span>${t.eCost} <b>−${money(Math.max(0,e.cost))}</b></span><span>${t.eNet} <b class="${c}">${e.net>=0?'+':'−'}${money(Math.abs(e.net))}</b></span></div>${e.lost>3?`<p class="small warnc">${t.noStock}</p>`:''}`}
+function mkBtn(k){const t=MKT(),m=mkD(),on=m.on[k]>0,end=!!m.end[k];return`<button class="mini mk-tg${on&&!end?' on':''}" data-mk="t:${k}">${!on?t.join:end?t.ending:t.joined}</button>`}
+function saPromo(){const t=MKT(),m=mkD(),pv=mkPreview(),fl=mkFolInit(G),h=(G.folH||{})[G.month-1],live=G.prods.filter(p=>p.live<=G.month&&p.stock>0).length;
+  const opt=(key,arr,cur,lab)=>`<div class="fsopt">${arr.map((v,i)=>`<button class="mini${cur===v?' on':''}" data-mk="${key}:${i}">${lab(v,i)}</button>`).join('')}</div>`;
+  const card=(k,name,desc,body)=>`<div class="pcard mk-card"><div class="mk-h"><b>${name}</b>${body===undefined?mkBtn(k):''}</div><p class="small">${desc}</p>${body||''}${mkEstBox(pv[k])}</div>`;
+  const last=G.hist[G.hist.length-1],lm=last&&last.mk&&last.mk.tot?`<p class="lbl">${t.last}</p>${mkRepLines(last).join('')}`:'';
+  const cr=(()=>{const r=m.aff||0;if(!r||!(m.on.aff>0))return'';const n=Math.max(1,Math.round(MKP.aff.k*(1-Math.exp(-r/MKP.aff.s))*40*((G.affRun||0)>=1?1:MKP.aff.ramp))),hs=MKHANDLE.slice().sort((a,b)=>hsh(a+G.month,1)-hsh(b+G.month,1)).slice(0,Math.min(6,n));
+    if(m.linh&&r>=.1)hs.unshift('@linh.live');return`<p class="small"><b>${t.affC}:</b> ${hs.join(', ')}${n>hs.length?` +${n-hs.length}`:''}</p>${(G.affRun||0)<1?`<p class="small">${t.affRamp}</p>`:''}${m.linh&&r>=.1?`<p class="small pos">${t.linh}</p>`:''}`})();
+  return`<p><b>${t.title}</b></p><p class="small">${t.lead}</p>
+   <div class="pcard mk-fol"><div class="mk-h"><b>👥 ${t.fol}: ${fmtN(fl)}</b><small>${h!=null?t.folLast(h):''}</small></div><p class="small">${t.folD((mkFolLift(G)*100).toFixed(1))}</p></div>
+   ${card('fs',t.fs,t.fsD)}${card('xu',t.xu,t.xuD)}
+   <p class="lbl">${t.vch}</p>
+   ${card('vf',t.vf,t.vfD,`<p class="small">${t.qty}</p>${opt('vf',MKP.qty,(m.on.vf>0?m.q.vf:0)||0,v=>v?fmtN(v):t.off)}`)}
+   ${card('vm',t.vm,t.vmD,`${opt('vt',[0,1],m.vmT||0,i=>t.vmO(money(MKP.vm[i].amt),money(MKP.vm[i].min)))}<p class="small">${t.qty}</p>${opt('vm',MKP.qty,(m.on.vm>0?m.q.vm:0)||0,v=>v?fmtN(v):t.off)}`)}
+   <p class="lbl">${t.combo}</p>${card('bun',t.bun,t.bunD)}${live>=2?card('add',t.add,t.addD):`<div class="pcard mk-card"><div class="mk-h"><b>${t.add}</b></div><p class="small">${t.addD}</p><p class="small warnc">${t.addNeed}</p></div>`}
+   ${card('aff',t.aff,t.affD,`<p class="small">${t.affR}</p>${opt('aff',MKP.rates,m.on.aff>0?m.aff||0:0,v=>v?Math.round(v*100)+'%':t.off)}${cr}`)}
+   <p class="small">${t.eNote}</p>${lm}`}
+for(const l of ['vi','en'])if(W21&&W21[l]&&W21[l].sTabs)W21[l].sTabs.mk=MKX[l].tab;
+{const _sa=sellerApp;sellerApp=function(tab){const mine=(tab||SAT)==='mk';const r=_sa.apply(this,mine?['o']:arguments);try{mkTab(mine)}catch(e){console.error(e)}return r}}
+function mkTab(mine){const ph=document.querySelector('.ph.sa'),bar=ph&&ph.querySelector('.satabs');if(!bar)return;
+  if(!bar.querySelector('[data-sat="mk"]')){const b=document.createElement('button');b.className='sat';b.dataset.sat='mk';b.textContent=MKT().tab;const w=bar.querySelector('[data-sat="w"]');bar.insertBefore(b,w||null);b.onclick=()=>{sfx('tick');sellerApp('mk')}}
+  if(!mine){if(SAT==='o')mkFeedTags(ph);return}
+  SAT='mk';bar.querySelectorAll('.sat').forEach(b=>b.classList.toggle('on',b.dataset.sat==='mk'));
+  const body=ph.querySelector('.phbody');[...body.children].forEach(c=>{if(c!==bar&&!c.classList.contains('samsg'))c.remove()});
+  body.insertAdjacentHTML('beforeend',`<div class="mk-body">${saPromo()}</div>`);
+  body.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const [k,i]=b.dataset.mk.split(':');
+    if(k==='t')mkToggle(i);else if(k==='vf'||k==='vm')mkSetQ(k,MKP.qty[+i]);else if(k==='vt')mkD().vmT=+i;else if(k==='aff')mkSetRate(MKP.rates[+i]);
+    PROJ=null;sfx('tick');save();toast(MKT().ok);const sc0=document.querySelector('#ui .sheet'),sc=sc0?sc0.scrollTop:0;sellerApp('mk');const nb=document.querySelector('#ui .sheet');if(nb)nb.scrollTop=sc})}
+// live order feed: tag the orders that came through a program
+{const _mo=mkOrder;mkOrder=function(P,L){const o=_mo.apply(this,arguments);try{const m=D&&D.mk;if(m&&m.on){const r=Math.random(),on=k=>m.on[k]>0;
+  const a=on('aff')&&m.aff?mkAffLift(G,m):0;let acc=0;const tg=MKT().tg;
+  if(a&&r<(acc+=a/(1+a)*MKP.aff.attr)){o.tg='🤝 '+(m.linh&&m.aff>=.1&&Math.random()<.3?'@linh.live':MKHANDLE[Math.floor(Math.random()*MKHANDLE.length)])}
+  else if(on('bun')&&o.q===1&&r<(acc+=.15)){o.q=2;o.tg=tg.bun}
+  else if(on('add')&&G.prods.length>=2&&r<(acc+=.06)){o.q=Math.max(2,o.q);o.tg=tg.add}
+  else if(on('vm')&&(m.q||{}).vm>0&&r<(acc+=.12)){o.tg=tg.vm}
+  else if(on('vf')&&(m.q||{}).vf>0&&r<(acc+=.15)){o.tg=tg.vf}
+  else if(on('fs')&&r<(acc+=.35)){o.tg=tg.fs}
+  else if(on('xu')&&r<(acc+=.2)){o.tg=tg.xu}}}catch(e){}return o}}
+function mkFeedTags(ph){const L=LOs();if(!L)return;const rows=ph.querySelectorAll('.saol .sao');rows.forEach((el,i)=>{const o=L.feed[i];if(o&&o.tg&&!el.querySelector('.mktg')){const sp=el.children[1];if(sp)sp.insertAdjacentHTML('beforeend',` <small class="mktg">${o.tg}</small>`)}})}
+// ---------- month end: followers from videos / livestreams, report lines ----------
+function mkRepLines(r){const t=MKT(),o=r.mk||{},ln=(a,b)=>`<div class="ln neg mk-ln"><span>${a}</span><b>−${money(b)}</b></div>`,out=[];
+  if(o.fs)out.push(ln(t.rFs(o.fsN),o.fs));if(o.xu)out.push(ln(t.rXu(o.xuN),o.xu));if(o.vf)out.push(ln(t.rVf(o.vfN),o.vf));if(o.vm)out.push(ln(t.rVm(o.vmN),o.vm));
+  if(o.bun)out.push(ln(t.rBun(o.bunN),o.bun));if(o.add)out.push(ln(t.rAdd(o.addN),o.add));if(o.aff)out.push(ln(t.rAff(Math.round((o.rate||0)*100),o.affN),o.aff));return out}
+function mkMonthEnd(r){if(!r)return;const d=S.d||{},vids=(d.video||0)+(D.focus&&D.focus.media?2:0)+(D.prods||[]).reduce((a,o)=>a+((o&&o.video)||0),0),lives=Math.max(d.live||0,D.acts&&D.acts.live?1:0);
+  const extra=Math.round(vids*12+lives*40);G.fol=(G.fol||0)+extra;const g=((r.mk&&r.mk.folG)||0)+extra;G.folH=G.folH||{};G.folH[r.m]=g;
+  const t=MKT();let tries=0;const inj=()=>{const sh=document.querySelector('#ui .sheet'),tot=sh&&sh.querySelector('.ln.tot');if(!sh||!tot||sh.querySelector('.mk-rep')){if(!sh||!tot)if(++tries<8)setTimeout(inj,150);return}
+    const lines=mkRepLines(r),o=r.mk||{};
+    tot.insertAdjacentHTML('beforebegin',`<div class="mk-rep">${lines.length?`<p class="small"><b>${t.rep}</b></p>${lines.join('')}${o.vsN!=null?`<p class="small">${t.rVs(o.vsN,o.vsP)}</p>`:''}`:''}<p class="small">${t.rFol(g,G.fol)}</p></div>`)};inj()}
+{const _c=closeMonthR;closeMonthR=function(){const n=G&&G.hist?G.hist.length:0;const r=_c.apply(this,arguments);try{if(G&&G.hist.length>n)mkMonthEnd(G.hist[G.hist.length-1])}catch(e){console.error(e)}return r}}
+// ---------- shop page and product page ----------
+function mkChips(){const t=MKT(),m=D&&D.mk;if(!m||!m.on)return[];const on=k=>m.on[k]>0,out=[];const q=m.q||{},V=mkVm(m);
+  if(on('fs'))out.push(t.chip.fs);if(on('xu'))out.push(t.chip.xu);if(on('vf')&&q.vf>0)out.push(t.chip.vf);if(on('vm')&&q.vm>0)out.push('🎟 '+t.vmO(money(V.amt),money(V.min)));
+  if(on('bun'))out.push(t.chip.bun);if(on('add')&&G.prods.length>=2)out.push(t.chip.add);return out}
+{const _sv=shopView;shopView=function(){const r=_sv.apply(this,arguments);try{const ui=$('ui'),st=ui&&ui.querySelector('.sv-stats');if(st){const b=st.children[2]&&st.children[2].querySelector('b');if(b)b.textContent=fmtK(mkFolInit(G));
+    const ch=mkChips();if(ch.length){let v=ui.querySelector('.sv-vou');if(!v){st.insertAdjacentHTML('afterend','<div class="sv-vou"></div>');v=ui.querySelector('.sv-vou')}v.insertAdjacentHTML('beforeend',ch.map(c=>`<span class="mkchip">${c}</span>`).join(''))}}}catch(e){console.error(e)}return r}}
+{const _pp=productPage;productPage=function(){const r=_pp.apply(this,arguments);try{const s=document.querySelector('#ui .sv-ship'),ch=mkChips();if(s&&ch.length)s.insertAdjacentHTML('beforeend',ch.map(c=>`<p class="mkchip2">${c}</p>`).join(''));
+    const sh=document.querySelector('#ui .sv-shop small');if(sh)sh.insertAdjacentHTML('beforeend',` · 👥 ${fmtK(mkFolInit(G))}`)}catch(e){console.error(e)}return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>.mk-card{margin:0 0 7px}.mk-h{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mk-h b{font-size:14px}
+.mk-card .small,.mk-fol .small{margin:3px 0;font-size:13px!important;line-height:1.35}.mk-tg{font-size:12px!important;padding:3px 8px!important;margin:0!important;min-height:0!important;white-space:nowrap}.mk-tg.on{background:#3f9a5a!important;color:#fff!important}
+.mk-est{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;background:#f6efdd;border-radius:6px;padding:4px 6px;margin-top:4px}.mk-est b{font-size:12px}
+.mktg{display:inline-block;background:#fde7c8;color:#7a3b12;border-radius:5px;padding:0 4px;font-size:11px;margin-left:2px}.mkchip{background:#fff3d6;color:#8a3b12}.mkchip2{color:#2f7a4a}
+.mk-rep{margin:4px 0}</style>`);
+
+// PM: reviewer balance (1 Jan 2027). Program lifts add up and are capped (+20% conversion, +15% units); Freeship+'s sale-month bonus only when the shop joined the sale; vouchers priced from this month's expected sales
+// reviewer's proposed balance (see review34.md): numbers + additive, capped program lifts + forward voucher estimate
+MKP.fs.conv=.08;MKP.fs.camp=.15;MKP.xu.rate=.015;MKP.xu.cap=3500;MKP.vf.use=.22;MKP.vmK[2].use=.2;MKP.bun.lift=.06;MKP.bun.share=.25;MKP.aff.k=.12;MKP.aff.attr=2.5;
+mkEst=function(s,key){const h=s.hist[s.hist.length-1],n=Math.max(1,s.prods.length),r=h&&h.rows?h.rows.find(x=>x.key===key):null,mo=moy(s.month),pm=moy(s.month-1),cf=m=>CAMP[m]?CAMP[m][1]:1;
+  return Math.max(20,(r?r.sold:(h?h.sold/n:60))*SEASON[mo-1]/SEASON[pm-1]*cf(mo)/cf(pm))};
+mkPlan=function(s,d){const mk=mkOf(d),mo=moy(s.month),camp=!!CAMP[mo]&&!!(d&&d.join),L={},info={};let conv=1;const fol=mkFolLift(s);
+  if(mk){const fs=mkS(mk,'fs'),xu=mkS(mk,'xu'),vf=mkS(mk,'vf'),vm=mkS(mk,'vm'),q=mk.q||{};let cs=fs*(camp?MKP.fs.camp:MKP.fs.conv)+xu*MKP.xu.conv;
+    if(vf&&q.vf>0){const E=s.prods.reduce((a,p)=>a+mkEst(s,p.key),0)*MKP.vf.use*vf,cov=Math.min(1,q.vf/Math.max(1,E));cs+=MKP.vf.conv*vf*cov}conv=1+Math.min(.2,cs);
+    let vmE=0;const V=mkVm(mk);if(vm&&q.vm>0){s.prods.forEach((p,i)=>{const k=mkKind(mkPrice(s,d,i),V.min);info[p.key]={k};vmE+=mkEst(s,p.key)*MKP.vmK[k].use*vm})}
+    const vmCov=vmE?Math.min(1,q.vm/vmE):0,live=s.prods.filter(p=>p.live<=s.month&&p.stock>0).length,aff=mkAffLift(s,mk)*mkS(mk,'aff');
+    s.prods.forEach(p=>{let u=0;const I=info[p.key];if(I&&vmCov){const K=MKP.vmK[I.k];u+=(K.lift+K.conv)*vm*vmCov}u+=MKP.bun.lift*mkS(mk,'bun');if(live>=2)u+=MKP.add.lift*mkS(mk,'add');u+=aff;L[p.key]=(1+fol)*(1+Math.min(.15,u))});
+    return{conv,L,live,aff,vmCov}}
+  s.prods.forEach(p=>{L[p.key]=1+fol});return{conv,L,live:0,aff:0,vmCov:0}};
+
+
+// ===== v3.4 global marketplace mechanics inspired by Amazon/eBay (owner: global mechanics) =====
+// Fictional programs, all about selling: Hộp Mua Ngay (buy box), Kho Sàn (fulfilled by the platform), Trả giá (best offer),
+// Bán quốc tế (cross-border SG/MY), Người bán uy tín (90-day top seller) + Đảm bảo hoàn tiền (money-back claims).
+// Everything wraps existing functions; state lives in S.glb (story) and p.glb (per-product demand factor, copied into projections).
+const GLBF={inb:3000,sto:1000,stoQ4:2000,lt:5000,rm:2000,conv:.05};
+const GLBX={sg:{fix:500000,d:.06,pu:1.22,fee:.04,amp:.05,rr:.05,ship:'7–12',cur:'SGD',rate:19000},my:{fix:400000,d:.05,pu:1.1,fee:.03,amp:.06,rr:.06,ship:'6–10',cur:'MYR',rate:5600}};
+const GLBB={pr:.4,rt:.2,ot:.2,st:.1,ful:.1,ls:.1,base:.3};
+const GLBR={ot:.9,star:4.6,ord:150,cl:1};
+const GLBT={vi:{tab:'Toàn cầu',how:'Cách tính',sum:{bb:'Giành nút "Mua ngay" trên trang sản phẩm chung',fba:'Sàn đóng và giao giúp bạn, có phí lưu kho',xb:'Bán sang Singapore và Malaysia',trs:'Danh hiệu 90 ngày: giảm 10% phí'},sub:{bb:'Hộp Mua Ngay',fba:'Kho Sàn',xb:'Quốc tế',trs:'Uy tín'},lock2:'Mở từ tháng 2, khi shop đã có đơn.',
+  bbHelp:'Khi nhiều shop cùng bán một sản phẩm giống hệt, sàn gộp chung một trang và chỉ một shop được nút "Mua ngay" mặc định. Sàn chấm: giá 40%, đánh giá 20%, giao đúng hạn 20%, tồn kho 10%, cách giao 10% (Kho Sàn điểm cao nhất). Người giữ hộp nhận khoảng 80% đơn của trang chung. Tính lại đầu mỗi tuần.',
+  st:{hold:'Bạn đang giữ Hộp Mua Ngay',rot:n=>`Chia lượt với ${n}: điểm sát nhau nên sàn xoay vòng`,lose:n=>`${n} đang giữ hộp`,oos:'Hết hàng: không được vào Hộp Mua Ngay'},
+  share:p=>`Bạn nhận ~${p} đơn của trang chung`,eff:x=>`Đơn tự nhiên của sản phẩm này: ${x}`,sellers:n=>`${n} shop cùng bán`,
+  f:{pr:'Giá',rt:'Đánh giá',ot:'Giao đúng hạn',st:'Tồn kho',ful:'Cách giao'},fbaL:'Kho Sàn',selfL:'Tự giao',you:'Bạn',score:'Điểm',
+  tip:{pr:x=>`Giá bạn cao hơn người giữ hộp ${x}. Giảm giá hoặc chạy khuyến mãi để giành lại.`,rt:'Đánh giá thấp hơn: chăm khách, trả lời đánh giá xấu.',ot:'Giao đúng hạn thấp hơn: đóng hàng kịp chuyến lấy.',st:'Tồn kho mỏng: nhập thêm hàng.',ful:'Gửi hàng vào Kho Sàn để được điểm giao hàng tối đa.',ok:'Giữ giá, giữ tồn kho và giao đúng hạn để giữ hộp.'},
+  more:'Xem lý do',
+  fbaHelp:'Gửi hàng vào kho của sàn. Đơn từ kho này do sàn tự đóng và giao: không tốn sức đóng gói của bạn, không tính trễ, được nhãn "⚡ Giao nhanh" (+5% chuyển đổi) và điểm cao trong Hộp Mua Ngay. Phí: nhập kho ₫3k/món; lưu kho ₫1k/món/tháng (tháng 10–12: ₫2k); hàng nằm quá 2 tháng thêm ₫5k/món/tháng; rút về ₫2k/món.',
+  home:'Ở nhà',wh:'Ở Kho Sàn',old:'nằm >2 tháng',send:'Gửi (1 ô)',pull:'Rút hết về',cover:p=>`Kho Sàn giao ~${p} đơn của sản phẩm này`,monthN:n=>`Tháng này Kho Sàn dự kiến tự giao ~${n} đơn.`,
+  sent:(n,f)=>`📦 Đã gửi ${n} món vào Kho Sàn. Phí nhập kho ${f}.`,pulled:(n,f)=>`↩ Đã rút ${n} món về nhà. Phí ${f}.`,noHome:'Không còn hàng ở nhà để gửi.',noWh:'Kho Sàn không còn món nào.',stoNow:(a,b)=>`Phí lưu kho tạm tính tháng này: ${a}${b?` (dài hạn ${b})`:''}`,
+  xbHelp:'Bán sang nước ngoài qua kênh xuyên biên giới của sàn. Sàn dịch listing, quy đổi giá và gom hàng đi quốc tế. Thêm đơn và giá cao hơn, nhưng giao lâu, phí cao hơn, tỷ giá lên xuống, và hàng bị trả từ nước ngoài thì mất trắng (không đáng gửi về). Phí kênh cố định mỗi tháng: SG ₫500k, MY ₫400k.',
+  lock6:'Mở từ tháng 6 và cần điểm shop ≥ 70.',mk:{sg:'Singapore',my:'Malaysia'},dem:'Đơn thêm',prc:'Giá bán quy đổi',fee:'Phí xuyên biên giới',ship:'Giao hàng',shipD:d=>`${d} ngày`,fx:'Tỷ giá tháng này',ret:'Rủi ro trả hàng',
+  reg:'Đăng ký (dịch listing: 1 ô)',on:'Đang bật · Tắt',off:'Bật lại',next:'Bật/tắt có hiệu lực từ tháng sau.',act:'Tháng này đang bán',wait:'Bắt đầu từ tháng sau',stop:'Tắt từ tháng sau',regd:m=>`🌏 Đã đăng ký bán sang ${m}. Bắt đầu từ tháng sau.`,lowR:'Điểm shop dưới 70: sàn chưa cho bán quốc tế.',
+  trsN:'Người bán uy tín',trsHelp:'Xét 90 ngày gần nhất (3 tháng), chấm lúc chốt tháng. Khác huy hiệu "Shop Uy Tín" (xét từng tháng). Đạt thì tháng sau được giảm 10% phí hoa hồng và được đẩy nhẹ trong tìm kiếm (+5%).',
+  crit:{mon:'Đủ 3 tháng bán',ot:'Giao đúng hạn 90 ngày ≥ 90%',star:'Đánh giá ≥ 4,6★',pen:'Không bị phạt (cấp 0, dưới 3 điểm)',cl:'Thua khiếu nại hoàn tiền ≤ 1',ord:'Ít nhất 150 đơn trong 90 ngày'},
+  trsOn:'⭐ Bạn là Người bán uy tín tháng này: −10% phí hoa hồng, tìm kiếm +5%.',trsOff:'Chưa đạt. Sàn chấm lại khi chốt tháng.',trsTag:'⭐ Uy tín 90n',
+  clN:'Đảm bảo hoàn tiền',clHelp:'Khách báo không nhận được hàng thì sàn mở khiếu nại. Ảnh bàn giao cho shipper (có giờ) hoặc nhật ký gọi shipper giúp bạn thắng. Đơn do Kho Sàn giao thì sàn tự lo. Thua khiếu nại bị tính vào danh hiệu Người bán uy tín.',clStat:(w,l)=>`90 ngày qua: thắng ${w}, thua ${l}`,
+  rep:'Sàn toàn cầu',rBB:(h,n)=>`🛒 Giữ Hộp Mua Ngay ${h}/${n} lượt-tuần`,rFba:n=>`📦 Kho Sàn giao ${n} đơn`,rIn:'Phí nhập kho',rRm:'Phí rút hàng',rSto:'Phí lưu kho',rLt:'Lưu kho dài hạn',rXb:(m,n)=>`🌏 ${m}: ${n} đơn`,rXbD:(fx,r)=>`tỷ giá ${fx}, ${r} đơn bị trả`,
+  rOff:n=>`🤝 Trả giá: chốt ${n} món`,rCl:(w,l)=>`🛡 Khiếu nại hoàn tiền: thắng ${w}, thua ${l}`,rTrs:'⭐ Người bán uy tín: hoàn 10% phí',rTot:'Cộng dồn',trsNew:'⭐ Đạt Người bán uy tín cho tháng sau: −10% phí, tìm kiếm +5%.',trsLost:'Mất danh hiệu Người bán uy tín tháng sau.',
+  offQ:(u,q,p,o)=>`${u}: "Shop bớt được không? Mình lấy ${q} món ${p}, ${o} một món nha."`,offL:(pr,pc)=>`Niêm yết ${pr} · khách trả thấp hơn ${pc}`,offM:(a,b)=>`Lãi mỗi món: nhận ${a} · trả lại ${b}`,
+  offO:(a,b)=>[`✅ Nhận giá ${a}`,`↔ Trả lại ${b}`,'✖ Từ chối'],
+  offR:{acc:(q,p,x)=>`Chốt ${q} món giá ${p}. Lãi ${x}.`,cOk:(q,p,x)=>`Khách đồng ý giá ${p}. Chốt ${q} món, lãi ${x}.`,cNo:'Khách thấy vẫn mắc nên thôi.',full:(q,x)=>`Khách nghĩ lại, mua ${q} món giá niêm yết! Lãi ${x}.`,dec:'Khách cảm ơn rồi đi.',late:'Không trả lời kịp, khách mua shop khác.',noS:'Không đủ hàng để bán.'},
+  clQ:(u,id,a)=>`${u} báo chưa nhận được đơn ${id} (${a}). Sàn mở khiếu nại "Đảm bảo hoàn tiền".`,clF:'Đơn này do Kho Sàn giao.',clEv:e=>`Bằng chứng đang có: ${e}`,clNone:'chưa có (nhớ nói chuyện với shipper lúc lấy hàng)',
+  clO:['📸 Gửi ảnh bàn giao + mã vận đơn','💸 Hoàn tiền luôn','📞 Gọi shipper kiểm tra (1 ô)'],
+  clR:{win:'Sàn xem ảnh bàn giao có giờ, xử shop thắng. Không mất tiền.',winF:'Kho Sàn có dữ liệu giao hàng, sàn tự xử shop thắng.',lose:a=>`Không có bằng chứng bàn giao: sàn hoàn ${a} cho khách, ghi một lần thua khiếu nại.`,ref:a=>`Đã hoàn ${a}. Khách cảm ơn, không tính là thua khiếu nại.`,cOk:'Shipper giao nhầm nhà bên, đã lấy lại giao cho khách. Sàn đóng khiếu nại.',cNo:a=>`Shipper không nhớ. Bạn hoàn ${a} để giữ uy tín (không tính thua).`,late:'Quá hạn trả lời, sàn tự xử.'}},
+ en:{tab:'Global',how:'How it works',sum:{bb:'Win the "Buy now" button on the shared product page',fba:'The platform packs and ships for you, for a storage fee',xb:'Sell to Singapore and Malaysia',trs:'A 90-day title: 10% off fees'},sub:{bb:'Buy Now Box',fba:'Warehouse',xb:'Abroad',trs:'Top Seller'},lock2:'Opens in month 2, once your shop has orders.',
+  bbHelp:'When several shops sell the identical product, the platform merges them into one page, and only one shop gets the default "Buy now" button. It scores price 40%, rating 20%, on-time rate 20%, stock 10% and fulfilment 10% (the Platform Warehouse scores highest). The holder gets about 80% of that page\'s orders. Recalculated at the start of each week.',
+  st:{hold:'You hold the Buy Now Box',rot:n=>`Rotating with ${n}: the scores are close, so the platform takes turns`,lose:n=>`${n} holds the box`,oos:'Out of stock: not eligible for the Buy Now Box'},
+  share:p=>`You get ~${p} of the shared page's orders`,eff:x=>`Organic orders for this product: ${x}`,sellers:n=>`${n} shops sell it`,
+  f:{pr:'Price',rt:'Rating',ot:'On time',st:'Stock',ful:'Fulfilment'},fbaL:'Warehouse',selfL:'Self-ship',you:'You',score:'Score',
+  tip:{pr:x=>`Your price is ${x} above the box holder. Cut the price or run a promo to win it back.`,rt:'Lower rating: look after buyers and answer bad reviews.',ot:'Lower on-time rate: pack in time for the pickup.',st:'Thin stock: restock.',ful:'Send stock to the Platform Warehouse for the top fulfilment score.',ok:'Keep your price, stock and on-time rate to keep the box.'},
+  more:'See why',
+  fbaHelp:'Send stock to the platform\'s warehouse. Orders from it are packed and shipped by the platform: they don\'t use your packing capacity, can\'t be late, get a "⚡ Fast delivery" badge (+5% conversion) and score top marks in the Buy Now Box. Fees: inbound ₫3k/unit; storage ₫1k/unit/month (Oct–Dec: ₫2k); stock older than 2 months adds ₫5k/unit/month; removal ₫2k/unit.',
+  home:'At home',wh:'In warehouse',old:'older than 2 months',send:'Send (1 slot)',pull:'Pull all back',cover:p=>`The warehouse ships ~${p} of this product's orders`,monthN:n=>`This month the warehouse should ship ~${n} orders for you.`,
+  sent:(n,f)=>`📦 Sent ${n} units to the Platform Warehouse. Inbound fee ${f}.`,pulled:(n,f)=>`↩ Pulled ${n} units back home. Fee ${f}.`,noHome:'No stock left at home to send.',noWh:'Nothing in the warehouse.',stoNow:(a,b)=>`Storage so far this month: ${a}${b?` (long-term ${b})`:''}`,
+  xbHelp:'Sell abroad through the platform\'s cross-border channel. It translates your listings, converts prices and consolidates international shipping. More orders and higher prices, but slow delivery, higher fees, a moving exchange rate, and returns from abroad are a total loss (not worth shipping back). A fixed channel fee each month: SG ₫500k, MY ₫400k.',
+  lock6:'Opens in month 6 and needs a shop score of 70+.',mk:{sg:'Singapore',my:'Malaysia'},dem:'Extra orders',prc:'Converted price',fee:'Cross-border fee',ship:'Delivery',shipD:d=>`${d} days`,fx:'Exchange rate this month',ret:'Return risk',
+  reg:'Sign up (translate listings: 1 slot)',on:'On · Turn off',off:'Turn on',next:'Changes take effect next month.',act:'Selling this month',wait:'Starts next month',stop:'Stops next month',regd:m=>`🌏 Signed up to sell to ${m}. It starts next month.`,lowR:'Shop score below 70: cross-border selling is not allowed yet.',
+  trsN:'Top Seller',trsHelp:'Judged on the last 90 days (3 months) when the month closes. Not the same as the monthly "Trusted Shop" badge. If you qualify, next month you get 10% off the commission fee and a small search boost (+5%).',
+  crit:{mon:'3 months of selling',ot:'On-time rate over 90 days ≥ 90%',star:'Rating ≥ 4.6★',pen:'No penalty (tier 0, under 3 points)',cl:'At most 1 money-back claim lost',ord:'At least 150 orders in 90 days'},
+  trsOn:'⭐ You are a Top Seller this month: −10% commission, +5% in search.',trsOff:'Not yet. Checked again when the month closes.',trsTag:'⭐ Top Seller',
+  clN:'Money-back guarantee',clHelp:'When a buyer says an item never arrived, the platform opens a claim. A timestamped handover photo or a courier call log wins it for you. Orders shipped by the Platform Warehouse are handled by the platform. Lost claims count against Top Seller.',clStat:(w,l)=>`Last 90 days: won ${w}, lost ${l}`,
+  rep:'Global marketplace',rBB:(h,n)=>`🛒 Held the Buy Now Box ${h}/${n} product-weeks`,rFba:n=>`📦 Platform Warehouse shipped ${n} orders`,rIn:'Inbound fees',rRm:'Removal fees',rSto:'Storage',rLt:'Long-term storage',rXb:(m,n)=>`🌏 ${m}: ${n} orders`,rXbD:(fx,r)=>`rate ${fx}, ${r} returned`,
+  rOff:n=>`🤝 Offers: sold ${n} units`,rCl:(w,l)=>`🛡 Money-back claims: won ${w}, lost ${l}`,rTrs:'⭐ Top Seller: 10% fee rebate',rTot:'Total',trsNew:'⭐ Top Seller for next month: −10% fees, +5% in search.',trsLost:'You lose Top Seller next month.',
+  offQ:(u,q,p,o)=>`${u}: "Can you do a better price? I'll take ${q}× ${p} at ${o} each."`,offL:(pr,pc)=>`Listed at ${pr} · the offer is ${pc} lower`,offM:(a,b)=>`Profit per unit: accept ${a} · counter ${b}`,
+  offO:(a,b)=>[`✅ Accept ${a}`,`↔ Counter at ${b}`,'✖ Decline'],
+  offR:{acc:(q,p,x)=>`Sold ${q} at ${p}. Profit ${x}.`,cOk:(q,p,x)=>`The buyer took ${p}. Sold ${q}, profit ${x}.`,cNo:'The buyer still found it too pricey and left.',full:(q,x)=>`The buyer changed their mind and bought ${q} at the full price! Profit ${x}.`,dec:'The buyer said thanks and left.',late:'No reply in time, so the buyer went to another shop.',noS:'Not enough stock to sell.'},
+  clQ:(u,id,a)=>`${u} says order ${id} (${a}) never arrived. The platform opened a money-back claim.`,clF:'This order was shipped by the Platform Warehouse.',clEv:e=>`Evidence you have: ${e}`,clNone:'none (talk to the courier at pickup)',
+  clO:['📸 Send the handover photo + tracking ID','💸 Refund right away','📞 Call the courier (1 slot)'],
+  clR:{win:'The platform checked your timestamped handover photo and ruled for you. No money lost.',winF:'The Platform Warehouse has the delivery record, so the platform ruled for you.',lose:a=>`No handover proof: the platform refunded ${a} to the buyer and logged a lost claim.`,ref:a=>`Refunded ${a}. The buyer thanked you, and it doesn't count as a lost claim.`,cOk:'The courier left it next door, picked it up again and delivered it. Claim closed.',cNo:a=>`The courier can't remember. You refunded ${a} to keep your reputation (not a lost claim).`,late:'No reply in time, so the platform decided.'}}};
+const GX=()=>GLBT[LANG]||GLBT.vi;
+// exception texts for the ticker, the done list and the generic renderer
+for(const l of ['vi','en'])if(typeof W21!=='undefined'&&W21[l]&&W21[l].ex){W21[l].ex.offer={t:l==='vi'?'Khách trả giá':'Buyer made an offer',ic:'🤝',d:u=>u,o:[],r:{}};W21[l].ex.claim={t:l==='vi'?'Đảm bảo hoàn tiền':'Money-back claim',ic:'🛡',d:u=>u,o:[],r:{}};if(W21[l].sTabs)W21[l].sTabs.g=GLBT[l].tab}
+// ---------- state ----------
+function glb(){const g=S.glb||(S.glb={});for(const k of ['fba','xb','xbReg','bb','cl'])if(!g[k]||typeof g[k]!=='object')g[k]=k==='cl'?[]:{};if(!g.mo)g.mo={m:G.month};return g}
+function glbMo(){const g=glb();if(g.mo.m!==G.month)g.mo={m:G.month};return g.mo}
+const glbOn=()=>!!(S&&G&&LIVEON());
+const fbaN=k=>((glb().fba[k])||[]).reduce((a,b)=>a+b.n,0);
+function fbaOld(k,m){return((glb().fba[k])||[]).filter(b=>m-b.m>=2).reduce((a,b)=>a+b.n,0)}
+function fbaTake(k,n){const a=glb().fba[k]||[];while(n>0&&a.length){const b=a[0],t=Math.min(n,b.n);b.n-=t;n-=t;if(b.n<=0)a.shift()}glb().fba[k]=a}
+function fbaClamp(){const g=glb();for(const p of G.prods){const a=g.fba[p.key];if(!a)continue;let x=fbaN(p.key)-Math.max(0,p.stock);while(x>0&&a.length){const b=a[a.length-1],t=Math.min(x,b.n);b.n-=t;x-=t;if(b.n<=0)a.pop()}}}
+const glbFx=(mk,m)=>1+(hsh('fx'+mk+G.seed,m||G.month)-.5)*2*GLBX[mk].amp;
+const glbXbAct=()=>{const g=glb();return g.xbAct&&g.xbAct.m===G.month?g.xbAct.mk:[]};
+const glbTrs=()=>!!(S&&S.glb&&S.glb.trs===G.month);
+function glbNeed(k){const P=loProj(),r=(P.rows||[]).find(x=>x.key===k);return Math.max(1,r?r.sold:lastSold()/Math.max(1,G.prods.length))}
+// ---------- Buy Now Box ----------
+function glbOnTime(){const L=LOs(),last=S.perfL?1-S.perfL.lsr:.95;if(L&&L.arr>=10){const c=1-perfOf(L).lsr;return S.perfL?(c+last)/2:c}return last}
+function bbCalc(i){const p=G.prods[i];if(!p||p.live>G.month||G.month<2)return null;const m=G.month,R=searchList(i),need=glbNeed(p.key),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const cand=R.org.filter(a=>!a.you&&['local','dist','resell','grey'].includes(a.t)).map(a=>[a,hsh(G.seed+a.n+p.key,Math.floor(m/3))]).sort((x,y)=>x[1]-y[1]),nc=2+(hsh('bn'+G.seed+p.key,m)<.5?1:0),pick=[];
+  for(const [a,h] of cand){if(pick.length>=nc)break;if(a.t==='dist'&&hsh('bd'+G.seed+p.key,m)>.35)continue;if(a.t==='grey'&&h>.5)continue;pick.push(a)}
+  const sel=pick.map(a=>({n:a.n,t:a.t,price:a.price,rt:a.rt,ot:cl(.9+.09*hsh(a.n+'ot',m)-(a.t==='dist'?.04:a.t==='grey'?.07:0),.7,.995),stk:hsh(a.n+'st'+p.key,wkIdx())<.1?.5:1,ful:hsh(a.n+'fb',Math.floor(m/2))<(a.t==='dist'?.5:a.t==='resell'?.4:.25)?'fba':'self'}));
+  const cov=p.stock/need,fb=fbaN(p.key)/need,you={you:1,n:GX().you,price:priceOf(i).pr,rt:starAvg(),ot:glbOnTime(),stk:p.stock<=0?0:cov>=.6?1:cov>=.25?.6:.3,ful:fb>=.5?'fba':'self'};
+  const all=sel.concat([you]),el=all.filter(a=>a.stk>0),minP=Math.min(...(el.some(a=>a.t!=='grey')?el.filter(a=>a.t!=='grey'):el).map(a=>a.price));
+  for(const a of all){a.f={pr:cl(1-4*(a.price/minP-1),0,1),rt:cl((a.rt-4.2)/.75,0,1),ot:cl((a.ot-.85)/.14,0,1),st:a.stk,ful:a.ful==='fba'?1:.5};a.sc=a.stk>0?['pr','rt','ot','st','ful'].reduce((s,k)=>s+GLBB[k]*a.f[k],0):0}
+  el.sort((x,y)=>y.sc-x.sc);const top=el[0];let st,share,hold=top?top.n:'';
+  if(you.stk<=0){st='oos';share=0;hold=el[0]?el[0].n:''}else if(top.you){const s2=el[1];st=s2&&top.sc-s2.sc<.03?'rot':'hold';share=st==='hold'?.8:.55;if(st==='rot')hold=s2.n}else{st=top.sc-you.sc<.03?'rot':'lose';share=st==='rot'?.45:.12}
+  const f=st==='oos'?1:1+GLBB.ls*(share-GLBB.base),ref=top&&!top.you?top:(el[1]||top);
+  let weak='ok';if(ref&&!ref.you&&st!=='hold'){const d=['pr','rt','ot','st','ful'].map(k=>[k,GLBB[k]*(ref.f[k]-you.f[k])]).sort((x,y)=>y[1]-x[1]);if(d[0][1]>0)weak=d[0][0]}
+  return{key:p.key,st,share,f,hold,you,rivals:sel,top,ref,weak,minP,w:wkIdx()}}
+// ---------- demand factors: buy box × fast-delivery badge × cross-border, applied per product through mix() ----------
+function glbRefresh(bb){if(!glbOn())return;const g=glb(),m=G.month,ks=glbXbAct(),newW=bb&&S.stage==='day'&&g.bbW!==wkIdx();let ch=false,fs=0,tot=0;fbaClamp();
+  G.prods.forEach((p,i)=>{if(p.live>m)return;let r=g.bb[p.key];if(bb||!r||r.m!==m){try{r=bbCalc(i)}catch(e){r=null}if(r){r.m=m;g.bb[p.key]={m,st:r.st,share:r.share,f:r.f,hold:r.hold,w:r.w};if(newW){const mo=glbMo();mo.bbN=(mo.bbN||0)+1;if(r.st==='hold')mo.bbH=(mo.bbH||0)+1}}}
+    const need=glbNeed(p.key),fb=Math.min(1,fbaN(p.key)/need),xf=1+ks.reduce((a,k)=>a+GLBX[k].d,0),f=Math.round(((r&&r.m===m?r.f:1)*(1+GLBF.conv*fb)*xf)*1e4)/1e4;
+    fs+=Math.min(need,fbaN(p.key));tot+=need;if(!p.glb||p.glb.m!==m||p.glb.f!==f){p.glb={m,f};ch=true}});
+  g.fsh=tot?Math.min(1,fs/tot):0;if(bb)g.bbW=S.stage==='day'?wkIdx():-1;if(ch)PROJ=null}
+{const _mx=mix;mix=function(s,p){const v=_mx.apply(this,arguments);const g=p&&p.glb;return g&&g.m===s.month&&g.f>0?v*g.f:v}}
+setInterval(()=>{try{if(!glbOn()||S.stage!=='day'||$('mg'))return;const g=glb();if(g.bbW!==wkIdx())glbRefresh(true)}catch(e){console.error(e)}},1000);
+// ---------- Kho Sàn orders count as packed: they skip your packing capacity and can't be late ----------
+let GLBPB=0;
+const glbFbaOrd=L=>Math.round((L.arr||0)*((S.glb&&S.glb.fsh)||0));
+{const _cs=capSplit;capSplit=function(){const c=_cs.apply(this,arguments);try{if(!GLBPB&&S&&S.glb&&S.glb.fsh&&S.lo&&G&&S.lo.m===G.month){const n=glbFbaOrd(S.lo);if(n>0){c.man+=n;c.all+=n}}}catch(e){}return c}}
+function fbaSend(pi,n){const t=GX(),p=G.prods[pi];if(!p)return'';const home=Math.max(0,p.stock-fbaN(p.key));n=Math.min(n,home);if(n<=0)return t.noHome;const fee=n*GLBF.inb;if(G.cash-estBuy()<fee){toast(T.noCash);return null}if(!use(1))return null;
+  G.cash-=fee;const g=glb(),mo=glbMo();(g.fba[p.key]=g.fba[p.key]||[]).push({n,m:G.month});mo.inF=(mo.inF||0)+fee;sfx('tape');glbRefresh(true);hud();save();return t.sent(n,money(fee))}
+function fbaPull(pi){const t=GX(),p=G.prods[pi];if(!p)return'';const n=fbaN(p.key);if(!n)return t.noWh;const fee=n*GLBF.rm;G.cash-=fee;glb().fba[p.key]=[];const mo=glbMo();mo.rmF=(mo.rmF||0)+fee;sfx('tick');glbRefresh(true);hud();save();return t.pulled(n,money(fee))}
+// ---------- Top Seller (90 days) ----------
+function trsCrit(m){const H=S.perfH||{},ms=[m-2,m-1,m].filter(x=>x>=1&&H[x]),ot=ms.length?ms.reduce((a,x)=>a+(1-H[x].lsr),0)/ms.length:0,ord=G.hist.filter(h=>h.m>=m-2&&h.m<=m).reduce((a,h)=>a+h.sold,0);
+  const P=S.pp,q=Math.floor((m-1)/3),tier=P&&P.q===q?P.tier||0:0,pts=P&&P.q===q?P.log.filter(e=>['active','lost','locked'].includes(e.st)).reduce((a,e)=>a+e.n,0):0,cl=(glb().cl||[]).filter(c=>c.m>=m-2&&c.lost).length;
+  const c={mon:ms.length>=3,ot:ot>=GLBR.ot,star:starAvg()>=GLBR.star,pen:!tier&&pts<3,cl:cl<=GLBR.cl,ord:ord>=GLBR.ord};return{c,ok:Object.values(c).every(Boolean),v:{mon:ms.length+'/3',ot:pct21(ot),star:(LANG==='vi'?starAvg().toFixed(1).replace('.',','):starAvg().toFixed(1))+'★',pen:tier?(LANG==='vi'?'Cấp ':'Tier ')+tier:pts+(LANG==='vi'?' điểm':(pts===1?' pt':' pts')),cl:cl+'',ord:fmtN(ord)}}}
+{const _ya=youAttr;youAttr=function(i){const a=_ya.apply(this,arguments);try{if(glbTrs()){a.boost=(a.boost||1)*1.05;a.trs34=1}}catch(e){}return a}}
+// ---------- month settlement (real game only): Kho Sàn fees, cross-border, Top Seller rebate ----------
+function glbSettle(s,r,m){const g=glb(),mo=g.mo&&g.mo.m===m?g.mo:{},rep={m,fbaSold:0,sto:0,lt:0,xb:{},trsR:0,inF:mo.inF||0,rmF:mo.rmF||0,offN:mo.offN||0,offP:mo.offP||0,clW:mo.clW||0,clL:mo.clL||0,clAmt:mo.clAmt||0,bbH:mo.bbH||0,bbN:mo.bbN||0};
+  const ks=(g.xbAct&&g.xbAct.m===m)?g.xbAct.mk:[],dsum=ks.reduce((a,k)=>a+GLBX[k].d,0),rate=[10,11,12].includes(moy(m))?GLBF.stoQ4:GLBF.sto;
+  for(const row of r.rows||[]){const k=row.key,b0=fbaN(k);if(b0>0){const used=Math.min(row.sold,b0);fbaTake(k,used);rep.fbaSold+=used;const b1=fbaN(k);rep.sto+=Math.round((b0+b1)/2)*rate;rep.lt+=fbaOld(k,m)*GLBF.lt}
+    for(const mk of ks){const X=GLBX[mk],u=Math.floor(row.sold*X.d/(1+dsum)+hsh('xu'+mk+k+G.seed,m));if(u<=0)continue;const fx=glbFx(mk,m),pr=row.price*X.pu*fx,nr=Math.floor(u*X.rr+hsh('xr'+mk+k+G.seed,m)),o=rep.xb[mk]||(rep.xb[mk]={n:0,up:0,fee:0,ret:0,loss:0,fx});
+     o.n+=u;o.up+=Math.round((u-nr)*(pr-row.price));o.fee+=Math.round(u*pr*X.fee);o.ret+=nr;o.loss+=Math.round(nr*(s.prods.find(x=>x.key===k)||{cost:0}).cost*.7)}}
+  {const fs=s.prods.filter(p=>p.glb&&p.glb.m===m).map(p=>p.glb.f),bs=s.prods.map(p=>g.bb[p.key]).filter(b=>b&&b.m===m).map(b=>b.f);rep.f=fs.length?Math.round(fs.reduce((a,b)=>a+b,0)/fs.length*1e3)/1e3:1;rep.bbF=bs.length?Math.round(bs.reduce((a,b)=>a+b,0)/bs.length*1e3)/1e3:1;(g.fLog=g.fLog||{})[m]=[rep.bbF,rep.f,rep.bbH||0,rep.bbN||0]}
+  for(const mk of ks){const o=rep.xb[mk]||(rep.xb[mk]={n:0,up:0,fee:0,ret:0,loss:0,fx:glbFx(mk,m)});o.fee+=GLBX[mk].fix||0}fbaClamp();let xbNet=0;for(const mk in rep.xb){const o=rep.xb[mk];o.net=o.up-o.fee-o.loss;xbNet+=o.net}
+  if(g.trs===m){let c=0;for(const row of r.rows||[]){const p=s.prods.find(x=>x.key===row.key);if(p)c+=row.netSales*comOf(s,p)}rep.trsR=Math.round(c*.1/1e3)*1e3}
+  const cashD=xbNet+rep.trsR-rep.sto-rep.lt;s.cash+=cashD;r.cash=s.cash;if(s.cash<0&&s.over!=='bankrupt')s.over='bankrupt';else if(s.over==='bankrupt'&&s.cash>=0&&s.month<=s.months)s.over=null;const during=rep.offP-rep.inF-rep.rmF-rep.clAmt;rep.net=cashD+during;r.profit+=rep.net;r.glb=rep;
+  const had=g.trs===m,tc=trsCrit(m);g.trs=tc.ok?m+1:0;rep.trsNext=tc.ok;rep.trsNew=tc.ok&&!had;rep.trsLost=had&&!tc.ok;g.cl=(g.cl||[]).filter(c=>c.m>=m-3);g.rep=rep;g.mo={m:m+1}}
+{const _pl=play;play=function(s,d){if(!(typeof S!=='undefined'&&S&&s===G&&LIVEON()))return _pl.apply(this,arguments);const m=s.month;const r=_pl.apply(this,arguments);try{glbSettle(s,r,m)}catch(e){console.error(e)}return r}}
+// month close: Kho Sàn orders don't count against packing capacity in the engine's late check; then a report block
+{const _c=closeMonthR;closeMonthR=function(){const real=!(WPM()>1&&WK()<WPM()&&S.stage!=='closed')&&S.stage!=='closed',m0=G.month;let pb=null;
+  if(real&&glbOn()&&S.glb&&S.glb.fsh>0){try{const L=LOs(),X=Math.round(Math.max(L.arr,loProj().sold)*S.glb.fsh);if(X>0){const b=S.d.packBonus||0,c0=packCap();S.d.packBonus=b+1000;const mul=(packCap()-c0)/1000||1;S.d.packBonus=b+X/mul;pb=b;GLBPB=1}}catch(e){if(pb!=null)S.d.packBonus=pb;pb=null;GLBPB=0}}
+  try{return _c.apply(this,arguments)}finally{if(pb!=null)S.d.packBonus=pb;GLBPB=0;if(real)try{glbReport(m0)}catch(e){console.error(e)}}}}
+function glbReport(m){const g=S.glb,rep=g&&g.rep,sh=document.querySelector('#ui .sheet'),bt=sh&&sh.querySelector('.btns');if(!rep||rep.m!==m||!bt||sh.querySelector('.glbrep'))return;const t=GX(),ln=(a,b,c)=>`<div class="ln ${c||''}"><span>${a}</span><b>${b}</b></div>`,sg=v=>(v>=0?'+':'−')+money(Math.abs(v));
+  let h='';if(rep.bbN)h+=`<p class="small">${t.rBB(rep.bbH,rep.bbN)}</p>`;if(rep.fbaSold||rep.inF||rep.sto)h+=`<p class="small">${t.rFba(rep.fbaSold)}</p>`;if(rep.inF)h+=ln(t.rIn,'−'+money(rep.inF));if(rep.rmF)h+=ln(t.rRm,'−'+money(rep.rmF));if(rep.sto)h+=ln(t.rSto,'−'+money(rep.sto));if(rep.lt)h+=ln(t.rLt,'−'+money(rep.lt),'neg');
+  for(const mk in rep.xb){const o=rep.xb[mk];h+=ln(t.rXb(t.mk[mk],o.n)+` <small>(${t.rXbD((o.fx>=1?'+':'')+Math.round((o.fx-1)*100)+'%',o.ret)})</small>`,sg(o.net),o.net>=0?'pos':'neg')}
+  if(rep.offN)h+=ln(t.rOff(rep.offN),sg(rep.offP),'pos');if(rep.clW||rep.clL||rep.clAmt)h+=ln(t.rCl(rep.clW,rep.clL),rep.clAmt?'−'+money(rep.clAmt):'0',rep.clAmt?'neg':'');if(rep.trsR)h+=ln(t.rTrs,'+'+money(rep.trsR),'pos');
+  if(rep.trsNew)h+=`<p class="news">${t.trsNew}</p>`;else if(rep.trsLost)h+=`<p class="small warnc">${t.trsLost}</p>`;if(!h)return;
+  (sh.querySelector('.ln.tot')||bt).insertAdjacentHTML('beforebegin',`<details class="rp21 glbrep"${rep.net<0?' open':''}><summary>🌏 ${t.rep} · ${sg(rep.net)}</summary>${h}${ln(t.rTot,sg(rep.net),rep.net>=0?'pos':'neg')}</details>`)}
+// month start: cross-border markets switch on/off, factors refresh
+function glbMonthStart(){if(!glbOn())return;const g=glb(),mk=G.month>=6&&G.rating>=70?Object.keys(GLBX).filter(k=>g.xbReg[k]&&g.xb[k]):[];g.xbAct={m:G.month,mk};if(g.mo.m!==G.month)g.mo={m:G.month};g.bbW=-1;glbRefresh(true)}
+{const _n=nextMonth;nextMonth=function(){const r=_n.apply(this,arguments);try{glbMonthStart()}catch(e){console.error(e)}return r}}
+// ---------- live-order exceptions: best offer and money-back claims ----------
+EXW.offer=1;EXW.claim=.45;
+{const _ep=exPool;exPool=function(){const t=_ep.apply(this,arguments);if(G.month>=2)t.push('offer');if(G.month>=3&&G.hist.length)t.push('claim');return t}}
+function offUnit(pi,price){const p=G.prods[pi];return Math.round(unit(G,p,price,0,false,{}).contrib)}
+{const _ae=addEx;addEx=function(L,k,o){const e=_ae.apply(this,arguments);try{if(k==='offer'){const pr=priceOf(e.pi).pr,qi=Math.floor(Math.random()*5),q=[1,1,2,3,5][qi],pc=Math.min(.25,.08+.03*qi+Math.random()*.06);Object.assign(e,{q,pr,pc,off:Math.round(pr*(1-pc)/1e3)*1e3});e.cnt=Math.round((pr+e.off)/2/1e3)*1e3}
+  if(k==='claim'){const pr=priceOf(e.pi).pr;e.q=Math.random()<.3?2:1;e.amt=pr*e.q;e.oid='#'+(24000+Math.max(1,G.month-1)*317+1+Math.floor(Math.random()*200));e.fba=Math.random()<((S.glb&&S.glb.fsh)||0)?1:0}}catch(x){console.error(x)}return e}}
+function glbSell(e,price,q){const p=G.prods[e.pi],L=LOs();if(!p||p.stock<q)return null;const per=offUnit(e.pi,price);p.stock-=q;G.cash+=q*(per+p.cost);L.arr+=q;L.fs=(L.fs||0)+q;const mo=glbMo();mo.offN=(mo.offN||0)+q;mo.offP=(mo.offP||0)+q*per;PROJ=null;return q*per}
+function glbClaimLose(e,lost){const mo=glbMo();G.cash-=e.amt;mo.clAmt=(mo.clAmt||0)+e.amt;if(lost){mo.clL=(mo.clL||0)+1;glb().cl.push({m:G.month,lost:1})}}
+function glbClaimWin(){const mo=glbMo();mo.clW=(mo.clW||0)+1;glb().cl.push({m:G.month,lost:0})}
+const glbEvOk=()=>{try{const v=evHave();return v.includes('hand')||v.includes('call')}catch(e){return false}};
+function glbResolve(e,i){const L=LOs(),t=GX();let msg='';const done=()=>{e.done=1;e.res=msg;L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e);L.done=L.done.slice(0,6)};
+  if(e.k==='offer'){const R=t.offR,p=G.prods[e.pi];if(i==null)i=offUnit(e.pi,e.off)>=offUnit(e.pi,e.pr)*.5?0:1;
+    if(i!==2&&(!p||p.stock<e.q)){msg=R.noS;done();hud();save();return msg}
+    if(i===0){const x=glbSell(e,e.off,e.q);msg=R.acc(e.q,money(e.off),money(x));sfx('cash')}
+    else if(i===1){if(Math.random()<Math.max(.35,.72-(e.pc-.08)*1.6)){const x=glbSell(e,e.cnt,e.q);msg=R.cOk(e.q,money(e.cnt),money(x));sfx('cash')}else{msg=R.cNo;sfx('tick')}}
+    else{if(Math.random()<.22&&p&&p.stock>=e.q){const x=glbSell(e,e.pr,e.q);msg=R.full(e.q,money(x));sfx('good')}else msg=R.dec}}
+  else{const R=t.clR;if(i==null)i=0;
+    if(e.fba&&i!==1){glbClaimWin();msg=R.winF;sfx('good')}
+    else if(i===0){if(glbEvOk()){glbClaimWin();msg=R.win;sfx('good')}else{glbClaimLose(e,1);msg=R.lose(money(e.amt));sfx('miss')}}
+    else if(i===1){glbClaimLose(e,0);msg=R.ref(money(e.amt))}
+    else{if(!use(1))return undefined;evGet('call');if(Math.random()<.75){glbClaimWin();msg=R.cOk;sfx('good')}else{glbClaimLose(e,0);msg=R.cNo(money(e.amt))}}}
+  done();hud();save();return msg}
+{const _er=exResolve;exResolve=function(e,i){if(e&&(e.k==='offer'||e.k==='claim'))return glbResolve(e,i);return _er.apply(this,arguments)}}
+{const _ee=expireEx;expireEx=function(L,final){try{const t=GX();for(const e of [...L.ex]){if(e.k!=='offer'&&e.k!=='claim')continue;if(!final&&L.u<e.due)continue;let msg;
+  if(e.k==='offer')msg=t.offR.late;else if(e.fba||glbEvOk()){glbClaimWin();msg=t.clR.late+' '+(e.fba?t.clR.winF:t.clR.win)}else{glbClaimLose(e,1);msg=t.clR.late+' '+t.clR.lose(money(e.amt))}
+  e.done=2;e.res=msg;L.ex=L.ex.filter(x=>x!==e);L.done.unshift(e);L.done=L.done.slice(0,6)}}catch(x){console.error(x)}return _ee.apply(this,arguments)}}
+function glbExCard(L,e){const t=GX(),w=W(),X=w.ex[e.k],left=Math.ceil((e.due-L.u)*WPM()-1e-6),p=G.prods[e.pi]||P0();let d,o;
+  if(e.k==='offer'){const a=offUnit(e.pi,e.off),b=offUnit(e.pi,e.cnt),sg=v=>(v>=0?'+':'−')+money(Math.abs(v));d=`${t.offQ(e.u,e.q,pn(p.key),money(e.off))}<br><small>${t.offL(money(e.pr),Math.round(e.pc*100)+'%')}</small><br><small>${t.offM(sg(a),sg(b))}</small>`;o=t.offO(money(e.off),money(e.cnt))}
+  else{let ev=[];try{ev=evHave().filter(k=>k==='hand'||k==='call').map(k=>PX().ev[k])}catch(x){}d=`${t.clQ(e.u,e.oid,money(e.amt))}${e.fba?`<br><small>${t.clF}</small>`:`<br><small>${t.clEv(ev.length?ev.join(' · '):t.clNone)}</small>`}`;o=t.clO}
+  return`<div class="sax sax-${e.k}"><div class="saxh"><b>${X.ic} ${X.t}</b><small>${w.exLeft(left)}</small></div><p>${d}</p><div class="saxo">${o.map((x,i)=>`<button data-ex="${e.id}:${i}">${x}</button>`).join('')}</div></div>`}
+{const _se=saEx;saEx=function(L){const mine=L.ex.filter(e=>e.k==='offer'||e.k==='claim');if(!mine.length)return _se.apply(this,arguments);const h=mine.map(e=>glbExCard(L,e)).join(''),rest=L.ex.filter(e=>!mine.includes(e));if(!rest.length)return h+saDone(L);const keep=L.ex;L.ex=rest;let o='';try{o=_se.call(this,L)}finally{L.ex=keep}return h+o}}
+// ---------- Seller Hub tab ----------
+let GLBS='bb';
+function glbBody(){const t=GX(),m=G.month,sub=['bb','fba','xb','trs'];let h=`<div class="glbsub">${sub.map(k=>`<button class="mini${GLBS===k?' on':''}" data-glbs="${k}">${t.sub[k]}</button>`).join('')}</div>`;
+  const live=G.prods.map((p,i)=>[p,i]).filter(([p])=>p.live<=m),sg=v=>(v>=0?'+':'−')+Math.abs(Math.round(v*100))+'%';
+  if(GLBS==='bb'){h+=glbHelp(t.bbHelp,'bb');if(m<2)return h+`<p class="small warnc">${t.lock2}</p>`;
+    for(const [p,i] of live){const r=bbCalc(i);if(!r)continue;const s=glb().bb[p.key]||r,st=s.st==='hold'?t.st.hold:s.st==='rot'?t.st.rot(s.hold):s.st==='lose'?t.st.lose(s.hold):t.st.oos;
+      const ks=['pr','rt','ot','st','ful'],ref=r.ref&&!r.ref.you?r.ref:null,val=(a,k)=>k==='pr'?money(a.price):k==='rt'?a.rt.toFixed(1)+'★':k==='ot'?pct21(a.ot):k==='st'?(a.stk>=1?'✓':a.stk>0?'~':'✗'):(a.ful==='fba'?t.fbaL:t.selfL);
+      h+=`<div class="pcard glbbb ${s.st}"><b>${pn(p.key)}</b><p class="small"><b>${st}</b> · ${t.sellers(r.rivals.length+1)}</p><p class="small">${t.share(Math.round(s.share*100)+'%')} · ${t.eff(sg(s.f-1))}</p>
+       <details><summary class="small">${t.more}</summary><table class="glbt"><tr><th></th><th>${t.you}</th>${ref?`<th>${ref.n}</th>`:''}</tr>${ks.map(k=>`<tr><td>${t.f[k]}</td><td>${val(r.you,k)}</td>${ref?`<td>${val(ref,k)}</td>`:''}</tr>`).join('')}<tr><td>${t.score}</td><td><b>${Math.round(r.you.sc*100)}</b></td>${ref?`<td><b>${Math.round(ref.sc*100)}</b></td>`:''}</tr></table>
+       <p class="small warnc">→ ${r.weak==='pr'?t.tip.pr(pct21(Math.max(0,r.you.price/Math.max(1,ref?ref.price:r.minP)-1))):t.tip[r.weak]}</p></details></div>`}}
+  else if(GLBS==='fba'){h+=glbHelp(t.fbaHelp,'fba');if(m<2)return h+`<p class="small warnc">${t.lock2}</p>`;let sto=0,lt=0;const rate=[10,11,12].includes(cal())?GLBF.stoQ4:GLBF.sto;
+    for(const [p,i] of live){const w=fbaN(p.key),home=Math.max(0,p.stock-w),old=fbaOld(p.key,m),cov=Math.min(1,w/glbNeed(p.key));sto+=w*rate;lt+=old*GLBF.lt;
+      h+=`<div class="pcard"><b>${pn(p.key)}</b><div class="ln"><span>${t.home}</span><b>${fmtN(home)}</b></div><div class="ln"><span>${t.wh}</span><b>${fmtN(w)}${old?` <small class="neg">(${fmtN(old)} ${t.old})</small>`:''}</b></div>${w?`<p class="small">⚡ ${t.cover(Math.round(cov*100)+'%')}</p>`:''}
+       <div class="glbsub">${[20,50,100].map(n=>`<button class="mini" data-glbsend="${i}:${n}" ${home<1?'disabled':''}>+${n}</button>`).join('')}<button class="mini" data-glbpull="${i}" ${w?'':'disabled'}>${t.pull}</button></div><p class="small">${t.send} · ₫${GLBF.inb/1e3}k/${LANG==='vi'?'món':'unit'}</p></div>`}
+    h+=`<p class="small">${t.monthN(fmtN(Math.round(glbNeed2()*((glb().fsh)||0))))}</p><p class="small">${t.stoNow(money(sto),lt?money(lt):'')}</p>`}
+  else if(GLBS==='xb'){h+=glbHelp(t.xbHelp,'xb');const g=glb(),ok=m>=6&&G.rating>=70,act=glbXbAct();if(m<6)return h+`<p class="small warnc">${t.lock6}</p>`;if(!ok)h+=`<p class="small warnc">${t.lowR}</p>`;
+    for(const k in GLBX){const X=GLBX[k],fx=glbFx(k),on=act.includes(k),reg=g.xbReg[k],want=!!g.xb[k];
+      h+=`<div class="pcard glbxb${on?' on':''}"><b>${k==='sg'?'🇸🇬':'🇲🇾'} ${t.mk[k]}</b>${on?` <small class="pos">· ${t.act}</small>`:reg&&want?` <small>· ${t.wait}</small>`:''}${on&&!want?` <small class="neg">· ${t.stop}</small>`:''}
+       <div class="ln"><span>${t.dem}</span><b>+${Math.round(X.d*100)}%</b></div><div class="ln"><span>${t.prc}</span><b>×${X.pu.toFixed(2)}</b></div><div class="ln"><span>${t.fee}</span><b>+${Math.round(X.fee*100)}%</b></div><div class="ln"><span>${t.ship}</span><b>${t.shipD(X.ship)}</b></div>
+       <div class="ln"><span>${t.fx}</span><b class="${fx>=1?'pos':'neg'}">1 ${X.cur} ≈ ₫${fmtN(Math.round(X.rate*fx/10)*10)} (${fx>=1?'+':''}${Math.round((fx-1)*100)}%)</b></div><div class="ln"><span>${t.ret}</span><b>~${Math.round(X.rr*100)}%</b></div>
+       <div class="btns"><button class="mini${want?' on':''}" data-glbxb="${k}" ${ok?'':'disabled'}>${!reg?t.reg:want?t.on:t.off}</button></div></div>`}
+    h+=`<p class="small">${t.next}</p>`}
+  else{const tc=trsCrit(m),on=glbTrs(),cl=(glb().cl||[]).filter(c=>c.m>=m-2);h+=`<div class="pcard glbtrs${on?' on':''}"><b>⭐ ${t.trsN}</b>${glbHelp(t.trsHelp,'trs')}<p class="small"><b>${on?t.trsOn:t.trsOff}</b></p>
+     ${Object.keys(t.crit).map(k=>`<div class="ln ${tc.c[k]?'pos':'neg'}"><span>${tc.c[k]?'✓':'✗'} ${t.crit[k]}</span><b>${tc.v[k]}</b></div>`).join('')}</div>
+     <div class="pcard"><b>🛡 ${t.clN}</b><p class="small">${t.clHelp}</p><p class="small">${t.clStat(cl.filter(c=>!c.lost).length,cl.filter(c=>c.lost).length)}</p></div>`}
+  return h}
+const glbHelp=(x,k)=>`<details class="glbhelp"><summary class="small">ℹ ${GX().sum[k]} · <u>${GX().how}</u></summary><p class="small">${x}</p></details>`;
+const glbNeed2=()=>{const P=loProj();return P&&P.sold||0};
+function glbBind(){const go=m=>{SAMSG=m||'';sellerApp('g')};document.querySelectorAll('[data-glbs]').forEach(b=>b.onclick=()=>{sfx('tick');GLBS=b.dataset.glbs;go()});
+  document.querySelectorAll('[data-glbsend]').forEach(b=>b.onclick=()=>{const [i,n]=b.dataset.glbsend.split(':').map(Number),m=fbaSend(i,n);if(m!==null)go(m)});
+  document.querySelectorAll('[data-glbpull]').forEach(b=>b.onclick=()=>go(fbaPull(+b.dataset.glbpull)));
+  document.querySelectorAll('[data-glbxb]').forEach(b=>b.onclick=()=>{const k=b.dataset.glbxb,g=glb(),t=GX();if(G.month<6||G.rating<70)return toast(t.lowR);if(!g.xbReg[k]){if(!use(1))return;g.xbReg[k]=1;g.xb[k]=true;sfx('good');save();return go(t.regd(t.mk[k]))}g.xb[k]=!g.xb[k];sfx('tick');save();go()})}
+function glbTab(msg){const bar=document.querySelector('.ph.sa .satabs');if(!bar)return;if(!bar.querySelector('[data-sat="g"]')){bar.insertAdjacentHTML('beforeend',`<button class="sat${SAT==='g'?' on':''}" data-sat="g">${GX().tab}</button>`);bar.querySelector('[data-sat="g"]').onclick=()=>{sfx('tick');sellerApp('g')}}
+  if(SAT!=='g')return;bar.querySelectorAll('.sat').forEach(b=>b.classList.toggle('on',b.dataset.sat==='g'));if(!glbOn())return;const body=bar.parentNode;while(bar.nextSibling)bar.nextSibling.remove();
+  body.insertAdjacentHTML('beforeend',(msg?`<div class="samsg">${msg}</div>`:'')+glbBody());glbBind()}
+{const _sa=sellerApp;sellerApp=function(tab){const msg=SAMSG;const r=_sa.apply(this,arguments);try{glbTab(msg)}catch(e){console.error(e)}return r}}
+// orders tab: how many orders Kho Sàn ships for you
+{const _so=saOrders;saOrders=function(L){const h=_so.apply(this,arguments);try{const n=glbFbaOrd(L);if(n>0){const t=LANG==='vi'?`⚡ Kho Sàn tự đóng và giao ${fmtN(n)} đơn (không tính vào sức đóng gói của bạn).`:`⚡ The Platform Warehouse packed and shipped ${fmtN(n)} orders for you (not counted in your packing capacity).`,k=h.indexOf('<div class="satl">');return k>0?h.slice(0,k)+`<p class="small pos">${t}</p>`+h.slice(k):h+`<p class="small pos">${t}</p>`}}catch(e){}return h}}
+// search app: who holds the Buy Now Box for this product
+{const _sr=searchApp;searchApp=function(i,tt){const r=_sr.apply(this,arguments);try{if(!glbOn()||G.month<2)return r;const p=G.prods[SRI];if(!p)return r;const t=GX(),s=glb().bb[p.key]||bbCalc(SRI);const sum=document.querySelector('.ph.sr .srsum')||document.querySelector('.srsum');
+  if(s&&sum&&!document.querySelector('.glbsr')){const st=s.st==='hold'?t.st.hold:s.st==='rot'?t.st.rot(s.hold):s.st==='lose'?t.st.lose(s.hold):t.st.oos;sum.insertAdjacentHTML('afterend',`<div class="pcard glbsr ${s.st}"><b>🛒 ${t.sub.bb}</b><p class="small">${st} · ${t.share(Math.round(s.share*100)+'%')}</p><button class="mini" id="glbsrgo">${t.more}</button></div>`);
+   const b=$('glbsrgo');if(b)b.onclick=()=>{sfx('tick');GLBS='bb';sellerApp('g')}}
+  const you=document.querySelector('.srr.you .srin p');if(you&&glbTrs()&&!you.querySelector('.glbtag'))you.insertAdjacentHTML('afterbegin',`<em class="srtr glbtag">${t.trsTag}</em> `);
+  if(you&&fbaN(p.key)>0&&!you.querySelector('.glbfb'))you.insertAdjacentHTML('afterbegin',`<em class="srxb glbfb">⚡</em> `)}catch(e){console.error(e)}return r}}
+document.head.insertAdjacentHTML('beforeend',`<style>.glbsub{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.glbsub button.mini{font-size:12px!important;padding:3px 7px!important;margin:0!important;min-height:0!important}.glbsub button.on,.glbxb button.on{background:var(--riso-red,#d8342c)!important;color:#fff!important}
+.glbbb,.glbxb,.glbtrs{border-left:5px solid #c9a06a}.glbbb.hold,.glbsr.hold,.glbxb.on,.glbtrs.on{border-left-color:#3f9a5a}.glbbb.lose,.glbsr.lose,.glbbb.oos,.glbsr.oos{border-left-color:#c0392b}.glbbb.rot,.glbsr.rot{border-left-color:#e8a54b}.glbsr{border-left:5px solid #c9a06a}
+.phbody .glbbb .ln,.phbody .glbxb .ln,.phbody .glbtrs .ln,.phbody .pcard .ln{font-size:13px}.glbt{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0;table-layout:fixed}.glbt td,.glbt th{padding:2px 3px;border-bottom:1px dashed #c9a06a;text-align:left;overflow-wrap:anywhere}.glbt th{font-size:11px}
+.glbhelp{margin:0 0 6px}.glbhelp summary{cursor:pointer}.glbhelp p{margin:4px 0}.rp21.glbrep .ln{font-size:15px!important}.glbrep p.small{font-size:15px}.glbrep small{font-size:11px}.glbxb .btns{margin-top:4px}.glbxb .btns button.mini{font-size:13px!important;padding:4px 10px!important;min-height:0!important;margin:0!important;width:auto!important}</style>`);
+
+function glbOwnN(n){try{const L=LOs(),f=glbFbaOrd(L),left=Math.max(0,f-(L.ship||0));return Math.max(0,n-left)}catch(e){return n}}
+
+// ===== v3.4 final: rebuild the town once after every file has loaded (owner: PM) =====
+try{MAPS.town=buildTown(MAPS.town.tier||0);bake(MAPS.town)}catch(e){console.error(e)}
 
 $('snd').onclick=()=>{SND.on.music=SND.on.sfx=!SND.on.music;try{localStorage.setItem('oss1-snd',JSON.stringify(SND.on))}catch(e){}if(SND.on.music)musicStart();sndApply();sndBtn()};
 $('runb').onclick=()=>{RUN=(RUN+1)%3;try{localStorage.setItem('oss1-run',String(RUN))}catch(e){}runBtn();sfx('tick');toast(RUN?`🏃 ×${RUN+1}`:T.walkL)};

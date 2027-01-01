@@ -84,3 +84,27 @@ The town grows from **46 to 80 tiles wide** (height stays 34). The new district 
 - No new external assets or network. Everything is drawn in code.
 - Don't change balance outside your feature. Keep money effects small and visible to the player.
 - Keep it working on a 390 px-wide phone.
+
+---
+# v3.4 round: "a huge update" (brief from the PM, 1 Jan 2027)
+The user's requests for this round:
+1. Storefronts and signs must follow the language. In English, "GIỮ XE" becomes "PARKING", and so on.
+2. Recheck every design and fix every visual glitch.
+3. Add a butterfly-stroke swimming animation.
+4. Boats need much more detail and a realistic size. Today a swimming character is bigger than the boat.
+5. Recheck the animals. Colours glitch, or it looks like 3 cats in one spot.
+6. Much more detailed interiors.
+7. More mechanics inspired by Shopee, TikTok Shop, Amazon and eBay. Use fictional names; the game is an **online shop simulator**, so mechanics must centre on selling.
+
+**Build changes.** New files are already in build.py (they run after v33z.js), in this order: v34anim.js, v34int.js, v34art.js, v34market.js, v34global.js, v34z.js. v34z.js (PM) now does the one-time town rebuild, and v33z.js no longer does. If your change affects the town or interior maps through their build functions, those maps must be rebuilt after your file loads.
+- Interiors are built by buildRoom, buildMarket, buildCafe, buildStore (art.js) and buildStudio (v20.js). Rebuild them at the end of your own file with `try{MAPS.room=buildRoom();bake(MAPS.room)}catch(e){}` (and so on), because interiors are not rebuilt by v34z.
+- Check how roomSync and applyMe change the room first.
+
+**Rules for this round:**
+- You own only your file(s). Build to `/tmp/<role>.html`.
+- Tests go in `/home/claude/tests/t34_<role>.py`, screenshots in `/home/claude/team/shots/` as `<role>_*.png`, and your report in `/home/claude/team/<role>34.md`.
+- Keep the look consistent with v22art.js, v31.js and v33art.js: Saigon signboard pixel art, palette `SG`, light sign boards with ink frames.
+- Fictional brands only. Vietnamese must sound natural (Southern) and English natural.
+- Mechanics must not break the economy. Keep each effect small and visible to the player, and explain it in-game (a short help line).
+  - The full-year bot must stay in range: normal weekly ~2,400–2,950 orders with debts on time.
+  - Run `cp /home/claude/v1/index.html idx_b9.html` only if you build index.html yourself, which you should NOT do. Instead, copy your `/tmp/<role>.html` to `/home/claude/tests/idx_<role>.html` and run a bot against it by copying bot.py and changing its file name.

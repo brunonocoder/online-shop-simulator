@@ -82,7 +82,7 @@ function _pmcData(){return{
   ['Cứu em với shop ơi, mai sinh nhật mẹ mà chưa có quà!','Một {p} lên chung cư trong {t} giây nha. Gửi chú bảo vệ cũng được.'],
   ['Shop ơi, hồi tối em coi live, ưng cái {p} quá trời.','Nhà em ở chung cư đầu đại lộ, {t} giây tới kịp hông shop?']],
  en:[
-  ['Hi shop! I\'m at Phố Mới Apartments and I need a {p}, fast.','Can you get it here in {t} seconds? I\'ll tip!'],
+  ['Hi shop! I\'m at New Town Apartments and I need a {p}, fast.','Can you get it here in {t} seconds? I\'ll tip!'],
   ['Hello, is this the shop? We\'ve got a party tonight and I forgot the {p}.','Could you ride over in {t} seconds? I\'ll wait in the lobby.'],
   ['Do you still have the {p}? I\'ll take one.','I leave for work in {t} seconds, so it\'s tight.'],
   ['Help! It\'s my mum\'s birthday tomorrow and I\'ve got nothing.','One {p} to the apartments in {t} seconds? Leave it with the guard if you like.'],
@@ -175,7 +175,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Shop có chính sách đổi trả rõ ràng lại bị hoàn ít hơn. Nghe ngược mà đúng.','Shops with clear return policies get fewer returns. Odd, but true.']],
  hood:[
   ['Chị Thu ở bưu cục treo bảng "Gói kỹ – gửi lẹ – cười nhiều". Khách cười thiệt.','Chị Thu at the post office put up a sign: "Pack well, send fast, smile lots." People do smile.'],
-  ['Bưu cục Phố Mới mở thêm quầy chiều thứ bảy, shop online trong xóm mừng ra mặt.','The Phố Mới post office opens on Saturday afternoons now. Local sellers are thrilled.'],
+  ['Bưu cục Phố Mới mở thêm quầy chiều thứ bảy, shop online trong xóm mừng ra mặt.','The New Town post office opens on Saturday afternoons now. Local sellers are thrilled.'],
   ['Tiện Lợi 24h hết sạch cà phê đá lúc 2 giờ sáng. Thu ngân nói: "Toàn dân gói hàng."','The 24h mart sold out of iced coffee at 2 am. The cashier: "All packers."'],
   ['Cô thu ngân Tiện Lợi 24h nhớ tên gần hết khách quen trong xóm.','The 24h mart cashier knows nearly every regular by name.'],
   ['Cây xăng Phố Mới làm thêm mái che, shipper ghé trú mưa đông như họp chợ.','The petrol station adds a roof; couriers shelter there like it\'s market day.',RAIN],
@@ -183,7 +183,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Giờ tan tầm đại lộ kẹt tới đầu hẻm, bà con rủ nhau chạy đường ven biển.','The avenue jams back to the alley at rush hour; everyone takes the coast road.'],
   ['Đèn đỏ ngã tư đại lộ được chỉnh dài thêm 10 giây, cánh xe ôm lắc đầu.','The avenue lights now run 10 seconds longer. The bike-taxi drivers shake their heads.'],
   ['Chú Hai bảo vệ chung cư nhận giùm 47 kiện hàng trong một ngày. Kỷ lục mới.','Chú Hai, the apartment guard, signed for 47 parcels in one day. A new record.'],
-  ['Chung cư Phố Mới làm trung thu cho con nít, lồng đèn giăng kín sảnh.','Phố Mới Apartments throws a mid-autumn party; lanterns fill the lobby.',[9]],
+  ['Chung cư Phố Mới làm trung thu cho con nít, lồng đèn giăng kín sảnh.','New Town Apartments throws a mid-autumn party; lanterns fill the lobby.',[9]],
   ['Cư dân chung cư lập nhóm chat "mua chung", shop trong xóm bị réo tên hoài.','Apartment residents start a "group buy" chat; local shops get tagged constantly.'],
   ['Ngân hàng đầu phố thay ATM mới, chú bảo vệ đứng chỉ từng người.','The bank gets a new ATM; the guard walks everyone through it.'],
   ['Anh Tuấn tiệm điện thoại dán cường lực miễn phí cho ông Bảy; ông khen nguyên tuần.','Anh Tuấn at the phone shop gave Ông Bảy a free screen protector. He praised it all week.'],
@@ -202,7 +202,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   ['Cuối tuần bãi biển đông vui, mấy chị bán ốc luộc hết hàng trước 6 giờ chiều.','Busy beach weekend: the boiled-snail sellers were sold out before 6.'],
   ['Chị Út mở lớp gói quà miễn phí ở sảnh chung cư, ai cũng ôm hộp về tập.','Chị Út teaches gift-wrapping for free in the apartment lobby. Everyone takes a box home to practise.'],
   ['Đường phía nam mới trải nhựa lại, xe chạy êm ru.','The south road is freshly paved. Bikes glide.'],
-  ['Đèn đường Phố Mới giờ sáng tới sáng, đi bộ ban đêm an tâm hơn.','Phố Mới\'s streetlights now stay on till dawn; night walks feel safer.'],
+  ['Đèn đường Phố Mới giờ sáng tới sáng, đi bộ ban đêm an tâm hơn.','New Town\'s streetlights now stay on till dawn; night walks feel safer.'],
   ['Hai bà hàng xóm cãi nhau ai nhận nhầm kiện hàng. Mở ra thì là của người thứ ba.','Two neighbours argued over a misdelivered parcel. It belonged to a third.']],
  ask:[
   [['Hỏi: Khách đòi "bớt chút xíu" khi giá đã sát?','Đáp: Tặng món quà nhỏ thay vì giảm giá. Giá giữ được, khách vẫn vui.'],['Q: Buyers want "a little off" when the price is already rock bottom?','A: Add a small gift instead. The price holds and the buyer\'s still happy.']],
@@ -219,7 +219,7 @@ function _bcpData(){const RAIN=[5,6,7,8,9,10,11];return{
   [['Hỏi: Đặt tên shop sao cho dễ nhớ?','Đáp: Ngắn, đọc to lên không vấp, và đừng na ná tên shop lớn.'],['Q: How do I pick a shop name people remember?','A: Short, easy to say out loud, and not a near-copy of a big shop.']],
   [['Hỏi: Giảm sâu để có đánh giá đầu tiên?','Đáp: Giảm vừa phải và gói thật kỹ. Đánh giá thật từ trải nghiệm tốt bền hơn.'],['Q: Should I slash prices to get my first reviews?','A: A modest discount and great packing. Honest reviews from a good experience last longer.']],
   [['Hỏi: Một mình ôm hết, mệt quá?','Đáp: Giao bớt một việc trước, thường là gói hàng. Phần chăm khách thì giữ cho mình.'],['Q: Doing everything alone is exhausting. Help?','A: Hand off one job first, usually packing. Keep looking after buyers for yourself.']],
-  [['Hỏi: Đang giao thì xe hết xăng?','Đáp: Đầu tuần đổ đầy bình. Cây xăng Phố Mới mở cả ngày, ghé tiện đường.'],['Q: Ran out of fuel mid-delivery?','A: Fill up at the start of the week. The Phố Mới station is open all day and on the way.']]],
+  [['Hỏi: Đang giao thì xe hết xăng?','Đáp: Đầu tuần đổ đầy bình. Cây xăng Phố Mới mở cả ngày, ghé tiện đường.'],['Q: Ran out of fuel mid-delivery?','A: Fill up at the start of the week. The New Town station is open all day and on the way.']]],
  ads:[
   ['CẦN: người mẫu tay cầm sản phẩm, móng gọn gàng. Trả bằng trà sữa. Gặp Linh.','WANTED: hand model to hold products, tidy nails. Paid in milk tea. Ask Linh.'],
   ['BÁN: thùng carton cũ còn tốt, lấy nhiều bớt giá. Hỏi chị Thu ở bưu cục.','FOR SALE: used boxes in good shape, cheaper in bulk. Ask Chị Thu at the post office.'],
@@ -254,7 +254,7 @@ function _bcpLeads(){const M=v=>money(Math.abs(v)),N=v=>fmtN(v);return[
  {ok:c=>c.s===0,f:(c,vi)=>vi?[`${c.shop} vắng đơn, chủ shop ngồi lau kệ`,`Tháng qua chưa có đơn nào. Báo gửi lời động viên: ai cũng có tháng đầu tiên.`]:[`A quiet month at ${c.shop}; the owner dusts the shelves`,`No orders last month. The paper sends its support: everyone has a first month.`]},
  {ok:c=>!!c.camp,f:(c,vi)=>vi?[`Sale ${c.camp} tới rồi, ${c.shop} xắn tay áo`,`Tháng trước ${N(c.s)} đơn. Chị Thu ở bưu cục dặn: "Xếp hộp sẵn đi, đừng để dồn."`]:[`The ${c.camp} sale is here; ${c.shop} rolls up its sleeves`,`${N(c.s)} orders last month. Chị Thu at the post office says: "Fold your boxes now, don't leave it."`]},
  {ok:c=>c.good&&c.wins===1,f:(c,vi)=>vi?[`${c.shop} có lãi lần đầu tiên!`,`Lãi ${M(c.p)} từ ${N(c.s)} đơn. Cả xóm hay tin, Tiện Lợi 24h hết sạch cà phê đá.`]:[`${c.shop} makes its first profit!`,`${M(c.p)} from ${N(c.s)} orders. Word spreads and the 24h mart runs out of iced coffee.`]},
- {ok:c=>c.good&&c.s>0,f:(c,vi)=>vi?[`Phố Mới xôn xao: ${c.shop} bán ${N(c.s)} đơn`,`Từ bưu cục tới cây xăng ai cũng biết shop nhỏ này. Lãi ${M(c.p)}, chưa giàu mà vui.`]:[`Phố Mới is talking: ${c.shop} sells ${N(c.s)} orders`,`From the post office to the petrol station, everyone knows this little shop. ${M(c.p)} profit: not rich, but happy.`]},
+ {ok:c=>c.good&&c.s>0,f:(c,vi)=>vi?[`Phố Mới xôn xao: ${c.shop} bán ${N(c.s)} đơn`,`Từ bưu cục tới cây xăng ai cũng biết shop nhỏ này. Lãi ${M(c.p)}, chưa giàu mà vui.`]:[`New Town is talking: ${c.shop} sells ${N(c.s)} orders`,`From the post office to the petrol station, everyone knows this little shop. ${M(c.p)} profit: not rich, but happy.`]},
  {ok:()=>true,f:(c,vi)=>vi?[`${c.shop}: nhìn lại một tháng`,`${N(c.s)} đơn, ${c.good?'lãi':'lỗ'} ${M(c.p)}. Ông Bảy chấm điểm: "Tạm được, ráng thêm."`]:[`${c.shop}: a month in review`,`${N(c.s)} orders, ${c.good?'profit':'loss'} ${M(c.p)}. Ông Bảy's verdict: "Not bad. Keep at it."`]}]}
 {const _pd=paperData;paperData=function(){const d=_pd.apply(this,arguments);try{
   const vi=LANG==='vi',L=vi?0:1,m=G.month,nc=cal(),B=paperData.B||(paperData.B=_bcpData()),

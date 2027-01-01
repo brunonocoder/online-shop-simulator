@@ -1,5 +1,5 @@
 // ===== v3.3: rebuild the town once every v3.3 file has loaded (owner: PM) =====
-try{MAPS.town=buildTown(MAPS.town.tier||0);bake(MAPS.town)}catch(e){console.error(e)}
+// (the one-time town rebuild moved to v34z.js, the last file)
 // PM integration: pixel icons for the new Phố Mới symbols, and lines for the four new locals
 try{Object.assign(PXI,{fuel:['.kkkkk....','.kRRRk.kk.','.krrrk..k.','.kwwwk..k.','.krrrk.kk.','.krrrkk...','.krrrk....','.krrrk....','kkkkkkk...','..........'],
  post:['..........','kkkkkkkkkk','kyyyyyyyyk','kykkkkkkyk','kyyyyyyyyk','kyyyykkkyk','kyyyyyyyyk','kkkkkkkkkk','...kk.....','...kk.....'],
